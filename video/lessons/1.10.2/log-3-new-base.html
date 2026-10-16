@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Переход к новому основанию</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body data-brand="ЕГЭ · Математика · Профиль">
+<div id="stage">
+
+  <!-- 1. Крючок -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="А что делать, если основания у логарифмов разные?">А что делать, если основания у логарифмов разные?</p>
+    <p class="say">Привести их к одному — для этого есть формула перехода.</p>
+    <div class="ghost" data-at="0">c</div>
+    <div style="margin-top: 120px">
+      <div class="eyebrow" data-at="0+0.2">Шаг 05 · Новое основание</div>
+      <div class="m" style="font-size: 150px; margin-top: 40px" data-at="1:основания">log_{<span class="hl b" data-hl="1:разные">5</span>}49 <span class="op">·</span> log_{<span class="hl b" data-hl="1:разные+0.2">7</span>}5</div>
+      <div class="h" style="font-size: 110px; margin-top: 48px" data-at="2">Переход к <em>другому основанию</em></div>
+    </div>
+  </section>
+
+  <!-- 2. Формула и следствия -->
+  <section class="scene" data-poster data-tail="1.6">
+    <p class="say" data-sub="Формула перехода: log_a b = log_c b / log_c a, где c > 0, c ≠ 1.">Формула перехода: логарифм бэ по основанию а равен отношению логарифмов бэ и а по любому новому основанию цэ.</p>
+    <p class="say" data-sub="Следствие 1: log_a b = 1 / log_b a.">Отсюда два следствия. Логарифм бэ по основанию а равен единице, делённой на логарифм а по основанию бэ.</p>
+    <p class="say" data-sub="Следствие 2: log_a b · log_b c = log_a c — основания сокращаются цепочкой.">А произведение логарифма бэ по основанию а на логарифм цэ по основанию бэ равно логарифму цэ по основанию а: основания сокращаются цепочкой.</p>
+    <p class="say" data-sub="Пример: log₅ 49 / log₅ 7 = log₇ 49 = 2.">Пример: логарифм сорока девяти по основанию пять делить на логарифм семи по основанию пять — это логарифм сорока девяти по основанию семь, то есть два.</p>
+    <div class="eyebrow" data-at="0">Шаг 05 · Новое основание</div>
+    <div class="h" data-at="0+0.2">Переход к <em>другому основанию</em></div>
+    <div class="row" style="margin-top: 52px">
+      <div class="col" style="flex: 1.15">
+        <div class="card glow" data-at="1~0.05" data-focus="1:новому">
+          <div class="label">Формула перехода · c &gt; 0, c ≠ 1</div>
+          <div class="m lg">log_{a}b <span class="op">=</span> \frac{log_{<span class="hl b" data-hl="1:новому">c</span>}b}{log_{<span class="hl b" data-hl="1:новому+0.2">c</span>}a}</div>
+        </div>
+        <div class="row" style="gap: 24px">
+          <div class="card" style="flex: 1; padding: 32px 36px" data-at="2:Логарифм">
+            <div class="label">Следствие 1</div>
+            <div class="m sm">log_{a}b <span class="op">=</span> \frac{1}{log_{b}a}</div>
+          </div>
+          <div class="card" style="flex: 1.35; padding: 32px 36px" data-at="3" data-focus="3:сокращаются">
+            <div class="label">Следствие 2 · «цепочка»</div>
+            <div class="m sm">log_{a}<span class="hl" data-hl="3:сокращаются">b</span><span class="op">·</span>log_{<span class="hl" data-hl="3:сокращаются+0.2">b</span>}c <span class="op">=</span> log_{a}c</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="flex: 0.85" data-at="4" data-fx="right" data-focus="4:это" data-focus-end="4:то есть+1.5">
+        <div class="label">Пример</div>
+        <div class="m lg">\frac{log_{5}49}{log_{5}7}</div>
+        <div class="steps" style="gap: 22px">
+          <div class="step" data-at="4:это"><span class="arrow">=</span><span class="m lg">log_{7}49</span></div>
+          <div class="step" data-at="4:то есть"><span class="arrow">=</span><span class="m lg"><span class="hl" data-hl="4:два.">2</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

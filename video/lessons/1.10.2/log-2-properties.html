@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сумма, разность и степени</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body data-brand="ЕГЭ · Математика · Профиль">
+<div id="stage">
+
+  <!-- 1. Сумма и разность -->
+  <section class="scene" data-poster>
+    <p class="say">Логарифмы можно складывать и вычитать — но только если основания совпадают.</p>
+    <p class="say" data-sub="Сумма логарифмов — логарифм произведения: log_a b + log_a c = log_a (bc).">Сумма логарифмов равна логарифму произведения.</p>
+    <p class="say" data-sub="Например, log₆ 4 + log₆ 9 = log₆ 36 = 2.">Например, логарифм четырёх по основанию шесть плюс логарифм девяти по основанию шесть — это логарифм тридцати шести, то есть два.</p>
+    <p class="say" data-sub="Разность — логарифм частного: log_a b − log_a c = log_a (b/c).">Разность логарифмов — это логарифм частного.</p>
+    <p class="say" data-sub="log₃ 54 − log₃ 2 = log₃ 27 = 3.">Логарифм пятидесяти четырёх по основанию три минус логарифм двух — это логарифм двадцати семи, то есть три.</p>
+    <div class="eyebrow" data-at="0">Шаг 03 · Сумма и разность</div>
+    <div class="h" data-at="1:основания">Одинаковые основания — <em>склеиваем</em></div>
+    <div class="row" style="margin-top: 56px">
+      <div class="card glow" style="flex: 1" data-at="2">
+        <div class="label"><span class="num">+</span>Логарифм произведения</div>
+        <div class="m md">log_{a}b <span class="op">+</span> log_{a}c <span class="op">=</span> <span class="blue">log_{a}(bc)</span></div>
+        <div class="steps">
+          <div class="step" data-at="3" data-focus="3" data-focus-end="3:то есть+1.4"><span class="arrow">→</span><span class="m md">log_{6}4 <span class="op">+</span> log_{6}9</span></div>
+          <div class="step" data-at="3:это"><span class="arrow">=</span><span class="m md">log_{6}(4<span class="op">·</span>9) <span class="op">=</span> log_{6}36</span></div>
+          <div class="step" data-at="3:то есть"><span class="arrow">=</span><span class="m md"><span class="hl" data-hl="3:два.">2</span></span></div>
+        </div>
+      </div>
+      <div class="card glow" style="flex: 1" data-at="4">
+        <div class="label"><span class="num">−</span>Логарифм частного</div>
+        <div class="m md">log_{a}b <span class="op">−</span> log_{a}c <span class="op">=</span> <span class="blue">log_{a}\frac{b}{c}</span></div>
+        <div class="steps">
+          <div class="step" data-at="5" data-focus="5" data-focus-end="5:то есть+1.4"><span class="arrow">→</span><span class="m md">log_{3}54 <span class="op">−</span> log_{3}2</span></div>
+          <div class="step" data-at="5:это"><span class="arrow">=</span><span class="m md">log_{3}\frac{54}{2} <span class="op">=</span> log_{3}27</span></div>
+          <div class="step" data-at="5:то есть"><span class="arrow">=</span><span class="m md"><span class="hl" data-hl="5:три.">3</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Степени -->
+  <section class="scene s5" data-tail="1.6">
+    <p class="say" data-sub="Показатель степени аргумента выносится множителем: log_a bᵏ = k · log_a b.">Теперь степени. Показатель степени аргумента выносится вперёд множителем.</p>
+    <p class="say" data-sub="Показатель основания выносится как обратное число: log_(aᵏ) b = (1/k) · log_a b.">А показатель степени основания выносится как обратное число — делим на ка.</p>
+    <p class="say" data-sub="Вместе: log_(aᵐ) bⁿ = (n/m) · log_a b.">Вместе это одна формула: эн делить на эм, умноженное на логарифм бэ по основанию а.</p>
+    <p class="say" data-sub="Пример: log₈ 32. Здесь 8 = 2³, а 32 = 2⁵.">Пример: логарифм тридцати двух по основанию восемь. Восемь — это два в кубе, тридцать два — два в пятой.</p>
+    <p class="say" data-sub="Получаем 5/3.">Получаем пять третьих.</p>
+    <div class="eyebrow" data-at="0">Шаг 04 · Степени</div>
+    <div class="h" data-at="0+0.2">Выносим <em>показатели</em></div>
+    <div class="row" style="margin-top: 52px">
+      <div class="col" style="flex: 1">
+        <div class="card" data-at="1:Показатель">
+          <div class="label">Степень аргумента</div>
+          <div class="m sm">log_{a}b^{<span class="hl b" data-hl="1:аргумента">k</span>} <span class="op">=</span> <span class="hl b" data-hl="1:множителем">k</span><span class="op">·</span>log_{a}b</div>
+        </div>
+        <div class="card" data-at="2">
+          <div class="label">Степень основания</div>
+          <div class="m sm">log_{a^{<span class="hl b" data-hl="2:основания">k</span>}}b <span class="op">=</span> <span class="hl b" data-hl="2:обратное">\frac{1}{k}</span><span class="op">·</span>log_{a}b</div>
+        </div>
+        <div class="card glow" data-at="3" data-fx="blur">
+          <div class="label">Вместе</div>
+          <div class="m sm">log_{a^{m}}b^{n} <span class="op">=</span> \frac{n}{m}<span class="op">·</span>log_{a}b</div>
+        </div>
+      </div>
+      <div class="card" style="flex: 0.85" data-at="4" data-fx="right" data-focus="4:Восемь" data-focus-end="5+1.6">
+        <div class="label">Пример</div>
+        <div class="m lg">log_{8}32</div>
+        <div class="steps" style="gap: 22px">
+          <div class="step" data-at="4:Восемь —"><span class="arrow">=</span><span class="m lg">log_{<span class="hl" data-hl="4:два в кубе">2^{3}</span>}<span class="hl" data-hl="4:два в пятой">2^{5}</span></span></div>
+          <div class="step" data-at="5"><span class="arrow">=</span><span class="m lg">\frac{5}{3}<span class="op">·</span>log_{2}2 <span class="op">=</span> <span class="hl" data-hl="5:пять">\frac{5}{3}</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -46,3 +46,6 @@ concepts/**/storage/
 # --- Ролики урока (режет concepts/lesson_page/cut.py, фронтенд берёт копию из public/media/lessons) ---
 concepts/lesson_page/static/media/
 frontend/public/media/lessons/
+
+# --- Ролики теории: кэш озвучки, микс, контрольные кадры ---
+video/build/

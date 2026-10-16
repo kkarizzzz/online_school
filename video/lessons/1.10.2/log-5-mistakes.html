@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Типичные ошибки</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body data-brand="ЕГЭ · Математика · Профиль">
+<div id="stage">
+
+  <!-- 1. Ошибки -->
+  <section class="scene" data-poster>
+    <p class="say">Теперь о том, где чаще всего теряют баллы.</p>
+    <p class="say" data-sub="Логарифм суммы не равен сумме логарифмов — такой формулы нет.">Логарифм суммы не равен сумме логарифмов: такой формулы нет.</p>
+    <p class="say" data-sub="При вынесении чётной степени ставим модуль: log_a b² = 2 log_a |b|, иначе можно потерять корни.">При вынесении чётной степени ставим модуль: логарифм бэ в квадрате равен двум логарифмам модуля бэ. Иначе можно потерять корни уравнения.</p>
+    <p class="say" data-sub="Всегда проверяйте ОДЗ: основание больше нуля и не равно единице, аргумент больше нуля.">И всегда проверяйте ОДЗ: основание больше нуля и не равно единице, аргумент больше нуля.</p>
+    <div class="eyebrow" data-at="0" style="color: var(--dark-red)">Осторожно · Типичные ошибки</div>
+    <div class="h" data-at="1:теряют">Где теряют <em>баллы</em></div>
+    <div class="row" style="margin-top: 56px">
+      <div class="card bad" style="flex: 1" data-at="2" data-fx="left" data-focus="2:не равен">
+        <div class="label"><span class="chip red" style="padding: 6px 14px; font-size: 16px">Нет такой формулы</span></div>
+        <div class="m md"><span class="strike" data-hl="2:такой">log_{a}(b<span class="op">+</span>c) <span class="op">=</span> log_{a}b <span class="op">+</span> log_{a}c</span></div>
+        <div class="note" style="margin-top: 20px" data-at="2:такой+0.4">Логарифм суммы не раскладывается</div>
+      </div>
+      <div class="card" style="flex: 1" data-at="3" data-fx="right" data-focus="3:модуль">
+        <div class="label">Чётная степень → модуль</div>
+        <div class="m md">log_{a}b^{2} <span class="op">=</span> 2log_{a}<span class="hl b" data-hl="3:модуля">|b|</span></div>
+        <div class="note" style="margin-top: 20px" data-at="3:Иначе">Без модуля можно потерять корни уравнения</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 18px; margin-top: 44px; align-items: center">
+      <span class="note" data-at="4" style="margin-right: 8px">Всегда проверяйте ОДЗ:</span>
+      <span class="chip green" data-at="4:основание"><span class="m">a &gt; 0</span></span>
+      <span class="chip green" data-at="4:не равно"><span class="m">a &ne; 1</span></span>
+      <span class="chip green" data-at="4:аргумент"><span class="m">b &gt; 0</span></span>
+    </div>
+  </section>
+
+  <!-- 2. Шпаргалка -->
+  <section class="scene" data-tail="4">
+    <p class="say" data-sub="Вся шпаргалка на одном экране: поставьте видео на паузу и сохраните скриншот.">Вот вся шпаргалка на одном экране. Поставьте видео на паузу и сохраните скриншот.</p>
+    <p class="say">А теперь проверим, как вы всё запомнили.</p>
+    <div style="display:flex; justify-content: space-between; align-items: flex-end">
+      <div>
+        <div class="eyebrow" data-at="0">Итог · Шпаргалка</div>
+        <div class="h" data-at="0+0.2">Всё на <em>одном экране</em></div>
+      </div>
+      <span class="chip blue" data-at="1:паузу" style="margin-bottom: 8px">⏸ Пауза — и скриншот</span>
+    </div>
+    <div class="sheet">
+      <div class="card" data-at="0+0.6"><div class="label">Определение</div><div class="m">log_{a}b<span class="op">=</span>c ⇔ a^{c}<span class="op">=</span>b</div></div>
+      <div class="card" data-at="0+0.8"><div class="label">Тождество</div><div class="m">a^{log_{a}b}<span class="op">=</span>b</div></div>
+      <div class="card" data-at="0+1.0"><div class="label">Простейшие</div><div class="m">log_{a}1<span class="op">=</span>0,  log_{a}a<span class="op">=</span>1</div></div>
+      <div class="card" data-at="0+1.2"><div class="label">Произведение</div><div class="m">log_{a}(bc)<span class="op">=</span>log_{a}b<span class="op">+</span>log_{a}c</div></div>
+      <div class="card" data-at="0+1.4"><div class="label">Частное</div><div class="m">log_{a}\frac{b}{c}<span class="op">=</span>log_{a}b<span class="op">−</span>log_{a}c</div></div>
+      <div class="card" data-at="0+1.6"><div class="label">Степени</div><div class="m">log_{a^{m}}b^{n}<span class="op">=</span>\frac{n}{m}log_{a}b</div></div>
+      <div class="card" data-at="0+1.8"><div class="label">Новое основание</div><div class="m">log_{a}b<span class="op">=</span>\frac{log_{c}b}{log_{c}a}</div></div>
+      <div class="card" data-at="0+2.0"><div class="label">Цепочка</div><div class="m">log_{a}b<span class="op">·</span>log_{b}c<span class="op">=</span>log_{a}c</div></div>
+      <div class="card" data-at="2" style="background: var(--primary); border-color: var(--primary); color: #fff; display: flex; flex-direction: column; justify-content: center"><div class="label" style="color: rgba(255,255,255,.7)">Дальше</div><div style="font-size: 30px; font-weight: 700; line-height: 1.25">Вопросы на проверку — <span class="accent" style="color: #fff">прямо под видео</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>
