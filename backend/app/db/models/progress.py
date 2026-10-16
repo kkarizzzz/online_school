@@ -62,6 +62,14 @@ class ReviewQuestionModel(Model):
     topic_label: Mapped[str | None] = mapped_column(String(100), default=None)  # подпись: «Степени»
     topic_id: Mapped[int | None] = mapped_column(ForeignKey('topics.id', ondelete='SET NULL'), default=None)
     is_active: Mapped[bool] = mapped_column(default=True, server_default=text('true'))
+    # вопросы из сценариев уроков: уровень программы (0 — База … 3 — Профиль), урок и ключ для повторного импорта
+    level: Mapped[int | None] = mapped_column(default=None)
+    lesson_id: Mapped[str | None] = mapped_column(String(16), default=None)
+    source_key: Mapped[str | None] = mapped_column(String(64), unique=True, default=None)
+    # лёгкий вопрос-разминка: решается в уме и освежает старую тему
+    easy: Mapped[bool] = mapped_column(default=False, server_default=text('false'))
+    # чертёж к вопросу: путь к SVG в статике фронтенда (/media/review/...)
+    figure: Mapped[str | None] = mapped_column(String(200), default=None)
 
 
 class ReviewCardModel(Model):

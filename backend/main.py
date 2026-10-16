@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from app.db.database import engine
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from app.api.admin import router as admin_router
 from app.api.attempts import router as attempts_router
 from app.api.auth import router as auth_router
@@ -37,6 +38,9 @@ app = FastAPI(
     version='1.0',
     lifespan=lifespan
     )
+
+# банк повторения — несколько мегабайт JSON, сжатие уменьшает его в разы
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 app.include_router(auth_router)
 app.include_router(users_router)

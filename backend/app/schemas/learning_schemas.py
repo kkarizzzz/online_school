@@ -31,10 +31,14 @@ class ReviewQuestionOut(BaseModel):
     q: str
     options: list[str]
     explain: str
+    level: int | None = Field(default=None, description='Уровень программы: 0 — База … 3 — Профиль; None — общий вопрос')
+    lesson: str | None = Field(default=None, description='Урок, из сценария которого взят вопрос')
+    easy: bool = Field(default=False, description='Лёгкий вопрос для режима «Разминка»')
+    figure: str | None = Field(default=None, description='Чертёж: путь к SVG')
 
 
 class ReviewSessionIn(BaseModel):
-    mode: str = Field(pattern='^(theory|calc|mix)$')
+    mode: str = Field(pattern='^(warmup|theory|calc|mix)$')
     started: int = Field(description='Начало, мс с эпохи')
     answers: int = Field(ge=0)
     correct: int = Field(ge=0)

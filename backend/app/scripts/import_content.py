@@ -12,7 +12,7 @@ import json
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
-from sqlalchemy import exists, func, select
+from sqlalchemy import exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -95,7 +95,8 @@ async def import_curriculum(session: AsyncSession) -> None:
 
 
 async def import_review(session: AsyncSession) -> None:
-    if (await session.execute(select(exists().where(ReviewQuestionModel.subject == Subject.math)))).scalar_one():
+    hand_written = exists().where(ReviewQuestionModel.subject == Subject.math, ReviewQuestionModel.source_key.is_(None))
+    if (await session.execute(select(hand_written))).scalar_one():
         print('повторение: уже импортировано')
         return
     questions = load('review_questions.json')
@@ -107,6 +108,31 @@ async def import_review(session: AsyncSession) -> None:
         for q in questions
     )
     print(f'повторение: {len(questions)} вопросов')
+
+
+async def import_review_bank(session: AsyncSession) -> None:
+    """Вопросы повторения из сценариев уроков (review_bank.json, собирает video/engine/scripts.py review).
+    Обновляется при каждом запуске: вопросы сопоставляются по ключу, пропавшие из файла выключаются,
+    поэтому прогресс интервального повторения учеников не теряется."""
+    bank = load('review_bank.json')
+    keys = [q['key'] for q in bank]
+    rows = [dict(
+        source_key=q['key'], subject=Subject.math, kind=ReviewQuestionKind(q['kind']), question=q['q'],
+        options=q['options'], explanation=q['explain'], topic_label=q['topic'][:100], level=q['level'],
+        lesson_id=q['lesson'], easy=q.get('easy', False), figure=q.get('figure'), is_active=True,
+    ) for q in bank]
+    for start in range(0, len(rows), 1000):  # пачками: вопросов больше десяти тысяч
+        stmt = pg_insert(ReviewQuestionModel).values(rows[start:start + 1000])
+        await session.execute(stmt.on_conflict_do_update(
+            index_elements=['source_key'],
+            set_={c: stmt.excluded[c] for c in rows[0] if c != 'source_key'},
+        ))
+    await session.execute(
+        update(ReviewQuestionModel)
+        .where(ReviewQuestionModel.source_key.is_not(None), ReviewQuestionModel.source_key.not_in(keys))
+        .values(is_active=False)
+    )
+    print(f'повторение из уроков: {len(bank)} вопросов')
 
 
 async def _bank_tasks(session: AsyncSession) -> dict[int, list[int]]:
@@ -187,6 +213,7 @@ async def run() -> None:
         await import_bank(session)
         await import_curriculum(session)
         await import_review(session)
+        await import_review_bank(session)
         await session.flush()
         await import_sets(session)
         await session.commit()

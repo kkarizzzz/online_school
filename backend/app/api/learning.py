@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Query, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.core.dependencies import StudentDep
@@ -67,11 +67,29 @@ async def review_questions(session: SessionDep, student: StudentDep, subject: Su
         .where(ReviewQuestionModel.subject == subject, ReviewQuestionModel.is_active)
         .order_by(ReviewQuestionModel.id)
     )).scalars().all()
-    return [
-        ReviewQuestionOut(id=q.id, topic=q.topic_label or '', kind=q.kind, q=q.question, options=q.options,
-                          explain=q.explanation or '')
-        for q in rows
-    ]
+    return [_question_out(q) for q in rows]
+
+
+def _question_out(q: ReviewQuestionModel) -> ReviewQuestionOut:
+    return ReviewQuestionOut(id=q.id, topic=q.topic_label or '', kind=q.kind, q=q.question, options=q.options,
+                             explain=q.explanation or '', level=q.level, lesson=q.lesson_id, easy=q.easy,
+                             figure=q.figure)
+
+
+@router.get('/review/warmup', response_model=list[ReviewQuestionOut], summary='Случайные лёгкие вопросы для разминки на главной')
+async def review_warmup(
+        session: SessionDep,
+        student: StudentDep,
+        subject: Subject = Subject.math,
+        count: int = Query(default=10, ge=1, le=50),
+):
+    rows = (await session.execute(
+        select(ReviewQuestionModel)
+        .where(ReviewQuestionModel.subject == subject, ReviewQuestionModel.is_active, ReviewQuestionModel.easy)
+        .order_by(func.random())
+        .limit(count)
+    )).scalars().all()
+    return [_question_out(q) for q in rows]
 
 
 def _session_out(s: ReviewSessionModel) -> ReviewSessionOut:
