@@ -1,0 +1,12 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176.7 220' width='238.6' height='297'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='28' y1='188.3' x2='148.7' y2='192' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='28' y1='59.1' x2='148.7' y2='62.7' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='28' y1='188.3' x2='28' y2='59.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='148.7' y1='192' x2='102.4' y2='157.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='148.7' y1='62.7' x2='102.4' y2='28' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='148.7' y1='192' x2='148.7' y2='62.7' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='102.4' y1='157.3' x2='28' y2='188.3' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='102.4' y1='28' x2='28' y2='59.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='102.4' y1='157.3' x2='102.4' y2='28' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+</svg>

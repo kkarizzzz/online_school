@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 192.9' width='270' height='260.4'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<path d='M28,143.3 A72,21.6 0 0 1 172,143.3' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<path d='M28,143.3 A72,21.6 0 0 0 172,143.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='28' y1='143.3' x2='100' y2='28' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='172' y1='143.3' x2='100' y2='28' stroke='black' fill='none' stroke-width='1.6'/>
+</svg>

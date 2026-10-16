@@ -1,0 +1,8 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 244.7 200' width='330.3' height='270'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='28,172 216.7,172 187.5,28 71.3,28' stroke='black' fill='none' stroke-width='1.8'/>
+<text x='11.9' y='189.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>E</text>
+<text x='232.3' y='190.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>F</text>
+<text x='200.5' y='18.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>G</text>
+<text x='59.2' y='18.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>H</text>
+</svg>

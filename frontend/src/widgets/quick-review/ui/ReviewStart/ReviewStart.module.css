@@ -4,6 +4,38 @@
     gap: 20px;
 }
 
+/* ------------------------------ уровни ------------------------------ */
+
+.levels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.level {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .2s, color .2s, background .2s;
+}
+
+.level:hover { color: var(--text-primary); border-color: color-mix(in srgb, var(--primary) 60%, transparent); }
+.levelOn { background: var(--primary); border-color: var(--primary); color: #fff; }
+.levelOn:hover { color: #fff; }
+
+.levelCount {
+    font: 600 12px var(--font-mono);
+    opacity: .7;
+}
+
 /* ------------------------------ режимы ------------------------------ */
 
 .modes {
@@ -12,7 +44,11 @@
 }
 
 @media (min-width: 720px) {
-    .modes { grid-template-columns: repeat(3, 1fr); }
+    .modes { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1180px) {
+    .modes { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* как shared/ui/DashboardCard */
@@ -37,6 +73,8 @@
     border-color: color-mix(in srgb, var(--primary) 60%, transparent);
     box-shadow: 0 0 40px -8px color-mix(in srgb, var(--primary) 40%, transparent);
 }
+
+.mode:disabled { opacity: .5; transform: none; box-shadow: none; cursor: default; }
 
 .mode:focus-visible {
     outline: 2px solid var(--primary);

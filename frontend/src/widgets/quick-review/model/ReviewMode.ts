@@ -1,6 +1,6 @@
 import type { ReviewQuestion } from '../../../entities/review-question';
 
-export type ReviewModeId = 'theory' | 'calc' | 'mix';
+export type ReviewModeId = 'warmup' | 'theory' | 'calc' | 'mix';
 
 /** Режим повторения: какие вопросы попадают в ленту */
 export class ReviewMode {
@@ -15,9 +15,10 @@ export class ReviewMode {
     }
 
     static readonly all: readonly ReviewMode[] = [
+        new ReviewMode('warmup', 'Разминка', 'Лёгкие вопросы в одно действие: решаются в уме и освежают старые темы.'),
         new ReviewMode('theory', 'Теория', 'Формулы, определения и свойства — проверить, что база в голове.'),
-        new ReviewMode('calc', 'Вычисления', 'Короткие примеры на счёт: степени, корни, проценты, производные.'),
-        new ReviewMode('mix', 'Микс', 'Теория и вычисления вперемешку по всем темам.'),
+        new ReviewMode('calc', 'Вычисления', 'Задачи на счёт в несколько действий: уравнения, проценты, корни, производные.'),
+        new ReviewMode('mix', 'Микс', 'Все вопросы вперемешку: разминка, теория и вычисления по всем темам.'),
     ];
 
     static find(id: string | null): ReviewMode | null {
@@ -29,8 +30,11 @@ export class ReviewMode {
         return this.id === 'mix';
     }
 
+    /** Разминка — только лёгкие вопросы, теория и вычисления — только вопросы из уроков, микс — все */
     includes(question: ReviewQuestion): boolean {
-        return this.isMix || question.kind === this.id;
+        if (this.isMix) return true;
+        if (this.id === 'warmup') return Boolean(question.easy);
+        return !question.easy && question.kind === this.id;
     }
 
     poolOf(questions: ReviewQuestion[]): ReviewQuestion[] {

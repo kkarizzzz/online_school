@@ -8,6 +8,7 @@ import { Container } from '../../../../shared/ui';
 import { PageHeader } from '../../../../widgets/page-header';
 import { StatsPanel } from '../../../../widgets/statistics-panel';
 import { toLessonModel } from '../../../../widgets/theory-route';
+import { WarmupCard } from '../../../../widgets/warmup-card';
 import styles from './LearningHomePage.module.css';
 
 const UPCOMING_COUNT = 3;
@@ -40,6 +41,7 @@ export const LearningHomePage = (): JSX.Element => {
                 {/* Left column */}
                 <div className={styles.lessons}>
                     <NextLesson lesson={next && toLessonModel(next)} />
+                    <WarmupCard />
                     {progress && (
                         <UpcomingLessons title='Дальше в программе' lessons={upcoming.map(toLessonModel)} />
                     )}

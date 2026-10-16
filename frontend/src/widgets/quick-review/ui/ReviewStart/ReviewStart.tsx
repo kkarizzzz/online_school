@@ -2,6 +2,7 @@ import { ArrowUpRight, ChartNoAxesColumn, Flame, ListChecks, Repeat, Target } fr
 import type { JSX } from 'react';
 import { cn, percent, plural, pluralize } from '../../../../shared/lib';
 import { MODE_ICONS } from '../../lib/modeIcons';
+import { questionsOfLevel, REVIEW_LEVELS } from '../../model/ReviewLevel';
 import { ReviewMode } from '../../model/ReviewMode';
 import styles from './ReviewStart.module.css';
 import type { ReviewStartProps } from './ReviewStart.props';
@@ -21,16 +22,34 @@ const formatWhen = (ts: number): string => {
 const RECENT_SHOWN = 5;
 
 
-/** Стартовый экран: три режима и статистика прошлых повторений */
-export const ReviewStart = ({ questions, history, onStart }: ReviewStartProps): JSX.Element => {
+/** Стартовый экран: уровень, четыре режима и статистика прошлых повторений */
+export const ReviewStart = ({ questions, history, level, onLevel, onStart }: ReviewStartProps): JSX.Element => {
     const summary = history.summary();
+    const pool = questionsOfLevel(questions, level);
 
     return (
         <section className={styles.start}>
+            <div className={styles.levels} role="radiogroup" aria-label="Уровень вопросов">
+                {REVIEW_LEVELS.map((option) => (
+                    <button
+                        key={String(option.id)}
+                        type="button"
+                        role="radio"
+                        aria-checked={level === option.id}
+                        className={cn(styles.level, { [styles.levelOn]: level === option.id })}
+                        onClick={() => onLevel(option.id)}
+                        title={option.hint}
+                    >
+                        <span className={styles.levelLabel}>{option.label}</span>
+                        <span className={styles.levelCount}>{questionsOfLevel(questions, option.id).length}</span>
+                    </button>
+                ))}
+            </div>
+
             <div className={styles.modes}>
                 {ReviewMode.all.map((mode) => {
                     const Icon = MODE_ICONS[mode.id];
-                    const count = mode.poolOf(questions).length;
+                    const count = mode.poolOf(pool).length;
                     const last = history.lastOf(mode.id);
                     return (
                         <button
@@ -38,6 +57,7 @@ export const ReviewStart = ({ questions, history, onStart }: ReviewStartProps): 
                             type="button"
                             className={cn(styles.mode, { [styles.accent]: mode.isMix })}
                             onClick={() => onStart(mode)}
+                            disabled={!count}
                         >
                             <span className={styles.glow} />
                             <span className={styles.modeHead}>

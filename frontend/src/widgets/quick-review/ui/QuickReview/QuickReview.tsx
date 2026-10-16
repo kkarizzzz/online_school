@@ -3,11 +3,12 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState, type JSX } from 'react';
 import { useSearchParams } from 'react-router';
 import { useReviewQuestions, type ReviewQuestion } from '../../../../entities/review-question';
-import { useObservable } from '../../../../shared/lib';
+import { JsonStorage, useObservable } from '../../../../shared/lib';
 import { FeedBar } from '../../../../shared/ui';
 import { MODE_ICONS } from '../../lib/modeIcons';
 import { ReviewFeed } from '../../model/ReviewFeed';
 import { ReviewHistory } from '../../model/ReviewHistory';
+import { findLevel, levelLabel, type ReviewLevelId } from '../../model/ReviewLevel';
 import { ReviewMode } from '../../model/ReviewMode';
 import { ReviewCardView } from '../ReviewCardView/ReviewCardView';
 import { ReviewStart } from '../ReviewStart/ReviewStart';
@@ -42,13 +43,18 @@ export const QuickReview = (): JSX.Element => {
 };
 
 
+/** Выбранный уровень помнится между заходами */
+const levelStorage = new JsonStorage<ReviewLevelId>('review:level');
+
 const QuickReviewFeed = ({ questions, history }: { questions: ReviewQuestion[]; history: ReviewHistory }): JSX.Element => {
     const [params, setParams] = useSearchParams();
-    // ?mode=theory|calc|mix — продолжить ленту после перезагрузки
+    const [level, setLevel] = useState<ReviewLevelId>(() =>
+        params.has('level') ? findLevel(params.get('level')) : findLevel(String(levelStorage.read())));
+    // ?mode=warmup|theory|calc|mix&level=0..3 — продолжить ленту после перезагрузки
     const [feed] = useState(() => {
         const created = new ReviewFeed(questions, history);
         const mode = ReviewMode.find(params.get('mode'));
-        if (mode) created.start(mode);
+        if (mode) created.start(mode, level);
         return created;
     });
     useObservable(feed);
@@ -56,12 +62,19 @@ const QuickReviewFeed = ({ questions, history }: { questions: ReviewQuestion[]; 
     const { mode, session, card } = feed;
 
     useEffect(() => {
-        setParams(mode ? { mode: mode.id } : {}, { replace: true });
-    }, [mode, setParams]);
+        const next: Record<string, string> = {};
+        if (mode) next.mode = mode.id;
+        if (mode && feed.level !== null) next.level = String(feed.level);
+        setParams(next, { replace: true });
+    }, [mode, feed.level, setParams]);
+
+    const pickLevel = (id: ReviewLevelId) => {
+        setLevel(id);
+        levelStorage.write(id);
+    };
 
     const start = (picked: ReviewMode) => {
-        feed.start(picked);
-        window.scrollTo({ top: 0 });
+        if (feed.start(picked, level)) window.scrollTo({ top: 0 });
     };
 
     const back = () => {
@@ -70,7 +83,7 @@ const QuickReviewFeed = ({ questions, history }: { questions: ReviewQuestion[]; 
     };
 
     if (!mode || !session || !card) {
-        return <ReviewStart questions={questions} history={history} onStart={start} />;
+        return <ReviewStart questions={questions} history={history} level={level} onLevel={pickLevel} onStart={start} />;
     }
 
     const ModeIcon = MODE_ICONS[mode.id];
@@ -83,7 +96,7 @@ const QuickReviewFeed = ({ questions, history }: { questions: ReviewQuestion[]; 
                 modeIcon={<ModeIcon size={18} />}
                 modeAccent={mode.isMix}
                 modeLabel="Повторение"
-                modeTitle={mode.label}
+                modeTitle={feed.level === null ? mode.label : `${mode.label} · ${levelLabel(feed.level)}`}
                 stats={[
                     { icon: ListChecks, label: 'Ответов', value: session.answers, title: 'Ответов за это повторение' },
                     { icon: Target, label: 'Точность', value: session.answers ? `${session.accuracy}%` : '—', title: 'Доля верных ответов' },

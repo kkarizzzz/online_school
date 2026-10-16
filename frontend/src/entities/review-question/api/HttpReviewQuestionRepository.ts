@@ -7,4 +7,9 @@ export class HttpReviewQuestionRepository implements ReviewQuestionRepository {
         const { data } = await apiClient.get<ReviewQuestion[]>(API.review.questions);
         return data;
     }
+
+    async getWarmup(count: number): Promise<ReviewQuestion[]> {
+        const { data } = await apiClient.get<ReviewQuestion[]>(API.review.warmup, { params: { count } });
+        return data;
+    }
 }

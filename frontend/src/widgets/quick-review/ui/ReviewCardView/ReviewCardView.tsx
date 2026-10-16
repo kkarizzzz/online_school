@@ -1,5 +1,6 @@
 import { ArrowRight, Check, CircleCheck, CircleHelp, CircleX, Info, RotateCcw, X } from 'lucide-react';
 import { useEffect, useRef, type JSX } from 'react';
+import { QuestionFigure } from '../../../../entities/review-question';
 import { cn, OPTION_LETTERS } from '../../../../shared/lib';
 import { Button, MathText } from '../../../../shared/ui';
 import { KIND_META } from '../../lib/modeIcons';
@@ -51,6 +52,7 @@ export const ReviewCardView = ({ feed, card }: ReviewCardViewProps): JSX.Element
             </div>
 
             <MathText className={styles.question} text={question.q} />
+            {question.figure && <QuestionFigure src={question.figure} />}
 
             <div className={styles.options} role="group" aria-label="Варианты ответа">
                 {card.order.map((option, position) => {

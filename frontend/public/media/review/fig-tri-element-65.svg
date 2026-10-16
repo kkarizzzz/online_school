@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 295.4 210' width='398.7' height='283.5'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='28,182 267.4,182 113.4,28' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='113.4' y1='28' x2='113.4' y2='182' stroke='black' fill='none' stroke-width='1.6'/>
+<polyline points='125.4,182 125.4,170 113.4,170' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='11.7' y='199.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>K</text>
+<text x='284.6' y='198.2' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>L</text>
+<text x='100.9' y='18.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='110.2' y='207.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>T</text>
+</svg>

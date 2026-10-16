@@ -51,6 +51,7 @@ export const API = {
     },
     review: {
         questions: '/review/questions',
+        warmup: '/review/warmup',
         sessions: '/review/sessions',
         session: (id: number) => `/review/sessions/${id}`,
     },

@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 156.8' width='378' height='211.7'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='28,128.8 252,128.8 252,28 28,28' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='140' y1='122.8' x2='140' y2='134.8' stroke='black' stroke-width='1.4'/>
+<line x1='140' y1='34' x2='140' y2='22' stroke='black' stroke-width='1.4'/>
+<line x1='246' y1='80.4' x2='258' y2='80.4' stroke='black' stroke-width='1.4'/>
+<line x1='246' y1='76.4' x2='258' y2='76.4' stroke='black' stroke-width='1.4'/>
+<line x1='34' y1='76.4' x2='22' y2='76.4' stroke='black' stroke-width='1.4'/>
+<line x1='34' y1='80.4' x2='22' y2='80.4' stroke='black' stroke-width='1.4'/>
+<polyline points='40,128.8 40,116.8 28,116.8' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='9.8' y='143' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='270.2' y='143' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='270.2' y='25.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='9.8' y='25.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+</svg>

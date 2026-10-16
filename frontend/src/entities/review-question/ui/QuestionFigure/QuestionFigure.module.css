@@ -1,0 +1,18 @@
+.figure {
+    display: block;
+    align-self: center;
+    max-width: 100%;
+    max-height: 280px;
+    height: auto;
+}
+
+/* как чертежи банка: чёрные линии на прозрачном фоне, в тёмной теме — белые */
+:global([data-theme="dark"]) .figure {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .figure {
+        filter: invert(1) hue-rotate(180deg);
+    }
+}

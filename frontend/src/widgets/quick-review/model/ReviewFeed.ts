@@ -1,6 +1,7 @@
 import type { ReviewQuestion } from '../../../entities/review-question';
 import { Observable, shuffle } from '../../../shared/lib';
 import type { ReviewHistory } from './ReviewHistory';
+import { questionsOfLevel, type ReviewLevelId } from './ReviewLevel';
 import type { ReviewMode } from './ReviewMode';
 import { ReviewQueue } from './ReviewQueue';
 import { ReviewSession } from './ReviewSession';
@@ -39,6 +40,7 @@ export class ReviewCard {
 /** Лента быстрого повторения в выбранном режиме */
 export class ReviewFeed extends Observable {
     mode: ReviewMode | null = null;
+    level: ReviewLevelId = null;
     session: ReviewSession | null = null;
     card: ReviewCard | null = null;
 
@@ -55,12 +57,17 @@ export class ReviewFeed extends Observable {
         this.history = history;
     }
 
-    start(mode: ReviewMode): void {
+    /** Пустой пул (нет вопросов уровня в режиме) — лента не запускается */
+    start(mode: ReviewMode, level: ReviewLevelId = null): boolean {
+        const pool = mode.poolOf(questionsOfLevel(this.questions, level));
+        if (!pool.length) return false;
         this.mode = mode;
+        this.level = level;
         this.session = new ReviewSession(mode.id);
-        this.queue = new ReviewQueue(mode.poolOf(this.questions).map((q) => q.id));
+        this.queue = new ReviewQueue(pool.map((q) => q.id));
         this.count = 0;
         this.showNext();
+        return true;
     }
 
     exit(): void {
