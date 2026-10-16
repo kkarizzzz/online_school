@@ -11,7 +11,7 @@ import type { MarkdownProps } from './Markdown.props';
 
 /** Картинка «…@2x.png» нарисована вдвое крупнее: показываем в половинном размере, но с полной чёткостью */
 const Image = ({ node: _node, src, ...props }: ComponentProps<'img'> & { node?: unknown }): JSX.Element => {
-    const retina = typeof src === 'string' && /@2x\.\w+$/.test(src);
+    const retina = typeof src === 'string' && /@2x\.\w+(\?.*)?$/.test(src);
     return <img src={src} srcSet={retina ? `${src} 2x` : undefined} loading="lazy" {...props} />;
 };
 

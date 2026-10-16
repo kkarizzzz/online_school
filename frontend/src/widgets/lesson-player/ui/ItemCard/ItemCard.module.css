@@ -113,29 +113,14 @@
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    align-items: flex-start;
 }
 
 .field {
-    flex: 1 1 220px;
-    max-width: 360px;
+    flex: 1 1 260px;
+    max-width: 520px;
 }
 
-.field input {
-    width: 100%;
-    height: 48px;
-    padding: 0 14px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    font: 600 17px var(--font-mono);
-    outline: none;
-    transition: border-color .2s, box-shadow .2s;
-}
-
-.field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
-.field input:disabled { background: var(--bg-secondary); }
-.fieldRight input { border-color: var(--done); color: var(--done); background: var(--done-bg); }
 .bad .field input:not(:focus) { border-color: var(--bad); }
 
 .srOnly {

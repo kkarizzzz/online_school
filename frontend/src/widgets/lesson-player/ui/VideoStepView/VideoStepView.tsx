@@ -1,5 +1,5 @@
-import { Captions, Check, Eye } from 'lucide-react';
-import { useRef, type JSX } from 'react';
+import { BookOpen, Captions, Check, Eye } from 'lucide-react';
+import { useRef, useState, type JSX } from 'react';
 import { cn, formatDuration, plural } from '../../../../shared/lib';
 import { ItemCard } from '../ItemCard/ItemCard';
 import styles from './VideoStepView.module.css';
@@ -11,6 +11,9 @@ const WATCHED_SHARE = 0.9;
 
 export const VideoStepView = ({ session, step, stepIndex, onSolved }: VideoStepViewProps): JSX.Element => {
     const videoRef = useRef<HTMLVideoElement>(null);
+    // ролика ещё нет (не смонтирован или файл не загрузился) — показываем текст сценария
+    const [failed, setFailed] = useState(false);
+    const hasVideo = step.ready && !failed;
     const watched = session.isWatched(stepIndex);
     const number = session.videos.indexOf(step) + 1;
 
@@ -21,7 +24,10 @@ export const VideoStepView = ({ session, step, stepIndex, onSolved }: VideoStepV
 
     const rewatch = () => {
         const v = videoRef.current;
-        if (!v) return;
+        if (!v) {
+            document.getElementById(`script-${stepIndex}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
         v.currentTime = 0;
         v.play().catch(() => {});
         v.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -40,25 +46,44 @@ export const VideoStepView = ({ session, step, stepIndex, onSolved }: VideoStepV
                     </span>
                 </div>
 
-                <div className={styles.player}>
-                    <video
-                        ref={videoRef}
-                        controls
-                        playsInline
-                        preload="metadata"
-                        poster={step.poster}
-                        src={step.src}
-                        onTimeUpdate={handleTimeUpdate}
-                        onEnded={() => session.markWatched(stepIndex)}
-                    />
-                </div>
+                {hasVideo ? (
+                    <>
+                        <div className={styles.player}>
+                            <video
+                                ref={videoRef}
+                                controls
+                                playsInline
+                                preload="metadata"
+                                poster={step.poster}
+                                src={step.src}
+                                onTimeUpdate={handleTimeUpdate}
+                                onEnded={() => session.markWatched(stepIndex)}
+                                onError={() => setFailed(true)}
+                            />
+                        </div>
 
-                <details className={styles.transcript}>
-                    <summary><Captions size={18} />Текст ролика</summary>
-                    <ul>
-                        {step.transcript.map((line) => <li key={line}>{line}</li>)}
-                    </ul>
-                </details>
+                        <details className={styles.transcript}>
+                            <summary><Captions size={18} />Текст ролика</summary>
+                            <ul>
+                                {step.transcript.map((line) => <li key={line}>{line}</li>)}
+                            </ul>
+                        </details>
+                    </>
+                ) : (
+                    <div id={`script-${stepIndex}`} className={styles.script}>
+                        <p className={styles.scriptNote}>
+                            <BookOpen size={16} />Ролик ещё монтируется — пока прочитайте его текст.
+                        </p>
+                        <ul>
+                            {step.transcript.map((line) => <li key={line}>{line}</li>)}
+                        </ul>
+                        {!watched && (
+                            <button type="button" className={styles.scriptDone} onClick={() => session.markWatched(stepIndex)}>
+                                <Check size={15} />Прочитал
+                            </button>
+                        )}
+                    </div>
+                )}
             </article>
 
             <section className={styles.checks}>

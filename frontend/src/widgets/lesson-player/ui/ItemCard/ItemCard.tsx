@@ -1,13 +1,23 @@
 import { BookOpenCheck, Check, CircleCheck, CircleX, Eye, Info, Lightbulb, RotateCcw, X } from 'lucide-react';
-import { useRef, useState, type FormEvent, type JSX } from 'react';
-import { cn, OPTION_LETTERS, pluralize } from '../../../../shared/lib';
-import { Button, HtmlText } from '../../../../shared/ui';
-import { ChoiceItem, InputItem } from '../../model/LessonItem';
+import { useState, type FormEvent, type JSX } from 'react';
+import { cn, mathToTex, OPTION_LETTERS, pluralize, tryParseMath } from '../../../../shared/lib';
+import { Button, HtmlText, MathInput, MathText } from '../../../../shared/ui';
+import { ChoiceItem, InputItem, type LessonItem } from '../../model/LessonItem';
 import styles from './ItemCard.module.css';
 import type { ItemCardProps } from './ItemCard.props';
 
 
-/** Вопрос под роликом или задача практики: варианты ответа либо ввод числа */
+/** Правильный ответ: у задач с вводом — формулой, у вариантов — как есть */
+const AnswerText = ({ item }: { item: LessonItem }): JSX.Element => {
+    if (item instanceof InputItem) {
+        const node = tryParseMath(item.answerText);
+        if (node) return <MathText text={`$${mathToTex(node)}$`} />;
+    }
+    return <HtmlText html={item.answerText} />;
+};
+
+
+/** Вопрос под роликом или задача практики: варианты ответа либо ввод числа или выражения */
 export const ItemCard = ({ session, stepIndex, itemIndex, onSolved, onRewatch, className, ...props }: ItemCardProps): JSX.Element => {
     const item = session.steps[stepIndex].items[itemIndex];
     const progress = session.progress(stepIndex, itemIndex);
@@ -15,7 +25,6 @@ export const ItemCard = ({ session, stepIndex, itemIndex, onSolved, onRewatch, c
     const locked = progress.isResolved;
 
     const [value, setValue] = useState(progress.value);
-    const inputRef = useRef<HTMLInputElement>(null);
 
     const answerChoice = (option: number) => {
         if (session.answerChoice(stepIndex, itemIndex, option)) onSolved(itemIndex);
@@ -24,7 +33,6 @@ export const ItemCard = ({ session, stepIndex, itemIndex, onSolved, onRewatch, c
     const answerInput = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (session.answerInput(stepIndex, itemIndex, value)) onSolved(itemIndex);
-        else inputRef.current?.focus();
     };
 
     const pill = progress.status === 'ok'
@@ -47,7 +55,7 @@ export const ItemCard = ({ session, stepIndex, itemIndex, onSolved, onRewatch, c
         >
             <div className={styles.head}>
                 <span className={styles.num}>{isPractice ? 'Задача' : 'Вопрос'} {itemIndex + 1}</span>
-                <span className={styles.kind}>{item instanceof InputItem ? 'Введите ответ' : 'Выберите ответ'}</span>
+                <span className={styles.kind}>{item instanceof InputItem ? (item.isExpression ? 'Введите выражение' : 'Введите ответ') : 'Выберите ответ'}</span>
                 {pill}
             </div>
 
@@ -78,19 +86,16 @@ export const ItemCard = ({ session, stepIndex, itemIndex, onSolved, onRewatch, c
 
             {item instanceof InputItem && (
                 <form className={styles.answer} onSubmit={answerInput}>
-                    <label className={cn(styles.field, { [styles.fieldRight]: progress.isSolved })}>
-                        <span className={styles.srOnly}>Ваш ответ</span>
-                        <input
-                            ref={inputRef}
-                            type="text"
-                            inputMode="decimal"
-                            autoComplete="off"
-                            placeholder="Ответ, например 2 или 3/2"
-                            value={progress.status === 'shown' ? item.answerText : value}
-                            onChange={(e) => setValue(e.target.value)}
-                            disabled={locked}
-                        />
-                    </label>
+                    <MathInput
+                        className={styles.field}
+                        aria-label="Ваш ответ"
+                        mode={item.isExpression ? 'expr' : 'number'}
+                        placeholder={item.isExpression ? 'Например: a^2 + 2ab + b^2' : 'Ответ, например 2 или 3/2'}
+                        value={progress.status === 'shown' ? item.answerText : value}
+                        onChange={setValue}
+                        disabled={locked}
+                        solved={progress.isSolved}
+                    />
                     <Button type="submit" size="m" disabled={locked} disableJump>Проверить</Button>
                 </form>
             )}
@@ -132,7 +137,7 @@ const Feedback = ({ session, stepIndex, itemIndex, isPractice, onRewatch }: Feed
         return (
             <div className={cn(styles.fb, styles.fbShown)}>
                 <BookOpenCheck size={18} />
-                <p><b>Ответ: <HtmlText html={item.answerText} />.</b> <HtmlText html={item.explain} /></p>
+                <p><b>Ответ: <AnswerText item={item} />.</b> <HtmlText html={item.explain} /></p>
             </div>
         );
     }

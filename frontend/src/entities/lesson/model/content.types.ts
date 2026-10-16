@@ -10,9 +10,16 @@ export interface ChoiceItemDto {
 }
 
 export interface InputItemDto {
-    type: 'input';
+    /**
+     * input — ответ-число: «2», «1,5», «3/2», а также «2√2», «π/3», «log_2(5)».
+     * expr — ответ-выражение с буквами («a^2 + 2ab + b^2»): засчитывается любая
+     * равносильная запись, сравнение — подстановкой значений.
+     */
+    type: 'input' | 'expr';
     q: string;
-    answer: string[];    // любой из вариантов, сравнение как чисел: «3/2» == «1.5»
+    answer: string[];    // любой из вариантов
+    /** Только для expr: в каком виде нужен ответ — раскрыты скобки или разложено на множители */
+    form?: 'expanded' | 'factored';
     hint?: string;
     explain: string;
 }
@@ -26,6 +33,7 @@ export interface VideoStepDto {
     poster: string;
     duration: number;    // секунды
     transcript: string[];
+    ready?: boolean;     // false — ролик ещё не смонтирован, вместо плеера показывается текст сценария
     questions: LessonItemDto[];
 }
 

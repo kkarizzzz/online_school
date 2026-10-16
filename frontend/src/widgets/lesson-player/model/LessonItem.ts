@@ -1,6 +1,6 @@
 import type { ChoiceItemDto, InputItemDto, LessonItemDto } from '../../../entities/lesson';
 import type { ItemProgress } from './ItemProgress';
-import { NumericAnswer } from './NumericAnswer';
+import { MathAnswer } from './MathAnswer';
 
 /** Вопрос под роликом или задача практики */
 export abstract class LessonItem {
@@ -51,12 +51,20 @@ export class ChoiceItem extends LessonItem {
 }
 
 export class InputItem extends LessonItem {
-    readonly type = 'input';
+    readonly type: InputItemDto['type'];
     readonly answers: string[];
+    readonly form: InputItemDto['form'];
 
     constructor(dto: InputItemDto) {
         super(dto.q, dto.explain, dto.hint);
+        this.type = dto.type;
         this.answers = dto.answer;
+        this.form = dto.form;
+    }
+
+    /** Ответ — выражение с буквами, а не число */
+    get isExpression(): boolean {
+        return this.type === 'expr';
     }
 
     get answerText(): string {
@@ -67,13 +75,14 @@ export class InputItem extends LessonItem {
     answer(value: string, progress: ItemProgress): boolean {
         progress.value = value;
         progress.error = null;
-        if (NumericAnswer.parse(value) === null) {
-            progress.error = value.trim()
-                ? 'Ответ должен быть числом: целым, десятичным (2,5) или дробью (5/2).'
-                : 'Введите ответ.';
+        const check = this.isExpression
+            ? MathAnswer.matchesExpression(value, this.answers, this.form)
+            : MathAnswer.matchesNumber(value, this.answers);
+        if (check.error) {
+            progress.error = check.error;
             return false;
         }
-        if (NumericAnswer.matches(value, this.answers)) {
+        if (check.ok) {
             progress.status = 'ok';
             return true;
         }

@@ -26,6 +26,8 @@ export class VideoStep extends LessonStep {
     readonly poster: string;
     readonly duration: number;
     readonly transcript: string[];
+    /** Ролик смонтирован; пока нет — показываем текст сценария */
+    readonly ready: boolean;
 
     constructor(dto: VideoStepDto) {
         super(dto.title, dto.questions.map(LessonItem.from));
@@ -33,6 +35,7 @@ export class VideoStep extends LessonStep {
         this.poster = dto.poster;
         this.duration = dto.duration;
         this.transcript = dto.transcript;
+        this.ready = dto.ready ?? true;
     }
 
     get itemWords(): [string, string, string] {

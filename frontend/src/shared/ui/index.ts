@@ -27,3 +27,4 @@ export * from './Sort/Sort.props';
 export * from './StatCard/StatCard';
 export * from './StatusBadge/StatusBadge';
 export * from './Tabs/Tabs';
+export * from './MathInput/MathInput';
