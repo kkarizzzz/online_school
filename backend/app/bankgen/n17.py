@@ -488,10 +488,10 @@ class TriangleParallelogram(Solved):
 
     def figure(self, p):
         al, be, ga = (float(x) for x in _par_vals(p))
-        a, b = float(p['bc']), float(p['ac'])
-        cosC = float(self._v(p)[3])
-        C, B = (0.0, 0.0), (a, 0.0)
-        A = (b * cosC, b * math.sqrt(1 - cosC ** 2))
+        # отношения на сторонах, пересечения и параллельность сохраняются при аффинном преобразовании,
+        # поэтому на чертеже — удобный треугольник, а не треугольник с длинами из условия
+        C, B = (0.0, 0.0), (1.0, 0.0)
+        A = (0.4, 0.8)
         B1, C1, A1 = g.lerp(A, C, be), g.lerp(A, B, ga), g.lerp(B, C, al)
         D = g.intersect(B, B1, C, C1)
         return g.draw({'A': A, 'B': B, 'C': C, 'A1': A1, 'B1': B1, 'C1': C1, 'D': D}, polygons=[['A', 'B', 'C'], ['A', 'D', 'A1', 'B1']],
@@ -635,7 +635,8 @@ class NinePointCircle(Solved):
         return g.draw(pts, polygons=[['A', 'B', 'C']], segments=segs, circles=[(O, g.dist(O, A1))], dots=['A1', 'B1', 'C1', 'H'])
 
     def sample(self, rng):
-        A, C = rng.choice([(60, 45), (120, 45), (30, 45), (120, 15), (60, 30), (30, 60), (45, 60), (75, 45), (105, 30), (135, 15)])
+        # без A + C = 90°: при прямом угле B точки на чертеже совпадают
+        A, C = rng.choice([(60, 45), (120, 45), (30, 45), (120, 15), (45, 60), (75, 45), (105, 30), (135, 15)])
         k = rng.choice([1, 2, 3, 4])
         return dict(A=A, C=C, bc=str(2 * k * S(3)) if rng.random() < 0.5 else str(2 * k * S(2)))
 

@@ -221,7 +221,9 @@ def main() -> None:
     if args.only and (OUT / 'bank.json').exists():
         # частичная сборка: остальные номера берём из прошлой сборки
         old = json.loads((OUT / 'bank.json').read_text(encoding='utf-8'))
-        result = [e for e in old if e['number'] not in args.only] + result
+        # задание может попасть в другой номер, чем у ФИПИ (карточки из № 18 — в № 19): убираем и его старую копию
+        fresh = {(e['source'], e['external_id']) for e in result}
+        result = [e for e in old if e['number'] not in args.only and (e['source'], e['external_id']) not in fresh] + result
     _levels(result)
     (OUT / 'bank.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
     _write_report(report, stats, per_template, len(result))

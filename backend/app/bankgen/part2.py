@@ -176,11 +176,16 @@ class Solved(Template):
         Подходят только данные той же задачи (те же текстовые параметры), чтобы не поменялась конфигурация.
         """
         from app.bankgen import geo2
-        geo2.LAST_SCORE = 1.0
-        svg = self.figure(p)
-        if not svg or geo2.LAST_SCORE >= self.READABLE or type(self).sample is Solved.sample:
+
+        def draw(q):
+            geo2.LAST_SCORE, geo2.LAST_SHAPE = 1.0, (0.0, frozenset())
+            return self.figure(q), geo2.LAST_SCORE, *geo2.LAST_SHAPE
+
+        # качество: читаемость минус штраф за неприятную форму (угол больше 130° или меньше 15°, сплющенность)
+        svg, score, penalty, kind = draw(p)
+        if not svg or (score >= self.READABLE and penalty <= 0) or type(self).sample is Solved.sample:
             return svg
-        best = (geo2.LAST_SCORE, svg)
+        best = (score - 0.03 * penalty, svg, score, penalty)
         # «та же конфигурация» — совпадают смысловые строки (что дано, что найти: 'B1C1', 'EK'), числа могут быть любыми
         same = {k: v for k, v in p.items() if not k.startswith('_')
                 and (isinstance(v, bool) or isinstance(v, str) and re.fullmatch(r'[A-Za-z_]\w*', v))}
@@ -189,15 +194,16 @@ class Solved(Template):
                 q = self.sample(random.Random(f'{self.code}-figure-{i}'))
                 if q is None or set(q) - {'_fipi'} != set(p) - {'_fipi'} or any(q.get(k) != v for k, v in same.items()):
                     continue
-                geo2.LAST_SCORE = 1.0
-                alt = self.figure(q)
+                alt, s2, pen2, kind2 = draw(q)
             except (ValueError, ZeroDivisionError, OverflowError, AssertionError, TypeError, KeyError, IndexError):
                 continue
-            if alt and geo2.LAST_SCORE > best[0]:
-                best = (geo2.LAST_SCORE, alt)
-                if best[0] >= 2 * self.READABLE:
+            # сохраняем прямые углы; тупой угол неудачного исходного чертежа — следствие чисел, его не держим
+            right2 = {x for x in kind2 if x[1] == 'right'}
+            if alt and right2 == {x for x in kind if x[1] == 'right'} and s2 - 0.03 * pen2 > best[0]:
+                best = (s2 - 0.03 * pen2, alt, s2, pen2)
+                if s2 >= 2 * self.READABLE and pen2 <= 0:
                     break
-        geo2.LAST_SCORE = best[0]
+        geo2.LAST_SCORE, geo2.LAST_SHAPE = best[2], (best[3], kind)
         return best[1]
 
     def render(self, p) -> Rendered:

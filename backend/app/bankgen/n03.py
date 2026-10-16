@@ -58,6 +58,7 @@ class Solid(Template):
         cond, sol, fig = self.build(p)
         figures = {}
         if fig is not None:
+            fig = self.pleasant(p, fig, angles=False)
             cond += '\n\n![](figure://fig)'
             figures['fig'] = fig.svg()
         return Rendered(cond, sol + _ans(self.solve(p)), figures)

@@ -12,6 +12,7 @@ id сохраняется — на него ссылаются ответы уч
 """
 import argparse
 import asyncio
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -68,7 +69,13 @@ def _links(text: str) -> str:
     text = re.sub(r'(?<=[^\n])!\[\]\(fipi://', '![formula](fipi://', text)
     # картинки ФИПИ — прозрачные PNG из app/bankgen/transparent.py
     text = re.sub(r'fipi://([^)\s]+)\.\w+', lambda m: f'storage://fipi/{m.group(1)}@2x.png', text)
-    return text.replace('figure://', 'storage://bank/')
+    text = text.replace('figure://', 'storage://bank/')
+    # версия по содержимому: перерисованная картинка получает новый адрес, и браузер не показывает старую из кэша
+    return re.sub(r'storage://(bank|fipi)/([^)\s?]+)', lambda m: f'{m.group(0)}?v={VERSIONS[m.group(2)]}'
+                  if m.group(2) in VERSIONS else m.group(0), text)
+
+
+VERSIONS: dict[str, str] = {}   # имя файла картинки → короткий хэш содержимого (заполняет run)
 
 
 def _png(name: str) -> str:
@@ -89,9 +96,13 @@ async def run(keep_demo: bool) -> None:
     entries = json.loads((BANK / 'bank.json').read_text(encoding='utf-8'))
     # файлы — один раз, до транзакции
     for name in {f for e in entries for f in e['fipi_images']}:
-        save(f'fipi/{_png(name)}', (FIPI_PNG / _png(name)).read_bytes())
+        data = (FIPI_PNG / _png(name)).read_bytes()
+        save(f'fipi/{_png(name)}', data)
+        VERSIONS[_png(name)] = hashlib.md5(data).hexdigest()[:8]
     for name in {f for e in entries for f in e['figures']}:
-        save(f'bank/{name}', (BANK / 'figures' / name).read_bytes())
+        data = (BANK / 'figures' / name).read_bytes()
+        save(f'bank/{name}', data)
+        VERSIONS[name] = hashlib.md5(data).hexdigest()[:8]
 
     async with new_session() as session:
         scores = dict((await session.execute(

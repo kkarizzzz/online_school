@@ -20,6 +20,8 @@ class Geo(Template):
 
     def render(self, p):
         cond, sol, fig = self.build(p)
+        if fig is not None:
+            fig = self.pleasant(p, fig)
         figures = {'fig': fig.svg()} if fig else {}
         if fig:
             cond += '\n\n![](figure://fig)'

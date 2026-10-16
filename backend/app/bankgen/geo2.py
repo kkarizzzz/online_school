@@ -179,6 +179,7 @@ def pretty(name: str) -> str:
     return name[0] + name[1:].translate(SUB)
 
 
+LAST_SHAPE: tuple = (0.0, frozenset())   # Figure.shape() последнего чертежа draw()
 LAST_SCORE = 1.0   # читаемость последнего чертежа draw() — по ней Solved.render решает, перерисовать ли «удобными» числами
 
 
@@ -225,7 +226,7 @@ def draw(points: dict[str, P], *, polygons: list[list[str]] = (), segments: list
     polygons — замкнутые ломаные по именам, segments — отрезки (имя/точка), dashed — пунктирные отрезки,
     circles — (центр (имя/точка), радиус), right — прямые углы (вершина, a, b).
     """
-    global LAST_SCORE
+    global LAST_SCORE, LAST_SHAPE
     LAST_SCORE = readability(points, polygons, segments, circles, labels)
     fig = Figure(width=width, height=height)
     for n, p in points.items():
@@ -246,4 +247,5 @@ def draw(points: dict[str, P], *, polygons: list[list[str]] = (), segments: list
         fig.label(n, pretty(n), away_from=(cx, cy))
     for n in (dots or []):
         fig.dot(n)
+    LAST_SHAPE = fig.shape()
     return fig.svg()

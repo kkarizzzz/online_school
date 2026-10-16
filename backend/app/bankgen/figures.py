@@ -24,6 +24,7 @@ class Figure:
     height: int = 240
     pad: int = 28
     items: list = field(default_factory=list)
+    polygons: list = field(default_factory=list)   # имена вершин многоугольников — для оценки формы
     points: dict[str, Point] = field(default_factory=dict)
     extra_bounds: list[Point] = field(default_factory=list)
 
@@ -34,6 +35,36 @@ class Figure:
 
     def polygon(self, *names: str, dashed: bool = False):
         self.items.append(('poly', [self.points[n] for n in names], dashed))
+        self.polygons.append(names)
+
+    def shape(self, angles: bool = True) -> tuple[float, frozenset]:
+        """
+        (штраф, характер). Штраф > 0 — фигура неприятна глазу: угол больше 130° или меньше 15°, либо всё сплющено.
+        Характер — прямые углы многоугольников и тупые углы треугольников по вершинам: при перерисовке «удобными» числами он сохраняется
+        """
+        penalty, kind = 0.0, set()
+        for names in self.polygons:
+            pts = [self.points[n] for n in names]
+            for i, n in enumerate(names):
+                a, v, b = pts[i - 1], pts[i], pts[(i + 1) % len(pts)]
+                u, w = (a[0] - v[0], a[1] - v[1]), (b[0] - v[0], b[1] - v[1])
+                nu, nw = math.hypot(*u), math.hypot(*w)
+                if nu < 1e-9 or nw < 1e-9:
+                    continue
+                ang = math.degrees(math.acos(max(-1.0, min(1.0, (u[0] * w[0] + u[1] * w[1]) / (nu * nw)))))
+                if angles:
+                    penalty += max(0.0, ang - 130) / 10 + max(0.0, 15 - ang) / 5
+                if abs(ang - 90) < 1.5:
+                    kind.add((n, 'right'))
+                elif ang > 90 and len(names) == 3:      # тупой угол треугольника (у четырёхугольников они «переезжают»)
+                    kind.add((n, 'obtuse'))
+        if self.points:
+            xs = [q[0] for q in self.points.values()] + [q[0] for q in self.extra_bounds]
+            ys = [q[1] for q in self.points.values()] + [q[1] for q in self.extra_bounds]
+            w, h = max(xs) - min(xs), max(ys) - min(ys)
+            if max(w, h) > 0:
+                penalty += max(0.0, 0.25 - min(w, h) / max(w, h)) * 10
+        return penalty, frozenset(kind)
 
     def segment(self, a, b, dashed: bool = False, width: float = 1.6):
         pa = self.points[a] if isinstance(a, str) else a

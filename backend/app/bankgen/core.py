@@ -69,6 +69,35 @@ class Template:
     def nice(self, answer) -> bool:
         return nice_number(answer)
 
+    def pleasant(self, p, fig, angles: bool = True):
+        """
+        Чертёж — иллюстрация: если при числах задачи фигура неприятна (угол 168°, сплющенный треугольник),
+        рисуем ту же фигуру с «удобными» числами того же типа задачи — с теми же тупыми и прямыми углами.
+        angles=False — только сплющенность (у проекций тел параллелограммы с углом 145° — норма).
+        Шаблону нужен build(p) → (условие, решение, Figure | None)
+        """
+        penalty, kind = fig.shape(angles)
+        if penalty <= 0:
+            return fig
+        same = {k: v for k, v in p.items() if isinstance(v, str) and re.fullmatch(r'[^\d\\]+', v)}
+        best = (penalty, fig)
+        for i in range(120):
+            try:
+                q = self.sample(random.Random(f'{self.code}-figure-{i}'))
+                if not q or set(q) != set(p) or any(q.get(k) != v for k, v in same.items()):
+                    continue
+                alt = self.build(q)[2]
+            except (ValueError, ZeroDivisionError, KeyError, TypeError, AssertionError):
+                continue
+            if alt is None:
+                continue
+            pen, k = alt.shape(angles)
+            if k == kind and pen < best[0]:
+                best = (pen, alt)
+                if pen <= 0:
+                    break
+        return best[1]
+
     def generate(self, rng: random.Random, tries: int | None = None) -> tuple[Params, Any]:
         """Числа с красивым и проверенным ответом"""
         tries = tries or (60 if self.detailed else 2000)  # проверка во второй части дорогая (sympy, численный поиск корней)
