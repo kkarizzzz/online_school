@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Теория · Тропа</title>
+    <link rel="icon" href="../../../frontend/src/shared/assets/icons/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../theory_page/static/shell.css?v=7">
+    <link rel="stylesheet" href="../../theory_page1/static/base.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=7">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.52.0/dist/umd/lucide.min.js"></script>
+    <script>
+        try {
+            const saved = localStorage.getItem('concept-theme');
+            const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+        } catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
+</head>
+<body>
+<div class="layout">
+    <div class="wrapper">
+        <aside class="glass sidebar">
+            <a href="#" class="logo" aria-label="Из нуля в сотку">
+                <img src="../../../frontend/src/shared/assets/icons/logo.svg" alt="" class="logo-icon">
+                <span class="logo-text">Из нуля в сотку</span>
+            </a>
+            <nav class="nav" aria-label="Основная навигация">
+                <a class="nav-btn" href="#"><i data-lucide="house"></i><span>Главная</span></a>
+                <a class="nav-btn active" href="#" aria-current="page"><i data-lucide="book-open"></i><span>Теория</span></a>
+                <a class="nav-btn" href="../../homework_page/static/index.html"><i data-lucide="clipboard-list"></i><span>Домашнее задание</span></a>
+                <a class="nav-btn" href="../../bank_page/static/index.html"><i data-lucide="layers"></i><span>Банк заданий</span></a>
+                <a class="nav-btn" href="#"><i data-lucide="zap"></i><span>Нарешка</span></a>
+                <a class="nav-btn" href="#"><i data-lucide="folder-open"></i><span>Каталог вариантов</span></a>
+                <a class="nav-btn" href="../../review_page/static/index.html"><i data-lucide="repeat"></i><span>Быстрое повторение</span></a>
+            </nav>
+            <div class="subject-box">
+                <span class="subject-icon"><i data-lucide="sigma"></i></span>
+                <span class="subject-text"><span class="subject-label">Предмет</span><span class="subject-value">Математика</span></span>
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="glass header">
+                <label class="search">
+                    <i data-lucide="search"></i>
+                    <input type="search" id="search" placeholder="Поиск по темам и урокам…" aria-label="Поиск по темам и урокам">
+                </label>
+                <div class="actions">
+                    <button type="button" class="icon-btn" onclick="toggleTheme()" aria-label="Сменить тему">
+                        <i data-lucide="moon" class="theme-dark-hidden"></i>
+                        <i data-lucide="sun" class="theme-light-hidden"></i>
+                    </button>
+                    <button type="button" class="icon-btn" aria-label="Уведомления"><i data-lucide="bell"></i></button>
+                    <span class="avatar" aria-hidden="true"><i data-lucide="user"></i></span>
+                </div>
+            </header>
+
+            <main class="page">
+                <div class="page-header">
+                    <p class="eyebrow">Обучение · Математика · Концепт 1 «Тропа»</p>
+                    <h1 class="title">Теория</h1>
+                    <p class="description">Одна извилистая тропа от дробей до задачи №19. На пути — вехи: после них открывается новое задание ЕГЭ.</p>
+                </div>
+
+                <div class="demo-switch" id="demo-switch"></div>
+
+                <div class="trail-layout">
+                    <section class="trail-wrap" aria-label="Дорога подготовки">
+                        <div class="trail" id="trail">
+                            <svg class="trail-svg" id="trail-svg" aria-hidden="true"></svg>
+                        </div>
+                    </section>
+
+                    <aside class="trail-side">
+                        <section class="glass card stats">
+                            <div id="rank"></div>
+                            <div class="stats-foot">
+                                <p class="muted small" id="st-sub"></p>
+                                <button type="button" class="btn btn-ghost" id="locate"><i data-lucide="locate-fixed"></i>Где я</button>
+                            </div>
+                        </section>
+
+                        <section class="glass card topic-card" id="topic-card" aria-live="polite"></section>
+                    </aside>
+                </div>
+
+                <p class="demo-note">Концепт: прогресс демонстрационный. Клик по точке тропы показывает уроки темы справа.</p>
+            </main>
+        </div>
+    </div>
+</div>
+<script src="../../theory_page1/static/road.js?v=7"></script>
+<script src="../../theory_page1/static/model.js?v=7"></script>
+<script src="app.js?v=7"></script>
+</body>
+</html>

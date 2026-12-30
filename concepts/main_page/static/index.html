@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Из нуля в сотку — подготовка к ЕГЭ</title>
     <link rel="icon" href="../../../frontend/src/shared/assets/icons/logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261009e">
+    <link rel="stylesheet" href="styles.css?v=20261101b">
     <script src="https://cdn.jsdelivr.net/npm/lucide@1.52.0/dist/umd/lucide.min.js"></script>
     <script>
         // Тема до отрисовки, чтобы не мигало — ключ общий со всеми концептами
@@ -37,7 +37,7 @@
                     с вопросом после каждого, дальше домашка, банк заданий по всем номерам и пробники на время. Ответы проверяются
                     сразу — видно, что уже получается, а что нужно повторить.</p>
                 <div class="hero-actions">
-                    <a class="btn btn-primary btn-xl" href="#trial-week">7 дней бесплатно<i data-lucide="arrow-right"></i></a>
+                    <a class="btn btn-primary btn-xl" href="#register" data-auth="register">7 дней бесплатно<i data-lucide="arrow-right"></i></a>
                     <a class="btn btn-outline btn-xl" href="#learning">Как устроено обучение</a>
                 </div>
                 <p class="hero-note"><i data-lucide="shield-check"></i>Без карты и автосписаний · все 4 предмета · полный доступ</p>
@@ -149,7 +149,7 @@
             </div>
 
             <div class="tools">
-                <a class="card tool reveal" style="--c:var(--b1)" href="../../theory_page/static/index.html">
+                <a class="card tool reveal" style="--c:var(--b1)" href="#register" data-auth="register" data-auth-reason="Теорию">
                     <div class="tool-top"><span class="tool-icon"><i data-lucide="book-open"></i></span><span class="tool-num">01</span></div>
                     <h3>Теория</h3>
                     <p>Маршрут по программе: каждая тема — серия роликов по 60–90 секунд, после каждого вопрос на понимание, в конце практика.</p>
@@ -157,7 +157,7 @@
                     <span class="tool-link">Открыть маршрут<i data-lucide="arrow-right"></i></span>
                 </a>
 
-                <a class="card tool reveal" style="--c:var(--b2);--d:80ms" href="../../homework_page/static/index.html">
+                <a class="card tool reveal" style="--c:var(--b2);--d:80ms" href="#register" data-auth="register" data-auth-reason="Домашнее задание">
                     <div class="tool-top"><span class="tool-icon"><i data-lucide="clipboard-list"></i></span><span class="tool-num">02</span></div>
                     <h3>Домашнее задание</h3>
                     <p>Подборки по пройденным темам со сроком сдачи. Ответы сохраняются сразу, после сдачи — разбор каждой задачи.</p>
@@ -165,7 +165,7 @@
                     <span class="tool-link">Посмотреть ДЗ<i data-lucide="arrow-right"></i></span>
                 </a>
 
-                <a class="card tool reveal" style="--c:var(--b3);--d:160ms" href="../../bank_page/static/index.html">
+                <a class="card tool reveal" style="--c:var(--b3);--d:160ms" href="#register" data-auth="register" data-auth-reason="Банк заданий">
                     <div class="tool-top"><span class="tool-icon"><i data-lucide="layers"></i></span><span class="tool-num">03</span></div>
                     <h3>Банк заданий</h3>
                     <p>Все прототипы ЕГЭ по номерам и темам каждого предмета. Фильтры по сложности, отметки «решено» — номер закрывается полностью.</p>
@@ -175,7 +175,7 @@
                     <span class="tool-link">В банк<i data-lucide="arrow-right"></i></span>
                 </a>
 
-                <a class="card tool reveal" style="--c:var(--b4)" href="http://localhost:8100">
+                <a class="card tool reveal" style="--c:var(--b4)" href="#register" data-auth="register" data-auth-reason="Нарешку">
                     <div class="tool-top"><span class="tool-icon"><i data-lucide="zap"></i></span><span class="tool-num">04</span></div>
                     <h3>Нарешка</h3>
                     <p>Бесконечная лента задач одного номера: решил — следующая. Лучший способ довести номер до автоматизма за 15 минут в день.</p>
@@ -183,7 +183,7 @@
                     <span class="tool-link">Решать<i data-lucide="arrow-right"></i></span>
                 </a>
 
-                <a class="card tool reveal" style="--c:var(--b5);--d:80ms" href="../../variants_page/static/index.html">
+                <a class="card tool reveal" style="--c:var(--b5);--d:80ms" href="#register" data-auth="register" data-auth-reason="Каталог вариантов">
                     <div class="tool-top"><span class="tool-icon"><i data-lucide="folder-open"></i></span><span class="tool-num">05</span></div>
                     <h3>Каталог вариантов</h3>
                     <p>Полные варианты в формате экзамена: на время или в режиме отработки. После — тестовый балл и разбор ошибок.</p>
@@ -191,7 +191,7 @@
                     <span class="tool-link">К вариантам<i data-lucide="arrow-right"></i></span>
                 </a>
 
-                <a class="card tool reveal" style="--c:var(--b1);--d:160ms" href="../../review_page/static/index.html">
+                <a class="card tool reveal" style="--c:var(--b1);--d:160ms" href="#register" data-auth="register" data-auth-reason="Быстрое повторение">
                     <div class="tool-top"><span class="tool-icon"><i data-lucide="repeat"></i></span><span class="tool-num">06</span></div>
                     <h3>Быстрое повторение</h3>
                     <p>Пять минут на микс вопросов по теории и правилам с вариантами ответа — чтобы формулы и нормы не забывались.</p>
@@ -211,7 +211,7 @@
                     <div class="rule"></div>
                     <h2 class="h2">90 секунд на мысль.<br>Тема — <span class="accent">за вечер.</span></h2>
                 </div>
-                <a class="btn btn-outline" href="../../lesson_page/static/index.html?id=1.10.2">Открыть пример урока<i data-lucide="arrow-right"></i></a>
+                <a class="btn btn-outline" href="#register" data-auth="register" data-auth-reason="пример урока">Открыть пример урока<i data-lucide="arrow-right"></i></a>
             </div>
             <ol class="flow">
                 <li class="is-active reveal"><h4>Короткие ролики</h4><p>Тема разбита на несколько видео по 60–90 секунд, в каждом — одна мысль. Не нужно держать внимание 40 минут.</p></li>
@@ -252,7 +252,7 @@
                     <li><i data-lucide="library"></i>Все 4 предмета</li>
                     <li><i data-lucide="save"></i>Прогресс сохранится после оплаты</li>
                 </ul>
-                <a class="btn btn-primary btn-xl" href="../../theory_page/static/index.html">Начать бесплатную неделю<i data-lucide="arrow-right"></i></a>
+                <a class="btn btn-primary btn-xl" href="#register" data-auth="register">Начать бесплатную неделю<i data-lucide="arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -329,7 +329,7 @@
                         <li><i data-lucide="check"></i>Кабинет родителя и недельный отчёт</li>
                         <li><i data-lucide="check"></i>Автопроверка первой части</li>
                     </ul>
-                    <a class="btn btn-outline" href="#trial-week">Начать с 7 дней бесплатно</a>
+                    <a class="btn btn-outline" href="#register" data-auth="register">Начать с 7 дней бесплатно</a>
                 </article>
 
                 <article class="card tier tier-featured reveal" style="--d:80ms">
@@ -341,7 +341,7 @@
                         <li><i data-lucide="check"></i>Общий план и расписание на неделю</li>
                         <li><i data-lucide="check"></i>2 экспертные проверки в месяц</li>
                     </ul>
-                    <a class="btn btn-primary" href="#trial-week">Начать с 7 дней бесплатно<i data-lucide="arrow-right"></i></a>
+                    <a class="btn btn-primary" href="#register" data-auth="register">Начать с 7 дней бесплатно<i data-lucide="arrow-right"></i></a>
                 </article>
 
                 <article class="card tier reveal" style="--d:160ms">
@@ -352,7 +352,7 @@
                         <li><i data-lucide="check"></i>5 экспертных проверок в месяц</li>
                         <li><i data-lucide="check"></i>Помощь с выбором вуза по баллам</li>
                     </ul>
-                    <a class="btn btn-outline" href="#trial-week">Начать с 7 дней бесплатно</a>
+                    <a class="btn btn-outline" href="#register" data-auth="register">Начать с 7 дней бесплатно</a>
                 </article>
             </div>
 
@@ -404,6 +404,6 @@
 <div id="footer"></div>
 
 <script src="home.js?v=20261009d"></script>
-<script src="main.js?v=20261009d"></script>
+<script src="main.js?v=20261101b"></script>
 </body>
 </html>

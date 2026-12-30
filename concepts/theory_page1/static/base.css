@@ -1,0 +1,100 @@
+/* База концепта «Тропа» поверх оболочки кабинета (theory_page/static/shell.css) */
+
+:root {
+    --done: #007c49;
+    --done-bg: #C8F8E4;
+    --primary-soft: rgba(18, 25, 243, .12);
+    --primary-text: #1219F3;
+    --gold: #b7860b;
+    --gold-bg: #fff4d6;
+}
+
+[data-theme="dark"] {
+    --done: #3fd39a;
+    --done-bg: #0f2a20;
+    --primary-soft: rgba(124, 129, 255, .18);
+    --primary-text: #9ea2ff;
+    --gold: #e6b84a;
+    --gold-bg: #2a2210;
+}
+
+.page { display: flex; flex-direction: column; gap: 24px; width: 100%; min-width: 0; padding-bottom: 40px; }
+.eyebrow { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.title { font-size: 24px; line-height: 32px; font-weight: 700; text-wrap: balance; }
+.description { margin-top: 4px; max-width: 42rem; font-size: 14px; line-height: 20px; color: var(--text-secondary); text-wrap: pretty; }
+.muted { color: var(--text-secondary); font-size: 14px; line-height: 20px; }
+.small { font-size: 13px; }
+.mono { font-family: var(--font-mono); }
+
+.card { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: var(--radius); }
+.card-title { font-size: 18px; font-weight: 700; }
+.section-title { font-size: 20px; font-weight: 700; line-height: 28px; }
+.label { font: 600 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); }
+
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 44px; padding: 0 18px; border-radius: 12px; font-size: 15px; font-weight: 600; white-space: nowrap;
+    transition: background-color .2s, border-color .2s;
+}
+.btn svg { width: 18px; height: 18px; }
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-ghost { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); }
+.btn-ghost:hover { border-color: var(--primary); }
+
+.tag { display: inline-block; padding: 1px 7px; border-radius: 6px; background: var(--bg-secondary); border: 1px solid var(--border-color); font: 600 11px var(--font-mono); }
+
+.bar { position: relative; height: 6px; border-radius: 3px; background: var(--bg-secondary); overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--primary); }
+.bar.done i { background: var(--done); }
+
+/* Уроки темы — общий список */
+.lessons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.lesson { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; transition: background-color .2s; }
+.lesson:hover { background: var(--bg-secondary); }
+.lesson svg { width: 18px; height: 18px; color: var(--text-secondary); }
+.lesson.is-done svg { color: var(--done); }
+.lesson.is-next svg { color: var(--primary-text); }
+.l-name { font-size: 14px; font-weight: 500; line-height: 1.35; }
+.is-done .l-name { color: var(--text-secondary); }
+.l-num { margin-right: 6px; font: 12px var(--font-mono); color: var(--text-secondary); }
+.l-side { font: 12px var(--font-mono); color: var(--text-secondary); white-space: nowrap; }
+.is-next .l-side { color: var(--primary-text); font-weight: 600; }
+
+.demo-note { font-size: 12.5px; color: var(--text-secondary); text-align: center; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ------------------------------ звания ------------------------------ */
+
+.rank-pic {
+    display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%;
+    background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c);
+}
+.rank-pic svg { width: 46%; height: 46%; stroke-width: 1.75; }
+.rank-pic.locked { background: var(--bg-secondary); color: var(--text-secondary); }
+.rank-pic-lg { width: 64px; height: 64px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 35%, transparent); }
+[data-theme="dark"] .rank-pic { color: color-mix(in srgb, var(--c) 70%, white); background: color-mix(in srgb, var(--c) 22%, transparent); }
+
+.rank-main { display: flex; align-items: center; gap: 14px; }
+.rank-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rank-name { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
+
+.rank-scale { display: flex; flex-direction: column; gap: 6px; }
+.rank-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.rank-step { position: relative; height: 6px; border-radius: 3px; background: var(--bg-secondary); overflow: hidden; }
+.rank-step i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--c); }
+.rank-names { display: flex; justify-content: space-between; gap: 4px; }
+.rank-names span { font-size: 10.5px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+.rank-names .rank-now { color: var(--c); }
+[data-theme="dark"] .rank-names .rank-now { color: color-mix(in srgb, var(--c) 70%, white); }
+
+/* Переключатель демо-прогресса */
+.demo-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.demo-switch .label { margin-right: 4px; }
+.demo-switch a {
+    padding: 4px 10px; border-radius: 9999px; border: 1px solid var(--border-color);
+    font-size: 12.5px; font-weight: 600; color: var(--text-secondary); transition: border-color .2s, color .2s;
+}
+.demo-switch a:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+.demo-switch a.on { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-primary); }

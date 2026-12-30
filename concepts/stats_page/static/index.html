@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Статистика — Из нуля в сотку</title>
+    <link rel="icon" href="../../../frontend/src/shared/assets/icons/logo.svg" type="image/svg+xml">
+    <!-- Шрифты и токены — общие с остальными концептами -->
+    <link rel="stylesheet" href="../../theory_page/static/shell.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.52.0/dist/umd/lucide.min.js"></script>
+    <script>
+        // Тема до отрисовки, чтобы не мигало
+        try {
+            const saved = localStorage.getItem('concept-theme');
+            const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+        } catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
+</head>
+<body>
+<!-- Как app/layouts/ProfileLayout: шапка профиля без сайдбара -->
+<div class="profile-layout">
+    <header class="profile-header">
+        <a href="#" class="logo" aria-label="Из нуля в сотку">
+            <img src="../../../frontend/src/shared/assets/icons/logo.svg" alt="" class="logo-icon">
+            <span class="logo-text">Из нуля в сотку</span>
+        </a>
+        <div class="actions">
+            <button type="button" class="icon-btn" id="theme-toggle" aria-label="Сменить тему">
+                <i data-lucide="moon" class="theme-dark-hidden"></i>
+                <i data-lucide="sun" class="theme-light-hidden"></i>
+            </button>
+            <button type="button" class="icon-btn" aria-label="Уведомления"><i data-lucide="bell"></i></button>
+            <button type="button" class="header-avatar" id="header-avatar" aria-label="Сменить аватарку"></button>
+        </div>
+    </header>
+
+    <!-- Как pages/profile/StatisticsPage -->
+    <main class="container">
+        <section class="card glass profile-summary">
+            <div class="user-info">
+                <button type="button" class="user-avatar" id="user-avatar" aria-label="Сменить аватарку"></button>
+                <div class="details">
+                    <h2 class="name" id="user-name"></h2>
+                    <p class="meta" id="user-meta"></p>
+                </div>
+            </div>
+            <span class="badge-soft badge-l" id="rank"></span>
+        </section>
+
+        <div class="metrics" id="metrics"></div>
+
+        <section class="card glass">
+            <h2 class="card-title">Задачи по предметам</h2>
+            <div class="subject-list" id="subjects"></div>
+        </section>
+
+        <div class="graphics">
+            <section class="card glass">
+                <div class="row-between">
+                    <h3 class="card-title">Посещаемость за неделю</h3>
+                    <span class="unit">часов в день</span>
+                </div>
+                <div class="chart" id="chart"></div>
+            </section>
+
+            <section class="card glass">
+                <h2 class="card-title">Домашние задания</h2>
+                <div class="hw-content" id="homework"></div>
+            </section>
+        </div>
+
+        <section class="card glass">
+            <div class="row-between">
+                <h2 class="card-title">Пробники</h2>
+                <span class="badge-soft badge-l" id="mock-avg"></span>
+            </div>
+            <div class="mock-grid" id="mocks"></div>
+        </section>
+
+        <!-- Достижения: единственный изменённый блок -->
+        <section class="card glass" id="achievements">
+            <div class="row-between">
+                <div class="title-info">
+                    <h2 class="card-title">Достижения</h2>
+                    <p class="subtitle" id="ach-subtitle"></p>
+                </div>
+                <i data-lucide="award" class="header-icon"></i>
+            </div>
+
+            <div class="ach-toolbar">
+                <div class="chips" id="ach-filters" role="tablist" aria-label="Разделы достижений"></div>
+                <div class="rarity-legend" id="rarity-legend"></div>
+            </div>
+
+            <div id="ach-list"></div>
+        </section>
+    </main>
+</div>
+
+<!-- Карточка достижения -->
+<dialog class="modal" id="ach-modal">
+    <div class="modal-body" id="ach-modal-body"></div>
+</dialog>
+
+<!-- Выбор аватарки -->
+<dialog class="modal modal-wide" id="avatar-modal">
+    <div class="modal-body">
+        <button type="button" class="modal-close" data-close aria-label="Закрыть"><i data-lucide="x"></i></button>
+        <h2 class="modal-title">Аватарка</h2>
+        <p class="subtitle" id="picker-subtitle"></p>
+        <div class="picker-grid" id="picker"></div>
+    </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

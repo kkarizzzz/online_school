@@ -3,7 +3,6 @@
 // Подключается перед main.js: рисует блоки, а иконки и появление включает main.js.
 
 (() => {
-const BANK = '../../bank_page/static/index.html'; // банк заданий в концептах пока только по математике
 const EXAM = new Date('2027-06-01T10:00:00+03:00'); // та же дата, что в main.js
 const SESSIONS_PER_WEEK = 3;
 
@@ -26,7 +25,7 @@ const task = (title, pts = 1) => ({ title, pts });
 //   plan — по шагу на каждый этап STAGES, tabs — вкладки кабинета, на которых держится шаг.
 const SUBJECTS = [
     {
-        id: 'math', label: 'Математика', icon: 'sigma', name: 'профильной математике', bank: true,
+        id: 'math', label: 'Математика', icon: 'sigma', name: 'профильной математике',
         facts: [['19', 'заданий'], ['32', 'первичных балла'], ['3 ч 55 мин', 'на экзамен'], ['12 + 7', 'часть 1 + часть 2']],
         tasks: [
             task('Планиметрия'), task('Векторы'), task('Стереометрия'), task('Простая вероятность'), task('Сложная вероятность'),
@@ -183,21 +182,15 @@ function renderMap(subject) {
     const total = subject.tasks.length;
     const max = maxOf(subject);
     $('map-title').innerHTML = `${total} ${plural(total, 'номер', 'номера', 'номеров')},<br><span class="accent">${max}</span> первичных ${pointsWord(max)}.`;
-    $('map-lead').textContent = subject.bank
-        ? 'Клик по номеру открывает его в банке заданий: все прототипы с разбивкой по темам.'
-        : 'Под каждый номер в кабинете — уроки, прототипы в банке и нарешка. Чем больше баллов за номер, тем ярче рамка.';
+    $('map-lead').textContent = 'Под каждый номер в кабинете — уроки, прототипы в банке и нарешка. Чем больше баллов за номер, тем ярче рамка.';
 
+    // Карточки — только справка, не ссылки
     $('map-parts').innerHTML = subject.parts.map(([title, caption, from, to], partIdx) => {
-        const cells = subject.tasks.slice(from - 1, to).map((t, i) => {
-            const n = from + i;
-            const tag = subject.bank ? 'a' : 'div';
-            const href = subject.bank ? ` href="${BANK}?n=${n}"` : '';
-            return `
-            <${tag} class="card map-cell ${partIdx ? 'part2' : ''}"${href} style="--w:${Math.min(t.pts, 4)}">
-                <span class="n"><b>${n}</b><span>${t.pts} ${pointsWord(t.pts)}</span></span>
+        const cells = subject.tasks.slice(from - 1, to).map((t, i) => `
+            <div class="card map-cell ${partIdx ? 'part2' : ''}" style="--w:${Math.min(t.pts, 4)}">
+                <span class="n"><b>${from + i}</b><span>${t.pts} ${pointsWord(t.pts)}</span></span>
                 <span class="t">${t.title}</span>
-            </${tag}>`;
-        }).join('');
+            </div>`).join('');
         return `
         <div class="map-part">
             <h3>${title} <small>№ ${from === to ? from : `${from}–${to}`} · ${caption}</small></h3>
