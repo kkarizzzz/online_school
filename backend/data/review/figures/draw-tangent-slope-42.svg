@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 290 250' width='391.5' height='337.5'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='16' y1='234' x2='16' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='36' y1='234' x2='36' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='56' y1='234' x2='56' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='76' y1='234' x2='76' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='96' y1='234' x2='96' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='116' y1='234' x2='116' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='136' y1='234' x2='136' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='156' y1='234' x2='156' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='176' y1='234' x2='176' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='196' y1='234' x2='196' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='216' y1='234' x2='216' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='236' y1='234' x2='236' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='256' y1='234' x2='256' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='234' x2='256' y2='234' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='214' x2='256' y2='214' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='194' x2='256' y2='194' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='174' x2='256' y2='174' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='154' x2='256' y2='154' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='134' x2='256' y2='134' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='114' x2='256' y2='114' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='94' x2='256' y2='94' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='74' x2='256' y2='74' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='54' x2='256' y2='54' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='34' x2='256' y2='34' stroke='#bbb' stroke-width='0.8'/>
+<line x1='16' y1='134' x2='268' y2='134' stroke='black' fill='none' stroke-width='1.4'/>
+<line x1='136' y1='234' x2='136' y2='22' stroke='black' fill='none' stroke-width='1.4'/>
+<path d='M268,134 l-9,-4 l0,8 z' fill='black'/>
+<path d='M136,22 l-4,9 l8,0 z' fill='black'/>
+<text x='267' y='149.3' font-size='16' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>x</text>
+<text x='127' y='28.3' font-size='16' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>y</text>
+<text x='129' y='147.7' font-size='14' text-anchor='middle' font-family='Times New Roman, serif'>0</text>
+<text x='156' y='147.7' font-size='14' text-anchor='middle' font-family='Times New Roman, serif'>1</text>
+<text x='129' y='118.7' font-size='14' text-anchor='middle' font-family='Times New Roman, serif'>1</text>
+<polyline points='90.4,232.9 91.2,231.3 92,229.7 92.8,228.1 93.6,226.5 94.4,225 95.2,223.5 96,222 96.8,220.5 97.6,219.1 98.4,217.7 99.2,216.3 100,214.9 100.8,213.5 101.6,212.2 102.4,210.9 103.2,209.6 104,208.3 104.8,207.1 105.6,205.9 106.4,204.7 107.2,203.5 108,202.3 108.8,201.2 109.6,200.1 110.4,199 111.2,197.9 112,196.9 112.8,195.9 113.6,194.9 114.4,193.9 115.2,192.9 116,192 116.8,191.1 117.6,190.2 118.4,189.3 119.2,188.5 120,187.7 120.8,186.9 121.6,186.1 122.4,185.4 123.2,184.6 124,183.9 124.8,183.2 125.6,182.6 126.4,181.9 127.2,181.3 128,180.7 128.8,180.1 129.6,179.6 130.4,179.1 131.2,178.6 132,178.1 132.8,177.6 133.6,177.2 134.4,176.8 135.2,176.4 136,176 136.8,175.7 137.6,175.3 138.4,175 139.2,174.7 140,174.5 140.8,174.2 141.6,174 142.4,173.8 143.2,173.7 144,173.5 144.8,173.4 145.6,173.3 146.4,173.2 147.2,173.2 148,173.1 148.8,173.1 149.6,173.1 150.4,173.1 151.2,173.2 152,173.3 152.8,173.4 153.6,173.5 154.4,173.6 155.2,173.8 156,174 156.8,174.2 157.6,174.4 158.4,174.7 159.2,175 160,175.3 160.8,175.6 161.6,175.9 162.4,176.3 163.2,176.7 164,177.1 164.8,177.6 165.6,178 166.4,178.5 167.2,179 168,179.5 168.8,180.1 169.6,180.6 170.4,181.2 171.2,181.8 172,182.5 172.8,183.1 173.6,183.8 174.4,184.5 175.2,185.3 176,186 176.8,186.8 177.6,187.6 178.4,188.4 179.2,189.2 180,190.1 180.8,191 181.6,191.9 182.4,192.8 183.2,193.7 184,194.7 184.8,195.7 185.6,196.7 186.4,197.8 187.2,198.8 188,199.9 188.8,201 189.6,202.2 190.4,203.3 191.2,204.5 192,205.7 192.8,206.9 193.6,208.1 194.4,209.4 195.2,210.7 196,212 196.8,213.3 197.6,214.7 198.4,216.1 199.2,217.5 200,218.9 200.8,220.3 201.6,221.8 202.4,223.3 203.2,224.8 204,226.3 204.8,227.9 205.6,229.5 206.4,231.1 207.2,232.7' stroke='black' fill='none' stroke-width='2.2' stroke-linejoin='round'/>
+<polyline points='16,139 28,142 40,145 52,148 64,151 76,154 88,157 100,160 112,163 124,166 136,169 148,172 160,175 172,178 184,181 196,184 208,187 220,190 232,193 244,196 256,199' stroke='black' fill='none' stroke-width='1.5' stroke-linejoin='round'/>
+<circle cx='156' cy='174' r='2.6' fill='black'/>
+<circle cx='236' cy='194' r='2.6' fill='black'/>
+<line x1='156' y1='134' x2='156' y2='174' stroke='black' fill='none' stroke-width='1.1' stroke-dasharray='5 4'/>
+<text x='162' y='129' font-size='15' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>x₀</text>
+</svg>

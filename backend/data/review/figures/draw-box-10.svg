@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 211.5' width='378' height='285.5'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='41.6' y1='171.4' x2='175.1' y2='171.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='175.1' y1='171.4' x2='262' y2='110.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='41.6' y1='78.8' x2='175.1' y2='78.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='175.1' y1='78.8' x2='262' y2='18' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='262' y1='18' x2='128.4' y2='18' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='128.4' y1='18' x2='41.6' y2='78.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='41.6' y1='171.4' x2='41.6' y2='78.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='175.1' y1='171.4' x2='175.1' y2='78.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='262' y1='110.6' x2='262' y2='18' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='262' y1='110.6' x2='128.4' y2='110.6' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='128.4' y1='110.6' x2='41.6' y2='171.4' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='128.4' y1='110.6' x2='128.4' y2='18' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<text x='25.1' y='188.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='21.8' y='82' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A<tspan baseline-shift='sub' font-size='12'>1</tspan></text>
+<text x='181' y='196.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='168.6' y='65.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B<tspan baseline-shift='sub' font-size='12'>1</tspan></text>
+<text x='269.4' y='135.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='278.4' y='12.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C<tspan baseline-shift='sub' font-size='12'>1</tspan></text>
+<text x='135' y='135.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+<text x='108.9' y='19.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D<tspan baseline-shift='sub' font-size='12'>1</tspan></text>
+<text x='108.4' y='191.1' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>6</text>
+<text x='234.8' y='150.4' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>7</text>
+<text x='26.8' y='130.1' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>3</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 169.8' width='405' height='229.2'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='16,140.1 284,140.1 249.8,29.7 171,29.7' stroke='black' fill='none' stroke-width='1.8'/>
+<text x='10.9' y='165.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>K</text>
+<text x='286.5' y='165.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>L</text>
+<text x='264.5' y='22.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='159.1' y='19.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>N</text>
+<text x='142.5' y='158.8' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>17</text>
+<text x='217.9' y='21' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>5</text>
+<line x1='171' y1='29.7' x2='171' y2='140.1' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<polyline points='183,140.1 183,128.1 171,128.1' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='184.4' y='89.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>7</text>
+</svg>

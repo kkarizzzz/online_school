@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='270' height='270'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='100,100 183.7,127.2 184,126.1 184.4,125 184.7,123.9 185,122.8 185.3,121.7 185.6,120.5 185.8,119.4 186.1,118.3 186.3,117.2 186.5,116 186.7,114.9 186.9,113.8 187.1,112.6 187.2,111.5 187.4,110.3 187.5,109.2 187.6,108.1 187.7,106.9 187.8,105.8 187.9,104.6 187.9,103.5 188,102.3 188,101.2 188,100' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='100,100 171.2,151.7 171.9,150.8 172.5,149.8 173.2,148.9 173.8,147.9 174.4,147 175,146 175.6,145 176.2,144 176.8,143 177.3,142 177.9,141 178.4,140 178.9,138.9 179.4,137.9 179.9,136.8 180.4,135.8 180.9,134.7 181.3,133.7 181.7,132.6 182.2,131.5 182.6,130.5 183,129.4 183.3,128.3 183.7,127.2' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='100,100 151.7,171.2 152.7,170.5 153.6,169.8 154.5,169.1 155.4,168.4 156.3,167.7 157.2,166.9 158,166.2 158.9,165.4 159.7,164.6 160.6,163.8 161.4,163 162.2,162.2 163,161.4 163.8,160.6 164.6,159.7 165.4,158.9 166.2,158 166.9,157.2 167.7,156.3 168.4,155.4 169.1,154.5 169.8,153.6 170.5,152.7 171.2,151.7' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='100,100 127.2,183.7 128.3,183.3 129.4,183 130.5,182.6 131.5,182.2 132.6,181.7 133.7,181.3 134.7,180.9 135.8,180.4 136.8,179.9 137.9,179.4 138.9,178.9 140,178.4 141,177.9 142,177.3 143,176.8 144,176.2 145,175.6 146,175 147,174.4 147.9,173.8 148.9,173.2 149.8,172.5 150.8,171.9 151.7,171.2' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<circle cx='100' cy='100' r='88' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='100' y1='100' x2='188' y2='100' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='183.7' y2='127.2' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='171.2' y2='151.7' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='151.7' y2='171.2' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='127.2' y2='183.7' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='100' y2='188' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='72.8' y2='183.7' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='48.3' y2='171.2' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='28.8' y2='151.7' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='16.3' y2='127.2' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='12' y2='100' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='16.3' y2='72.8' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='28.8' y2='48.3' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='48.3' y2='28.8' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='72.8' y2='16.3' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='100' y2='12' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='127.2' y2='16.3' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='151.7' y2='28.8' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='171.2' y2='48.3' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='183.7' y2='72.8' stroke='black' fill='none' stroke-width='1.2'/>
+</svg>

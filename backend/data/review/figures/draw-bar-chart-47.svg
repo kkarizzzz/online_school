@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 238.6 220' width='322.1' height='297'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='30.5' y1='189.5' x2='222.5' y2='189.5' stroke='black' fill='none' stroke-width='0.5'/>
+<text x='21.2' y='193.8' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>0</text>
+<line x1='30.5' y1='168.8' x2='222.5' y2='168.8' stroke='black' fill='none' stroke-width='0.5'/>
+<text x='21.2' y='173.2' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>1</text>
+<line x1='30.5' y1='148.2' x2='222.5' y2='148.2' stroke='black' fill='none' stroke-width='0.5'/>
+<text x='21.2' y='152.5' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>2</text>
+<line x1='30.5' y1='127.5' x2='222.5' y2='127.5' stroke='black' fill='none' stroke-width='0.5'/>
+<text x='21.2' y='131.9' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>3</text>
+<line x1='30.5' y1='106.9' x2='222.5' y2='106.9' stroke='black' fill='none' stroke-width='0.5'/>
+<text x='21.2' y='111.2' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>4</text>
+<line x1='30.5' y1='86.3' x2='222.5' y2='86.3' stroke='black' fill='none' stroke-width='0.5'/>
+<text x='21.2' y='90.6' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>5</text>
+<line x1='30.5' y1='65.6' x2='222.5' y2='65.6' stroke='black' fill='none' stroke-width='0.5'/>
+<text x='21.2' y='69.9' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>6</text>
+<line x1='30.5' y1='45' x2='222.5' y2='45' stroke='black' fill='none' stroke-width='0.5'/>
+<text x='21.2' y='49.3' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>7</text>
+<line x1='30.5' y1='24.3' x2='222.5' y2='24.3' stroke='black' fill='none' stroke-width='0.5'/>
+<text x='21.2' y='28.7' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>8</text>
+<line x1='30.5' y1='189.5' x2='30.5' y2='14' stroke='black' fill='none' stroke-width='1.4'/>
+<polygon points='40.8,189.5 61.5,189.5 61.5,168.8 40.8,168.8' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='40.8,189.5 61.5,189.5 61.5,168.8 40.8,168.8' stroke='black' fill='none' stroke-width='1.8'/>
+<text x='51.2' y='203.1' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>Пн</text>
+<polygon points='71.8,189.5 92.5,189.5 92.5,45 71.8,45' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='71.8,189.5 92.5,189.5 92.5,45 71.8,45' stroke='black' fill='none' stroke-width='1.8'/>
+<text x='82.1' y='203.1' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>Вт</text>
+<polygon points='102.8,189.5 123.4,189.5 123.4,127.5 102.8,127.5' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='102.8,189.5 123.4,189.5 123.4,127.5 102.8,127.5' stroke='black' fill='none' stroke-width='1.8'/>
+<text x='113.1' y='203.1' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>Ср</text>
+<polygon points='133.7,189.5 154.4,189.5 154.4,106.9 133.7,106.9' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='133.7,189.5 154.4,189.5 154.4,106.9 133.7,106.9' stroke='black' fill='none' stroke-width='1.8'/>
+<text x='144.1' y='203.1' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>Чт</text>
+<polygon points='164.7,189.5 185.4,189.5 185.4,45 164.7,45' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='164.7,189.5 185.4,189.5 185.4,45 164.7,45' stroke='black' fill='none' stroke-width='1.8'/>
+<text x='175' y='203.1' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>Пт</text>
+<polygon points='195.7,189.5 216.3,189.5 216.3,148.2 195.7,148.2' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='195.7,189.5 216.3,189.5 216.3,148.2 195.7,148.2' stroke='black' fill='none' stroke-width='1.8'/>
+<text x='206' y='203.1' font-size='13' text-anchor='middle' font-family='Times New Roman, serif'>Сб</text>
+</svg>

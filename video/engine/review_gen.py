@@ -116,18 +116,20 @@ def flashcards(name, lesson, cards, kind="theory", topic=None, level=None):
     GENERATORS.append(Gen(name, lesson, len(cards), kind, make, topic, level))
 
 
-# Чертежи к вопросам: статикой фронтенда, по ключу вопроса
-FIGURES = Path(__file__).resolve().parents[2] / "frontend" / "public" / "media" / "review"
-FIGURES_URL = "/media/review"
+# Чертежи к вопросам — как у банка заданий: файлы рядом с данными бэкенда, import_content кладёт их
+# в хранилище (storage://review/<файл>), а в базе у вопроса остаётся ссылка
+FIGURES = Path(__file__).resolve().parents[2] / "backend" / "data" / "review" / "figures"
 
 
 def build(curriculum):
-    """Все шаблоны → вопросы. Шаблон может вернуть четвёртым элементом SVG-чертёж: он пишется в FIGURES"""
+    """Все шаблоны → вопросы. Шаблон может вернуть четвёртым элементом SVG-чертёж: он пишется в FIGURES, у вопроса — имя файла"""
     import review_gen_basic  # noqa: F401 — регистрирует шаблоны
     import review_gen_exam  # noqa: F401
     import review_gen_theory  # noqa: F401
     import review_gen_figs  # noqa: F401
     import review_gen_oge  # noqa: F401
+    import review_gen_draw  # noqa: F401
+    import review_gen_draw_exam  # noqa: F401
 
     topics = {l["id"]: t for t in curriculum["topics"] for l in t["lessons"]}
     FIGURES.mkdir(parents=True, exist_ok=True)
@@ -158,6 +160,6 @@ def build(curriculum):
             if svg:
                 name = f"{g.name}-{made}.svg"
                 (FIGURES / name).write_text(svg, encoding="utf-8", newline="\n")
-                item["figure"] = f"{FIGURES_URL}/{name}"
+                item["figure"] = name
             bank.append(item)
     return bank

@@ -1,0 +1,9 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='270' height='270'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='100,100 100,188 105.8,187.8 111.5,187.2 117.2,186.3 122.8,185 128.3,183.3 133.7,181.3 138.9,178.9 144,176.2 148.9,173.2 153.6,169.8 158,166.2 162.2,162.2 166.2,158 169.8,153.6 173.2,148.9 176.2,144 178.9,138.9 181.3,133.7 183.3,128.3 185,122.8 186.3,117.2 187.2,111.5 187.8,105.8 188,100' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<circle cx='100' cy='100' r='88' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='100' y1='100' x2='188' y2='100' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='100' y2='188' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='12' y2='100' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='100' y2='12' stroke='black' fill='none' stroke-width='1.2'/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 290 263.4' width='391.5' height='355.6'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='12' y1='251.4' x2='12' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='38.6' y1='251.4' x2='38.6' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='65.2' y1='251.4' x2='65.2' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='91.8' y1='251.4' x2='91.8' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='118.4' y1='251.4' x2='118.4' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='145' y1='251.4' x2='145' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='171.6' y1='251.4' x2='171.6' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='198.2' y1='251.4' x2='198.2' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='224.8' y1='251.4' x2='224.8' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='251.4' y1='251.4' x2='251.4' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='278' y1='251.4' x2='278' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='251.4' x2='278' y2='251.4' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='224.8' x2='278' y2='224.8' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='198.2' x2='278' y2='198.2' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='171.6' x2='278' y2='171.6' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='145' x2='278' y2='145' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='118.4' x2='278' y2='118.4' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='91.8' x2='278' y2='91.8' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='65.2' x2='278' y2='65.2' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='38.6' x2='278' y2='38.6' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='12' x2='278' y2='12' stroke='#bbb' stroke-width='0.8'/>
+<line x1='145' y1='145' x2='224.8' y2='38.6' stroke='black' stroke-width='2' marker-end='url(#ar)'/>
+<text x='196.1' y='106.2' font-size='18' font-style='italic' font-weight='bold' text-anchor='middle' font-family='Times New Roman, serif'>a</text>
+<line x1='190.1' y1='90.2' x2='203.1' y2='90.2' stroke='black' stroke-width='1.1' marker-end='url(#ar)'/>
+</svg>

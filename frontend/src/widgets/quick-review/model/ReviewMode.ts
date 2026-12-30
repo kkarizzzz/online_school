@@ -21,6 +21,11 @@ export class ReviewMode {
         new ReviewMode('mix', 'Микс', 'Все вопросы вперемешку: разминка, теория и вычисления по всем темам.'),
     ];
 
+    /** Повторение со стартового экрана: все вопросы вперемешку */
+    static get mix(): ReviewMode {
+        return ReviewMode.all.find((m) => m.isMix) as ReviewMode;
+    }
+
     static find(id: string | null): ReviewMode | null {
         return ReviewMode.all.find((m) => m.id === id) ?? null;
     }

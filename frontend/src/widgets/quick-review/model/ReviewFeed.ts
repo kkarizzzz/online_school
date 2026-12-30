@@ -1,7 +1,6 @@
 import type { ReviewQuestion } from '../../../entities/review-question';
 import { Observable, shuffle } from '../../../shared/lib';
 import type { ReviewHistory } from './ReviewHistory';
-import { questionsOfLevel, type ReviewLevelId } from './ReviewLevel';
 import type { ReviewMode } from './ReviewMode';
 import { ReviewQueue } from './ReviewQueue';
 import { ReviewSession } from './ReviewSession';
@@ -9,7 +8,7 @@ import { ReviewSession } from './ReviewSession';
 /** «Не знаю» — засчитывается как ошибка и показывает правильный ответ */
 export const DONT_KNOW = -1;
 
-/** Карточка ленты. options вопроса перемешаны: order — индексы в банке, 0 — правильный */
+/** Карточка ленты: number — порядковый номер в ленте (ключ для перерисовки). options вопроса перемешаны: order — индексы в банке, 0 — правильный */
 export class ReviewCard {
     readonly number: number;
     readonly question: ReviewQuestion;
@@ -40,7 +39,6 @@ export class ReviewCard {
 /** Лента быстрого повторения в выбранном режиме */
 export class ReviewFeed extends Observable {
     mode: ReviewMode | null = null;
-    level: ReviewLevelId = null;
     session: ReviewSession | null = null;
     card: ReviewCard | null = null;
 
@@ -57,12 +55,11 @@ export class ReviewFeed extends Observable {
         this.history = history;
     }
 
-    /** Пустой пул (нет вопросов уровня в режиме) — лента не запускается */
-    start(mode: ReviewMode, level: ReviewLevelId = null): boolean {
-        const pool = mode.poolOf(questionsOfLevel(this.questions, level));
+    /** Пустой пул (нет вопросов в режиме) — лента не запускается */
+    start(mode: ReviewMode): boolean {
+        const pool = mode.poolOf(this.questions);
         if (!pool.length) return false;
         this.mode = mode;
-        this.level = level;
         this.session = new ReviewSession(mode.id);
         this.queue = new ReviewQueue(pool.map((q) => q.id));
         this.count = 0;

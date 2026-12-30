@@ -3,19 +3,19 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState, type JSX } from 'react';
 import { useSearchParams } from 'react-router';
 import { useReviewQuestions, type ReviewQuestion } from '../../../../entities/review-question';
-import { JsonStorage, useObservable } from '../../../../shared/lib';
+import { useObservable } from '../../../../shared/lib';
 import { FeedBar } from '../../../../shared/ui';
 import { MODE_ICONS } from '../../lib/modeIcons';
 import { ReviewFeed } from '../../model/ReviewFeed';
 import { ReviewHistory } from '../../model/ReviewHistory';
-import { findLevel, levelLabel, type ReviewLevelId } from '../../model/ReviewLevel';
 import { ReviewMode } from '../../model/ReviewMode';
+import { passedQuestions } from '../../model/passedQuestions';
 import { ReviewCardView } from '../ReviewCardView/ReviewCardView';
 import { ReviewStart } from '../ReviewStart/ReviewStart';
 import styles from './QuickReview.module.css';
 
 
-/** «Быстрое повторение»: выбор режима → бесконечная лента коротких вопросов */
+/** «Быстрое повторение»: одна кнопка «Начать» → бесконечная лента вопросов по всем пройденным темам */
 export const QuickReview = (): JSX.Element => {
     const { data: questions, isError } = useReviewQuestions();
     // История — один раз на открытие страницы; дальше её дополняет сама лента
@@ -43,18 +43,13 @@ export const QuickReview = (): JSX.Element => {
 };
 
 
-/** Выбранный уровень помнится между заходами */
-const levelStorage = new JsonStorage<ReviewLevelId>('review:level');
-
 const QuickReviewFeed = ({ questions, history }: { questions: ReviewQuestion[]; history: ReviewHistory }): JSX.Element => {
     const [params, setParams] = useSearchParams();
-    const [level, setLevel] = useState<ReviewLevelId>(() =>
-        params.has('level') ? findLevel(params.get('level')) : findLevel(String(levelStorage.read())));
-    // ?mode=warmup|theory|calc|mix&level=0..3 — продолжить ленту после перезагрузки
+    // ?mode=mix — продолжить ленту после перезагрузки; ?mode=warmup — «Перейти к разминке» с главной
     const [feed] = useState(() => {
-        const created = new ReviewFeed(questions, history);
+        const created = new ReviewFeed(passedQuestions(questions), history);
         const mode = ReviewMode.find(params.get('mode'));
-        if (mode) created.start(mode, level);
+        if (mode) created.start(mode);
         return created;
     });
     useObservable(feed);
@@ -62,19 +57,11 @@ const QuickReviewFeed = ({ questions, history }: { questions: ReviewQuestion[]; 
     const { mode, session, card } = feed;
 
     useEffect(() => {
-        const next: Record<string, string> = {};
-        if (mode) next.mode = mode.id;
-        if (mode && feed.level !== null) next.level = String(feed.level);
-        setParams(next, { replace: true });
-    }, [mode, feed.level, setParams]);
+        setParams(mode ? { mode: mode.id } : {}, { replace: true });
+    }, [mode, setParams]);
 
-    const pickLevel = (id: ReviewLevelId) => {
-        setLevel(id);
-        levelStorage.write(id);
-    };
-
-    const start = (picked: ReviewMode) => {
-        if (feed.start(picked, level)) window.scrollTo({ top: 0 });
+    const start = () => {
+        if (feed.start(ReviewMode.mix)) window.scrollTo({ top: 0 });
     };
 
     const back = () => {
@@ -83,7 +70,7 @@ const QuickReviewFeed = ({ questions, history }: { questions: ReviewQuestion[]; 
     };
 
     if (!mode || !session || !card) {
-        return <ReviewStart questions={questions} history={history} level={level} onLevel={pickLevel} onStart={start} />;
+        return <ReviewStart history={history} onStart={start} />;
     }
 
     const ModeIcon = MODE_ICONS[mode.id];
@@ -91,12 +78,12 @@ const QuickReviewFeed = ({ questions, history }: { questions: ReviewQuestion[]; 
     return (
         <section className={styles.feed}>
             <FeedBar
-                backLabel="Режимы"
+                backLabel="Назад"
                 onBack={back}
                 modeIcon={<ModeIcon size={18} />}
                 modeAccent={mode.isMix}
                 modeLabel="Повторение"
-                modeTitle={feed.level === null ? mode.label : `${mode.label} · ${levelLabel(feed.level)}`}
+                modeTitle={mode.isMix ? 'Все пройденные темы' : mode.label}
                 stats={[
                     { icon: ListChecks, label: 'Ответов', value: session.answers, title: 'Ответов за это повторение' },
                     { icon: Target, label: 'Точность', value: session.answers ? `${session.accuracy}%` : '—', title: 'Доля верных ответов' },

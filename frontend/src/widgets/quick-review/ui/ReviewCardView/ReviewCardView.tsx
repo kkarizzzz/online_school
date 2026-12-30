@@ -45,7 +45,6 @@ export const ReviewCardView = ({ feed, card }: ReviewCardViewProps): JSX.Element
     return (
         <article className={cn('glass', styles.card, tone && styles[tone])}>
             <div className={styles.head}>
-                <span className={styles.num}>Вопрос {card.number}</span>
                 <span className={styles.tag}>{question.topic}</span>
                 <span className={cn(styles.tag, styles[`kind-${question.kind}`])}><KindIcon size={13} />{kind.label}</span>
                 {card.retry && <span className={cn(styles.tag, styles.retry)}><RotateCcw size={13} />Повтор ошибки</span>}

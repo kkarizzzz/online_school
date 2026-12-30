@@ -48,7 +48,12 @@ export const WarmupCard = ({ batch = 10, className, ...props }: WarmupCardProps)
             )}
 
             <Link to={WARMUP_ROUTE} className={styles.more}>
-                Вся разминка<ArrowRight size={16} />
+                <span className={styles.moreIcon}><Zap size={18} /></span>
+                <span className={styles.moreText}>
+                    <span className={styles.moreTitle}>Перейти к разминке</span>
+                    <span className={styles.moreHint}>Лёгкие вопросы подряд, без ограничений</span>
+                </span>
+                <span className={styles.moreArrow}><ArrowRight size={20} /></span>
             </Link>
         </section>
     );

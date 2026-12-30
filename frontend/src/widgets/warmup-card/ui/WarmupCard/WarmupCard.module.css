@@ -163,15 +163,83 @@
     font-size: 14px;
 }
 
+/* «Перейти к разминке» — главная кнопка карточки: яркая, с бликом, чтобы хотелось нажать */
 .more {
-    display: inline-flex;
+    position: relative;
+    overflow: hidden;
+    display: flex;
     align-items: center;
-    align-self: flex-end;
-    gap: 6px;
-    color: var(--primary-text);
-    font-size: 14px;
-    font-weight: 600;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 55%, #8b5cf6));
+    color: var(--white);
     text-decoration: none;
+    box-shadow: 0 8px 28px -8px color-mix(in srgb, var(--primary) 80%, transparent);
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
-.more:hover { text-decoration: underline; }
+.more::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: shine 3.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shine {
+    0%, 55% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.more:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px -8px color-mix(in srgb, var(--primary) 95%, transparent);
+}
+
+.more:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.moreIcon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .18);
+}
+
+.moreText {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.moreTitle {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.moreHint {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, .8);
+}
+
+.moreArrow {
+    display: flex;
+    transition: transform .25s ease;
+}
+
+.more:hover .moreArrow { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+    .more::after { animation: none; }
+}

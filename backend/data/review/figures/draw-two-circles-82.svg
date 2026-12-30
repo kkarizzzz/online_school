@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 196.9' width='405' height='265.8'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='98.5' cy='98.5' r='82.5' stroke='black' fill='none' stroke-width='1.8'/>
+<circle cx='242.8' cy='98.5' r='41.2' stroke='black' fill='none' stroke-width='1.8'/>
+<circle cx='98.5' cy='98.5' r='2.6' fill='black'/>
+<circle cx='242.8' cy='98.5' r='2.6' fill='black'/>
+<text x='78.5' y='104.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>O<tspan baseline-shift='sub' font-size='12'>1</tspan></text>
+<text x='262.8' y='104.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>O<tspan baseline-shift='sub' font-size='12'>2</tspan></text>
+<line x1='98.5' y1='98.5' x2='242.8' y2='98.5' stroke='black' fill='none' stroke-width='1.1' stroke-dasharray='5 4'/>
+</svg>

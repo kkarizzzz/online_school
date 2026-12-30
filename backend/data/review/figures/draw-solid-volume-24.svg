@@ -1,0 +1,12 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 209.8 240' width='283.2' height='324'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<path d='M16,197.3 A88.9,26.7 0 0 1 193.8,197.3' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<path d='M16,197.3 A88.9,26.7 0 0 0 193.8,197.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='16' y1='197.3' x2='104.9' y2='16' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='193.8' y1='197.3' x2='104.9' y2='16' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='104.9' y1='197.3' x2='104.9' y2='16' stroke='black' fill='none' stroke-width='1.2' stroke-dasharray='5 4'/>
+<line x1='104.9' y1='197.3' x2='193.8' y2='197.3' stroke='black' fill='none' stroke-width='1.4'/>
+<circle cx='104.9' cy='197.3' r='2.6' fill='black'/>
+<text x='149.3' y='191.7' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>5</text>
+<text x='117.3' y='111.7' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>9</text>
+</svg>

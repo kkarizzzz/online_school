@@ -1,0 +1,11 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240' width='324' height='324'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='157.8,214.8 82.2,25.2 23.5,153.1' stroke='black' fill='none' stroke-width='1.8'/>
+<polyline points='34.4,158.1 39.4,147.2 28.5,142.2' stroke='black' fill='none' stroke-width='1.2'/>
+<circle cx='120' cy='120' r='102' stroke='black' fill='none' stroke-width='1.8'/>
+<text x='45.1' y='84.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>20</text>
+<text x='91.3' y='201' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>21</text>
+<text x='166.2' y='238.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='74.1' y='18.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='10.4' y='174.2' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+</svg>

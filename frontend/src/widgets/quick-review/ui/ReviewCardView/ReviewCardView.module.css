@@ -25,13 +25,6 @@
     flex-wrap: wrap;
 }
 
-.num {
-    margin-right: 4px;
-    font: 700 12px var(--font-mono);
-    letter-spacing: .05em;
-    text-transform: uppercase;
-}
-
 .tag {
     display: inline-flex;
     align-items: center;

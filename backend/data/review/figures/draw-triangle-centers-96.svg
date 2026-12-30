@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 259.9 230' width='350.9' height='310.5'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='18,212 241.9,212 84.8,18' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='163.3' y1='115' x2='129.9' y2='142' stroke='black' fill='none' stroke-width='1.3'/>
+<polyline points='155.8,105.7 146.5,113.2 154,122.6' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='198' y1='167.3' x2='207.3' y2='159.7' stroke='black' stroke-width='1.4'/>
+<line x1='119.4' y1='70.3' x2='128.7' y2='62.7' stroke='black' stroke-width='1.4'/>
+<line x1='51.4' y1='115' x2='129.9' y2='142' stroke='black' fill='none' stroke-width='1.3'/>
+<polyline points='47.5,126.3 58.8,130.3 62.7,118.9' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='74.4' y1='66.6' x2='63.1' y2='62.7' stroke='black' stroke-width='1.4'/>
+<line x1='73.1' y1='70.3' x2='61.8' y2='66.4' stroke='black' stroke-width='1.4'/>
+<line x1='41' y1='163.6' x2='29.7' y2='159.7' stroke='black' stroke-width='1.4'/>
+<line x1='39.7' y1='167.3' x2='28.4' y2='163.4' stroke='black' stroke-width='1.4'/>
+<line x1='129.9' y1='212' x2='129.9' y2='142' stroke='black' fill='none' stroke-width='1.3'/>
+<polyline points='141.9,212 141.9,200 129.9,200' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='70' y1='206' x2='70' y2='218' stroke='black' stroke-width='1.4'/>
+<line x1='74' y1='206' x2='74' y2='218' stroke='black' stroke-width='1.4'/>
+<line x1='78' y1='206' x2='78' y2='218' stroke='black' stroke-width='1.4'/>
+<line x1='181.9' y1='206' x2='181.9' y2='218' stroke='black' stroke-width='1.4'/>
+<line x1='185.9' y1='206' x2='185.9' y2='218' stroke='black' stroke-width='1.4'/>
+<line x1='189.9' y1='206' x2='189.9' y2='218' stroke='black' stroke-width='1.4'/>
+<circle cx='129.9' cy='142' r='2.6' fill='black'/>
+<text x='148' y='156.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>O</text>
+<text x='11.3' y='231.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='249.9' y='230.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='65.6' y='18.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+</svg>

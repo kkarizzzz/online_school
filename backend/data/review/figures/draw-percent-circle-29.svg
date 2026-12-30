@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='270' height='270'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='100,100 162.2,162.2 164.2,160.2 166.2,158 168,155.8 169.8,153.6 171.5,151.3 173.2,148.9 174.7,146.5 176.2,144 177.6,141.5 178.9,138.9 180.2,136.3 181.3,133.7 182.4,131 183.3,128.3 184.2,125.5 185,122.8 185.7,120 186.3,117.2 186.8,114.3 187.2,111.5 187.6,108.6 187.8,105.8 188,102.9 188,100' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='100,100 100,188 102.9,188 105.8,187.8 108.6,187.6 111.5,187.2 114.3,186.8 117.2,186.3 120,185.7 122.8,185 125.5,184.2 128.3,183.3 131,182.4 133.7,181.3 136.3,180.2 138.9,178.9 141.5,177.6 144,176.2 146.5,174.7 148.9,173.2 151.3,171.5 153.6,169.8 155.8,168 158,166.2 160.2,164.2 162.2,162.2' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='100,100 37.8,162.2 39.8,164.2 42,166.2 44.2,168 46.4,169.8 48.7,171.5 51.1,173.2 53.5,174.7 56,176.2 58.5,177.6 61.1,178.9 63.7,180.2 66.3,181.3 69,182.4 71.7,183.3 74.5,184.2 77.2,185 80,185.7 82.8,186.3 85.7,186.8 88.5,187.2 91.4,187.6 94.2,187.8 97.1,188 100,188' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<circle cx='100' cy='100' r='88' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='100' y1='100' x2='188' y2='100' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='162.2' y2='162.2' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='100' y2='188' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='37.8' y2='162.2' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='12' y2='100' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='37.8' y2='37.8' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='100' y2='12' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='100' y1='100' x2='162.2' y2='37.8' stroke='black' fill='none' stroke-width='1.2'/>
+</svg>

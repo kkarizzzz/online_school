@@ -136,7 +136,7 @@ for deg, rad, s, c, t in ANGLES:
             continue
         wrong = [tex(x) for x in VALUES if x != v][:8]
         name = "\\operatorname{tg}" if fn == "tg" else f"\\{fn}"
-        for arg in ({f"{deg}^\\circ", rad} if deg else {"0"}):
+        for arg in ((f"{deg}^\\circ", rad) if deg else ("0",)):   # кортеж, а не set: порядок set меняется от запуска к запуску
             cards.append((tex(f"{name} {arg}") + " = ?", tex(v), wrong, f"Табличное значение: {fn} {deg}°."))
 flashcards("trig-table", "1.11.4", cards, kind="calc")
 
@@ -525,3 +525,73 @@ def _(r):
              ("Сколько натуральных чисел от 1 до 100 делятся на 7?", "14", ["15", "13", "7"])]
     q, a, w = r.choice(facts)
     return q, [a, *w], "Свойство чётности и делимости."
+
+
+# ====================================== ЕГЭ 2027: № 6 и № 17 ======================================
+
+@gen("rv-expect", "5.15.2", count=80)
+def _(r):
+    a, b = r.sample([-5, -2, 0, 1, 2, 3, 5, 10, 20, 50], 2)
+    p = r.choice([1, 2, 3, 4, 5, 6, 7, 8, 9]) / 10
+    right = round(a * p + b * (1 - p), 4)
+    return (f"X принимает значения {num(a)} и {num(b)} с вероятностями {num(p)} и {num(round(1 - p, 2))}. E(X) = ?",
+            options(right, [round((a + b) / 2, 4), round(a * (1 - p) + b * p, 4), round(a + b, 4)], r, allow_negative=True),
+            "Сумма произведений значений на их вероятности.")
+
+
+@gen("rv-var-linear", "5.15.3", count=60)
+def _(r):
+    d = r.randint(1, 12)
+    a = r.choice([-3, -2, 2, 3, 4])
+    b = r.randint(-5, 5)
+    sign = "+" if b >= 0 else "−"
+    return (f"D(X) = {d}. Найдите D({a}X {sign} {abs(b)}).",
+            options(a * a * d, [a * d, a * d + b, abs(a) * d], r),
+            "Сдвиг не меняет дисперсию, множитель выносится в квадрате.")
+
+
+@gen("rv-binom", "5.15.4", count=60)
+def _(r):
+    n = r.choice([10, 20, 25, 40, 50, 100])
+    p = r.choice([1, 2, 3, 4, 5, 6, 7, 8, 9]) / 10
+    if r.random() < 0.5:
+        return (f"{n} независимых испытаний, вероятность успеха {num(p)}. Ожидание числа успехов?",
+                options(round(n * p, 4), [round(n * (1 - p), 4), round(n * p * (1 - p), 4), round(p, 4)], r), "E = np.")
+    return (f"{n} независимых испытаний, вероятность успеха {num(p)}. Дисперсия числа успехов?",
+            options(round(n * p * (1 - p), 4), [round(n * p, 4), round(n * (1 - p), 4), round(p * (1 - p), 4)], r), "D = np(1 − p).")
+
+
+@gen("rv-uniform", "5.15.5", count=60)
+def _(r):
+    length = r.choice([10, 12, 15, 20, 30, 40, 60])
+    t = r.randint(1, length - 1)
+    right = round(t / length, 4)
+    return (f"Автобус ходит каждые {length} мин. Вероятность ждать меньше {t} мин?",
+            options(right, [round(1 - right, 4), round(t / 60, 4), round(1 / length, 4)], r),
+            f"Равномерное распределение: {t}/{length}.")
+
+
+@gen("model-fence", "3.14.1", count=40)
+def _(r):
+    length = r.choice([40, 60, 80, 100, 120, 160, 200])
+    return (f"Участок у стены огораживают {length} м сетки (три стороны). Наибольшая площадь, м²?",
+            options(length * length // 8, [length * length // 4, length * length // 16, length * length // 9], r),
+            f"S(x) = x({length} − 2x), максимум при x = {length // 4}.")
+
+
+@gen("model-generator", "3.14.2", count=40)
+def _(r):
+    e = r.choice([10, 20, 30, 40, 50, 60, 100])
+    rr = r.choice([1, 2, 4, 5])
+    right = e * e / (4 * rr)
+    return (f"Генератор: ЭДС {e} В, внутреннее сопротивление {rr} Ом. Наибольшая мощность в нагрузке, Вт?",
+            options(right, [e * e / rr, e * e / (2 * rr), e * e / 4], r),
+            "Максимум при R = r: P = ε²/(4r).")
+
+
+@gen("model-box", "3.14.3", count=30)
+def _(r):
+    a = r.choice([6, 12, 18, 24, 30, 36, 48, 60])
+    return (f"Из квадратного листа {a} × {a} делают открытую коробку. Сторона вырезаемых квадратов при наибольшем объёме?",
+            options(a // 6, [a // 4, a // 3, a // 2], r),
+            "V′ = (a − 2x)(a − 6x), максимум при x = a/6.")
