@@ -1,0 +1,67 @@
+/* Тёмный в обеих темах — финальный акцент перед подвалом */
+.trial {
+    position: relative;
+    overflow: hidden;
+    padding-top: 112px;
+    background: #07081a;
+    color: #ededed;
+    text-align: center;
+}
+
+.trial::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 70% at 50% 40%, rgba(18, 25, 243, .45), transparent 70%);
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 96px;
+}
+
+.eyebrow {
+    color: #a4a7b8;
+}
+
+.content h2 {
+    font-size: clamp(48px, 9vw, 120px);
+    line-height: .95;
+    letter-spacing: -.04em;
+}
+
+.dot {
+    color: #7c81ff;
+}
+
+.text {
+    max-width: 34rem;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #b8bbcc;
+}
+
+.phone {
+    font-size: 14px;
+    color: #a4a7b8;
+}
+
+.phone a {
+    font-weight: 600;
+    color: #ededed;
+}
+
+.marquee {
+    position: relative;
+    padding: 14px 0;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.marqueeText {
+    color: #a4a7b8;
+}

@@ -6,7 +6,8 @@ from app.core.token import create_access_token, create_refresh_token, verify_tok
 from app.db.database import SessionDep
 from app.db.enums import UserRole
 from app.db.models import UserModel
-from app.repositories.users import create_user, get_user_by_id, get_user_by_phone
+from app.repositories.users import create_user, get_user_by_id, get_user_by_phone, grant_trial
+from app.services.landing import trial_days
 from app.schemas.auth_schemas import SendCodeRequest, UserRegisterRequest, UserLoginRequest, ActionEnum
 from app.schemas.user_schemas import UserOut, AuthResponse, TokenResponse
 
@@ -104,6 +105,9 @@ async def register_user(
         last_name=data.last_name,
         phone_number=data.phone_number,
     )
+    # Пробная неделя: ученик сразу получает доступ ко всем предметам
+    if user.role == UserRole.student:
+        await grant_trial(session, user.id, trial_days())
     await session.commit()
     
     # 3. Выдаем токены

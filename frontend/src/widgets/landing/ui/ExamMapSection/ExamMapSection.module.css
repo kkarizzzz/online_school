@@ -1,0 +1,67 @@
+.part {
+    margin-bottom: 32px;
+}
+
+.part h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 16px;
+    font-size: 20px;
+}
+
+.part small {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .08em;
+    color: var(--text-secondary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+
+/* чем больше баллов за номер, тем заметнее рамка */
+.cell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 16px;
+    border-color: color-mix(in srgb, var(--primary) calc((var(--w, 1) - 1) * 18%), var(--border-color));
+}
+
+.n {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.n b {
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: -.02em;
+}
+
+.n span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.part2 .n b {
+    color: var(--b4);
+}
+
+.t {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}

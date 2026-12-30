@@ -1,0 +1,65 @@
+.all {
+    align-self: flex-start;
+    gap: 8px;
+}
+
+.stats {
+    margin-bottom: 24px;
+}
+
+.reviews {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 720px) { .reviews { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .reviews { grid-template-columns: repeat(3, 1fr); } }
+
+.review {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 28px;
+}
+
+.score {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.score b {
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--primary-text);
+}
+
+.score span {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.review blockquote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.review figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.review figcaption b {
+    font-weight: 600;
+    color: var(--text-primary);
+}

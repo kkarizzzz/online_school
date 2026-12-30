@@ -21,6 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
   transition: padding 0.5s;
   padding-top: 32px;
   padding-bottom: 32px;
@@ -39,7 +40,8 @@
   gap: 24px;
 }
 
-@media (min-width: 1024px) {
+/* Меню и кнопки входа — с 1200px: на 1024 им тесно рядом с лого */
+@media (min-width: 1200px) {
   .nav {
     display: flex;
   }
@@ -74,7 +76,7 @@
   gap: 16px;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .auth {
     display: flex;
   }
@@ -97,7 +99,7 @@
   background-color: var(--bg-secondary);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .hamburger {
     display: none;
   }

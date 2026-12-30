@@ -21,12 +21,14 @@ export const MobileMenu = ( { user, isLoading, onLogout, onClose, className, ...
                 </Link>
             ))}
 
+            {/* Кнопки входа открывают окно поверх страницы — меню закрываем */}
             <AuthBlock 
                 user={user} 
                 isLoading={isLoading} 
                 onLogout={onLogout} 
                 isMobile 
                 className={styles.mobileAuth} 
+                onClick={(e) => { if ((e.target as HTMLElement).closest('button, a')) onClose(); }}
             />
         </div>
     );

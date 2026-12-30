@@ -1,0 +1,55 @@
+.bar {
+    position: sticky;
+    top: var(--header-h, 88px);
+    z-index: 40;
+    padding: 12px 0;
+    background: color-mix(in srgb, var(--bg-primary) 85%, transparent);
+    border-block: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px;
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    scrollbar-width: none;
+}
+
+.tabs button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    transition: color .2s, background .2s;
+}
+
+.tabs button:hover:not([aria-selected="true"]) {
+    color: var(--text-primary);
+}
+
+.tabs button[aria-selected="true"] {
+    background: var(--primary);
+    color: var(--white);
+}
+
+@media (max-width: 559px) {
+    .tabs button {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}

@@ -1,26 +1,35 @@
-import type { JSX } from 'react'
-import { Ecosystem } from '../../../widgets/ecosystem-section'
-import { Hero } from '../../../widgets/hero-section'
-import { MentalSupport } from '../../../widgets/mental-support-section'
-import { Mentors } from '../../../widgets/mentors-section'
-import { Pricing } from '../../../widgets/pricing-section'
-import { Testimonials } from '../../../widgets/testimonials-section'
-import { Trial } from '../../../widgets/trial-section'
-
+import type { JSX } from 'react';
+import { useLanding } from '../../../entities/landing';
+import {
+    AudienceSection, HomeHero, LandingState, LearningSection, LessonSection, PricingSection, ResultsSection,
+    SubjectsSection, TrialCta, TrialWeekSection,
+} from '../../../widgets/landing';
+import s from '../../../widgets/landing/ui/landing.module.css';
 
 
 export const HomePage = (): JSX.Element => {
+    const { data, isError, refetch } = useLanding();
+
+    if (!data) return <LandingState isError={isError} onRetry={() => refetch()} />;
+
     return (
         <>
-            <main>
-                <Hero />
-                <Ecosystem />
-                <Trial />
-                <Mentors />
-                <Pricing />
-                <Testimonials />
-                <MentalSupport />
-            </main>
+            <HomeHero trialDays={data.trialDays} />
+            <SubjectsSection subjects={data.subjects} />
+            <LearningSection />
+            <LessonSection />
+            <TrialWeekSection trialDays={data.trialDays} />
+            <AudienceSection examDate={data.examDate} />
+            <PricingSection tariffs={data.tariffs} addon={data.addon} yearDiscount={data.yearDiscount} trialDays={data.trialDays} />
+            <ResultsSection
+                reviews={data.reviews}
+                limit={3}
+                withLink
+                alt
+                eyebrow={`§ 07 · Выпускники ${data.results.year}`}
+                title={<>Было → <span className={s.accent}>стало.</span></>}
+            />
+            <TrialCta trialDays={data.trialDays} />
         </>
-    )
-}
+    );
+};

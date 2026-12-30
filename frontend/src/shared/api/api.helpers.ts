@@ -6,12 +6,18 @@ export const API = {
         refresh: '/auth/refresh',
         logout: '/auth/logout',
     },
+    landing: '/landing',
     users: {
         me: '/users/me',
         profile: '/users/me/profile',
     },
     practice: {
         root: '/practice',
+    },
+    drill: {
+        numbers: '/drill/numbers',
+        task: (topicId: number) => `/drill/prototypes/${topicId}/task`,
+        result: (topicId: number) => `/drill/prototypes/${topicId}/result`,
     },
     bank: {
         numbers: '/bank/numbers',

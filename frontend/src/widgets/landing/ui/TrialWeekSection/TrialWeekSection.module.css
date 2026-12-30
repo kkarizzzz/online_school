@@ -1,0 +1,107 @@
+.section {
+    background: linear-gradient(180deg, var(--primary-soft), transparent 70%);
+}
+
+.days {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 640px) { .days { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .days { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1200px) { .days { grid-template-columns: repeat(7, 1fr); } }
+
+.days li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border-radius: 18px;
+}
+
+.days svg {
+    color: var(--primary-text);
+}
+
+.days h4 {
+    font-size: 16px;
+}
+
+.days p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.day {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.days li.final {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.days li.final .day,
+.days li.final p,
+.days li.final svg {
+    color: rgba(255, 255, 255, .8);
+}
+
+.cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 32px;
+    padding: 28px;
+    border-radius: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 0 1px rgba(18, 25, 243, .3), 0 8px 40px -8px rgba(18, 25, 243, .4);
+}
+
+@media (min-width: 960px) {
+    .cta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.guarantees {
+    display: grid;
+    gap: 10px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+@media (min-width: 560px) {
+    .guarantees { grid-template-columns: 1fr 1fr; }
+}
+
+.guarantees li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.guarantees svg {
+    flex-shrink: 0;
+    color: var(--done);
+}
+
+@media (max-width: 559px) {
+    .ctaBtn { width: 100%; }
+}

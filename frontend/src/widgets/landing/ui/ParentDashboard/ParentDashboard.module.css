@@ -1,0 +1,145 @@
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.grid > * {
+    min-width: 0;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px;
+}
+
+@media (max-width: 480px) {
+    .card { padding: 22px 18px; }
+}
+
+.head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.head h3 {
+    font-size: 18px;
+}
+
+.head p {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+}
+
+.done { color: var(--done); }
+.bad { color: var(--bad); }
+
+.hwLine {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+.hwLine > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------------- график пробников ---------------- */
+
+.chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.chart text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text-secondary);
+}
+
+.chart text.val {
+    fill: var(--text-primary);
+    font-weight: 600;
+}
+
+.gridLine {
+    stroke: var(--border-color);
+    stroke-width: 1;
+}
+
+.area {
+    fill: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.line {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.pt {
+    fill: var(--card-bg);
+    stroke: var(--primary);
+    stroke-width: 2.5;
+}
+
+/* ---------------- слабые темы ---------------- */
+
+.topics {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.topic {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 14px;
+}
+
+.topic b {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.topicBar {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.topicBar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}

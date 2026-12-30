@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Menu, X } from 'lucide-react';
-import { useEffect, useState, type JSX } from 'react';
+import { useEffect, useRef, useState, type JSX } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useUser } from '../../../../entities/user';
 import { AuthBlock, logoutUser } from '../../../../features/auth';
@@ -21,12 +21,24 @@ export const Header = ( { className, ...props }: HeaderProps ): JSX.Element => {
   const queryClient = useQueryClient();
 
   const navigate = useNavigate();
+  const headerRef = useRef<HTMLElement>(null);
   
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Высота шапки — в --header-h: под неё встают липкие панели и якорные ссылки
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+    });
+    observer.observe(header);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -47,7 +59,7 @@ export const Header = ( { className, ...props }: HeaderProps ): JSX.Element => {
   const handleCloseMobileMenu = () => setMobileOpen(false);
 
   return (
-    <header className={cn(styles.header, {
+    <header ref={headerRef} className={cn(styles.header, {
       [styles.scrolled]: scrolled,
       className
     })} {...props}>

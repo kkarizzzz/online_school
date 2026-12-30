@@ -20,6 +20,7 @@ export * from './ModalWindow/ModalWindow';
 export * from './ProgressBar/ProgressBar';
 export * from './ProgressRing/ProgressRing';
 export * from './Radio/Radio';
+export * from './Reveal/Reveal';
 export * from './Rating/Rating';
 export * from './Search/Search';
 export * from './Sort/Sort';

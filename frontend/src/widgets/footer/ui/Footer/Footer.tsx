@@ -1,7 +1,8 @@
 import type { JSX } from "react";
 import { Link } from 'react-router';
+import { AuthTrigger } from '../../../../features/auth';
 import { cn } from "../../../../shared/lib";
-import { Button, Container, Divider, Logo } from "../../../../shared/ui";
+import { Container, Divider, Logo } from "../../../../shared/ui";
 import styles from './Footer.module.css';
 import type { FooterProps } from "./Footer.props";
 import InstagramIcon from './icons/instagram.svg?react';
@@ -11,9 +12,11 @@ import YoutubeIcon from './icons/youtube.svg?react';
 
 const menuLinks = [
   { label: 'Главная', href: '/' },
+  { label: 'Обучение', href: '/#learning' },
+  { label: 'Выпускникам', href: '/graduates' },
+  { label: 'Родителям', href: '/parents' },
   { label: 'Тарифы', href: '/pricing' },
-  { label: 'Наставники', href: '/#наши-наставники' },
-  { label: 'Пробная неделя', href: '/#твой-тест-драйв' },
+  { label: 'Пробная неделя', href: '/#trial-week' },
 ];
 
 export const Footer = ( { className, ...props }: FooterProps ): JSX.Element => {
@@ -29,18 +32,16 @@ export const Footer = ( { className, ...props }: FooterProps ): JSX.Element => {
             <span className={styles.bigHeadingItalic}>к сотке.</span>
           </h2>
           <div>
-            <Button 
-              as={Link} 
-              to="/" 
-              variant="primary" 
-              size="l" 
-              radius={16} 
-              arrow="right-up" 
+            <AuthTrigger
+              variant="primary"
+              size="l"
+              radius={16}
+              arrow="right-up"
               disableJump
               className={styles.ctaBtn}
             >
               Начать обучение
-            </Button>
+            </AuthTrigger>
           </div>
         </div>
 
@@ -52,7 +53,7 @@ export const Footer = ( { className, ...props }: FooterProps ): JSX.Element => {
           <div className={styles.col}>
             <Logo variant="footer" />
             
-            <p className={styles.tagline}>Онлайн-школа ЕГЭ — 2025</p>
+            <p className={styles.tagline}>Онлайн-школа ЕГЭ — 2027</p>
             <div className={styles.socials}>
               <a href="#" aria-label="Instagram" className={styles.socialLink}>
                 <InstagramIcon />
@@ -72,7 +73,7 @@ export const Footer = ( { className, ...props }: FooterProps ): JSX.Element => {
             <ul className={styles.navList}>
               {menuLinks.map((link) => (
                 <li key={link.href} className={styles.navItem}>
-                  <a href={link.href}>{link.label}</a>
+                  <Link to={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>

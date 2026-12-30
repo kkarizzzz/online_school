@@ -1,8 +1,10 @@
+from datetime import datetime, timedelta, timezone
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.enums import UserRole
-from app.db.models import StudentProfileModel, UserModel
+from app.db.enums import Subject, UserRole
+from app.db.models import StudentProfileModel, StudentSubjectModel, UserModel
 
 
 async def get_user_by_id(session: AsyncSession, user_id: int) -> UserModel | None:
@@ -28,3 +30,15 @@ async def create_user(
     if role == UserRole.student:
         session.add(StudentProfileModel(user_id=user.id))
     return user
+
+
+async def grant_trial(session: AsyncSession, student_id: int, days: int) -> None:
+    """Пробный доступ ко всем предметам на days дней. Предметы, к которым доступ уже есть, не трогает. Коммит — за вызывающим"""
+    owned = set((await session.execute(
+        select(StudentSubjectModel.subject).where(StudentSubjectModel.student_id == student_id)
+    )).scalars())
+    until = datetime.now(timezone.utc) + timedelta(days=days)
+    for subject in Subject:
+        if subject not in owned:
+            session.add(StudentSubjectModel(student_id=student_id, subject=subject, access_until=until))
+    await session.flush()

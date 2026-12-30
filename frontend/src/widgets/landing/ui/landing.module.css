@@ -1,0 +1,284 @@
+/* Общее для секций публичных страниц: заголовки, карточки, чипы, макеты кабинета.
+   Компоненты секций импортируют этот файл вместе со своим модулем. */
+
+.section {
+    position: relative;
+    padding: 96px 0;
+    /* якорные ссылки не уходят под липкую шапку */
+    scroll-margin-top: var(--header-h, 88px);
+}
+
+.sectionAlt {
+    background: var(--bg-secondary);
+}
+
+@media (max-width: 639px) {
+    .section { padding: 64px 0; }
+}
+
+/* ---------------- заголовок секции: надзаголовок, линия, h2, подводка ---------------- */
+
+.head {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 56px;
+}
+
+@media (min-width: 1024px) {
+    .head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.rule {
+    display: flex;
+    align-items: center;
+    width: 96px;
+    margin: 18px 0 28px;
+}
+
+.rule::before {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--text-primary);
+    opacity: .25;
+}
+
+.rule::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.04;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+}
+
+.lead {
+    max-width: 38rem;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    text-wrap: pretty;
+}
+
+.accent {
+    color: var(--primary-text);
+}
+
+.finePrint {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.heroNote {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.heroNote svg {
+    flex-shrink: 0;
+    color: var(--done);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+}
+
+/* ---------------- карточки и макеты кабинета ---------------- */
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+}
+
+.mockCard {
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 24px 60px -24px rgba(18, 25, 243, .25);
+}
+
+.mockLabel {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.progress {
+    display: block;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.progress > span {
+    display: block;
+    height: 100%;
+    width: var(--p);
+    border-radius: inherit;
+    background: var(--primary);
+}
+
+/* кольцо прогресса: --p — проценты */
+.ring {
+    --size: 64px;
+    --w: 7px;
+    position: relative;
+    flex-shrink: 0;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: conic-gradient(var(--primary) calc(var(--p) * 1%), var(--bg-secondary) 0);
+}
+
+.ring::before {
+    content: '';
+    position: absolute;
+    inset: var(--w);
+    border-radius: 50%;
+    background: var(--card-bg);
+}
+
+.ring > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.toolIcon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--c, var(--primary)) 12%, transparent);
+    color: var(--c, var(--primary));
+}
+
+/* ---------------- чипы ---------------- */
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.chipDone { background: var(--done-bg); color: var(--done); }
+.chipBad { background: var(--bad-bg); color: var(--bad); }
+.chipWarn { background: var(--warn-bg); color: var(--warn); }
+.chipPrimary { background: var(--primary-soft); color: var(--primary-text); }
+
+/* ---------------- столбики недели (родителю) ---------------- */
+
+.week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    align-items: end;
+    height: 140px;
+}
+
+.week > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    height: 100%;
+}
+
+.week i {
+    width: 100%;
+    max-width: 36px;
+    min-height: 4px;
+    height: var(--h);
+    border-radius: 8px 8px 4px 4px;
+    background: var(--primary);
+}
+
+.week i.weekZero {
+    background: var(--bg-secondary);
+}
+
+.week span {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ---------------- статистика тремя плитками ---------------- */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.stats > div {
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+}
+
+.stats b {
+    display: block;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.stats span {
+    font-size: 13px;
+    color: var(--text-secondary);
+}

@@ -6,7 +6,7 @@ import {
     LearningHomePage, LessonPage, NotFoundPage, ParentsPage,
     PracticePage, PracticePersonalPage,
     PricingPage, ProfilePage,
-    PsychologistsPage, RepetionQuickPage, SettingsPage, StatisticsPage, TaskBankPage, TaskBankPrototypePage, TeachersPage,
+    RepetionQuickPage, SettingsPage, StatisticsPage, TaskBankPage, TaskBankPrototypePage,
     TheoryPage,
     VariantAttemptPage, VariantSolvePage, VariantsPage
 } from "../../pages";
@@ -22,8 +22,6 @@ export const router = createBrowserRouter(
             children: [
                 { index: true, element: <HomePage />},
                 { path: 'pricing', element: <PricingPage />},
-                { path: 'teachers', element: <TeachersPage />},
-                { path: 'psychologists', element: <PsychologistsPage />},
                 { path: 'graduates', element: <GraduatesPage />},
                 { path: 'parents', element: <ParentsPage />},
             ],

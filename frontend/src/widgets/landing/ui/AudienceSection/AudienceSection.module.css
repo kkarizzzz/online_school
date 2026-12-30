@@ -1,0 +1,104 @@
+.grid {
+    display: grid;
+    gap: 20px;
+}
+
+@media (min-width: 960px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+}
+
+.aud {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 36px;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .aud { padding: 28px 22px; }
+}
+
+/* Карточка выпускника тёмная в обеих темах — акцент страницы */
+.dark {
+    background: #0d0e1a;
+    color: #ededed;
+    border: 1px solid #23253a;
+}
+
+.darkLabel {
+    color: #a4a7b8;
+}
+
+.aud h3 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+}
+
+.countdown {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.countdown b {
+    font-size: clamp(64px, 9vw, 104px);
+    line-height: .9;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    color: #9ea2ff;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown span {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #a4a7b8;
+}
+
+.points {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+}
+
+.points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.points svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--primary-text);
+}
+
+.dark .points svg {
+    color: #9ea2ff;
+}
+
+.btn {
+    align-self: flex-start;
+    margin-top: auto;
+    gap: 8px;
+}
+
+.dark .btn {
+    color: #ededed;
+    border-color: #34374f;
+}
+
+.dark .btn:hover {
+    color: #9ea2ff;
+    border-color: #9ea2ff;
+}
