@@ -1,0 +1,13 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 218.4 256.1' width='294.8' height='345.8'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='170.2,179.7 46,179.7 105.1,33.5' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<line x1='191.9' y1='228.5' x2='26.3' y2='228.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='26.3' y1='228.5' x2='105.1' y2='33.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='105.1' y1='33.5' x2='191.9' y2='228.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='170.2' y1='179.7' x2='46' y2='179.7' stroke='black' fill='none' stroke-width='1.6'/>
+<text x='203.4' y='242.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='15' y='242.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='104.8' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='183.3' y='180.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='33' y='180.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>N</text>
+</svg>

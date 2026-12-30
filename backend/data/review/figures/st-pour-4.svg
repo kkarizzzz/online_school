@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 322.2 210' width='435' height='283.5'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='148.9,175.5 149.9,179.3 152.9,183.1 157.8,186.6 164.5,189.9 172.8,192.8 182.6,195.3 193.5,197.3 205.3,198.8 217.8,199.7 230.6,200 243.3,199.7 255.8,198.8 267.6,197.3 278.5,195.3 288.3,192.8 296.6,189.9 303.3,186.6 308.2,183.1 311.2,179.3 312.2,175.5 312.2,160.7 311.2,156.8 308.2,153.1 303.3,149.5 296.6,146.3 288.3,143.3 278.5,140.8 267.6,138.8 255.8,137.4 243.3,136.5 230.6,136.2 217.8,136.5 205.3,137.4 193.5,138.8 182.6,140.8 172.8,143.3 164.5,146.3 157.8,149.5 152.9,153.1 149.9,156.8 148.9,160.7' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<polygon points='22.8,175.5 23.2,177.2 24.6,178.9 26.8,180.6 29.8,182.1 33.6,183.4 38,184.5 43,185.4 48.4,186.1 54.1,186.5 59.9,186.6 65.7,186.5 71.3,186.1 76.7,185.4 81.7,184.5 86.1,183.4 89.9,182.1 92.9,180.6 95.2,178.9 96.5,177.2 97,175.5 97,64.2 96.5,62.4 95.2,60.7 92.9,59.1 89.9,57.6 86.1,56.3 81.7,55.2 76.7,54.3 71.3,53.6 65.7,53.2 59.9,53 54.1,53.2 48.4,53.6 43,54.3 38,55.2 33.6,56.3 29.8,57.6 26.8,59.1 24.6,60.7 23.2,62.4 22.8,64.2' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<path d='M22.8,64.2 A37.1,11.1 0 0 1 97,64.2' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<path d='M22.8,64.2 A37.1,11.1 0 0 0 97,64.2' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M148.9,160.7 A81.6,24.5 0 0 1 312.2,160.7' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<path d='M148.9,160.7 A81.6,24.5 0 0 0 312.2,160.7' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M22.8,175.5 A37.1,11.1 0 0 1 97,175.5' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<path d='M22.8,175.5 A37.1,11.1 0 0 0 97,175.5' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M22.8,34.5 A37.1,11.1 0 0 1 97,34.5' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M22.8,34.5 A37.1,11.1 0 0 0 97,34.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='22.8' y1='175.5' x2='22.8' y2='34.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='97' y1='175.5' x2='97' y2='34.5' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M148.9,175.5 A81.6,24.5 0 0 1 312.2,175.5' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<path d='M148.9,175.5 A81.6,24.5 0 0 0 312.2,175.5' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M148.9,34.5 A81.6,24.5 0 0 1 312.2,34.5' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M148.9,34.5 A81.6,24.5 0 0 0 312.2,34.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='148.9' y1='175.5' x2='148.9' y2='34.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='312.2' y1='175.5' x2='312.2' y2='34.5' stroke='black' fill='none' stroke-width='1.6'/>
+<text x='14.1' y='124.8' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>9</text>
+</svg>

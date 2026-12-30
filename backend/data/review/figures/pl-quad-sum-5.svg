@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 325.2 210.9' width='439' height='284.8'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='27.6' y1='185.4' x2='64.3' y2='26.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='64.3' y1='26.3' x2='259.4' y2='85.9' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='259.4' y1='85.9' x2='297.6' y2='185.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='297.6' y1='185.4' x2='27.6' y2='185.4' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M31.2,169.8 A16,16 0 0 1 43.6,185.4' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M60.7,41.9 A16,16 0 0 0 79.6,30.9' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M291.8,170.5 A16,16 0 0 0 281.6,185.4' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M244.1,81.2 A16,16 0 0 0 265.1,100.8' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M239.3,79.8 A21,21 0 0 0 266.9,105.5' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='54.2' y='169.2' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>77°</text>
+<text x='79.3' y='57.2' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>86°</text>
+<text x='269.5' y='171.1' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>69°</text>
+<text x='235.3' y='108.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='15' y='197.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='52.1' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='272.6' y='87.2' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='310.2' y='197.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+</svg>

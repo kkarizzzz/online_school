@@ -68,6 +68,8 @@ def main() -> None:
     curriculum = json.loads(CURRICULUM.read_text(encoding='utf-8'))
     topics, questions, skipped = [], [], []
     for t in curriculum['topics']:
+        if t.get('hidden'):     # темы, не вошедшие в КИМ 2027
+            continue
         lessons = []
         for lesson in t['lessons']:
             path = SCRIPTS / t['id'] / f"{lesson['id']}.md"

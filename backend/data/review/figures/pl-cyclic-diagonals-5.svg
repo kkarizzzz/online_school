@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 262.1 279.6' width='353.8' height='377.4'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='127.3' cy='140.3' r='110' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='27.6' y1='186.8' x2='102.6' y2='33.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='102.6' y1='33.1' x2='233.6' y2='111.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='233.6' y1='111.8' x2='155.8' y2='246.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='155.8' y1='246.6' x2='27.6' y2='186.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.6' y1='186.8' x2='233.6' y2='111.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='102.6' y1='33.1' x2='155.8' y2='246.6' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M34.7,172.4 A16,16 0 0 1 42.1,193.6' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M36.8,167.9 A21,21 0 0 1 46.7,195.7' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M116.3,41.4 A16,16 0 0 1 106.5,48.6' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M34.7,172.4 A16,16 0 0 1 42.7,181.3' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='127.6' y='71.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>45°</text>
+<text x='52.9' y='169' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='15' y='198.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='99.4' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='247.1' y='114.2' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='159.4' y='266.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+</svg>

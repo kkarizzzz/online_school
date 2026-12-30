@@ -1,0 +1,19 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 354.6 258.6' width='478.7' height='349'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='188.2' y1='33.5' x2='327.4' y2='225.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='327.4' y1='225.1' x2='27.4' y2='225.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.4' y1='225.1' x2='188.2' y2='33.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='188.2' y1='33.5' x2='188.2' y2='225.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='327.4' y1='225.1' x2='151.4' y2='77.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.4' y1='225.1' x2='223.8' y2='82.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='188.2' y1='225.1' x2='151.4' y2='77.4' stroke='black' fill='none' stroke-width='2.8'/>
+<line x1='151.4' y1='77.4' x2='223.8' y2='82.4' stroke='black' fill='none' stroke-width='2.8'/>
+<line x1='223.8' y1='82.4' x2='188.2' y2='225.1' stroke='black' fill='none' stroke-width='2.8'/>
+<path d='M184.3,209.6 A16,16 0 0 1 192.1,209.6' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='188.7' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='339.6' y='237.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='15' y='237.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='188.9' y='245.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A₁</text>
+<text x='141.7' y='63.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B₁</text>
+<text x='235.5' y='69.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C₁</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 348.2 273.1' width='470.1' height='368.7'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='22' y1='241.5' x2='86.2' y2='32.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='86.2' y1='32.3' x2='186.2' y2='32.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='186.2' y1='32.3' x2='322' y2='241.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='322' y1='241.5' x2='22' y2='241.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='22' y1='241.5' x2='186.2' y2='32.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='86.2' y1='32.3' x2='322' y2='241.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='70.1' y1='84.6' x2='220.1' y2='84.6' stroke='black' fill='none' stroke-width='2.8'/>
+<text x='14.9' y='259.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='333.3' y='255.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+<text x='75' y='29.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='191.8' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='140.7' y='65' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>O</text>
+<text x='57' y='85.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='236.7' y='83.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>N</text>
+<text x='172' y='256.4' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>18</text>
+<text x='136.2' y='27.4' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>6</text>
+<circle cx='145.1' cy='84.6' r='2.6' fill='black'/>
+</svg>

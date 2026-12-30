@@ -14,12 +14,12 @@ from app.services.stats import current_streak
 
 
 _RULES: dict[str, str] = {
-    # 10 верных задач с параметрами (№ 19 профильной математики по КИМ 2027)
+    # 10 верных задач с параметрами (№ 18 профильной математики)
     'param_guru': """
         SELECT count(*) >= 10
         FROM answers a JOIN tasks t ON t.id = a.task_id
         WHERE a.student_id = :student_id AND a.score = a.max_score
-          AND t.subject = 'math' AND t.task_number = 19
+          AND t.subject = 'math' AND t.task_number = 18
     """,
     # 50 последних засчитанных ответов — все на полный балл
     'sniper': """

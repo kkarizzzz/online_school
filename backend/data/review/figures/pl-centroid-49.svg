@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 233.3 256.9' width='314.9' height='346.9'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='25.7' y1='228.5' x2='207.6' y2='228.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='207.6' y1='228.5' x2='116.6' y2='33.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='116.6' y1='33.5' x2='25.7' y2='228.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='25.7' y1='228.5' x2='162.1' y2='131' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='207.6' y1='228.5' x2='71.2' y2='131' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='179.4' y1='182.3' x2='190.3' y2='177.2' stroke='black' stroke-width='1.4'/>
+<line x1='133.9' y1='84.8' x2='144.8' y2='79.7' stroke='black' stroke-width='1.4'/>
+<line x1='42.2' y1='179' x2='53' y2='184.1' stroke='black' stroke-width='1.4'/>
+<line x1='43.8' y1='175.4' x2='54.7' y2='180.5' stroke='black' stroke-width='1.4'/>
+<line x1='87.6' y1='81.5' x2='98.5' y2='86.6' stroke='black' stroke-width='1.4'/>
+<line x1='89.3' y1='77.9' x2='100.2' y2='83' stroke='black' stroke-width='1.4'/>
+<text x='15' y='243.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='218.3' y='243.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='116.6' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='174.7' y='131' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='58.5' y='131' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>N</text>
+<text x='116.6' y='187.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>O</text>
+</svg>

@@ -3,7 +3,7 @@ import importlib
 
 from app.bankgen.core import Template
 
-# n01–n19 — номера открытого банка ФИПИ (КИМ 2026); rv и model — новые № 6 и № 17 КИМ 2027
+# n01–n19 — номера ЕГЭ; rv и model — № 6 и № 17 из проекта КИМ 2027, в утверждённую версию не вошли (скрыты)
 MODULES = [f'app.bankgen.n{n:02d}' for n in range(1, 20)] + ['app.bankgen.manual', 'app.bankgen.rv', 'app.bankgen.model']
 
 TEMPLATES: dict[int, list[Template]] = {}

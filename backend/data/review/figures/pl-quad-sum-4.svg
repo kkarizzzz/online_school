@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 325.4 206.9' width='439.2' height='279.3'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='297.7' y1='181.5' x2='234.3' y2='32.2' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='234.3' y1='32.2' x2='84' y2='83.9' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='84' y1='83.9' x2='27.7' y2='181.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.7' y1='181.5' x2='297.7' y2='181.5' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M291.4,166.8 A16,16 0 0 0 281.7,181.5' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M240.5,46.9 A16,16 0 0 1 219.1,37.4' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M35.7,167.7 A16,16 0 0 1 43.7,181.5' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M99.1,78.7 A16,16 0 0 1 76,97.8' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M103.9,77.1 A21,21 0 0 1 73.5,102.1' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='269.3' y='167.7' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>67°</text>
+<text x='223.7' y='60.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>94°</text>
+<text x='57.1' y='169.5' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>60°</text>
+<text x='107.2' y='107.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='310.4' y='193.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='240.2' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='67.7' y='82.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='15' y='193.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+</svg>

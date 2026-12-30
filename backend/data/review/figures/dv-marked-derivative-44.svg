@@ -1,0 +1,54 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 282.6' width='445.5' height='381.5'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='12' y1='270.6' x2='12' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='35.7' y1='270.6' x2='35.7' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='59.4' y1='270.6' x2='59.4' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='83.2' y1='270.6' x2='83.2' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='106.9' y1='270.6' x2='106.9' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='130.6' y1='270.6' x2='130.6' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='154.3' y1='270.6' x2='154.3' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='178' y1='270.6' x2='178' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='201.8' y1='270.6' x2='201.8' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='225.5' y1='270.6' x2='225.5' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='249.2' y1='270.6' x2='249.2' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='272.9' y1='270.6' x2='272.9' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='296.7' y1='270.6' x2='296.7' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='270.6' x2='296.7' y2='270.6' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='246.8' x2='296.7' y2='246.8' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='223.1' x2='296.7' y2='223.1' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='199.4' x2='296.7' y2='199.4' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='175.7' x2='296.7' y2='175.7' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='152' x2='296.7' y2='152' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='128.2' x2='296.7' y2='128.2' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='104.5' x2='296.7' y2='104.5' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='80.8' x2='296.7' y2='80.8' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='57.1' x2='296.7' y2='57.1' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='33.3' x2='296.7' y2='33.3' stroke='#bbb' stroke-width='0.8'/>
+<line x1='12' y1='152' x2='310.9' y2='152' stroke='black' fill='none' stroke-width='1.4'/>
+<line x1='154.3' y1='270.6' x2='154.3' y2='19.1' stroke='black' fill='none' stroke-width='1.4'/>
+<path d='M310.9,152 l-9,-4 l0,8 z' fill='black'/>
+<path d='M154.3,19.1 l-4,9 l8,0 z' fill='black'/>
+<text x='309.7' y='169.1' font-size='16' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>x</text>
+<text x='143.7' y='25.6' font-size='16' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>y</text>
+<text x='147.2' y='167.3' font-size='14' text-anchor='middle' font-family='Times New Roman, serif'>0</text>
+<polyline points='35.7,171.5 36.5,171.7 37.3,172.3 38.1,173.2 38.9,174.3 39.7,175.7 40.5,177.2 41.3,178.7 42,180.3 42.8,181.9 43.6,183.4 44.4,184.7 45.2,185.9 46,186.8 46.8,187.3 47.6,187.5 48.4,187.2 49.2,186.1 50,184.4 50.7,182.3 51.5,179.7 52.3,176.8 53.1,173.7 53.9,170.5 54.7,167.2 55.5,164 56.3,160.9 57.1,158.1 57.9,155.6 58.7,153.5 59.4,152 60.2,150.6 61,149.1 61.8,147.6 62.6,145.8 63.4,144 64.2,142.2 65,140.2 65.8,138.2 66.6,136.1 67.3,134 68.1,131.9 68.9,129.8 69.7,127.7 70.5,125.6 71.3,123.5 72.1,121.5 72.9,119.5 73.7,117.6 74.5,115.7 75.3,114 76,112.4 76.8,110.9 77.6,109.5 78.4,108.2 79.2,107.1 80,106.2 80.8,105.5 81.6,105 82.4,104.6 83.2,104.5 84,104.6 84.7,105 85.5,105.5 86.3,106.2 87.1,107.1 87.9,108.2 88.7,109.5 89.5,110.9 90.3,112.4 91.1,114 91.9,115.7 92.7,117.6 93.4,119.5 94.2,121.5 95,123.5 95.8,125.6 96.6,127.7 97.4,129.8 98.2,131.9 99,134 99.8,136.1 100.6,138.2 101.3,140.2 102.1,142.2 102.9,144 103.7,145.8 104.5,147.6 105.3,149.1 106.1,150.6 106.9,152 107.7,153.2 108.5,154.5 109.3,155.8 110,157.2 110.8,158.5 111.6,159.9 112.4,161.3 113.2,162.7 114,164.1 114.8,165.5 115.6,166.9 116.4,168.4 117.2,169.8 118,171.3 118.7,172.7 119.5,174.2 120.3,175.7 121.1,177.2 121.9,178.6 122.7,180.1 123.5,181.6 124.3,183.1 125.1,184.6 125.9,186.1 126.7,187.5 127.4,189 128.2,190.5 129,191.9 129.8,193.4 130.6,194.8 131.4,196.3 132.2,197.7 133,199.1 133.8,200.5 134.6,201.9 135.3,203.3 136.1,204.7 136.9,206 137.7,207.3 138.5,208.6 139.3,209.9 140.1,211.2 140.9,212.4 141.7,213.7 142.5,214.9 143.3,216 144,217.2 144.8,218.3 145.6,219.4 146.4,220.5 147.2,221.5 148,222.5 148.8,223.5 149.6,224.5 150.4,225.4 151.2,226.2 152,227.1 152.7,227.9 153.5,228.7 154.3,229.4 155.1,230.1 155.9,230.7 156.7,231.3 157.5,231.9 158.3,232.4 159.1,232.9 159.9,233.3 160.7,233.7 161.4,234 162.2,234.3 163,234.5 163.8,234.7 164.6,234.9 165.4,234.9 166.2,235 167,234.9 167.8,234.9 168.6,234.7 169.3,234.5 170.1,234.3 170.9,234 171.7,233.7 172.5,233.3 173.3,232.9 174.1,232.4 174.9,231.9 175.7,231.3 176.5,230.7 177.3,230.1 178,229.4 178.8,228.7 179.6,227.9 180.4,227.1 181.2,226.2 182,225.4 182.8,224.5 183.6,223.5 184.4,222.5 185.2,221.5 186,220.5 186.7,219.4 187.5,218.3 188.3,217.2 189.1,216 189.9,214.9 190.7,213.7 191.5,212.4 192.3,211.2 193.1,209.9 193.9,208.6 194.7,207.3 195.4,206 196.2,204.7 197,203.3 197.8,201.9 198.6,200.5 199.4,199.1 200.2,197.7 201,196.3 201.8,194.8 202.6,193.4 203.3,191.9 204.1,190.5 204.9,189 205.7,187.5 206.5,186.1 207.3,184.6 208.1,183.1 208.9,181.6 209.7,180.1 210.5,178.6 211.3,177.2 212,175.7 212.8,174.2 213.6,172.7 214.4,171.3 215.2,169.8 216,168.4 216.8,166.9 217.6,165.5 218.4,164.1 219.2,162.7 220,161.3 220.7,159.9 221.5,158.5 222.3,157.2 223.1,155.8 223.9,154.5 224.7,153.2 225.5,152 226.3,150.5 227.1,148.8 227.9,146.9 228.7,144.7 229.4,142.3 230.2,139.7 231,136.9 231.8,134 232.6,131 233.4,127.9 234.2,124.7 235,121.4 235.8,118.2 236.6,114.9 237.3,111.6 238.1,108.4 238.9,105.3 239.7,102.2 240.5,99.2 241.3,96.4 242.1,93.8 242.9,91.3 243.7,89 244.5,87 245.3,85.2 246,83.7 246.8,82.4 247.6,81.5 248.4,81 249.2,80.8 250,80.9 250.8,81.2 251.6,81.7 252.4,82.3 253.2,83.2 254,84.1 254.7,85.2 255.5,86.4 256.3,87.7 257.1,89.1 257.9,90.5 258.7,92.1 259.5,93.6 260.3,95.2 261.1,96.8 261.9,98.4 262.7,100 263.4,101.5 264.2,103.1 265,104.5 265.8,105.9 266.6,107.2 267.4,108.4 268.2,109.5 269,110.4 269.8,111.3 270.6,111.9 271.3,112.4 272.1,112.7 272.9,112.8' stroke='black' fill='none' stroke-width='2.2' stroke-linejoin='round'/>
+<line x1='95' y1='152' x2='95' y2='123.5' stroke='black' fill='none' stroke-width='0.9' stroke-dasharray='5 4'/>
+<line x1='95' y1='155' x2='95' y2='148.9' stroke='black' fill='none' stroke-width='1.6'/>
+<text x='95' y='168.8' font-size='15' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>x<tspan baseline-shift='sub' font-size='11'>1</tspan></text>
+<line x1='130.6' y1='152' x2='130.6' y2='194.8' stroke='black' fill='none' stroke-width='0.9' stroke-dasharray='5 4'/>
+<line x1='130.6' y1='155' x2='130.6' y2='148.9' stroke='black' fill='none' stroke-width='1.6'/>
+<text x='130.6' y='145.1' font-size='15' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>x<tspan baseline-shift='sub' font-size='11'>2</tspan></text>
+<line x1='189.9' y1='152' x2='189.9' y2='214.9' stroke='black' fill='none' stroke-width='0.9' stroke-dasharray='5 4'/>
+<line x1='189.9' y1='155' x2='189.9' y2='148.9' stroke='black' fill='none' stroke-width='1.6'/>
+<text x='189.9' y='145.1' font-size='15' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>x<tspan baseline-shift='sub' font-size='11'>3</tspan></text>
+<line x1='213.6' y1='152' x2='213.6' y2='172.7' stroke='black' fill='none' stroke-width='0.9' stroke-dasharray='5 4'/>
+<line x1='213.6' y1='155' x2='213.6' y2='148.9' stroke='black' fill='none' stroke-width='1.6'/>
+<text x='213.6' y='145.1' font-size='15' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>x<tspan baseline-shift='sub' font-size='11'>4</tspan></text>
+<line x1='237.3' y1='152' x2='237.3' y2='111.6' stroke='black' fill='none' stroke-width='0.9' stroke-dasharray='5 4'/>
+<line x1='237.3' y1='155' x2='237.3' y2='148.9' stroke='black' fill='none' stroke-width='1.6'/>
+<text x='237.3' y='168.8' font-size='15' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>x<tspan baseline-shift='sub' font-size='11'>5</tspan></text>
+<line x1='261.1' y1='152' x2='261.1' y2='96.8' stroke='black' fill='none' stroke-width='0.9' stroke-dasharray='5 4'/>
+<line x1='261.1' y1='155' x2='261.1' y2='148.9' stroke='black' fill='none' stroke-width='1.6'/>
+<text x='261.1' y='168.8' font-size='15' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>x<tspan baseline-shift='sub' font-size='11'>6</tspan></text>
+<text x='50' y='49.4' font-size='16' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>y = f ′(x)</text>
+</svg>

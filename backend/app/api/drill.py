@@ -1,4 +1,4 @@
-"""Отработка прототипов второй части: номера № 14–20, их прототипы и адаптивный сценарий"""
+"""Отработка прототипов второй части: номера № 13–19, их прототипы и адаптивный сценарий"""
 from fastapi import APIRouter
 from sqlalchemy import func, select
 
@@ -12,6 +12,7 @@ from app.schemas.drill_schemas import (
 )
 from app.services.drill import apply_result, is_due
 from app.services.errors import NotFoundError
+from app.services.exam_structure import is_withdrawn, part_of
 
 router = APIRouter(prefix='/drill', tags=['Отработка прототипов'])
 
@@ -35,7 +36,7 @@ def _prototype_out(topic: TopicModel, count: int, progress: PrototypeProgressMod
 async def _prototype(session, topic_id: int) -> TopicModel:
     """Прототип — тема верхнего уровня второй части с активными заданиями"""
     topic = await session.get(TopicModel, topic_id)
-    if topic is None or topic.parent_id is not None or topic.task_number < 14:
+    if topic is None or topic.parent_id is not None or part_of(topic.task_number) != 2 or is_withdrawn(topic.task_number):
         raise NotFoundError('Прототип не найден')
     return topic
 

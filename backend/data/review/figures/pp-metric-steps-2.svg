@@ -1,0 +1,19 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270.2 295.5' width='364.7' height='399'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='135.1' cy='144.5' r='117.5' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='171.4' y1='32.8' x2='242.4' y2='192.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='242.4' y1='192.3' x2='27.7' y2='192.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.7' y1='192.3' x2='171.4' y2='32.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='171.4' y1='32.8' x2='135.1' y2='262' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='135.1' y1='262' x2='242.4' y2='192.3' stroke='black' fill='none' stroke-width='2.8'/>
+<line x1='135.1' y1='262' x2='27.7' y2='192.3' stroke='black' fill='none' stroke-width='2.8'/>
+<line x1='242.4' y1='192.3' x2='155.1' y2='135.6' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<path d='M177.9,47.4 A16,16 0 0 1 168.9,48.6' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M168.9,48.6 A16,16 0 0 1 160.7,44.7' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='175.7' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='255.2' y='204' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='15' y='204' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='142' y='136.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>I</text>
+<text x='135.1' y='282' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>W</text>
+<circle cx='155.1' cy='135.6' r='2.6' fill='black'/>
+</svg>

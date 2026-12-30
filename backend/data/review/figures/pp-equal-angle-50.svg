@@ -1,0 +1,14 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 347.1 163' width='468.6' height='220.1'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='79.6' cy='91.6' r='61.4' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='318.2' y1='100.3' x2='97.6' y2='32.9' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='318.2' y1='100.3' x2='27' y2='123.2' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='97.6' y1='32.9' x2='136.5' y2='114.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='97.6' y1='32.9' x2='27' y2='123.2' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M112.9,37.5 A16,16 0 0 1 104.4,47.3' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M117.6,39 A21,21 0 0 1 106.6,51.8' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='101.6' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='147.6' y='134.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='14.9' y='136.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='332.2' y='106.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>P</text>
+</svg>

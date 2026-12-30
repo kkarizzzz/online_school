@@ -22,7 +22,7 @@ from sqlalchemy import delete, select, update
 from app.db.database import new_session
 from app.db.enums import AnswerType, FileKind, Subject
 from app.db.models import ExamNumberModel, SourceModel, TaskFileModel, TaskModel, TopicModel
-from app.services.exam_structure import part_of
+from app.services.exam_structure import WITHDRAWN, part_of
 from app.services.storage import save
 
 DATA = Path(__file__).resolve().parents[2] / 'data'
@@ -108,7 +108,7 @@ async def run(keep_demo: bool) -> None:
     async with new_session() as session:
         scores = dict((await session.execute(
             select(ExamNumberModel.number, ExamNumberModel.max_score).where(ExamNumberModel.subject == Subject.math)
-        )).all())
+        )).all()) | WITHDRAWN
         sources = {}
         for key, name in SOURCES.items():
             source = (await session.execute(select(SourceModel).where(SourceModel.name == name))).scalar_one_or_none()
@@ -135,7 +135,8 @@ async def run(keep_demo: bool) -> None:
                 subject=Subject.math, task_number=e['number'], part=part_of(e['number']),
                 difficulty=e['difficulty'], topic_id=topics[key].id, condition=_links(e['condition']),
                 answer_type=AnswerType(e['answer_type']), answer=e['answer'], max_score=scores.get(e['number'], 1),
-                solution=_solution(e['solution']), raw={'template': e['template'], 'origin': e.get('origin')}, is_active=True,
+                solution=_solution(e['solution']), raw={'template': e['template'], 'origin': e.get('origin')},
+                is_active=not e.get('hidden', False),     # не вошедшие в КИМ 2027 задания храним, но не показываем
             )
             ext = (EXTERNAL[e['source']], e['external_id'])
             task = existing.get(ext)

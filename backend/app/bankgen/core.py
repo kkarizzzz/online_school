@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Any, Callable
 
-from app.services.exam_structure import FROM_2026, part_of
+from app.services.exam_structure import WITHDRAWN_OFFSET
 
 
 Params = dict[str, Any]
@@ -33,8 +33,8 @@ class Rendered:
 
 
 class Template:
-    number: int = 0          # номер в открытом банке ФИПИ (нумерация КИМ 2026)
-    exam_2027: int = 0       # номер в КИМ 2027 для прототипов, которых нет в КИМ 2026 (№ 6, № 17)
+    number: int = 0          # номер задания ЕГЭ (как в открытом банке ФИПИ)
+    withdrawn: int = 0       # номер в проекте КИМ 2027 у прототипов, не вошедших в экзамен (№ 6, № 17): в банке они скрыты
     topic: str = ''          # название темы в банке
     code: str = ''           # уникальный код прототипа: '6.log.simple'
     difficulty: int = 1      # 1 базовый, 2 средний, 3 сложный, 4 «гроб»
@@ -44,13 +44,8 @@ class Template:
 
     @property
     def exam(self) -> int:
-        """Номер задания в нашем банке — по КИМ 2027"""
-        return self.exam_2027 or FROM_2026[self.number]
-
-    @property
-    def is_detailed(self) -> bool:
-        """Развёрнутый ответ — только во второй части 2027: финансовая задача (бывший № 16) теперь с кратким ответом"""
-        return self.detailed and part_of(self.exam) == 2
+        """Номер задания в нашем банке; у снятых — 100 + номер в проекте КИМ"""
+        return WITHDRAWN_OFFSET + self.withdrawn if self.withdrawn else self.number
 
     def match(self, task: dict) -> Params | None:
         text = compact(task['condition'])

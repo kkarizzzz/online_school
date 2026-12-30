@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 325.6 205.3' width='439.6' height='277.2'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='27.6' y1='177' x2='297.6' y2='177' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='297.6' y1='177' x2='132.1' y2='33.2' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='132.1' y1='33.2' x2='27.6' y2='177' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='79.9' y1='105.1' x2='214.9' y2='105.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='48.9' y1='137.5' x2='58.6' y2='144.6' stroke='black' stroke-width='1.4'/>
+<line x1='101.2' y1='65.6' x2='110.9' y2='72.7' stroke='black' stroke-width='1.4'/>
+<line x1='253.8' y1='146.9' x2='261.7' y2='137.8' stroke='black' stroke-width='1.4'/>
+<line x1='250.8' y1='144.3' x2='258.7' y2='135.2' stroke='black' stroke-width='1.4'/>
+<line x1='171.1' y1='75' x2='179' y2='65.9' stroke='black' stroke-width='1.4'/>
+<line x1='168.1' y1='72.4' x2='175.9' y2='63.3' stroke='black' stroke-width='1.4'/>
+<text x='15' y='189' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='310.7' y='188.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='129.2' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='62.2' y='107.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='230.8' y='102.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>N</text>
+<text x='162.6' y='191.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>32</text>
+<text x='147.4' y='100.2' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+</svg>

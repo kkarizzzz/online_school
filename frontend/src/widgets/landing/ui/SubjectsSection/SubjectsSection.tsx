@@ -35,7 +35,7 @@ export const SubjectsSection = ({ subjects }: { subjects: SubjectExam[] }): JSX.
                     );
                 })}
             </div>
-            <p className={s.finePrint}>Математика — по проекту КИМ ЕГЭ 2027, остальные предметы — по спецификациям ФИПИ 2026.</p>
+            <p className={s.finePrint}>Математика — по спецификации ФИПИ 2027, остальные предметы — по спецификациям ФИПИ 2026.</p>
         </Container>
     </section>
 );

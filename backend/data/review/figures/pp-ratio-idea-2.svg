@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 355.2 263.4' width='479.5' height='355.5'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='204.7' y1='33.2' x2='327.6' y2='229.9' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='327.6' y1='229.9' x2='27.6' y2='229.9' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.6' y1='229.9' x2='204.7' y2='33.2' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='204.7' y1='33.2' x2='177.6' y2='229.9' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='327.6' y1='229.9' x2='145.7' y2='98.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='252.6' y1='235.9' x2='252.6' y2='223.9' stroke='black' stroke-width='1.4'/>
+<line x1='102.6' y1='235.9' x2='102.6' y2='223.9' stroke='black' stroke-width='1.4'/>
+<line x1='204.2' y1='81.2' x2='192.3' y2='79.6' stroke='black' stroke-width='1.4'/>
+<line x1='203.6' y1='85.2' x2='191.7' y2='83.5' stroke='black' stroke-width='1.4'/>
+<line x1='190.6' y1='179.5' x2='178.7' y2='177.9' stroke='black' stroke-width='1.4'/>
+<line x1='190.1' y1='183.5' x2='178.2' y2='181.9' stroke='black' stroke-width='1.4'/>
+<text x='207.5' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='340.3' y='241.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='15' y='241.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='177.3' y='249.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='205.7' y='126.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>K</text>
+<text x='136.9' y='89' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>N</text>
+</svg>

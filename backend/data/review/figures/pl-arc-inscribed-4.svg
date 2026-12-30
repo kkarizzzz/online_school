@@ -1,0 +1,12 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 222.7 241.4' width='300.6' height='325.9'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='115.2' cy='129.5' r='97.5' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='99.1' y1='33.3' x2='27.5' y2='172.2' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='99.1' y1='33.3' x2='169.7' y2='210.3' stroke='black' fill='none' stroke-width='1.6'/>
+<polyline points='27.5,172.2 29.1,175.3 30.8,178.3 32.6,181.3 34.5,184.2 36.5,187.1 38.6,189.8 40.8,192.5 43.1,195.1 45.5,197.6 47.9,200.1 50.5,202.4 53.1,204.7 55.9,206.9 58.7,208.9 61.5,210.9 64.5,212.7 67.5,214.5 70.5,216.1 73.6,217.7 76.8,219.1 80,220.4 83.3,221.6 86.6,222.7 89.9,223.6 93.3,224.5 96.7,225.2 100.1,225.8 103.6,226.3 107,226.6 110.5,226.8 114,227 117.4,226.9 120.9,226.8 124.4,226.5 127.8,226.1 131.3,225.6 134.7,225 138.1,224.2 141.4,223.4 144.8,222.4 148,221.3 151.3,220 154.5,218.7 157.7,217.2 160.8,215.6 163.8,214 166.8,212.2 169.7,210.3' stroke='black' fill='none' stroke-width='3.6' stroke-linejoin='round'/>
+<path d='M91.8,47.5 A16,16 0 0 0 105.1,48.2' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='97.9' y='64.3' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='15' y='184.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='177.5' y='227.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='96.8' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+</svg>

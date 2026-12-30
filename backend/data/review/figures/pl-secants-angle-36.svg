@@ -1,0 +1,16 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 339 234.1' width='457.6' height='316.1'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='234.4' cy='117.1' r='94.6' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='29' y1='117.1' x2='275.8' y2='32.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='29' y1='117.1' x2='275.8' y2='202.1' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M44.1,111.9 A16,16 0 0 1 44.1,122.3' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M48.8,110.2 A21,21 0 0 1 48.8,123.9' stroke='black' fill='none' stroke-width='1.2'/>
+<polyline points='275.8,202.1 279.7,200.1 283.6,197.9 287.3,195.5 290.8,192.9 294.3,190.2 297.7,187.4 300.9,184.3 303.9,181.2 306.8,177.9 309.6,174.4 312.2,170.9 314.6,167.2 316.8,163.4 318.9,159.5 320.8,155.5 322.5,151.5 324,147.3 325.3,143.1 326.4,138.9 327.3,134.6 328,130.2 328.5,125.9 328.8,121.5 329,117.1 328.8,112.7 328.5,108.3 328,103.9 327.3,99.6 326.4,95.3 325.3,91 324,86.8 322.5,82.7 320.8,78.6 318.9,74.6 316.8,70.7 314.6,67 312.2,63.3 309.6,59.7 306.8,56.3 303.9,53 300.9,49.8 297.7,46.8 294.3,43.9 290.8,41.2 287.3,38.7 283.6,36.3 279.7,34.1 275.8,32.1' stroke='black' fill='none' stroke-width='3.6' stroke-linejoin='round'/>
+<polyline points='149.4,75.6 148.6,77.2 147.9,78.9 147.1,80.5 146.5,82.2 145.8,83.8 145.2,85.5 144.6,87.2 144.1,88.9 143.6,90.6 143.1,92.3 142.6,94.1 142.2,95.8 141.8,97.5 141.5,99.3 141.2,101.1 140.9,102.8 140.6,104.6 140.4,106.4 140.2,108.1 140.1,109.9 139.9,111.7 139.9,113.5 139.8,115.3 139.8,117.1 139.8,118.9 139.9,120.6 139.9,122.4 140.1,124.2 140.2,126 140.4,127.8 140.6,129.6 140.9,131.3 141.2,133.1 141.5,134.8 141.8,136.6 142.2,138.3 142.6,140.1 143.1,141.8 143.6,143.5 144.1,145.2 144.6,147 145.2,148.6 145.8,150.3 146.5,152 147.1,153.6 147.9,155.3 148.6,156.9 149.4,158.5' stroke='black' fill='none' stroke-width='3.6' stroke-linejoin='round'/>
+<text x='63' y='122.1' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='15' y='123.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>P</text>
+<text x='135.8' y='69.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='282' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='135.8' y='176.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='282' y='220.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+</svg>

@@ -91,15 +91,16 @@ class Gen:
     level: int | None = None
     by_options: bool = False  # одно условие, разные наборы вариантов («Какое число простое?»)
     easy: bool = True         # False — задача в несколько действий: идёт в «Вычисления», а не в разминку
+    tasks: list[int] | None = None  # номера ЕГЭ самого вопроса, если у темы их нет (планиметрия 4.1–4.5 → №1)
 
 
 GENERATORS: list[Gen] = []
 
 
-def gen(name, lesson=None, count=100, kind="calc", topic=None, level=None, by_options=False, easy=True):
+def gen(name, lesson=None, count=100, kind="calc", topic=None, level=None, by_options=False, easy=True, tasks=None):
     """Декоратор шаблона: func(rng) -> (вопрос, [правильный, неверные…], пояснение)"""
     def wrap(func):
-        GENERATORS.append(Gen(name, lesson, count, kind, func, topic, level, by_options, easy))
+        GENERATORS.append(Gen(name, lesson, count, kind, func, topic, level, by_options, easy, tasks))
         return func
     return wrap
 
@@ -130,6 +131,14 @@ def build(curriculum):
     import review_gen_oge  # noqa: F401
     import review_gen_draw  # noqa: F401
     import review_gen_draw_exam  # noqa: F401
+    import review_gen_trig  # noqa: F401
+    import review_gen_plane  # noqa: F401
+    import review_gen_vectors  # noqa: F401
+    import review_gen_graphs  # noqa: F401
+    import review_gen_stereo  # noqa: F401
+    import review_gen_deriv  # noqa: F401
+    import review_gen_stereo2  # noqa: F401
+    import review_gen_plane2  # noqa: F401
 
     topics = {l["id"]: t for t in curriculum["topics"] for l in t["lessons"]}
     FIGURES.mkdir(parents=True, exist_ok=True)
@@ -157,6 +166,8 @@ def build(curriculum):
                 "key": f"gen/{g.name}/{made}", "level": level, "lesson": g.lesson, "topic": label,
                 "kind": g.kind, "easy": g.easy, "q": q, "options": opts, "explain": explain,
             }
+            if g.tasks:
+                item["tasks"] = g.tasks
             if svg:
                 name = f"{g.name}-{made}.svg"
                 (FIGURES / name).write_text(svg, encoding="utf-8", newline="\n")

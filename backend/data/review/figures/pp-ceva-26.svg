@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 355.1 279' width='479.4' height='376.6'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='188.5' y1='33.3' x2='327.4' y2='247.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='327.4' y1='247.1' x2='27.4' y2='247.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.4' y1='247.1' x2='188.5' y2='33.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='188.5' y1='33.3' x2='127.4' y2='247.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='327.4' y1='247.1' x2='96.4' y2='155.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.4' y1='247.1' x2='244' y2='118.8' stroke='black' fill='none' stroke-width='1.6'/>
+<text x='190.7' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='340.1' y='258.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='15' y='259.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='258.7' y='114.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>K</text>
+<text x='120.8' y='265.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>L</text>
+<text x='79.1' y='156.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='133.7' y='160' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>O</text>
+<text x='228.3' y='73.2' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>2x</text>
+<text x='297.7' y='180.2' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>3x</text>
+<text x='227.4' y='262' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>2y</text>
+<text x='77.4' y='262' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>y</text>
+<circle cx='147.7' cy='175.9' r='2.6' fill='black'/>
+</svg>

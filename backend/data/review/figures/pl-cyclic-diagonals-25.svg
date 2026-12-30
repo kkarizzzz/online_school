@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 248.6 271.4' width='335.6' height='366.4'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='121.2' cy='143.5' r='110' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='220.9' y1='189.9' x2='119.3' y2='33.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='119.3' y1='33.5' x2='27' y2='86.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27' y1='86.8' x2='67.9' y2='239.7' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='67.9' y1='239.7' x2='220.9' y2='189.9' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='220.9' y1='189.9' x2='27' y2='86.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='119.3' y1='33.5' x2='67.9' y2='239.7' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M212.2,176.5 A16,16 0 0 0 205.7,194.9' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M209.5,172.3 A21,21 0 0 0 201,196.4' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M105.5,41.5 A16,16 0 0 0 115.4,49' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M212.2,176.5 A16,16 0 0 0 206.8,182.4' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='94' y='72' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>46°</text>
+<text x='187' y='163.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='233.6' y='201.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='119.1' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='15' y='85.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='61.1' y='257.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+</svg>

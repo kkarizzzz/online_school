@@ -50,7 +50,7 @@ class LessonProgressModel(Model):
 
 
 class PrototypeProgressModel(Model):
-    """Отработка прототипа второй части (тема банка № 14–20). Нет строки — прототип не начат"""
+    """Отработка прототипа второй части (тема банка № 13–19). Нет строки — прототип не начат"""
     __tablename__ = 'prototype_progress'
 
     student_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)

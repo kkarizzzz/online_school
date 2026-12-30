@@ -38,7 +38,7 @@ const TOOLS: Tool[] = [
     {
         icon: Zap, color: 'var(--b4)', title: 'Нарешка', reason: 'Нарешку', route: '/profile/learning/practice', link: 'Решать',
         text: 'Бесконечная лента задач одного номера: решил — следующая. Лучший способ довести номер до автоматизма за 15 минут в день.',
-        preview: <div className={styles.answer}><span>№ 7 · серия</span><span className={styles.ok}>8 подряд</span></div>,
+        preview: <div className={styles.answer}><span>№ 6 · серия</span><span className={styles.ok}>8 подряд</span></div>,
     },
     {
         icon: FolderOpen, color: 'var(--b5)', title: 'Каталог вариантов', reason: 'Каталог вариантов', route: '/profile/learning/variants', link: 'К вариантам',

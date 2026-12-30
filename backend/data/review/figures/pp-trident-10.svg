@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 255 300' width='344.3' height='404.9'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='127.5' cy='149' r='117.5' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='107.1' y1='33.3' x2='217.5' y2='224.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='217.5' y1='224.5' x2='37.5' y2='224.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='37.5' y1='224.5' x2='107.1' y2='33.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='107.1' y1='33.3' x2='127.5' y2='266.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='127.5' y1='266.5' x2='217.5' y2='224.5' stroke='black' fill='none' stroke-width='2.8'/>
+<line x1='127.5' y1='266.5' x2='37.5' y2='224.5' stroke='black' fill='none' stroke-width='2.8'/>
+<path d='M115.1,47.1 A16,16 0 0 1 101.6,48.3' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M203,231.3 A16,16 0 0 1 201.5,224.5' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M198.5,233.4 A21,21 0 0 1 196.5,224.5' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='168.7' y='240.3' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='104.7' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='228.2' y='239.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='26.8' y='239.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='105.7' y='178.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>I</text>
+<text x='127.5' y='286.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>W</text>
+<circle cx='118.8' cy='167.5' r='2.6' fill='black'/>
+</svg>

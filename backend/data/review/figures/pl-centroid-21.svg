@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 221 260' width='298.3' height='351'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='21.9' y1='228.3' x2='194.9' y2='228.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='194.9' y1='228.3' x2='77.8' y2='33.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='77.8' y1='33.3' x2='21.9' y2='228.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='21.9' y1='228.3' x2='136.4' y2='130.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='194.9' y1='228.3' x2='49.8' y2='130.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='160.5' y1='182.7' x2='170.8' y2='176.5' stroke='black' stroke-width='1.4'/>
+<line x1='101.9' y1='85.2' x2='112.2' y2='79' stroke='black' stroke-width='1.4'/>
+<line x1='29.5' y1='179.8' x2='41' y2='183.1' stroke='black' stroke-width='1.4'/>
+<line x1='30.6' y1='176' x2='42.2' y2='179.3' stroke='black' stroke-width='1.4'/>
+<line x1='57.5' y1='82.3' x2='69' y2='85.6' stroke='black' stroke-width='1.4'/>
+<line x1='58.6' y1='78.5' x2='70.1' y2='81.8' stroke='black' stroke-width='1.4'/>
+<text x='14.9' y='246.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='206' y='242.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='75.6' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='152.2' y='128.2' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='37.1' y='130.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>N</text>
+<text x='101' y='187.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>O</text>
+</svg>

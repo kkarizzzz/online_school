@@ -39,16 +39,23 @@ async def get_curriculum(session: SessionDep, student: StudentDep, subject: Subj
     exam = (await session.execute(
         select(ExamNumberModel).where(ExamNumberModel.subject == subject).order_by(ExamNumberModel.number)
     )).scalars().all()
+    on_road = _lesson_ids(curriculum)
     return CurriculumOut(
-        curriculum=curriculum.data, completed_lesson_ids=list(done),
+        curriculum=curriculum.data, completed_lesson_ids=[i for i in done if i in on_road],
         exam_tasks=[ExamTaskOut(number=n.number, part=n.part, title=n.title or f'Задание {n.number}') for n in exam],
     )
+
+
+def _lesson_ids(curriculum: CurriculumModel) -> set[str]:
+    """Уроки на дороге: у скрытых тем уроки в базе есть, но ученику не показываются"""
+    return {lesson['id'] for topic in curriculum.data['topics'] for lesson in topic['lessons']}
 
 
 @router.get('/lessons/{lesson_id}', response_model=LessonOut, summary='Конспект, содержимое и прогресс урока')
 async def get_lesson(lesson_id: str, session: SessionDep, student: StudentDep):
     lesson = await session.get(LessonModel, lesson_id)
-    if lesson is None:
+    curriculum = await session.get(CurriculumModel, lesson.subject) if lesson else None
+    if lesson is None or (curriculum and lesson.id not in _lesson_ids(curriculum)):
         raise NotFoundError('Урок не найден')
     content, is_demo = lesson.content, False
     if content is None:

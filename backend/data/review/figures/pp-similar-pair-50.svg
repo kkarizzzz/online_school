@@ -1,0 +1,17 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 355.3 267.1' width='479.6' height='360.6'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<polygon points='153,234.1 198.4,85.6 327.6,234.1' fill='#d9d9d9' fill-opacity='0.7' stroke='none'/>
+<line x1='153' y1='33.3' x2='27.6' y2='234.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.6' y1='234.1' x2='327.6' y2='234.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='327.6' y1='234.1' x2='153' y2='33.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='153' y1='33.3' x2='153' y2='234.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.6' y1='234.1' x2='198.4' y2='85.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='153' y1='234.1' x2='198.4' y2='85.6' stroke='black' fill='none' stroke-width='1.6'/>
+<polyline points='153,222.1 165,222.1 165,234.1' stroke='black' fill='none' stroke-width='1.2'/>
+<polyline points='189.4,93.5 197.2,102.5 206.3,94.6' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='151' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='15' y='246.2' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='340.3' y='245.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='149.4' y='253.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A₁</text>
+<text x='205.5' y='70.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B₁</text>
+</svg>

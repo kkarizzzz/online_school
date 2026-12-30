@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 254.7 278.6' width='343.8' height='376'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='127.3' cy='143.3' r='110' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='27.6' y1='189.8' x2='121.6' y2='33.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='121.6' y1='33.5' x2='227' y2='96.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='227' y1='96.8' x2='166.8' y2='246' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='166.8' y1='246' x2='27.6' y2='189.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.6' y1='189.8' x2='227' y2='96.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='121.6' y1='33.5' x2='166.8' y2='246' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M35.9,176.1 A16,16 0 0 1 42.5,195.8' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M38.5,171.8 A21,21 0 0 1 47.1,197.7' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M135.3,41.7 A16,16 0 0 1 124.9,49.1' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M35.9,176.1 A16,16 0 0 1 42.1,183' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='143.6' y='69.4' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>47°</text>
+<text x='55.9' y='169.4' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='15' y='201.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='120.8' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='239.7' y='96.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='171.8' y='265.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+</svg>

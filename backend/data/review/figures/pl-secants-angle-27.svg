@@ -1,0 +1,16 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 334.1 215' width='451' height='290.2'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='107.5' cy='107.5' r='97.5' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='305.1' y1='107.5' x2='38.6' y2='38.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='305.1' y1='107.5' x2='38.6' y2='176.4' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M289.6,103.5 A16,16 0 0 0 289.6,111.5' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M284.8,102.2 A21,21 0 0 0 284.8,112.8' stroke='black' fill='none' stroke-width='1.2'/>
+<polyline points='38.6,176.4 36.3,174.2 34.2,171.8 32.1,169.4 30.1,166.9 28.2,164.3 26.4,161.7 24.7,159 23.1,156.2 21.5,153.5 20.1,150.6 18.7,147.7 17.4,144.8 16.2,141.8 15.2,138.8 14.2,135.8 13.3,132.7 12.5,129.6 11.9,126.5 11.3,123.4 10.8,120.2 10.5,117.1 10.2,113.9 10.1,110.7 10,107.5 10.1,104.3 10.2,101.1 10.5,97.9 10.8,94.8 11.3,91.6 11.9,88.5 12.5,85.4 13.3,82.3 14.2,79.2 15.2,76.2 16.2,73.2 17.4,70.2 18.7,67.3 20.1,64.4 21.5,61.5 23.1,58.8 24.7,56 26.4,53.3 28.2,50.7 30.1,48.1 32.1,45.6 34.2,43.2 36.3,40.8 38.6,38.6' stroke='black' fill='none' stroke-width='3.6' stroke-linejoin='round'/>
+<polyline points='201.2,80.6 201.5,81.7 201.8,82.8 202.1,83.9 202.4,85 202.6,86.1 202.9,87.2 203.1,88.3 203.3,89.5 203.5,90.6 203.7,91.7 203.9,92.8 204.1,93.9 204.2,95.1 204.3,96.2 204.5,97.3 204.6,98.4 204.7,99.6 204.8,100.7 204.8,101.8 204.9,103 204.9,104.1 205,105.2 205,106.4 205,107.5 205,108.6 205,109.8 204.9,110.9 204.9,112 204.8,113.2 204.8,114.3 204.7,115.4 204.6,116.6 204.5,117.7 204.3,118.8 204.2,119.9 204.1,121.1 203.9,122.2 203.7,123.3 203.5,124.4 203.3,125.5 203.1,126.7 202.9,127.8 202.6,128.9 202.4,130 202.1,131.1 201.8,132.2 201.5,133.3 201.2,134.4' stroke='black' fill='none' stroke-width='3.6' stroke-linejoin='round'/>
+<text x='263.1' y='112.5' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='319.1' y='113.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>P</text>
+<text x='213.7' y='73.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='26.4' y='37.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='213.7' y='153.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='31.6' y='194.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+</svg>

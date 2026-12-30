@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 309.5 255.3' width='417.8' height='344.6'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='283.6' y1='227' x2='270.5' y2='77.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='270.5' y1='77.4' x2='122.2' y2='32' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='122.2' y1='32' x2='27.1' y2='227' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.1' y1='227' x2='283.6' y2='227' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M282.2,211.1 A16,16 0 0 0 267.6,227' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M271.9,93.3 A16,16 0 0 1 255.2,72.7' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M34.1,212.7 A16,16 0 0 1 43.1,227' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M137.5,36.7 A16,16 0 0 1 115.2,46.4' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M142.3,38.2 A21,21 0 0 1 113,50.9' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='264.1' y='209.3' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>85°</text>
+<text x='254.2' y='107.5' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>112°</text>
+<text x='55.9' y='214' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>64°</text>
+<text x='130.2' y='65.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='294.6' y='241.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='282.2' y='75.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='116' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='15' y='240.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+</svg>

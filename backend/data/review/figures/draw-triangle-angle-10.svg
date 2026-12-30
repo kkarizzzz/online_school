@@ -2,13 +2,13 @@
 <defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
 <polygon points='28.6,179.8 141.2,179.8 114.9,30.4' stroke='black' fill='none' stroke-width='1.8'/>
 <path d='M44.6,179.8 A16,16 0 0 0 36.6,166' stroke='black' fill='none' stroke-width='1.2'/>
-<text x='44.2' y='175.5' font-size='14' text-anchor='middle' font-family='Times New Roman, serif'>60°</text>
+<text x='44.2' y='175.8' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>60°</text>
 <line x1='141.2' y1='179.8' x2='191.9' y2='179.8' stroke='black' fill='none' stroke-width='1.6'/>
 <path d='M106.9,44.3 A16,16 0 0 0 117.6,46.2' stroke='black' fill='none' stroke-width='1.2'/>
 <path d='M104.4,48.6 A21,21 0 0 0 118.5,51.1' stroke='black' fill='none' stroke-width='1.2'/>
-<text x='111.7' y='52.8' font-size='14' text-anchor='middle' font-family='Times New Roman, serif'>40°</text>
+<text x='111.7' y='53.2' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>40°</text>
 <path d='M157.2,179.8 A16,16 0 0 0 138.4,164.1' stroke='black' fill='none' stroke-width='1.2'/>
-<text x='151.3' y='173.1' font-size='16' text-anchor='middle' font-family='Times New Roman, serif'>x</text>
+<text x='151.3' y='172.7' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>x</text>
 <text x='20.5' y='195.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>K</text>
 <text x='148.1' y='196.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>L</text>
 <text x='116.8' y='29.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>

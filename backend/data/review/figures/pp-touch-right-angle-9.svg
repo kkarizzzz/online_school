@@ -1,0 +1,12 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 239.4' width='432' height='323.2'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='254.9' cy='150.8' r='55.1' stroke='black' fill='none' stroke-width='1.8'/>
+<circle cx='108' cy='108' r='98' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='254.9' y1='205.9' x2='108' y2='205.9' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='254.9' y1='205.9' x2='202' y2='135.4' stroke='black' fill='none' stroke-width='2.8'/>
+<line x1='108' y1='205.9' x2='202' y2='135.4' stroke='black' fill='none' stroke-width='2.8'/>
+<text x='254.9' y='225.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='102.2' y='224.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='186.6' y='132' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>K</text>
+<circle cx='202' cy='135.4' r='2.6' fill='black'/>
+</svg>

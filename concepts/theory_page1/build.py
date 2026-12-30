@@ -33,7 +33,7 @@ topics = [{
     'tasks': t['tasks'],
     'lessons': [{'id': l['id'], 'name': l['name'], 'note': l['note'],
                  'min': 12 + 3 * min(leaves(l['outline']), 8)} for l in t['lessons']],
-} for t in cur['topics']]
+} for t in cur['topics'] if not t.get('hidden')]
 
 rnd = random.Random(17)
 done = [l['id'] for t in topics[:19] for l in t['lessons']]

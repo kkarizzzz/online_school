@@ -27,7 +27,7 @@ const TOPICS = [
     { title: 'Русский · № 9–12 Орфография', p: 85 },
     { title: 'Информатика · № 5 Алгоритмы', p: 74 },
     { title: 'Русский · № 16–21 Пунктуация', p: 58 },
-    { title: 'Математика · № 9 Производная', p: 40 },
+    { title: 'Математика · № 8 Производная', p: 40 },
 ];
 
 const toneClass = { warn: s.chipWarn, bad: s.chipBad, done: s.chipDone };

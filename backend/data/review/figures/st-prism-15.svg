@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 219.1 276' width='295.8' height='372.6'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='189' y1='243.4' x2='93.6' y2='202.7' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='189' y1='243.4' x2='35.5' y2='243.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='189' y1='243.4' x2='189' y2='74.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='93.6' y1='202.7' x2='35.5' y2='243.4' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='93.6' y1='202.7' x2='93.6' y2='33.4' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='35.5' y1='243.4' x2='35.5' y2='74.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='189' y1='74.1' x2='93.6' y2='33.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='189' y1='74.1' x2='35.5' y2='74.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='93.6' y1='33.4' x2='35.5' y2='74.1' stroke='black' fill='none' stroke-width='1.6'/>
+<polyline points='47.5,243.4 57.3,236.5 45.3,236.5' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='30.5' y='262.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='200.5' y='257.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='94.5' y='226.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='19.9' y='71' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C₁</text>
+<text x='199.2' y='65.2' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A₁</text>
+<text x='92' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B₁</text>
+<text x='112.2' y='258.3' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>12</text>
+<text x='22.7' y='163.7' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>14</text>
+<text x='71' y='237.3' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>5</text>
+<text x='136.3' y='239.7' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>13</text>
+</svg>

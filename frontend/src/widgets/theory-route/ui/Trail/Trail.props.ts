@@ -3,7 +3,7 @@ import type { DrillNumber } from '../../../../entities/drill';
 
 export interface TrailProps {
     progress: LearningProgress;
-    /** Отработки прототипов второй части — пункты после вех № 14–20 */
+    /** Отработки прототипов второй части — пункты после вех № 13–19 */
     drills?: DrillNumber[];
     selected: Topic | null;
     selectedDrill?: number | null;

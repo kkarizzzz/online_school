@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 295.2 256.3' width='398.5' height='346.1'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='269.1' y1='228.4' x2='27' y2='228.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27' y1='228.4' x2='174' y2='33.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='174' y1='33.4' x2='269.1' y2='228.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='269.1' y1='228.4' x2='114.7' y2='112.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27' y1='228.4' x2='222.6' y2='133.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='114.7' y1='112.1' x2='222.6' y2='133.1' stroke='black' fill='none' stroke-width='1.6'/>
+<polyline points='124.3,119.3 117.1,128.9 107.5,121.7' stroke='black' fill='none' stroke-width='1.2'/>
+<polyline points='211.8,138.3 217.1,149.1 227.8,143.8' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M43,228.4 A16,16 0 0 0 36.7,215.6' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M215.6,118.7 A16,16 0 0 0 206.9,130' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M213.4,114.2 A21,21 0 0 0 202,129' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='87.7' y='191' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>53°</text>
+<text x='195.6' y='117.4' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='280.3' y='242.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='15' y='241.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='175.2' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='100.3' y='107.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>K</text>
+<text x='240' y='134.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>L</text>
+<text x='171.6' y='180.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>H</text>
+</svg>

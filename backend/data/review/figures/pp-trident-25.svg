@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 262.1 292.4' width='353.9' height='394.7'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='131.1' cy='141.4' r='117.5' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='175.1' y1='32.5' x2='234.8' y2='196.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='234.8' y1='196.6' x2='27.3' y2='196.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.3' y1='196.6' x2='175.1' y2='32.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='175.1' y1='32.5' x2='131.1' y2='258.9' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='131.1' y1='258.9' x2='234.8' y2='196.6' stroke='black' fill='none' stroke-width='2.8'/>
+<line x1='131.1' y1='258.9' x2='27.3' y2='196.6' stroke='black' fill='none' stroke-width='2.8'/>
+<path d='M180.5,47.5 A16,16 0 0 1 164.4,44.4' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M221.1,204.8 A16,16 0 0 1 218.8,196.6' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M216.8,207.4 A21,21 0 0 1 213.8,196.6' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='197.8' y='210.1' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='180.3' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='247.2' y='209.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='15' y='209.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='168.1' y='145.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>I</text>
+<text x='131.1' y='278.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>W</text>
+<circle cx='154.2' cy='140.1' r='2.6' fill='black'/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 255 300' width='344.2' height='404.9'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<circle cx='127.5' cy='149' r='117.5' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='107.1' y1='33.3' x2='48.9' y2='236.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='48.9' y1='236.3' x2='206.1' y2='236.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='206.1' y1='236.3' x2='107.1' y2='33.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='107.1' y1='33.3' x2='127.5' y2='266.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='127.5' y1='266.5' x2='48.9' y2='236.3' stroke='black' fill='none' stroke-width='2.8'/>
+<line x1='127.5' y1='266.5' x2='206.1' y2='236.3' stroke='black' fill='none' stroke-width='2.8'/>
+<path d='M102.7,48.6 A16,16 0 0 0 114.1,47.6' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M63.8,242 A16,16 0 0 0 64.9,236.3' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M68.5,243.8 A21,21 0 0 0 69.9,236.3' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='105.9' y='251.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>?</text>
+<text x='104.7' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='37.1' y='249.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='217.9' y='249.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='106.8' y='192.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>I</text>
+<text x='127.5' y='286.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>W</text>
+<circle cx='120.2' cy='182.6' r='2.6' fill='black'/>
+</svg>

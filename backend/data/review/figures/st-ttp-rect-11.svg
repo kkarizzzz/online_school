@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 278.5 274.3' width='375.9' height='370.3'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='31' y1='31.3' x2='31' y2='241.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='31' y1='31.3' x2='137' y2='241.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='31' y1='31.3' x2='249.5' y2='162.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='31' y1='31.3' x2='143.5' y2='162.5' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='31' y1='241.3' x2='137' y2='241.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='31' y1='241.3' x2='143.5' y2='162.5' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='137' y1='241.3' x2='249.5' y2='162.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='249.5' y1='162.5' x2='143.5' y2='162.5' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='31' y1='31.3' x2='143.5' y2='162.5' stroke='black' fill='none' stroke-width='3.2' stroke-dasharray='5 4'/>
+<text x='20.3' y='256.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='140.4' y='260.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='263.5' y='167.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='156.9' y='156.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+<text x='23.4' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>S</text>
+<text x='18.2' y='141.3' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>21</text>
+<text x='84' y='256.2' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>5</text>
+<text x='201.1' y='218.1' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>20</text>
+</svg>

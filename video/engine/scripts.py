@@ -21,6 +21,7 @@ from pathlib import Path
 import mathexpr
 import review_bank
 import review_gen
+import review_lesson_figs
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "video" / "scripts"
@@ -328,6 +329,7 @@ def main():
     if args.cmd == "review":
         cur = json.loads(CURRICULUM.read_text(encoding="utf-8"))
         bank = review_bank.build([parse(p) for p in paths], cur) + review_gen.build(cur)
+        bank = review_lesson_figs.apply(bank)
         # по вопросу на строку: файл большой, а так диффы остаются читаемыми
         lines = ",\n".join(json.dumps(q, ensure_ascii=False) for q in bank)
         REVIEW_BANK.write_text(f"[\n{lines}\n]\n", encoding="utf-8", newline="\n")

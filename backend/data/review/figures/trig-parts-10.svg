@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 270' width='364.5' height='364.5'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='8' y1='139.4' x2='262' y2='139.4' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='130.6' y1='262' x2='130.6' y2='8' stroke='black' fill='none' stroke-width='1.2'/>
+<path d='M262,139.4 l-9,-4 l0,8 z' fill='black'/>
+<path d='M130.6,8 l-4,9 l8,0 z' fill='black'/>
+<text x='258.5' y='158.4' font-size='15' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>x</text>
+<text x='118.4' y='16.5' font-size='15' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>y</text>
+<circle cx='130.6' cy='139.4' r='87.6' stroke='black' fill='none' stroke-width='1.8'/>
+<line x1='130.6' y1='139.4' x2='206.5' y2='183.2' stroke='black' fill='none' stroke-width='1.1'/>
+<circle cx='206.5' cy='183.2' r='2.6' fill='black'/>
+<text x='221.6' y='197.6' font-size='17' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>P</text>
+<line x1='213' y1='139.4' x2='223.5' y2='139.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='201.9' y1='98.2' x2='211' y2='93' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='171.8' y1='68.1' x2='177' y2='59' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='130.6' y1='57' x2='130.6' y2='46.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='89.5' y1='68.1' x2='84.2' y2='59' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='59.3' y1='98.2' x2='50.2' y2='93' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='48.3' y1='139.4' x2='37.8' y2='139.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='59.3' y1='180.5' x2='50.2' y2='185.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='89.5' y1='210.7' x2='84.2' y2='219.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='130.6' y1='221.7' x2='130.6' y2='232.2' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='171.8' y1='210.7' x2='177' y2='219.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='201.9' y1='180.5' x2='211' y2='185.8' stroke='black' fill='none' stroke-width='1.6'/>
+<polyline points='151.6,139.4 151.6,137.5 151.3,135.7 150.9,133.9 150.4,132.2 149.7,130.5 148.8,128.9 147.8,127.3 146.7,125.9 145.5,124.5 144.1,123.3 142.7,122.2 141.1,121.2 139.5,120.3 137.8,119.6 136.1,119.1 134.3,118.7 132.5,118.4 130.6,118.4 128.8,118.4 127,118.7 125.2,119.1 123.4,119.6 121.7,120.3 120.1,121.2 118.6,122.2 117.1,123.3 115.8,124.5 114.5,125.9 113.4,127.3 112.4,128.9 111.6,130.5 110.9,132.2 110.3,133.9 109.9,135.7 109.7,137.5 109.6,139.4 109.7,141.2 109.9,143 110.3,144.8 110.9,146.6 111.6,148.3 112.4,149.9 113.4,151.4 114.5,152.9 115.8,154.2 117.1,155.5 118.6,156.6 120.1,157.6 121.7,158.4 123.4,159.1 125.2,159.7 127,160.1 128.8,160.3 130.6,160.4 132.5,160.3 134.3,160.1 136.1,159.7 137.8,159.1 139.5,158.4 141.1,157.6 142.7,156.6 144.1,155.5 145.5,154.2 146.7,152.9 147.8,151.4 148.8,149.9' stroke='black' fill='none' stroke-width='1.6' stroke-linejoin='round'/>
+</svg>

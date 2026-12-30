@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 172.1' width='418.5' height='232.4'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='10' y1='162.1' x2='70.5' y2='162.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='10' y1='162.1' x2='32.3' y2='146.5' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='10' y1='162.1' x2='10' y2='101.7' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='70.5' y1='162.1' x2='92.8' y2='146.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='70.5' y1='162.1' x2='70.5' y2='101.7' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='92.8' y1='146.5' x2='32.3' y2='146.5' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='92.8' y1='146.5' x2='92.8' y2='86.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='32.3' y1='146.5' x2='32.3' y2='86.1' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='10' y1='101.7' x2='70.5' y2='101.7' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='10' y1='101.7' x2='32.3' y2='86.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='70.5' y1='101.7' x2='92.8' y2='86.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='92.8' y1='86.1' x2='32.3' y2='86.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='134.5' y1='162.1' x2='255.4' y2='162.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='134.5' y1='162.1' x2='179.1' y2='130.9' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='134.5' y1='162.1' x2='134.5' y2='41.2' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='255.4' y1='162.1' x2='300' y2='130.9' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='255.4' y1='162.1' x2='255.4' y2='41.2' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='300' y1='130.9' x2='179.1' y2='130.9' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='300' y1='130.9' x2='300' y2='10' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='179.1' y1='130.9' x2='179.1' y2='10' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='134.5' y1='41.2' x2='255.4' y2='41.2' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='134.5' y1='41.2' x2='179.1' y2='10' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='255.4' y1='41.2' x2='300' y2='10' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='300' y1='10' x2='179.1' y2='10' stroke='black' fill='none' stroke-width='1.6'/>
+</svg>

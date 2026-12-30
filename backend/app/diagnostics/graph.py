@@ -57,7 +57,8 @@ class TopicGraph:
     def load(cls, curriculum: dict, prerequisites_path: Path = PREREQUISITES_PATH) -> 'TopicGraph':
         prerequisites = json.loads(prerequisites_path.read_text(encoding='utf-8'))
         prerequisites.pop('_comment', None)
-        return cls(curriculum['topics'], prerequisites)
+        # скрытые темы (не вошли в КИМ) не диагностируем
+        return cls([t for t in curriculum['topics'] if not t.get('hidden')], prerequisites)
 
     def is_closed(self, state: int) -> bool:
         """Каждая известная тема опирается только на известные"""

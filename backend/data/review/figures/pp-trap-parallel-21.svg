@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 348.2 268' width='470.1' height='361.8'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='21.7' y1='236.3' x2='70.6' y2='32.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='70.6' y1='32.6' x2='170.6' y2='32.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='170.6' y1='32.6' x2='321.7' y2='236.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='321.7' y1='236.3' x2='21.7' y2='236.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='21.7' y1='236.3' x2='170.6' y2='32.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='70.6' y1='32.6' x2='321.7' y2='236.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='58.4' y1='83.5' x2='208.4' y2='83.5' stroke='black' fill='none' stroke-width='2.8'/>
+<text x='14.9' y='254.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='333.3' y='250.2' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+<text x='58.9' y='30.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='175.5' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='127' y='64.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>O</text>
+<text x='45.2' y='84.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='224.9' y='82.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>N</text>
+<text x='171.7' y='251.2' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>24</text>
+<text x='120.6' y='27.7' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>8</text>
+<circle cx='133.4' cy='83.5' r='2.6' fill='black'/>
+</svg>

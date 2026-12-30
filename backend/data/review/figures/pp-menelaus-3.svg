@@ -1,0 +1,19 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 301.9 301.3' width='407.5' height='406.7'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='186.1' y1='33.5' x2='276.4' y2='268.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='276.4' y1='268.5' x2='27.6' y2='268.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.6' y1='268.5' x2='186.1' y2='33.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='186.1' y1='33.5' x2='214.2' y2='268.5' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='27.6' y1='268.5' x2='231.3' y2='151' stroke='black' fill='none' stroke-width='2.8'/>
+<text x='185.8' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='286.9' y='283.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='15' y='280.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='243.3' y='149.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>K</text>
+<text x='218.5' y='287.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='188.7' y='161.8' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>O</text>
+<text x='218.3' y='93.5' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>x</text>
+<text x='263.4' y='211' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>x</text>
+<text x='245.3' y='283.4' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>y</text>
+<text x='120.9' y='283.4' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>3y</text>
+<circle cx='202.2' cy='167.8' r='2.6' fill='black'/>
+</svg>

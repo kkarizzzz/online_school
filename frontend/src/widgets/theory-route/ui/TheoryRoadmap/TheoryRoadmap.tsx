@@ -12,7 +12,7 @@ import type { TheoryRoadmapProps } from './TheoryRoadmap.props';
 type Selection = { kind: 'topic'; topic: Topic } | { kind: 'drill'; number: number };
 
 
-/** Вкладка «Теория»: одна извилистая тропа от дробей до задачи №20, отработка прототипов второй части, звание и карточка */
+/** Вкладка «Теория»: одна извилистая тропа от дробей до задачи №19, отработка прототипов второй части, звание и карточка */
 export const TheoryRoadmap = ({ progress }: TheoryRoadmapProps): JSX.Element => {
     const { curriculum, nextLesson } = progress;
     const current = nextLesson?.topic ?? curriculum.topics.at(-1)!;

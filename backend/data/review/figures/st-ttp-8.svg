@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 290 109.3' width='391.5' height='147.6'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='10' y1='99.3' x2='209' y2='99.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='209' y1='99.3' x2='280' y2='49.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='280' y1='49.6' x2='81' y2='49.6' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='81' y1='49.6' x2='10' y2='99.3' stroke='black' fill='none' stroke-width='1.6'/>
+<text x='30' y='95' font-size='17' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>α</text>
+<line x1='90.7' y1='27.3' x2='90.7' y2='74.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='90.7' y1='74.4' x2='203.8' y2='74.4' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='90.7' y1='27.3' x2='203.8' y2='74.4' stroke='black' fill='none' stroke-width='2.2'/>
+<polyline points='90.7,62.4 102.7,62.4 102.7,74.4' stroke='black' fill='none' stroke-width='1.2'/>
+<line x1='174.5' y1='95' x2='233.1' y2='53.9' stroke='black' fill='none' stroke-width='2.2'/>
+<polyline points='191.8,74.4 182,81.3 194,81.3' stroke='black' fill='none' stroke-width='1.2'/>
+<text x='245.1' y='63.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>a</text>
+<text x='76.8' y='81.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>H</text>
+<text x='79.1' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='201.6' y='66.6' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
+<text x='82.1' y='45.1' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>5</text>
+<text x='147.3' y='89.3' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>12</text>
+</svg>

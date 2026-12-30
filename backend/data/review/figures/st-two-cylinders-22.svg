@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 301.8 213.3' width='407.5' height='288'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<path d='M31,181 A27,8.1 0 0 1 85,181' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<path d='M31,181 A27,8.1 0 0 0 85,181' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M31,29 A27,8.1 0 0 1 85,29' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M31,29 A27,8.1 0 0 0 85,29' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='31' y1='181' x2='31' y2='29' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='85' y1='181' x2='85' y2='29' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M144.2,181 A63.3,19 0 0 1 270.8,181' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<path d='M144.2,181 A63.3,19 0 0 0 270.8,181' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M144.2,29 A63.3,19 0 0 1 270.8,29' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M144.2,29 A63.3,19 0 0 0 270.8,29' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='144.2' y1='181' x2='144.2' y2='29' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='270.8' y1='181' x2='270.8' y2='29' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='58' y1='181' x2='85' y2='181' stroke='black' fill='none' stroke-width='1.4' stroke-dasharray='5 4'/>
+<line x1='207.5' y1='181' x2='270.8' y2='181' stroke='black' fill='none' stroke-width='1.4' stroke-dasharray='5 4'/>
+<text x='18.2' y='110' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>11</text>
+<text x='283.6' y='110' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>11</text>
+<text x='77.7' y='199.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>1</text>
+<text x='229.7' y='195.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>5</text>
+<circle cx='58' cy='181' r='2.6' fill='black'/>
+<circle cx='207.5' cy='181' r='2.6' fill='black'/>
+</svg>

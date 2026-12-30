@@ -33,7 +33,7 @@ export const ParentReport = (): JSX.Element => (
                         <div><b>72</b><span>пробник</span> <em>+6</em></div>
                     </div>
                     <div className={styles.note}>
-                        <b>Обратите внимание:</b> математика, номер 9 (производная) — 4 ошибки из 10; русский,
+                        <b>Обратите внимание:</b> математика, номер 8 (производная) — 4 ошибки из 10; русский,
                         пунктуация — 3 из 8. Обе темы уже добавлены в быстрое повторение и в домашку на следующую неделю.
                     </div>
                     <Button as="a" href="#dashboard" variant="outline" size="s" radius={14} className={styles.btn}>

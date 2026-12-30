@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 208.8 276.1' width='281.8' height='372.8'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<line x1='35.7' y1='243.1' x2='135.5' y2='243.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='35.7' y1='243.1' x2='83.8' y2='209.3' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='35.7' y1='243.1' x2='35.7' y2='66.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='135.5' y1='243.1' x2='183.7' y2='209.3' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='135.5' y1='243.1' x2='135.5' y2='66.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='183.7' y1='209.3' x2='83.8' y2='209.3' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='183.7' y1='209.3' x2='183.7' y2='33.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='83.8' y1='209.3' x2='83.8' y2='33.1' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<line x1='35.7' y1='66.8' x2='135.5' y2='66.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='35.7' y1='66.8' x2='83.8' y2='33.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='135.5' y1='66.8' x2='183.7' y2='33.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='183.7' y1='33.1' x2='83.8' y2='33.1' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='183.7' y1='209.3' x2='35.7' y2='66.8' stroke='black' fill='none' stroke-width='3' stroke-dasharray='5 4'/>
+<line x1='183.7' y1='209.3' x2='135.5' y2='66.8' stroke='black' fill='none' stroke-width='3'/>
+<line x1='183.7' y1='209.3' x2='183.7' y2='33.1' stroke='black' fill='none' stroke-width='3'/>
+<line x1='35.7' y1='66.8' x2='135.5' y2='66.8' stroke='black' fill='none' stroke-width='3'/>
+<line x1='35.7' y1='66.8' x2='183.7' y2='33.1' stroke='black' fill='none' stroke-width='3'/>
+<line x1='135.5' y1='66.8' x2='183.7' y2='33.1' stroke='black' fill='none' stroke-width='3'/>
+<text x='30.8' y='262.2' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A</text>
+<text x='138.9' y='262.7' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B</text>
+<text x='193.8' y='225' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C</text>
+<text x='87' y='233.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D</text>
+<text x='19.9' y='64.1' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>A₁</text>
+<text x='121.8' y='84.4' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>B₁</text>
+<text x='188.6' y='25.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>C₁</text>
+<text x='80.5' y='25.5' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>D₁</text>
+<text x='85.6' y='258' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>3</text>
+<text x='166.1' y='240.5' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>2</text>
+<text x='27' y='159.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>9</text>
+</svg>

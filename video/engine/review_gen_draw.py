@@ -339,21 +339,21 @@ def _(r):
         f.point(n, p)
     f.polygon(*names)
     f.angle_arc(names[0], names[1], names[2])
-    inside(f, A, B, C, deg(a), 0.16, 14)
+    inside(f, A, B, C, deg(a), 0.16)
     if r.random() < 0.4:
         # x — внешний угол при B: сторона AB продолжена за вершину
         f.point("ext", (B[0] + 0.45, 0.0))   # продолжение стороны, без подписи: буква D бывает вершиной
         f.segment(names[1], "ext")
         f.angle_arc(names[2], names[0], names[1], count=2)
-        inside(f, C, A, B, deg(c), 0.16, 14)
+        inside(f, C, A, B, deg(c), 0.16)
         f.angle_arc(names[1], "ext", names[2])
-        inside(f, B, f.points["ext"], C, "x", 0.14, 16)
+        inside(f, B, f.points["ext"], C, "x", 0.14)
         right, why = a + c, f"Внешний угол равен сумме двух углов треугольника, не смежных с ним: {a}° + {c}° = {a + c}°."
     else:
         f.angle_arc(names[1], names[2], names[0], count=2)
-        inside(f, B, A, C, deg(b), 0.16, 14)
+        inside(f, B, A, C, deg(b), 0.16)
         f.angle_arc(names[2], names[0], names[1])
-        inside(f, C, A, B, "x", 0.16, 16)
+        inside(f, C, A, B, "x", 0.16)
         right, why = c, f"Сумма углов треугольника 180°: 180° − {a}° − {b}° = {c}°."
     vertex_labels(f, names)
     return ("Найдите угол x на рисунке.",
@@ -375,16 +375,16 @@ def _(r):
     f.tick(names[1], names[2])
     if r.random() < 0.5:
         f.angle_arc(names[2], names[0], names[1])
-        inside(f, C, A, B, deg(apex), 0.14, 14)
+        inside(f, C, A, B, deg(apex), 0.14)
         f.angle_arc(names[0], names[1], names[2])
-        inside(f, A, B, C, "x", 0.15, 16)
+        inside(f, A, B, C, "x", 0.15)
         right, why = base, f"Углы при основании равны: (180° − {apex}°) : 2 = {base}°."
         wrong = [apex, 180 - apex, 2 * base if 2 * base != apex else None, 90 - base, base + 10]
     else:
         f.angle_arc(names[0], names[1], names[2])
-        inside(f, A, B, C, deg(base), 0.17, 14)
+        inside(f, A, B, C, deg(base), 0.17)
         f.angle_arc(names[2], names[0], names[1])
-        inside(f, C, A, B, "x", 0.14, 16)
+        inside(f, C, A, B, "x", 0.14)
         right, why = apex, f"Углы при основании равны: 180° − 2 · {base}° = {apex}°."
         wrong = [base, 180 - base, 180 - apex, 2 * base, apex + 10]
     vertex_labels(f, names)

@@ -4,9 +4,9 @@
 <line x1='68.2' y1='103.9' x2='78.7' y2='109.8' stroke='black' stroke-width='1.4'/>
 <line x1='146.3' y1='109.8' x2='156.8' y2='103.9' stroke='black' stroke-width='1.4'/>
 <path d='M50.3,177.4 A16,16 0 0 0 42.1,163.4' stroke='black' fill='none' stroke-width='1.2'/>
-<text x='57.2' y='168.5' font-size='14' text-anchor='middle' font-family='Times New Roman, serif'>61°</text>
+<text x='57.2' y='168.9' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>61°</text>
 <path d='M104.7,50.3 A16,16 0 0 0 120.3,50.3' stroke='black' fill='none' stroke-width='1.2'/>
-<text x='112.5' y='63.6' font-size='16' text-anchor='middle' font-family='Times New Roman, serif'>x</text>
+<text x='112.5' y='63.2' font-size='15' text-anchor='middle' font-family='Times New Roman, serif'>x</text>
 <text x='22.3' y='195.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>M</text>
 <text x='202.7' y='195.3' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>N</text>
 <text x='112.5' y='32.9' font-size='18' font-style='italic' text-anchor='middle' font-family='Times New Roman, serif'>P</text>

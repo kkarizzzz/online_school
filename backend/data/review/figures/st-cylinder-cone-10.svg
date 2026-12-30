@@ -1,0 +1,12 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 198.8 220' width='268.4' height='297'>
+<defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='black'/></marker></defs>
+<path d='M10,183.2 A89.4,26.8 0 0 1 188.8,183.2' stroke='black' fill='none' stroke-width='1.6' stroke-dasharray='5 4'/>
+<path d='M10,183.2 A89.4,26.8 0 0 0 188.8,183.2' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M10,36.8 A89.4,26.8 0 0 1 188.8,36.8' stroke='black' fill='none' stroke-width='1.6'/>
+<path d='M10,36.8 A89.4,26.8 0 0 0 188.8,36.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='10' y1='183.2' x2='10' y2='36.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='188.8' y1='183.2' x2='188.8' y2='36.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='10' y1='183.2' x2='99.4' y2='36.8' stroke='black' fill='none' stroke-width='1.6'/>
+<line x1='188.8' y1='183.2' x2='99.4' y2='36.8' stroke='black' fill='none' stroke-width='1.6'/>
+<circle cx='99.4' cy='36.8' r='2.6' fill='black'/>
+</svg>
