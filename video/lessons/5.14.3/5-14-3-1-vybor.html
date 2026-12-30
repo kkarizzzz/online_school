@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Какой кредит выгоднее</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Две схемы
+       КАДР:
+         Кредит 1200 тыс. на 4 года под 10%. Слева дифференцированная: проценты 300 → итого 1500. Справа аннуитет: X ≈ 378,6 → итого ≈ 1514.
+  -->
+  <section class="scene">
+    <p class="say">Сравним схемы на одном кредите: тысяча двести тысяч на четыре года под десять процентов. Дифференцированная схема: проценты — триста тысяч, всего полтора миллиона.</p>
+    <p class="say">Аннуитет: платёж около трёхсот семидесяти девяти тысяч, всего около полутора миллионов четырнадцати тысяч. Дифференцированная схема немного выгоднее по переплате.</p>
+    <div class="h" data-at="0+0.2">Две схемы</div>
+    <div style="display:flex;justify-content:center;gap:90px;margin-top:40px">
+      <div class="card" data-at="1+0.4" style="min-width:640px"><div class="label">дифференцированная</div><div style="display:grid;grid-template-columns:100px 170px 170px;text-align:center;font-family:var(--font-serif);font-size:44px;row-gap:10px"><div class="label" style="font-size:26px;text-align:center">год</div><div class="label" style="font-size:26px;text-align:center">долг</div><div class="label" style="font-size:26px;text-align:center">проценты</div><div>1</div><div>1200</div><div>120</div><div>2</div><div>900</div><div>90</div><div>3</div><div>600</div><div>60</div><div>4</div><div>300</div><div>30</div></div><div class="m" style="font-size:56px;margin-top:20px">проценты 300 → <span class="blue">1500</span></div></div>
+      <div class="card" data-at="2" style="min-width:640px"><div class="label">аннуитет · X ≈ 378,6</div><div style="display:grid;grid-template-columns:100px 170px 170px;text-align:center;font-family:var(--font-serif);font-size:44px;row-gap:10px"><div class="label" style="font-size:26px;text-align:center">год</div><div class="label" style="font-size:26px;text-align:center">долг</div><div class="label" style="font-size:26px;text-align:center">проценты</div><div>1</div><div>1200</div><div>120</div><div>2</div><div>941,4</div><div>94,1</div><div>3</div><div>656,9</div><div>65,7</div><div>4</div><div>344,0</div><div>34,4</div></div><div class="m" style="font-size:56px;margin-top:20px">всего ≈ <span class="blue">1514</span></div></div></div>
+  </section>
+
+  <!-- 2. Почему
+       КАДР:
+         При аннуитете долг в начале гасится медленнее → проценты начисляются на больший остаток.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Почему? При аннуитете в первые годы тело долга гасится медленнее, и проценты начисляются на больший остаток.</p>
+    <div class="h" data-at="0+0.2">Почему</div>
+    <div style="display:flex;justify-content:center;gap:100px;margin-top:40px"><div class="col" style="gap:14px;align-items:center"><div style="display:flex;align-items:flex-end;gap:36px;height:470px;border-bottom:4px solid var(--text-primary);padding:0 24px"><div class="col" style="gap:6px;align-items:center;justify-content:flex-end" data-at="1+0.4"><div class="m" style="font-size:38px">1200</div><div style="width:90px;height:408px;background:var(--primary);border-radius:10px 10px 0 0"></div></div><div class="col" style="gap:6px;align-items:center;justify-content:flex-end" data-at="1+0.4"><div class="m" style="font-size:38px">900</div><div style="width:90px;height:306px;background:var(--primary);border-radius:10px 10px 0 0"></div></div><div class="col" style="gap:6px;align-items:center;justify-content:flex-end" data-at="1+0.4"><div class="m" style="font-size:38px">600</div><div style="width:90px;height:204px;background:var(--primary);border-radius:10px 10px 0 0"></div></div><div class="col" style="gap:6px;align-items:center;justify-content:flex-end" data-at="1+0.4"><div class="m" style="font-size:38px">300</div><div style="width:90px;height:102px;background:var(--primary);border-radius:10px 10px 0 0"></div></div></div><div class="note" style="font-size:32px">остаток долга в начале года 1–4</div><div class="chip">дифференцированная</div></div><div class="col" style="gap:14px;align-items:center"><div style="display:flex;align-items:flex-end;gap:36px;height:470px;border-bottom:4px solid var(--text-primary);padding:0 24px"><div class="col" style="gap:6px;align-items:center;justify-content:flex-end" data-at="1+1.2"><div class="m" style="font-size:38px">1200</div><div style="width:90px;height:408px;background:var(--dark-red);border-radius:10px 10px 0 0"></div></div><div class="col" style="gap:6px;align-items:center;justify-content:flex-end" data-at="1+1.2"><div class="m" style="font-size:38px">941,4</div><div style="width:90px;height:320px;background:var(--dark-red);border-radius:10px 10px 0 0"></div></div><div class="col" style="gap:6px;align-items:center;justify-content:flex-end" data-at="1+1.2"><div class="m" style="font-size:38px">656,9</div><div style="width:90px;height:223px;background:var(--dark-red);border-radius:10px 10px 0 0"></div></div><div class="col" style="gap:6px;align-items:center;justify-content:flex-end" data-at="1+1.2"><div class="m" style="font-size:38px">344,0</div><div style="width:90px;height:116px;background:var(--dark-red);border-radius:10px 10px 0 0"></div></div></div><div class="note" style="font-size:32px">остаток долга в начале года 1–4</div><div class="chip">аннуитет</div></div></div>
+    <div class="note" style="text-align:center;font-size:40px;margin-top:24px;color:var(--text-primary)" data-at="1+2.5">у аннуитета остаток больше → <b class="blue">проценты больше</b></div>
+  </section>
+
+  <!-- 3. Разные банки
+       КАДР:
+         Банк A: 10% на 2 года; банк B: 12% на 1 год. Сравниваем общую переплату.
+  -->
+  <section class="scene">
+    <p class="say">Сравнивая банки, считайте для каждого общую сумму выплат по одной и той же схеме — и выбирайте меньшую.</p>
+    <div class="h" data-at="0+0.2">Разные банки</div>
+    <div class="col" style="margin-top:40px;gap:30px;align-items:center">
+      <div class="card" data-at="1+0.3"><div style="display:grid;grid-template-columns:200px 260px 240px 340px;text-align:center;font-family:var(--font-serif);font-size:54px;row-gap:14px"><div class="label" style="font-size:26px;text-align:center">банк</div><div class="label" style="font-size:26px;text-align:center">ставка</div><div class="label" style="font-size:26px;text-align:center">срок</div><div class="label" style="font-size:26px;text-align:center">переплата с 1000 тыс.</div><div>A</div><div>10%</div><div>2 года</div><div>150</div><div>B</div><div>12%</div><div>1 год</div><div class="blue">120</div></div></div>
+      <div class="chip" data-at="1+1.5">одна схема · равномерное погашение</div>
+      <div class="m" style="font-size:72px" data-at="1+2.5">выбираем <span class="blue">B</span>: 120 &lt; 150</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

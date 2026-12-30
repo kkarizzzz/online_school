@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Разные знаменатели</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .mult { display: flex; gap: 22px; font-family: var(--font-serif); font-size: 64px; }
+  .mul { font-family: var(--font-mono); color: var(--primary); font-size: 34px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Проблема
+       КАДР:
+         1/2 + 1/3: половина и треть пиццы на картинке разного размера. Вопрос «Каких кусков столько?».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="1/2 + 1/3 = ?">Половина плюс треть. Куски разного размера, просто так их не сложить.</p>
+    <p class="say" data-sub="1/2 = 3/6, 1/3 = 2/6.">Нарежем пиццу мельче, на шестые доли. Половина — это три шестых, треть — две шестых.</p>
+    <p class="say" data-sub="1/2 + 1/3 = 5/6.">Вместе пять шестых.</p>
+    <div class="h" data-at="0+0.2">Половина <em>плюс треть</em></div>
+    <div class="row" style="margin-top: 50px; align-items: center; justify-content: center; gap: 70px">
+      <div class="col" style="align-items: center; gap: 20px" data-at="1~0.05">
+        <div class="fig-pie" data-n="6" data-fill="3" data-fill-at="2:три шестых" data-size="300"></div>
+        <div class="m lg">\frac{1}{2} <span data-at="2:три шестых">= \frac{3}{6}</span></div>
+      </div>
+      <div class="m" style="font-size: 120px" data-at="1~0.1">+</div>
+      <div class="col" style="align-items: center; gap: 20px" data-at="1~0.1">
+        <div class="fig-pie" data-n="6" data-fill="2" data-fill-at="2:две шестых" data-size="300"></div>
+        <div class="m lg">\frac{1}{3} <span data-at="2:две шестых">= \frac{2}{6}</span></div>
+      </div>
+      <div class="m" style="font-size: 130px" data-at="3"><span class="op">=</span> <span class="blue">\frac{5}{6}</span></div>
+    </div>
+    <div class="note" style="text-align: center; margin-top: 30px" data-at="2:Нарежем">нарезаем мельче — на шестые доли</div>
+  </section>
+
+  <!-- 2. Общий знаменатель — НОК
+       КАДР:
+         Пример 5/6 + 3/8. Слева кратные 6: 6, 12, 18, 24; справа кратные 8: 8, 16, 24. Число 24 обведено как НОК.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Общий знаменатель удобно брать наименьшим: это наименьшее общее кратное знаменателей.</p>
+    <p class="say" data-sub="НОК(6, 8) = 24.">Для шести и восьми это двадцать четыре: двадцать четыре делится и на шесть, и на восемь.</p>
+    <div class="h" data-at="0+0.2">Общий знаменатель — <em>НОК</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="1~0.05">\frac{5}{6} <span class="op">+</span> \frac{3}{8}</div>
+    <div class="row" style="margin-top: 40px; gap: 40px">
+      <div class="card" style="flex: 1" data-at="2">
+        <div class="label">Кратные 6</div>
+        <div class="mult"><span>6</span><span>12</span><span>18</span><span class="hl b" data-hl="2:двадцать четыре">24</span></div>
+      </div>
+      <div class="card" style="flex: 1" data-at="2+0.3">
+        <div class="label">Кратные 8</div>
+        <div class="mult"><span>8</span><span>16</span><span class="hl b" data-hl="2:двадцать четыре">24</span></div>
+      </div>
+    </div>
+    <div class="odz" data-at="2:делится">
+      <span class="chip blue">НОК(6, 8) = 24</span>
+      <span class="note">наименьшее общее кратное знаменателей</span>
+    </div>
+  </section>
+
+  <!-- 3. Решение
+       КАДР:
+         5/6 + 3/8 с дополнительными множителями «·4» и «·3»: 20/24 + 9/24 = 29/24 = 1 5/24.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="24 : 6 = 4, 24 : 8 = 3.">Дополнительные множители: четыре для первой дроби и три для второй.</p>
+    <p class="say" data-sub="20/24 + 9/24 = 29/24 = 1 5/24.">Двадцать двадцать четвёртых плюс девять двадцать четвёртых — двадцать девять двадцать четвёртых, то есть одна целая пять двадцать четвёртых.</p>
+    <div class="h" data-at="0+0.2">Решение</div>
+    <div class="row" style="margin-top: 70px; align-items: flex-end; gap: 30px">
+      <div class="col" style="align-items: center"><span class="mul" data-at="1:четыре">·4</span><div class="m" style="font-size: 110px">\frac{5}{6}</div></div>
+      <div class="m" style="font-size: 110px">+</div>
+      <div class="col" style="align-items: center"><span class="mul" data-at="1:три">·3</span><div class="m" style="font-size: 110px">\frac{3}{8}</div></div>
+      <div class="m" style="font-size: 110px" data-at="2"><span class="op">=</span> \frac{20}{24} <span class="op">+</span> \frac{9}{24}</div>
+    </div>
+    <div class="m" style="font-size: 120px; margin-top: 50px" data-at="2:двадцать девять"><span class="op">=</span> \frac{29}{24} <span class="op" data-at="2:то есть">=</span> <span class="blue" data-at="2:то есть"><span class="hl b" data-hl="2:одна целая">1\frac{5}{24}</span></span></div>
+  </section>
+
+  <!-- 4. Алгоритм
+       КАДР:
+         Три пронумерованных шага: «1. НОК знаменателей», «2. Дополнительные множители», «3. Действие с числителями и сокращение».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Итак: находим общий знаменатель, домножаем каждую дробь и работаем с числителями. Вычитание делается точно так же.</p>
+    <div class="h" data-at="0+0.2">Алгоритм</div>
+    <div class="col" style="margin-top: 60px">
+      <div class="card" data-at="1:находим"><div class="label"><span class="num">1</span>Общий знаменатель</div><div class="note">НОК знаменателей</div><div class="m md">НОК(6, 8) = 24</div></div>
+      <div class="card" data-at="1:домножаем"><div class="label"><span class="num">2</span>Дополнительные множители</div><div class="note">домножаем каждую дробь</div><div class="m md">24 : 6 = 4,  24 : 8 = 3</div></div>
+      <div class="card glow" data-at="1:работаем"><div class="label"><span class="num">3</span>Действие с числителями</div><div class="note">складываем или вычитаем — и сокращаем ответ</div><div class="m md">20 + 9 = 29</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

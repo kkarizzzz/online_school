@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Доля вещества</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .bk { position: relative; width: 220px; height: 280px; border: 6px solid var(--text-primary); border-top: none; border-radius: 0 0 36px 36px; overflow: hidden; background: #fff; margin: 0 auto; }
+  .bk .liq { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(18,25,243,.22); }
+  .bk .sdots { position: absolute; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle, var(--primary) 6px, transparent 7px); background-size: 34px 34px; }
+  .row { display: flex; align-items: flex-end; justify-content: center; gap: 50px; }
+  .cap { text-align: center; font-family: var(--font-mono); font-size: 34px; margin-bottom: 14px; }
+  .op { font-size: 90px; font-weight: 700; padding-bottom: 120px; }
+  .sub { text-align: center; font-family: var(--font-mono); font-size: 32px; color: var(--primary); margin-top: 14px; }
+  .bar { display: flex; width: 1100px; height: 90px; border-radius: 14px; overflow: hidden; font-family: var(--font-mono); font-size: 34px; color: #fff; }
+  .bar span { display: flex; align-items: center; justify-content: center; }
+  .w { background: #6aa8ff; } .d { background: #8a8f98; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Стакан с 200 г раствора, в котором растворено 30 г соли (кристаллики подсвечены). Подпись «сколько процентов соли?».
+  -->
+  <section class="scene">
+    <p class="say">В двухстах граммах раствора растворено тридцать граммов соли. Насколько он солёный? Это и показывает концентрация.</p>
+    <div class="h" data-at="0+0.2">Крючок</div>
+    <div class="row" style="margin-top: 70px">
+      <div data-at="1~0.1"><div class="cap">200 г раствора</div><div class="bk"><div class="liq" style="height:240px"></div><div class="sdots" style="height:84px"></div></div></div>
+      <div class="card" data-at="1:тридцать граммов"><div class="label">соли растворено</div><div class="m" style="font-size: 90px">30 г</div></div>
+      <div class="chip" data-at="1:Насколько" style="font-size:60px">сколько % соли?</div>
+    </div>
+
+  </section>
+
+  <!-- 2. Определение
+       КАДР:
+         c = m_вещества / m_смеси. 30/200 = 0,15 = 15%.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="c = m_в / m_см.">Концентрация — это доля вещества во всей смеси: масса вещества, делённая на массу смеси.</p>
+    <p class="say" data-sub="30 : 200 = 0,15 = 15%.">Тридцать из двухсот — ноль пятнадцать, или пятнадцать процентов.</p>
+    <div class="h" data-at="0+0.2">Определение</div>
+    <div class="col" style="margin-top: 40px; gap: 30px">
+      <div class="m" style="font-size: 100px" data-at="1">c = \frac{m_{в}}{m_{см}}</div>
+      <div class="bar" data-at="1:масса вещества"><span class="d" style="width: 15%">30</span><span class="w" style="width: 85%">170 — вода</span></div>
+      <div class="m" style="font-size: 90px" data-at="2">30 : 200 = 0,15 = <span class="blue hl b" data-hl="2:пятнадцать процентов">15%</span></div>
+    </div>
+
+  </section>
+
+  <!-- 3. Масса вещества
+       КАДР:
+         m_в = c · m_см. Пример: 5 кг 12%-го раствора → 0,6 кг вещества.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="0,12 · 5 = 0,6 кг.">Чаще нужно обратное: масса вещества равна концентрации, умноженной на массу смеси. В пяти килограммах двенадцатипроцентного раствора — шестьсот граммов вещества.</p>
+    <div class="h" data-at="0+0.2">Масса вещества</div>
+    <div class="col" style="margin-top: 40px; gap: 30px">
+      <div class="m" style="font-size: 90px" data-at="1">m_{в} = c · m_{см}</div>
+      <div class="row" data-at="1:В пяти килограммах">
+        <div><div class="cap">5 кг, 12%</div><div class="bk"><div class="liq" style="height:240px"></div></div></div>
+        <div class="op">→</div>
+        <div class="card glow" data-at="1:шестьсот граммов"><div class="label">вещества</div><div class="m" style="font-size: 90px">0,12 · 5 = <span class="blue">0,6 кг</span></div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 4. Главная мысль
+       КАДР:
+         Подпись «следим за чистым веществом — его масса считается проще всего».
+  -->
+  <section class="scene">
+    <p class="say">Во всех задачах на смеси главное — следить за чистым веществом. Его масса при смешивании просто складывается.</p>
+    <div class="h" data-at="0+0.2">Главная мысль</div>
+    <div class="card glow" style="margin-top: 80px; padding: 50px 70px" data-at="1">
+      <div class="label">во всех задачах на смеси</div>
+      <div class="note" style="font-size: 56px; color: var(--text-primary)">следим за <b class="hl" data-hl="1:чистым веществом">чистым веществом</b></div></div>
+    <div class="row" style="margin-top: 50px" data-at="1:просто складывается">
+      <div class="m" style="font-size: 80px">m₁ + m₂ = <span class="blue">m</span></div></div>
+
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

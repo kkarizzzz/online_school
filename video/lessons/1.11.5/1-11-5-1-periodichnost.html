@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Чётность и период</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Чётность
+       КАДР:
+         Точки α и −α симметричны относительно оси Ox: абсциссы равны, ординаты противоположны.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="cos(−α) = cos α.">Углы альфа и минус альфа дают точки, симметричные относительно оси икс. Абсцисса у них одна — косинус чётный.</p>
+    <p class="say" data-sub="sin(−α) = −sin α, tg(−α) = −tg α.">А ординаты противоположны — синус нечётный. Тангенс и котангенс тоже нечётные.</p>
+    <div class="h" data-at="0+0.2">Чётность</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="680" viewBox="0 0 680 680" style="overflow: visible"><circle cx="340" cy="340" r="270" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="340" x2="670" y2="340"/><line x1="340" y1="10" x2="340" y2="670"/></g><circle cx="340" cy="340" r="270" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674.0" y="380.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="354.0" y="30.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="start">y</text><text x="306.0" y="374.0" font-size="28" font-weight="700" fill="#6c7077" text-anchor="start">O</text><line data-at="1" x1="546.8" y1="166.4" x2="546.8" y2="513.6" stroke="#9aa0aa" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/><line data-at="1" x1="340.0" y1="340.0" x2="546.8" y2="166.4" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/><line data-at="1" x1="340.0" y1="340.0" x2="546.8" y2="513.6" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/><circle data-at="1" cx="546.8" cy="166.4" r="13" fill="var(--primary)"/><circle data-at="1" cx="546.8" cy="513.6" r="13" fill="var(--dark-red)"/><text data-at="1" x="582.0" y="147.9" font-size="34" font-weight="700" fill="var(--primary)" text-anchor="middle">P<tspan font-size="22" dy="6">α</tspan></text><text data-at="1" x="582.0" y="554.1" font-size="34" font-weight="700" fill="var(--dark-red)" text-anchor="middle">P<tspan font-size="22" dy="6">−α</tspan></text><line data-at="1:Абсцисса" x1="340.0" y1="340.0" x2="546.8" y2="340.0" stroke="var(--green)" stroke-width="9" stroke-linecap="round"/><text data-at="1:Абсцисса" x="546.8" y="330.0" font-size="30" font-weight="700" fill="var(--green)" text-anchor="middle">cos</text><line data-at="2:противоположны" x1="340.0" y1="340.0" x2="340.0" y2="166.4" stroke="var(--primary)" stroke-width="8" stroke-linecap="round"/><line data-at="2:противоположны" x1="340.0" y1="340.0" x2="340.0" y2="513.6" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round"/><text data-at="2:противоположны" x="328.0" y="176.4" font-size="30" font-weight="700" fill="var(--primary)" text-anchor="end">sin α</text><text data-at="2:противоположны" x="328.0" y="523.6" font-size="30" font-weight="700" fill="var(--dark-red)" text-anchor="end">−sin α</text></svg><div class="col" style="gap:22px;align-items:flex-start"><div class="card glow" data-at="1:Абсцисса"><div class="label">чётность косинуса</div><div class="m" style="font-size:74px">cos(−α) = cos α</div></div><div class="card glow" data-at="2:противоположны"><div class="label">нечётность</div><div class="m" style="font-size:70px">sin(−α) = −sin α</div><div class="m" style="font-size:70px">tg(−α) = −tg α</div></div><div class="chip blue" data-at="1:симметричны">симметрия относительно оси x</div></div></div>
+  </section>
+
+  <!-- 2. Период синуса и косинуса
+       КАДР:
+         Точка делает полный оборот 2π и возвращается на место. sin(α + 2πk) = sin α.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="sin(α + 2πk) = sin α, cos(α + 2πk) = cos α.">Поворот на два пи — полный оборот, точка возвращается на место. Поэтому синус и косинус повторяются через два пи.</p>
+    <div class="h" data-at="0+0.2">Период sin и cos</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="680" viewBox="0 0 680 680" style="overflow: visible"><circle cx="340" cy="340" r="270" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="340" x2="670" y2="340"/><line x1="340" y1="10" x2="340" y2="670"/></g><circle cx="340" cy="340" r="270" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674.0" y="380.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="354.0" y="30.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="start">y</text><text x="306.0" y="374.0" font-size="28" font-weight="700" fill="#6c7077" text-anchor="start">O</text><path data-at="1:полный" d="M450.6,262.6 A135.0,135.0 0 0 0 228.1,415.5" fill="none" stroke="var(--primary)" stroke-width="7" stroke-linecap="round"/><path data-at="1:полный" d="M229.4,417.4 A135.0,135.0 0 0 0 451.9,264.5" fill="none" stroke="var(--primary)" stroke-width="7" stroke-linecap="round"/><line x1="340.0" y1="340.0" x2="561.2" y2="185.1" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/><circle cx="561.2" cy="185.1" r="14" fill="var(--primary)"/><text x="598.8" y="169.8" font-size="34" font-weight="700" fill="var(--primary)" text-anchor="middle">P<tspan font-size="22" dy="6">α</tspan></text><text data-at="1:полный" x="360.0" y="565.0" font-size="36" font-weight="700" fill="var(--dark-red)" text-anchor="start">+2π</text></svg><div class="col" style="gap:22px;align-items:flex-start"><div class="card glow" data-at="1:полный"><div class="label">полный оборот</div><div class="note" style="font-size:42px;color:var(--text-primary)">поворот на <b>2π</b> —<br>точка возвращается на место</div></div><div class="m" style="font-size:66px" data-at="1:Поэтому">sin(α + 2πk) = sin α</div><div class="m" style="font-size:66px" data-at="1:Поэтому">cos(α + 2πk) = cos α</div></div></div>
+  </section>
+
+  <!-- 3. Период тангенса
+       КАДР:
+         Точки α и α + π диаметрально противоположны: обе координаты меняют знак, отношение сохраняется.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="tg(α + πk) = tg α.">А у тангенса и котангенса период — пи: при повороте на пол-оборота обе координаты меняют знак, а их отношение не меняется.</p>
+    <div class="h" data-at="0+0.2">Период tg</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="680" viewBox="0 0 680 680" style="overflow: visible"><circle cx="340" cy="340" r="270" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="340" x2="670" y2="340"/><line x1="340" y1="10" x2="340" y2="670"/></g><circle cx="340" cy="340" r="270" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674.0" y="380.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="354.0" y="30.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="start">y</text><text x="306.0" y="374.0" font-size="28" font-weight="700" fill="#6c7077" text-anchor="start">O</text><line data-at="1" x1="513.6" y1="133.2" x2="166.4" y2="546.8" stroke="#9aa0aa" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8"/><line x1="340.0" y1="340.0" x2="513.6" y2="133.2" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/><circle cx="513.6" cy="133.2" r="13" fill="var(--primary)"/><circle data-at="1" cx="166.4" cy="546.8" r="13" fill="var(--dark-red)"/><text x="568.3" y="102.8" font-size="32" font-weight="700" fill="var(--primary)" text-anchor="middle">(x; y)</text><text data-at="1" x="111.7" y="599.2" font-size="32" font-weight="700" fill="var(--dark-red)" text-anchor="middle">(−x; −y)</text><path data-at="1:повороте" d="M400.7,267.6 A94.5,94.5 0 0 0 279.3,412.4" fill="none" stroke="var(--green)" stroke-width="7" stroke-linecap="round"/><text data-at="1:повороте" x="346.0" y="240.0" font-size="38" font-weight="700" fill="var(--green)" text-anchor="start">π</text></svg><div class="col" style="gap:22px;align-items:flex-start"><div class="card glow" data-at="1:обе"><div class="label">поворот на π</div><div class="note" style="font-size:44px;color:var(--text-primary)">обе координаты<br>меняют знак</div></div><div class="m" style="font-size:90px" data-at="1:отношение">\frac{−y}{−x} = \frac{y}{x}</div><div class="m" style="font-size:70px" data-at="1:отношение">tg(α + πk) = tg α</div><div class="m" style="font-size:70px" data-at="1:отношение">ctg(α + πk) = ctg α</div></div></div>
+  </section>
+
+  <!-- 4. Пример
+       КАДР:
+         sin(25π/6) = sin(4π + π/6) = 1/2. cos(−π/3) = 1/2.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="sin(25π/6) = sin(π/6) = 1/2.">Синус двадцати пяти пи на шесть: отбрасываем четыре пи — два полных оборота — и получаем синус пи на шесть, одна вторая.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="680" viewBox="0 0 680 680" style="overflow: visible"><circle cx="340" cy="340" r="270" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="340" x2="670" y2="340"/><line x1="340" y1="10" x2="340" y2="670"/></g><circle cx="340" cy="340" r="270" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674.0" y="380.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="354.0" y="30.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="start">y</text><text x="306.0" y="374.0" font-size="28" font-weight="700" fill="#6c7077" text-anchor="start">O</text><line x1="340.0" y1="340.0" x2="573.8" y2="205.0" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/><circle cx="573.8" cy="205.0" r="14" fill="var(--green)"/><text x="613.6" y="193.1" font-size="34" font-weight="700" fill="var(--green)" text-anchor="middle">π/6</text><line x1="573.8" y1="205.0" x2="340.0" y2="205.0" stroke="var(--dark-red)" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8"/><text x="328.0" y="215.0" font-size="34" font-weight="700" fill="var(--dark-red)" text-anchor="end">1/2</text><text data-at="1:отбрасываем" x="345.0" y="690.0" font-size="32" font-weight="700" fill="var(--primary)" text-anchor="middle">+4π = 2 оборота</text></svg><div class="col" style="gap:22px;align-items:flex-start"><div class="m" style="font-size:60px" data-at="1">sin \frac{25π}{6} = sin(4π + \frac{π}{6})</div><div class="m" style="font-size:66px" data-at="1:получаем">= sin \frac{π}{6} = <span class="hl b" data-hl="1:одна вторая">\frac{1}{2}</span></div><div class="card glow" data-at="1~0.9"><div class="label">пример 2</div><div class="m" style="font-size:54px">cos(−\frac{π}{3}) = cos \frac{π}{3} = \frac{1}{2}</div></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

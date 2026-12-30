@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Из обыкновенной в десятичную</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .calc { background: #1d1f24; color: #fff; border-radius: 26px; padding: 30px 40px; font-family: var(--font-mono); font-size: 64px; text-align: right; min-width: 520px; }
+  .longdiv { font-family: var(--font-serif); font-size: 100px; line-height: 1.25; }
+  .longdiv .q { color: var(--primary); }
+  .tbl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+  .tbl .card { padding: 20px 26px; display: flex; align-items: center; justify-content: space-between; }
+  .tbl .m { font-size: 52px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Знак «=» между 3/4 и пустым окошком «?,??». Ниже калькулятор с экраном «3 ÷ 4 = 0.75».
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="3/4 = 0,75.">Три четвёртых и ноль целых семьдесят пять сотых — одно и то же число. Как это увидеть без калькулятора?</p>
+    <div class="row" style="margin-top: 80px; align-items: center; justify-content: center; gap: 100px">
+      <div class="m" style="font-size: 200px" data-at="1~0.05" data-fx="blur">\frac{3}{4} <span class="op">=</span> <span class="blue">0,75</span></div>
+    </div>
+    <div class="row" style="justify-content: center; margin-top: 50px">
+      <div class="calc" data-at="1:калькулятора">3 ÷ 4 = 0.75</div>
+    </div>
+    <div class="note" style="text-align: center; margin-top: 30px" data-at="1:без">а как это увидеть <span class="blue">без калькулятора?</span></div>
+  </section>
+
+  <!-- 2. Деление
+       КАДР:
+         Деление уголком 3 : 4: ставится «0,», дописываются нули: 30 : 4 = 7 (ост. 2), 20 : 4 = 5. Ответ 0,75.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Помните: дробь — это деление. Делим числитель на знаменатель уголком.</p>
+    <p class="say" data-sub="3 : 4 = 0,75.">Три на четыре не делится — пишем ноль и запятую, дописываем нуль. Тридцать на четыре — семь, остаток два. Двадцать на четыре — пять.</p>
+    <div class="h" data-at="0+0.2">Делим <em>уголком</em></div>
+    <div class="row" style="margin-top: 50px; align-items: center; gap: 90px">
+      <div class="card glow" data-at="1">
+        <div class="longdiv">
+          <div>3 : 4 = <span class="q" data-at="2:пишем ноль">0,</span><span class="q" data-at="2:семь">7</span><span class="q" data-at="2:Двадцать на четыре">5</span></div>
+          <div class="note" style="font-size: 46px" data-at="2:дописываем">дописываем нуль: 30</div>
+          <div class="note" style="font-size: 46px" data-at="2:Тридцать">30 : 4 = 7, остаток 2</div>
+          <div class="note" style="font-size: 46px" data-at="2:Двадцать">20 : 4 = 5, остаток 0</div>
+        </div>
+      </div>
+      <div class="m" style="font-size: 210px" data-at="2:Двадцать на четыре+0.6">\frac{3}{4} <span class="op">=</span> <span class="blue">0,75</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Через знаменатель десять, сто, тысяча
+       КАДР:
+         7/25 → умножаем на 4 → 28/100 = 0,28. Стрелки «·4» над числителем и знаменателем.
+  -->
+  <section class="scene">
+    <p class="say">Часто быстрее довести знаменатель до десяти, ста или тысячи.</p>
+    <p class="say" data-sub="7/25 = 28/100 = 0,28.">Семь двадцать пятых: умножим числитель и знаменатель на четыре — получим двадцать восемь сотых.</p>
+    <div class="h" data-at="0+0.2">Знаменатель <em>10, 100, 1000</em></div>
+    <div class="m" style="font-size: 140px; margin-top: 80px" data-at="2">\frac{7}{25} <span class="op">=</span> \frac{7<span class="blue">·4</span>}{25<span class="blue">·4</span>} <span class="op">=</span> \frac{28}{100} <span class="op" data-at="2:двадцать восемь">=</span> <span class="blue" data-at="2:двадцать восемь">0,28</span></div>
+    <div class="note" style="margin-top: 50px" data-at="1">доводим знаменатель до 10, 100 или 1000</div>
+  </section>
+
+  <!-- 4. Таблица
+       КАДР:
+         Сетка карточек: 1/2 = 0,5; 1/4 = 0,25; 3/4 = 0,75; 1/5 = 0,2; 2/5 = 0,4; 1/8 = 0,125; 3/8 = 0,375; 5/8 = 0,625; 7/8 = 0,875; 1/20 = 0,05; 1/25 = 0,04. Карточки переворачиваются по очереди.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="1/2 = 0,5; 1/4 = 0,25; 1/5 = 0,2.">Несколько значений стоит просто выучить: половина — ноль пять, четверть — ноль двадцать пять, пятая — ноль два.</p>
+    <p class="say" data-sub="1/8 = 0,125; 3/8 = 0,375; 5/8 = 0,625; 7/8 = 0,875.">Восьмая — ноль сто двадцать пять, а три восьмых, пять восьмых и семь восьмых — ноль триста семьдесят пять, ноль шестьсот двадцать пять и ноль восемьсот семьдесят пять.</p>
+    <p class="say" data-sub="1/20 = 0,05; 1/25 = 0,04.">И ещё: одна двадцатая — ноль ноль пять, одна двадцать пятая — ноль ноль четыре. Эти числа постоянно встречаются в задачах.</p>
+    <div class="h" data-at="0+0.2">Стоит <em>выучить</em></div>
+    <div class="tbl">
+      <div class="card" data-at="1:половина"><span class="m">\frac{1}{2}</span><span class="m blue">0,5</span></div>
+      <div class="card" data-at="1:четверть"><span class="m">\frac{1}{4}</span><span class="m blue">0,25</span></div>
+      <div class="card" data-at="1:четверть+0.3"><span class="m">\frac{3}{4}</span><span class="m blue">0,75</span></div>
+      <div class="card" data-at="1:пятая"><span class="m">\frac{1}{5}</span><span class="m blue">0,2</span></div>
+      <div class="card" data-at="2:Восьмая"><span class="m">\frac{1}{8}</span><span class="m blue">0,125</span></div>
+      <div class="card" data-at="2:три восьмых"><span class="m">\frac{3}{8}</span><span class="m blue">0,375</span></div>
+      <div class="card" data-at="2:пять восьмых"><span class="m">\frac{5}{8}</span><span class="m blue">0,625</span></div>
+      <div class="card" data-at="2:семь восьмых"><span class="m">\frac{7}{8}</span><span class="m blue">0,875</span></div>
+      <div class="card" data-at="1:пятая+0.3"><span class="m">\frac{2}{5}</span><span class="m blue">0,4</span></div>
+      <div class="card" data-at="3:двадцатая"><span class="m">\frac{1}{20}</span><span class="m blue">0,05</span></div>
+      <div class="card" data-at="3:двадцать пятая"><span class="m">\frac{1}{25}</span><span class="m blue">0,04</span></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

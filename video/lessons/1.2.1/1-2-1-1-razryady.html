@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Десятые, сотые, тысячные</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .places { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 50px; border-radius: 24px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-primary); }
+  .places > div { padding: 18px 10px; text-align: center; border-right: 1px solid var(--border-color); }
+  .places .hd { font-family: var(--font-mono); font-size: 18px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); background: var(--bg-secondary); }
+  .places .dg { font-family: var(--font-serif); font-size: 110px; line-height: 1.1; }
+  .places .ft { font-family: var(--font-serif); font-size: 36px; color: var(--primary); border-top: 1px solid var(--border-color); }
+  .coin { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 700; font-family: var(--font-sans); }
+  .coin.r { width: 160px; height: 160px; background: #f2b62f; color: #6b4b00; font-size: 52px; border: 5px solid #c98d0f; }
+  .coin.k10 { width: 112px; height: 112px; background: #d9dce2; color: #444; font-size: 34px; border: 4px solid #b2b6bf; }
+  .coin.k1 { width: 80px; height: 80px; background: #e8c39a; color: #6b4b00; font-size: 26px; border: 3px solid #c99a66; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Ценник «2,35 ₽» превращается в монеты: 2 рубля, 3 монеты по 10 копеек, 5 монет по 1 копейке.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="2 р. 35 к. = 2,35 р.">Два рубля тридцать пять копеек на ценнике пишут так: два запятая тридцать пять.</p>
+    <p class="say">Это и есть десятичная дробь: целая часть до запятой и доли после неё.</p>
+    <div class="row" style="margin-top: 70px; align-items: center; gap: 90px">
+      <div class="card glow" style="padding: 50px 80px" data-at="1~0.05" data-fx="blur">
+        <div class="label">Ценник</div>
+        <div class="m" style="font-size: 230px">2,35 ₽</div>
+      </div>
+      <div class="col" style="gap: 26px">
+        <div class="row" style="gap: 18px; align-items: center" data-at="1:два запятая"><span class="coin r">1 ₽</span><span class="coin r">1 ₽</span></div>
+        <div class="row" style="gap: 14px; align-items: center" data-at="1:тридцать пять"><span class="coin k10">10</span><span class="coin k10">10</span><span class="coin k10">10</span></div>
+        <div class="row" style="gap: 12px; align-items: center" data-at="1:тридцать пять+0.4"><span class="coin k1">1</span><span class="coin k1">1</span><span class="coin k1">1</span><span class="coin k1">1</span><span class="coin k1">1</span></div>
+      </div>
+    </div>
+    <div class="odz" data-at="2">
+      <span class="chip blue">десятичная дробь</span>
+      <span class="note">целая часть до запятой, доли — после неё</span>
+    </div>
+  </section>
+
+  <!-- 2. Разряды
+       КАДР:
+         Таблица разрядов: «единицы | , | десятые | сотые | тысячные». Число 4,725 раскладывается по ячейкам; под ячейками подписи 1/10, 1/100, 1/1000.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Каждая цифра после запятой — это свой разряд. Первая — десятые, вторая — сотые, третья — тысячные.</p>
+    <p class="say" data-sub="4,725 = 4 + 7/10 + 2/100 + 5/1000.">Четыре целых семьсот двадцать пять тысячных — это четыре единицы, семь десятых, две сотых и пять тысячных.</p>
+    <div class="h" data-at="0+0.2">Разряды <em>после запятой</em></div>
+    <div class="places" data-at="1~0.05">
+      <div class="hd">единицы</div><div class="hd">запятая</div><div class="hd">десятые</div><div class="hd">сотые</div><div class="hd">тысячные</div>
+      <div class="dg" data-at="2:четыре единицы">4</div><div class="dg">,</div><div class="dg" data-at="2:семь десятых">7</div><div class="dg" data-at="2:две сотых">2</div><div class="dg" data-at="2:пять тысячных">5</div>
+      <div class="ft">1</div><div class="ft"></div><div class="ft" data-at="1:десятые"><span class="m">\frac{1}{10}</span></div><div class="ft" data-at="1:сотые"><span class="m">\frac{1}{100}</span></div><div class="ft" data-at="1:тысячные"><span class="m">\frac{1}{1000}</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Как читать
+       КАДР:
+         Три записи с озвученным прочтением: 0,3 — «ноль целых три десятых»; 0,07 — «ноль целых семь сотых»; 12,045 — «двенадцать целых сорок пять тысячных». Последняя цифра каждой подсвечивается.
+  -->
+  <section class="scene">
+    <p class="say">Читаем так: целая часть, слово «целых», затем число после запятой и название последнего разряда.</p>
+    <p class="say" data-sub="0,07 — семь сотых; 12,045 — сорок пять тысячных.">Ноль целых семь сотых. Двенадцать целых сорок пять тысячных: последняя цифра стоит в разряде тысячных.</p>
+    <div class="h" data-at="0+0.2">Как <em>читать</em></div>
+    <div class="col" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="display: flex; align-items: center; gap: 50px" data-at="1"><div class="m md" style="width: 300px">0,<span class="hl b" data-hl="1+0.5">3</span></div><div class="note">ноль целых три <b>десятых</b></div></div>
+      <div class="card" style="display: flex; align-items: center; gap: 50px" data-at="2"><div class="m md" style="width: 300px">0,0<span class="hl b" data-hl="2:сотых">7</span></div><div class="note">ноль целых семь <b>сотых</b></div></div>
+      <div class="card" style="display: flex; align-items: center; gap: 50px" data-at="2:Двенадцать"><div class="m md" style="width: 300px">12,04<span class="hl b" data-hl="2:последняя">5</span></div><div class="note">двенадцать целых сорок пять <b>тысячных</b></div></div>
+    </div>
+  </section>
+
+  <!-- 4. Нули в конце
+       КАДР:
+         0,5 = 0,50 = 0,500 — три полоски одинаковой длины, разделённые на 10, 100 и 1000 частей. Подпись «нули в конце можно дописывать и убирать».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="0,5 = 0,50 = 0,500.">Нули в конце дробной части ничего не меняют: пять десятых, пятьдесят сотых и пятьсот тысячных — одно и то же число.</p>
+    <p class="say" data-sub="0,5 ≠ 0,05.">А вот нуль сразу после запятой важен: ноль целых пять десятых и ноль целых пять сотых — разные числа.</p>
+    <div class="h" data-at="0+0.2">Нули <em>в конце</em></div>
+    <div class="col" style="margin-top: 40px; gap: 20px">
+      <div class="row" style="align-items: center; gap: 40px" data-at="1"><div class="fig-bar" data-n="10" data-fill="5" data-fill-at="1" data-w="1100" data-h="60"></div><span class="m md">0,5</span></div>
+      <div class="row" style="align-items: center; gap: 40px" data-at="1:пятьдесят"><div class="fig-bar" data-n="20" data-fill="10" data-fill-at="1:пятьдесят" data-w="1100" data-h="60"></div><span class="m md">0,50</span></div>
+      <div class="row" style="align-items: center; gap: 40px" data-at="1:пятьсот"><div class="fig-bar" data-n="40" data-fill="20" data-fill-at="1:пятьсот" data-w="1100" data-h="60"></div><span class="m md">0,500</span></div>
+    </div>
+    <div class="odz" data-at="2">
+      <span class="chip green">нули в конце можно дописывать и убирать</span>
+      <span class="chip red">0,5 ≠ 0,05 — нуль после запятой важен</span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

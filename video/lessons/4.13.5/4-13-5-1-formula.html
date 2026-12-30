@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Расстояние по формуле</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Формула
+       КАДР:
+         ρ = |Ax₀ + By₀ + Cz₀ + D| / √(A² + B² + C²). Точка подставляется в уравнение плоскости.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="ρ = |Ax₀ + By₀ + Cz₀ + D| / √(A² + B² + C²).">Расстояние от точки до плоскости: подставляем координаты точки в левую часть уравнения плоскости, берём модуль и делим на длину нормального вектора.</p>
+    <div class="h" data-at="0+0.2">Формула</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="r1"></div>
+      <script>Fig3D('#r1', {w: 780, h: 640}, f => {
+        f.para([0, 0, 0], [10, 0, 0], [0, 12, 0], {fillOpacity: .12, label: 'α', li: 1, at: '0+0.3'});
+        f.pt('M', [5, 6, 5.5]); f.pt('H', [5, 6, 0]);
+        f.seg('M', 'H', {color: 'red', w: 7, label: 'ρ', lpos: 'e', at: '1:плоскости'});
+        f.right('H', [9, 6, 0], 'M', {color: 'red', at: '1:плоскости'});
+        f.seg('H', [9, 6, 0], {color: 'muted', w: 3, dash: '10 8', at: '1:плоскости'});
+        f.point('M', {r: 11, color: 'blue', label: 'M₀(x₀; y₀; z₀)', lpos: 'n', size: 34, at: '0+0.5'});
+        f.point('H', {r: 8, label: 'H', lpos: 'sw', at: '1:плоскости'});
+        f.seg([1.5, 2, 0], [1.5, 2, 3.2], {color: 'blue', w: 7, arrow: true, label: 'n', lpos: 'w', lt: 1, size: 36, at: '1:нормального'});
+      });</script>
+      <div class="col" style="flex:1;gap:20px;">
+        <div class="card" data-at="1:подставляем"><div class="label">1. Подставили точку в левую часть</div><div class="m" style="font-size:42px;margin-top:6px">A<i>x</i>₀ + B<i>y</i>₀ + C<i>z</i>₀ + D</div></div>
+        <div class="card" data-at="1:модуль"><div class="label">2. Модуль — 3. делим на длину нормали</div><div class="m" style="font-size:40px;margin-top:6px">|n⃗| = √(A<sup>2</sup> + B<sup>2</sup> + C<sup>2</sup>)</div></div>
+        <div class="card glow" data-at="1:нормального"><div class="m" style="font-size:50px;margin-top:6px">ρ = \frac{|A<i>x</i>₀ + B<i>y</i>₀ + C<i>z</i>₀ + D|}{√(A<sup>2</sup> + B<sup>2</sup> + C<sup>2</sup>)}</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Пример
+       КАДР:
+         Куб с ребром 1: A(0; 0; 0), плоскость x + y + z − 1 = 0 → ρ = 1/√3.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="ρ = 1/√3.">Расстояние от вершины а куба до плоскости а-один-бэ-дэ: подставляем ноль, ноль, ноль — получаем модуль минус единицы, делённый на корень из трёх. Ответ совпадает с методом объёмов.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top:24px;gap:50px;align-items:center">
+      <div id="r2"></div>
+      <script>Fig3D('#r2', {w: 760, h: 680}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 1, {at: '0+0.3', lpos: {A: 'sw', B: 's', D: 'nw', C: 'se', 'A₁': 'w'}});
+        f.plane(['A₁', 'B', 'D'], {color: 'blue', fillOpacity: .22, w: 0.01, at: '1:до плоскости'});
+        f.seg('A₁', 'B', {color: 'blue', w: 7, at: '1:до плоскости'});
+        f.seg('B', 'D', {color: 'blue', w: 5, dash: true, at: '1:до плоскости'});
+        f.seg('D', 'A₁', {color: 'blue', w: 5, dash: true, at: '1:до плоскости'});
+        f.pt('H', [1 / 3, 1 / 3, 1 / 3]);
+        f.seg('A', 'H', {color: 'red', w: 7, label: 'ρ', lpos: 'se', at: '1:делённый'});
+        f.point('A', {r: 11, color: 'red', label: '', at: '1:вершины'});
+        f.point('H', {r: 8, color: 'red', label: 'H', lpos: 'e', at: '1:делённый'});
+      });</script>
+      <div class="col" style="flex:1;gap:18px;">
+        <div class="card" data-at="1:вершины"><div class="m" style="font-size:42px;margin-top:6px">A(0; 0; 0),   <span style="color:#1219F3"><i>x</i> + <i>y</i> + <i>z</i> − 1 = 0</span></div></div>
+        <div class="card" data-at="1:подставляем"><div class="m" style="font-size:42px;margin-top:6px">0 + 0 + 0 − 1 = <span class="hl" data-hl="1:модуль">−1</span></div></div>
+        <div class="card glow" data-at="1:делённый"><div class="m" style="font-size:46px;margin-top:6px">ρ = \frac{<span style="display:inline-block;min-width:4.6em;text-align:center">|−1|</span>}{√(1 + 1 + 1)}</div></div>
+        <div class="answer" data-at="1:корень"><span>Как в методе объёмов</span><span class="m">ρ = \frac{1}{√3}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Расстояние между скрещивающимися
+       КАДР:
+         Через одну прямую — плоскость, параллельная другой; расстояние от точки другой прямой до этой плоскости.
+  -->
+  <section class="scene">
+    <p class="say">Этой же формулой ищут расстояние между скрещивающимися прямыми: строим плоскость через одну прямую параллельно другой и считаем расстояние от точки второй прямой.</p>
+    <div class="h" data-at="0+0.2">Расстояние между скрещивающимися</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="r3"></div>
+      <script>Fig3D('#r3', {w: 800, h: 660}, f => {
+        f.para([0, 0, 0], [10, 0, 0], [0, 12, 0], {fillOpacity: .12, label: 'α', li: 1, at: '1:строим'});
+        f.seg([1, 2, 0], [9, 10, 0], {color: 'blue', w: 7, label: 'a', lpos: 'nw', lt: 0.05, at: '1:скрещивающимися'});
+        f.seg([1, 6, 5], [9, 6, 5], {color: 'green', w: 7, label: 'b', lpos: 'n', lt: 0.05, at: '1:скрещивающимися+0.4'});
+        f.seg([1, 6, 0], [9, 6, 0], {color: 'green', w: 4, dash: '10 8', label: "b′ ∥ b", lpos: 'se', lt: 0.92, size: 32, at: '1:параллельно'});
+        f.pt('M', [6.5, 6, 5]); f.pt('H', [6.5, 6, 0]);
+        f.seg('M', 'H', {color: 'red', w: 7, label: 'ρ', lpos: 'e', at: '1:считаем'});
+        f.right('H', [9, 6, 0], 'M', {color: 'red', at: '1:считаем'});
+        f.point('M', {r: 11, color: 'red', label: 'M', lpos: 'n', at: '1:точки'});
+      });</script>
+      <div class="col" style="flex:1;gap:20px;">
+        <div class="card" data-at="1:скрещивающимися"><div class="note" style="font-size:30px;color:var(--text-primary)"><span style="color:#1219F3">a</span> и <span style="color:var(--green)">b</span> — скрещивающиеся прямые</div></div>
+        <div class="card" data-at="1:строим"><div class="label">Шаг 1</div><div class="m" style="font-size:40px;margin-top:6px">α ⊃ <span style="color:#1219F3">a</span>,  α ∥ <span style="color:var(--green)">b</span></div></div>
+        <div class="card" data-at="1:точки"><div class="label">Шаг 2</div><div class="m" style="font-size:40px;margin-top:6px">M ∈ <span style="color:var(--green)">b</span> — любая точка</div></div>
+        <div class="card glow" data-at="1:точки+0.6"><div class="m" style="font-size:44px;margin-top:6px">ρ(<span style="color:#1219F3">a</span>, <span style="color:var(--green)">b</span>) = ρ(M, α)</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

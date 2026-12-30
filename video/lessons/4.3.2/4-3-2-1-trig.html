@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Синус, косинус, тангенс</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 46px; }
+  .fn4 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .tt { display: inline-grid; grid-template-columns: 150px repeat(3, 190px); grid-auto-rows: 150px; text-align: center; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-primary); }
+  .tt > div { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); font-size: 46px; }
+  .tt .hd { background: var(--bg-secondary); color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Подписи сторон
+       КАДР:
+         Прямоугольный треугольник ABC, ∠C = 90°, отмечен угол A. Катет BC подписан «противолежащий», AC — «прилежащий», AB — «гипотенуза».
+  -->
+  <section class="scene">
+    <p class="say">Выберем острый угол а. Катет напротив него — противолежащий, катет, который его образует, — прилежащий.</p>
+    <div class="h" data-at="0+0.2">Стороны <em>относительно угла</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="860" height="520" viewBox="0 0 860 520">
+        <polygon points="100,440 740,440 740,80" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 705 440 L 705 405 L 740 405" fill="none" stroke="var(--text-primary)" stroke-width="4"/>
+        <path d="M 100 440 L 200 440 A 100 100 0 0 0 187 391 Z" fill="#e9a23b" fill-opacity=".5" data-at="1"/>
+        <line x1="740" y1="80" x2="740" y2="440" stroke="var(--dark-red)" stroke-width="8" data-at="1:противолежащий"/>
+        <line x1="100" y1="440" x2="740" y2="440" stroke="var(--green)" stroke-width="8" data-at="1:прилежащий"/>
+        <text x="55" y="490">A</text><text x="760" y="490">C</text><text x="760" y="80">B</text>
+      </svg>
+      <div class="col" style="gap: 20px">
+        <span class="chip red" style="font-size: 36px" data-at="1:противолежащий">BC — противолежащий</span>
+        <span class="chip green" style="font-size: 36px" data-at="1:прилежащий">AC — прилежащий</span>
+        <span class="chip" style="font-size: 36px" data-at="1:прилежащий+0.5">AB — гипотенуза</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Определения
+       КАДР:
+         Четыре карточки: sin A = BC/AB, cos A = AC/AB, tg A = BC/AC, ctg A = AC/BC. Стороны подсвечиваются при чтении.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="sin A = BC/AB, cos A = AC/AB.">Синус — противолежащий катет, делённый на гипотенузу. Косинус — прилежащий катет на гипотенузу.</p>
+    <p class="say" data-sub="tg A = BC/AC, ctg A = AC/BC.">Тангенс — противолежащий на прилежащий, котангенс — наоборот.</p>
+    <div class="h" data-at="0+0.2">Определения</div>
+    <div class="fn4" style="margin-top: 50px">
+      <div class="card" data-at="1"><div class="m md">sin A = \frac{BC}{AB}</div></div>
+      <div class="card" data-at="1:Косинус"><div class="m md">cos A = \frac{AC}{AB}</div></div>
+      <div class="card" data-at="2"><div class="m md">tg A = \frac{BC}{AC}</div></div>
+      <div class="card" data-at="2:котангенс"><div class="m md">ctg A = \frac{AC}{BC}</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         Треугольник 3–4–5: sin A = 3/5, cos A = 4/5, tg A = 3/4.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="sin = 3/5, cos = 4/5, tg = 3/4.">В треугольнике три, четыре, пять для угла напротив тройки синус три пятых, косинус четыре пятых, тангенс три четвёртых.</p>
+    <div class="h" data-at="0+0.2">Треугольник <em>3, 4, 5</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="700" height="520" viewBox="0 0 700 520">
+        <polygon points="80,430 560,430 560,70" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 525 430 L 525 395 L 560 395" fill="none" stroke="var(--text-primary)" stroke-width="4"/>
+        <path d="M 80 430 L 180 430 A 100 100 0 0 0 169 385 Z" fill="#e9a23b" fill-opacity=".5"/>
+        <line x1="560" y1="70" x2="560" y2="430" stroke="var(--dark-red)" stroke-width="8"/>
+        <text x="30" y="480">A</text><text x="580" y="480">C</text><text x="580" y="70">B</text>
+        <text x="600" y="270" fill="var(--dark-red)" font-style="normal">3</text>
+        <text x="300" y="480" fill="var(--green)" font-style="normal">4</text>
+        <text x="270" y="230" font-style="normal">5</text>
+      </svg>
+      <div class="col" style="gap: 24px; flex: 1">
+        <div class="card" data-at="1:синус"><div class="m md">sin = <span class="blue">\frac{3}{5}</span></div></div>
+        <div class="card" data-at="1:косинус"><div class="m md">cos = <span class="blue">\frac{4}{5}</span></div></div>
+        <div class="card" data-at="1:тангенс"><div class="m md">tg = <span class="blue">\frac{3}{4}</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Как искать сторону
+       КАДР:
+         Гипотенуза 10, ∠A = 30°: BC = 10 · sin 30° = 5. Схема «сторона = другая сторона × функция».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="BC = AB · sin A, AC = AB · cos A.">Зная угол и одну сторону, находим остальные. Противолежащий катет — гипотенуза, умноженная на синус. Прилежащий — гипотенуза на косинус.</p>
+    <div class="h" data-at="0+0.2">Ищем <em>сторону</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1:Противолежащий"><div class="m" style="font-size: 84px">BC = AB · sin A</div></div>
+    <div class="card glow" style="margin-top: 30px" data-at="1:Прилежащий"><div class="m" style="font-size: 84px">AC = AB · cos A</div></div>
+    <div class="m md" style="margin-top: 40px" data-at="1:Прилежащий+1">AB = 10, ∠A = 30°: &nbsp;BC = 10 · \frac{1}{2} = <span class="blue">5</span></div>
+  </section>
+
+  <!-- 5. Таблица
+       КАДР:
+         Таблица значений для 30°, 45°, 60°: sin 1/2, √2/2, √3/2; cos √3/2, √2/2, 1/2; tg √3/3, 1, √3.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Значения для тридцати, сорока пяти и шестидесяти градусов надо знать наизусть. Синус тридцати — одна вторая, тангенс сорока пяти — единица.</p>
+    <div class="h" data-at="0+0.2">Таблица</div>
+    <div class="row" style="margin-top: 40px; gap: 50px; align-items: center">
+    <div class="tt m" data-at="1~0.03">
+      <div class="hd"></div><div class="hd">30°</div><div class="hd">45°</div><div class="hd">60°</div>
+      <div class="hd">sin</div><div><span class="hl b" data-hl="1:Синус тридцати">\frac{1}{2}</span></div><div>\frac{\sqrt{2}}{2}</div><div>\frac{\sqrt{3}}{2}</div>
+      <div class="hd">cos</div><div>\frac{\sqrt{3}}{2}</div><div>\frac{\sqrt{2}}{2}</div><div>\frac{1}{2}</div>
+      <div class="hd">tg</div><div>\frac{\sqrt{3}}{3}</div><div><span class="hl b" data-hl="1:тангенс сорока">1</span></div><div>\sqrt{3}</div>
+    </div>
+    <svg class="geo" width="760" height="480" viewBox="0 0 760 480" data-at="1~0.4">
+      <polygon points="40,380 40,220 317,380" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 40 350 L 70 350 L 70 380" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+      <g font-style="normal" font-size="38">
+      <text x="0" y="310">1</text><text x="150" y="435">√3</text><text x="195" y="280">2</text>
+      <text x="60" y="205">60°</text><text x="290" y="430">30°</text></g>
+      <polygon points="480,380 480,180 680,380" fill="var(--green)" fill-opacity=".1" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 480 350 L 510 350 L 510 380" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+      <g font-style="normal" font-size="38">
+      <text x="435" y="290">1</text><text x="570" y="435">1</text><text x="605" y="255">√2</text>
+      <text x="500" y="170">45°</text><text x="690" y="430">45°</text></g>
+    </svg>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Угол с плоскостью</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Наклонная, перпендикуляр из её точки на плоскость, проекция. Угол между наклонной и проекцией.
+  -->
+  <section class="scene" data-tail="2">
+    <p class="say">Угол между прямой и плоскостью — угол между прямой и её проекцией на плоскость.</p>
+    <div class="h" data-at="0+0.2">Определение</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q1"></div>
+      <script>Fig3D('#q1', {w: 800, h: 640}, f => {
+        f.pt('A', [2, 3, 0]); f.pt('M', [8, 9, 5.5]); f.pt('H', [8, 9, 0]);
+        f.para([0, 0, 0], [12, 0, 0], [0, 13, 0], {color: 'green', label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.seg('A', 'M', {color: 'blue', w: 8, ext: [0, .2], at: '0+0.6', label: 'a', lpos: 'nw', lt: 1.1});
+        f.seg('M', 'H', {color: 'red', w: 6, dash: '14 8', at: '1:проекцией'});
+        f.right('H', 'M', 'A', {size: 26, at: '1:проекцией+0.3'});
+        f.seg('A', 'H', {color: 'green', w: 8, at: '1:проекцией+0.4'});
+        f.angle('A', 'H', 'M', {r: 80, label: 'φ', fill: true, at: '1:угол между прямой и её'});
+        f.point('A', {r: 10, lpos: 'w', at: '0+0.6'});
+        f.point('M', {r: 10, lpos: 'se', at: '0+0.8'});
+        f.point('H', {r: 9, color: 'red', lpos: 'e', at: '1:проекцией+0.3'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:проекцией"><div class="m" style="font-size:46px;margin-top:6px"><span style="color:#ef2c2c">MH ⊥ α</span> ⇒ <span style="color:var(--green)">AH</span> — проекция <span class="blue">AM</span></div></div>
+        <div class="card glow" data-at="1:угол между прямой и её"><div class="m" style="font-size:54px;margin-top:6px">φ = ∠(<span class="blue">a</span>, α) = ∠MAH</div></div>
+        <div class="card" data-at="1:плоскость"><div class="note" style="font-size:30px;color:var(--text-primary)">a ∥ α ⇒ φ = 0°,  a ⊥ α ⇒ φ = 90°;  всегда 0° ≤ φ ≤ 90°</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Алгоритм
+       КАДР:
+         Шаги: 1) точка на прямой; 2) перпендикуляр к плоскости; 3) соединить основание перпендикуляра с точкой пересечения прямой и плоскости; 4) решить прямоугольный треугольник.
+  -->
+  <section class="scene" data-poster data-tail="2">
+    <p class="say">Берём точку на прямой, опускаем перпендикуляр на плоскость, соединяем основание с точкой пересечения прямой и плоскости. Получаем прямоугольный треугольник, где угол легко найти.</p>
+    <div class="h" data-at="0+0.2">Алгоритм</div>
+    <div class="row" style="margin-top:24px;gap:50px;align-items:center">
+      <div id="q2"></div>
+      <script>Fig3D('#q2', {w: 720, h: 600}, f => {
+        f.pt('A', [2, 3, 0]); f.pt('M', [8, 9, 5.5]); f.pt('H', [8, 9, 0]);
+        f.para([0, 0, 0], [12, 0, 0], [0, 13, 0], {color: 'green', label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.seg('A', 'M', {color: 'blue', w: 8, ext: [0, .2], at: '0+0.6'});
+        f.point('M', {r: 11, color: 'blue', lpos: 'se', at: '1:точку'});
+        f.seg('M', 'H', {color: 'red', w: 6, dash: '14 8', at: '1:опускаем'});
+        f.right('H', 'M', 'A', {size: 26, at: '1:опускаем+0.5'});
+        f.point('H', {r: 9, color: 'red', lpos: 'e', at: '1:опускаем+0.5'});
+        f.point('A', {r: 10, lpos: 'w', at: '1:пересечения'});
+        f.seg('A', 'H', {color: 'green', w: 8, at: '1:соединяем'});
+        f.plane(['A', 'H', 'M'], {color: 'orange', fillOpacity: .2, w: 0.01, at: '1:прямоугольный', under: true});
+        f.angle('A', 'H', 'M', {r: 80, label: 'φ', fill: true, at: '1:угол легко'});
+      });</script>
+      <div class="col" style="flex:1;gap:16px;">
+        <div class="card" data-at="1:точку" style="padding:20px 32px"><div class="m" style="font-size:38px">1) точка <span class="blue">M</span> на прямой</div></div>
+        <div class="card" data-at="1:опускаем" style="padding:20px 32px"><div class="m" style="font-size:38px">2) <span style="color:#ef2c2c">MH ⊥ α</span></div></div>
+        <div class="card" data-at="1:соединяем" style="padding:20px 32px"><div class="m" style="font-size:38px">3) <span style="color:var(--green)">AH</span>,  A = a ∩ α</div></div>
+        <div class="card" data-at="1:прямоугольный" style="padding:20px 32px"><div class="m" style="font-size:38px">4) △AHM: ∠H = 90°</div></div>
+        <div class="card glow" data-at="1:угол легко" style="padding:20px 32px"><div class="m" style="font-size:44px">tg φ = \frac{MH}{AH},  sin φ = \frac{MH}{AM}</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Через расстояние
+       КАДР:
+         sin φ = ρ/l: расстояние от точки до плоскости / длина отрезка прямой.
+  -->
+  <section class="scene" data-tail="3">
+    <p class="say" data-sub="sin φ = ρ / l.">Если перпендикуляр строить неудобно, используйте синус: расстояние от точки прямой до плоскости, делённое на длину отрезка от этой точки до плоскости вдоль прямой.</p>
+    <div class="h" data-at="0+0.2">Через расстояние</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q3"></div>
+      <script>Fig3D('#q3', {w: 800, h: 640}, f => {
+        f.pt('A', [2, 3, 0]); f.pt('M', [8, 9, 5.5]); f.pt('H', [8, 9, 0]);
+        f.para([0, 0, 0], [12, 0, 0], [0, 13, 0], {color: 'green', label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.seg('A', 'M', {color: 'blue', w: 9, at: '1:длину', label: 'ℓ', lpos: 'nw', lt: .5, size: 40});
+        f.seg('A', 'M', {color: 'blue', w: 4, ext: [0, .2], at: '0+0.5'});
+        f.seg('M', 'H', {color: 'red', w: 7, dash: '14 8', at: '1:расстояние', label: 'ρ', lpos: 'e', lt: .5, size: 40});
+        f.right('H', 'M', 'A', {size: 26, at: '1:расстояние+0.4'});
+        f.angle('A', 'H', 'M', {r: 80, label: 'φ', fill: true, at: '1:синус'});
+        f.point('A', {r: 10, lpos: 'w', at: '0+0.5'});
+        f.point('M', {r: 10, lpos: 'se', at: '1:точки'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card glow" data-at="1:синус"><div class="m" style="font-size:64px;margin-top:6px">sin φ = \frac{ρ}{ℓ}</div></div>
+        <div class="card" data-at="1:расстояние"><div class="note" style="font-size:30px;color:var(--text-primary)"><span style="color:#ef2c2c">ρ</span> — расстояние от M до α (можно найти методом объёмов); <span class="blue">ℓ</span> = AM</div></div>
+        <div class="card" data-at="1:вдоль"><div class="label">Пример</div><div class="m" style="font-size:42px;margin-top:6px">ℓ = 10, ρ = 5 ⇒ sin φ = \frac{1}{2} ⇒ φ = 30°</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

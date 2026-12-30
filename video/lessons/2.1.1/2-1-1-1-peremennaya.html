@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Буква вместо числа</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .tb { display: inline-grid; grid-template-columns: 260px repeat(3, 200px); grid-auto-rows: 100px; font-family: var(--font-serif); font-size: 50px; text-align: center; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-primary); }
+  .tb > div { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); }
+  .tb .hd { background: var(--bg-secondary); color: var(--text-secondary); font-family: var(--font-sans); font-size: 30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Такси: «посадка 100 р. + 30 р. за км». Таблица: 2 км → 160, 5 км → 250, 10 км → 400. Затем вместо числа км появляется буква x: 100 + 30x.
+  -->
+  <section class="scene">
+    <p class="say">Поездка на такси стоит сто рублей за посадку плюс тридцать рублей за каждый километр. Два километра — сто шестьдесят рублей, пять — двести пятьдесят.</p>
+    <p class="say" data-sub="Стоимость = 100 + 30x.">Чтобы не писать формулу для каждого расстояния, обозначим километры буквой икс. Стоимость — сто плюс тридцать икс.</p>
+    <div class="h" data-at="0+0.2">Такси</div>
+    <div class="row" style="margin-top: 30px; gap: 20px" data-at="1~0.05">
+      <span class="chip" style="font-size: 38px">посадка 100 р.</span><span class="chip" style="font-size: 38px">+ 30 р. за км</span>
+    </div>
+    <div class="tb" style="margin-top: 40px" data-at="1:Два километра~0.05">
+      <div class="hd">км</div><div>2</div><div>5</div><div data-at="2">x</div>
+      <div class="hd">цена, р.</div><div>160</div><div>250</div><div data-at="2" style="color: var(--primary)">?</div>
+    </div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="2:Стоимость">Стоимость = <span class="blue">100 + 30x</span></div>
+  </section>
+
+  <!-- 2. Переменная
+       КАДР:
+         Подпись: «x — переменная: может принимать разные значения». Выражение 100 + 30x — «буквенное выражение». Запись 30x поясняется: «30 · x, знак умножения перед буквой не пишут».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Буква, которая может принимать разные значения, называется переменной, а запись с ней — буквенным выражением.</p>
+    <p class="say" data-sub="30x = 30 · x.">Тридцать икс означает тридцать умножить на икс. Знак умножения перед буквой обычно не пишут.</p>
+    <div class="h" data-at="0+0.2">Переменная</div>
+    <div class="m" style="font-size: 130px; margin-top: 60px" data-at="1">100 + 30<span class="hl b" data-hl="1">x</span></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:переменной"><div class="label">x</div><div class="note">переменная — принимает разные значения</div></div>
+      <div class="card" style="flex: 1" data-at="1:буквенным"><div class="label">100 + 30x</div><div class="note">буквенное выражение</div></div>
+    </div>
+    <div class="m md" style="margin-top: 40px" data-at="2">30x = 30 · x &nbsp;<span class="note">знак «·» перед буквой не пишут</span></div>
+  </section>
+
+  <!-- 3. Подстановка
+       КАДР:
+         x = 7: 100 + 30 · 7 = 100 + 210 = 310. Буква x «заменяется» числом 7, вокруг которого появляются скобки.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="x = 7: 100 + 30 · 7 = 310.">Чтобы найти значение выражения, подставляем вместо переменной число. При икс, равном семи, получаем сто плюс двести десять — триста десять рублей.</p>
+    <div class="h" data-at="0+0.2">Подстановка</div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="1">x = 7</div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="1:При икс">100 + 30 · <span class="hl b" data-hl="1:При икс">7</span> = 100 + 210 = <span class="blue" data-at="1:триста">310</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

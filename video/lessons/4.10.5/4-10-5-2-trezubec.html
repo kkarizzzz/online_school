@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Лемма о трезубце</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 50px; }
+  .note { font-size: 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Формулировка
+       КАДР:
+         Треугольник ABC, биссектриса из A пересекает описанную окружность в W. Тогда WB = WC = WI, где I — центр вписанной окружности. Три равных отрезка — «трезубец».
+  -->
+  <section class="scene">
+    <p class="say">Продолжим биссектрису угла а до пересечения с описанной окружностью в точке дубль-вэ. Тогда расстояния от дубль-вэ до вершин бэ и цэ и до центра вписанной окружности равны.</p>
+    <p class="say">Три равных отрезка из одной точки похожи на трезубец — отсюда название.</p>
+    <div class="h" data-at="0+0.2">Формулировка</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="851" height="806" viewBox="0 0 851 806">
+        <circle cx="426" cy="403" r="343" fill="none" stroke="#6c7077" stroke-width="3"/>
+        <polygon points="328,74 117,553 734,553" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="328" y1="74" x2="426" y2="746" stroke="#6c7077" stroke-width="4" stroke-linecap="round" data-at="1:Продолжим"/>
+        <path d="M 328 74 L 304 129 A 60 60 0 0 0 337 134 Z" fill="#e9a23b" fill-opacity=".5" data-at="1:биссектрису" data-fx="fade"/>
+        <path d="M 328 74 L 338 141 A 68 68 0 0 0 372 126 Z" fill="#e9a23b" fill-opacity=".5" data-at="1:биссектрису" data-fx="fade"/>
+        <line x1="426" y1="746" x2="117" y2="553" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round" data-at="1:вершин бэ"/>
+        <line x1="426" y1="746" x2="734" y2="553" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round" data-at="1:и цэ"/>
+        <line x1="426" y1="746" x2="373" y2="386" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round" data-at="1:центра вписанной"/>
+        <line x1="279" y1="638" x2="264" y2="661" stroke="var(--dark-red)" stroke-width="4" data-at="1:равны" data-fx="fade"/>
+        <line x1="587" y1="661" x2="572" y2="638" stroke="var(--dark-red)" stroke-width="4" data-at="1:равны" data-fx="fade"/>
+        <line x1="413" y1="564" x2="386" y2="568" stroke="var(--dark-red)" stroke-width="4" data-at="1:равны" data-fx="fade"/>
+        <text x="328" y="55" text-anchor="middle">A</text>
+        <text x="84" y="575" text-anchor="middle">B</text>
+        <text x="767" y="575" text-anchor="middle">C</text>
+        <circle cx="426" cy="746" r="8" fill="var(--dark-red)" data-at="1:дубль" data-fx="pop"/>
+        <text x="426" y="795" text-anchor="middle" fill="var(--dark-red)" data-at="1:дубль">W</text>
+        <circle cx="373" cy="386" r="8" fill="var(--green)" data-at="1:центра вписанной" data-fx="pop"/>
+        <text x="341" y="391" text-anchor="middle" fill="var(--green)" data-at="1:центра вписанной">I</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 92px" data-at="1:равны" data-fx="write">WB = WC = WI</div>
+        <div class="note" data-at="1:равны+0.4">W — середина дуги BC,<br>I — центр вписанной окружности</div>
+        <div class="chip red" data-at="2:трезубец">три равных отрезка — «трезубец»</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Где пригодится
+       КАДР:
+         Задачи 17: найти расстояние между центрами или доказать равенство отрезков.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Лемма часто помогает в задаче семнадцать: связывает вписанную и описанную окружности.</p>
+    <div class="h" data-at="0+0.2">Где пригодится</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="851" height="806" viewBox="0 0 851 806">
+        <circle cx="425" cy="284" r="224" fill="none" stroke="#6c7077" stroke-width="3"/>
+        <polygon points="362,69 224,382 627,382" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="362" y1="69" x2="426" y2="508" stroke="#6c7077" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="426" cy="508" r="238" fill="none" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="14 10" data-at="1:связывает" data-fx="fade"/>
+        <line x1="391" y1="273" x2="425" y2="284" stroke="#e9a23b" stroke-width="6" stroke-linecap="round" data-at="1:задаче"/>
+        <text x="362" y="50" text-anchor="middle">A</text>
+        <text x="191" y="404" text-anchor="middle">B</text>
+        <text x="660" y="404" text-anchor="middle">C</text>
+        <circle cx="426" cy="508" r="8" fill="var(--dark-red)"/>
+        <text x="426" y="557" text-anchor="middle" fill="var(--dark-red)">W</text>
+        <circle cx="391" cy="273" r="8" fill="var(--green)"/>
+        <text x="359" y="278" text-anchor="middle" fill="var(--green)">I</text>
+        <circle cx="425" cy="284" r="8" fill="var(--primary)" data-at="1:описанную" data-fx="pop"/>
+        <text x="444" y="336" text-anchor="middle" fill="var(--primary)" data-at="1:описанную">O</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="chip blue" data-at="1:задаче">задание 17</div>
+        <div class="note" data-at="1:задаче+0.3">• расстояние между центрами OI<br>• равенство отрезков WB = WI</div>
+        <div class="card" data-at="1:связывает" style="padding: 22px 30px"><div class="note">окружность с центром W проходит<br>через B, C и I</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

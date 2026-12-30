@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Выделение полного квадрата</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Идея
+       КАДР:
+         x² + 6x + 13. Подсказка: x² + 6x = (x + 3)² − 9. Итог (x + 3)² + 4.
+  -->
+  <section class="scene">
+    <p class="say">Иногда трёхчлен не раскладывается, но его можно записать через полный квадрат.</p>
+    <p class="say" data-sub="x² + 6x = (x + 3)² − 9.">Икс в квадрате плюс шесть икс — это начало квадрата икс плюс три. Не хватает девяти: добавим и вычтем девять.</p>
+    <p class="say" data-sub="x² + 6x + 13 = (x + 3)² + 4.">Получаем икс плюс три в квадрате плюс четыре.</p>
+    <div class="h" data-at="0+0.2">Полный <em>квадрат</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 50px" data-at="1">x^{2} + 6x + 13</div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2"><span class="hl" data-hl="2">x^{2} + 6x</span> = (x + 3)^{2} − 9 <span class="note" data-at="2:добавим">+9 и −9</span></div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="3">= <span class="blue">(x + 3)^{2} + 4</span></div>
+    <div class="row" style="margin-top: 30px; gap: 24px">
+      <div class="card" style="padding:18px 26px" data-at="2:хватает"><div class="m" style="font-size:46px">(x + 3)^{2} = x^{2} + 6x + 9</div></div><div class="card" style="padding:18px 26px" data-at="3"><div class="m" style="font-size:46px">13 − 9 = 4</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Что это даёт
+       КАДР:
+         (x + 3)² + 4 ≥ 4 — наименьшее значение 4 при x = −3. Парабола с вершиной (−3; 4).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(x + 3)² + 4 ≥ 4.">Сразу видно: квадрат неотрицателен, значит, выражение не меньше четырёх. Наименьшее значение — четыре при икс, равном минус трём.</p>
+    <p class="say">Так выделение полного квадрата помогает находить наименьшее значение выражения.</p>
+    <div class="h" data-at="0+0.2">Что <em>это даёт</em></div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <svg width="600" height="460" viewBox="0 0 600 460" data-at="1">
+        <line x1="20" y1="420" x2="580" y2="420" stroke="var(--text-primary)" stroke-width="3"/>
+        <line x1="480" y1="20" x2="480" y2="440" stroke="var(--text-primary)" stroke-width="3"/>
+        <path d="M 120 40 Q 300 520 480 40" fill="none" stroke="var(--primary)" stroke-width="6"/>
+        <circle cx="300" cy="280" r="12" fill="var(--dark-red)"/>
+        <line x1="300" y1="280" x2="300" y2="420" stroke="var(--dark-red)" stroke-width="3" stroke-dasharray="8 8"/>
+        <text x="300" y="455" text-anchor="middle" font-size="32" font-family="sans-serif">−3</text>
+        <text x="315" y="350" font-size="34" font-family="sans-serif" fill="var(--dark-red)">(−3; 4)</text>
+      </svg>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 90px" data-at="1:не меньше">(x + 3)^{2} + 4 ≥ 4</div>
+        <span class="chip green" style="font-size: 36px" data-at="1:Наименьшее">min = 4 при x = −3</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Алгоритм
+       КАДР:
+         Шаги: «половина коэффициента при x → квадрат этой скобки → поправка». Пример x² − 10x + 21 = (x − 5)² − 4 = (x − 7)(x − 3).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="x² − 10x + 21 = (x − 5)² − 4.">Берём половину коэффициента при иксе, записываем квадрат скобки и вычитаем лишнее. Икс в квадрате минус десять икс плюс двадцать один — это икс минус пять в квадрате минус четыре.</p>
+    <p class="say" data-sub="= (x − 7)(x − 3).">А это разность квадратов, и трёхчлен раскладывается: икс минус семь на икс минус три.</p>
+    <div class="h" data-at="0+0.2">Алгоритм</div>
+    <div class="row" style="margin-top: 30px; gap: 18px" data-at="1~0.15">
+      <span class="chip" style="font-size: 32px">половина коэффициента при x</span><span class="chip" style="font-size: 32px">квадрат скобки</span><span class="chip" style="font-size: 32px">поправка</span>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="1:Икс в квадрате">x^{2} − 10x + 21 = (x − 5)^{2} − 4</div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2">= <span class="blue">(x − 7)(x − 3)</span></div>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 40px">
+      <div class="card" style="padding:18px 26px" data-at="1:половину"><div class="label">половина от −10</div><div class="m" style="font-size:50px">−5</div></div><div class="card" style="padding:18px 26px" data-at="1:квадрат скобки"><div class="label">квадрат скобки</div><div class="m" style="font-size:40px">(x − 5)^{2} = x^{2} − 10x + 25</div></div><div class="card" style="padding:18px 26px" data-at="1:вычитаем"><div class="label">поправка</div><div class="m" style="font-size:50px">21 − 25 = −4</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

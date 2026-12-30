@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>НОК через разложение</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .tl { position: relative; width: 1600px; height: 120px; }
+  .tl .ax { position: absolute; left: 0; right: 0; top: 60px; height: 4px; background: var(--text-primary); }
+  .tl .tk { position: absolute; top: 34px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-family: var(--font-mono); color: #fff; }
+  .tl .lb { position: absolute; left: -10px; top: -10px; font-family: var(--font-mono); font-size: 26px; color: var(--text-secondary); }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 50px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Два автобуса отходят от станции одновременно: один каждые 12 минут, другой каждые 18. Две временные шкалы с отметками; первое совпадение на 36 минуте вспыхивает.
+  -->
+  <section class="scene">
+    <p class="say">Один автобус уходит каждые двенадцать минут, другой — каждые восемнадцать. Только что они отправились вместе. Когда это случится снова?</p>
+    <p class="say" data-sub="НОК(12, 18) = 36.">Нужно наименьшее число, которое делится и на двенадцать, и на восемнадцать. Это наименьшее общее кратное — тридцать шесть минут.</p>
+    <div class="h" data-at="0+0.2">Два <em>автобуса</em></div>
+    <div class="col" style="margin-top: 60px; gap: 40px">
+      <div class="tl" data-at="1~0.05"><span class="lb">каждые 12 мин</span><div class="ax"></div>
+        <span class="tk" style="left: 0; background: var(--primary)">0</span><span class="tk" style="left: 400px; background: var(--primary)">12</span><span class="tk" style="left: 800px; background: var(--primary)">24</span><span class="tk" style="left: 1200px; background: var(--green)">36</span><span class="tk" style="left: 1600px; background: var(--primary)">48</span></div>
+      <div class="tl" data-at="1:восемнадцать"><span class="lb">каждые 18 мин</span><div class="ax"></div>
+        <span class="tk" style="left: 0; background: var(--dark-red)">0</span><span class="tk" style="left: 600px; background: var(--dark-red)">18</span><span class="tk" style="left: 1200px; background: var(--green)">36</span></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="2:тридцать шесть минут">НОК(12, 18) = <span class="blue">36</span></div>
+  </section>
+
+  <!-- 2. Через разложение
+       КАДР:
+         12 = 2² · 3, 18 = 2 · 3². Для каждого простого множителя берём наибольшую степень: 2², 3². НОК = 4 · 9 = 36.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="12 = 2² · 3, 18 = 2 · 3².">Раскладываем числа на простые множители. Двенадцать — два в квадрате на три, восемнадцать — два на три в квадрате.</p>
+    <p class="say" data-sub="НОК = 2² · 3² = 36.">Для эн-о-ка берём все простые множители, которые встречаются хоть где-то, в наибольших степенях. Два в квадрате на три в квадрате — тридцать шесть.</p>
+    <div class="h" data-at="0+0.2">Через <em>разложение</em></div>
+    <div class="col" style="margin-top: 40px; gap: 16px" data-at="1">
+      <div class="m" style="font-size: 90px">12 = <span class="hl b" data-hl="2:Два в квадрате">2^{2}</span> · 3</div>
+      <div class="m" style="font-size: 90px">18 = 2 · <span class="hl b" data-hl="2:на три в квадрате">3^{2}</span></div>
+    </div>
+    <div class="card glow" style="margin-top: 40px" data-at="2"><div class="label">все множители, наибольшие степени</div><div class="m" style="font-size: 90px">НОК = 2^{2} · 3^{2} = <span class="blue">36</span></div></div>
+    <div class="row" style="margin-top: 30px; gap: 24px" data-at="2:Два в квадрате">
+      <div class="card" style="flex: 1"><div class="label">Двойка: степени 2 и 1</div><div class="m md">берём 2^{2}</div></div>
+      <div class="card" style="flex: 1"><div class="label">Тройка: степени 1 и 2</div><div class="m md">берём 3^{2}</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Сравнение с НОД
+       КАДР:
+         Две колонки рядом: НОД — общие множители, наименьшие степени; НОК — все множители, наибольшие степени.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Сравните с эн-о-дэ: там мы брали только общие множители в наименьших степенях, а здесь — все множители в наибольших.</p>
+    <div class="h" data-at="0+0.2">НОД <em>и</em> НОК</div>
+    <div class="cmp">
+      <div class="card" data-at="1"><div class="label">НОД</div><div class="note" style="font-size: 40px; color: var(--text-primary)">только <b>общие</b> множители<br>в <b>наименьших</b> степенях</div></div>
+      <div class="card glow" data-at="1:а здесь"><div class="label">НОК</div><div class="note" style="font-size: 40px; color: var(--text-primary)"><b>все</b> множители<br>в <b>наибольших</b> степенях</div></div>
+    </div>
+    <div class="cmp" style="margin-top: 30px">
+      <div class="card" data-at="1+0.8"><div class="label">Для 12 и 18</div><div class="m md">НОД = 2 · 3 = 6</div></div>
+      <div class="card glow" data-at="1:а здесь+0.8"><div class="label">Для 12 и 18</div><div class="m md">НОК = 2^{2} · 3^{2} = 36</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

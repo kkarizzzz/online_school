@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ноль справа</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Зачем
+       КАДР:
+         Неравенство (x − 1)(x + 3) > 0. Подпись «знак произведения легко определить по знакам множителей». Ниже анонс «метод интервалов: 5 шагов».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="Метод интервалов — главный инструмент для неравенств на ЕГЭ. Но работает он только тогда, когда справа ноль, а слева — произведение или дробь из множителей.">Метод интервалов — главный инструмент для неравенств на егэ. Но работает он только тогда, когда справа ноль, а слева — произведение или дробь из множителей.</p>
+    <div class="h" data-at="0+0.2">Метод <em>интервалов</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="0+0.6">(x − 1)(x + 3) <span class="hl b" data-hl="1:справа ноль">&gt; 0</span></div>
+    <div class="row" style="margin-top: 50px; gap: 20px" data-at="1:справа ноль~0.15">
+      <span class="chip green" style="font-size: 36px">справа — ноль</span><span class="chip" style="font-size: 36px">слева — множители</span>
+    </div>
+    <div class="card" style="margin-top: 50px" data-at="1:дробь"><div class="label">метод интервалов: 5 шагов</div><div class="row" style="gap: 16px; margin-top: 16px"><span class="chip" style="font-size: 32px">1 ноль справа</span><span class="chip" style="font-size: 32px">2 множители</span><span class="chip" style="font-size: 32px">3 нули</span><span class="chip" style="font-size: 32px">4 точки на прямой</span><span class="chip" style="font-size: 32px">5 знаки и ответ</span></div></div>
+  </section>
+
+  <!-- 2. Шаг ноль: всё влево
+       КАДР:
+         x/(x − 2) ≥ 3 → x/(x − 2) − 3 ≥ 0. Красным перечёркнуто «x ≥ 3(x − 2)» с подписью «нельзя: знак x − 2 неизвестен».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x/(x − 2) ≥ 3 ⇒ x/(x − 2) − 3 ≥ 0.">Первое: переносим всё в одну часть, чтобы справа остался ноль.</p>
+    <p class="say">И никогда не умножайте неравенство на выражение с иксом: вы не знаете его знак, а значит, не знаете, менять ли знак неравенства.</p>
+    <div class="h" data-at="0+0.2">Всё <em>влево</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">\frac{x}{x − 2} ≥ 3 &nbsp;⇒&nbsp; \frac{x}{x − 2} − 3 ≥ 0</div>
+    <div class="card bad" style="margin-top: 40px" data-at="2"><div class="m md"><span class="strike" data-hl="2:вы не знаете">x ≥ 3(x − 2)</span></div><div class="note">нельзя: знак x − 2 неизвестен</div></div>
+  </section>
+
+  <!-- 3. Общий знаменатель
+       КАДР:
+         x/(x − 2) − 3 = (x − 3(x − 2))/(x − 2) = (−2x + 6)/(x − 2) = −2(x − 3)/(x − 2).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(x − 3(x − 2))/(x − 2) = (−2x + 6)/(x − 2).">Приводим к общему знаменателю. Икс минус три на икс минус два, всё над икс минус два. В числителе минус два икс плюс шесть.</p>
+    <div class="h" data-at="0+0.2">Общий <em>знаменатель</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 60px" data-at="1">\frac{x − 3(x − 2)}{x − 2} = <span class="blue" data-at="1:В числителе">\frac{−2x + 6}{x − 2}</span></div>
+    <div class="card" style="margin-top: 50px; max-width: 1100px" data-at="1:В числителе"><div class="label">числитель</div><div class="m md">x − 3(x − 2) = x − 3x + 6 = <span class="blue">−2x + 6</span></div></div>
+  </section>
+
+  <!-- 4. Множители
+       КАДР:
+         −2(x − 3)/(x − 2) ≥ 0 → делим на −2, знак меняется: (x − 3)/(x − 2) ≤ 0.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(x − 3)/(x − 2) ≤ 0.">Раскладываем на множители. Минус два — просто число, на него можно разделить, перевернув знак.</p>
+    <p class="say">Вот стандартный вид: справа ноль, слева дробь из простых множителей. Дальше — нули и знаки.</p>
+    <div class="h" data-at="0+0.2">Множители</div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">\frac{−2(x − 3)}{x − 2} ≥ 0 &nbsp;<span class="note" style="font-size: 36px">| : (−2)</span></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1:перевернув">\frac{x − 3}{x − 2} <span class="hl b" data-hl="1:перевернув">≤</span> 0</div>
+    <div class="row" style="margin-top: 30px"><span class="chip green" style="font-size: 36px" data-at="2">стандартный вид</span></div>
+    <div class="card" style="margin-top: 30px; max-width: 1300px" data-at="1:перевернув"><div class="note" style="font-size: 38px">делим на отрицательное число — знак неравенства меняется: <span class="m">≥</span> → <span class="m">≤</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

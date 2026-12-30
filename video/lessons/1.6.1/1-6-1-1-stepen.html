@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что такое степень</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .folds { display: flex; gap: 40px; align-items: flex-end; }
+  .stack { display: flex; flex-direction: column-reverse; gap: 3px; }
+  .stack i { width: 140px; height: 8px; background: var(--primary); opacity: .75; border-radius: 3px; display: block; }
+  .lbl3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Лист бумаги складывается пополам: 2 слоя, 4, 8, 16… Счётчик слоёв и запись 2 · 2 · 2 · 2 · 2 → 2⁵ = 32.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2 · 2 · 2 · 2 · 2 = 32.">Сложим лист бумаги пополам — два слоя. Ещё раз — четыре. Пять сгибов — уже тридцать два слоя. Это два, умноженное само на себя пять раз.</p>
+    <p class="say" data-sub="2⁵ = 32.">Чтобы не писать длинное произведение, придумали степень: два в пятой.</p>
+    <div class="h" data-at="0+0.2">Сгибаем <em>лист</em></div>
+    <div class="folds" style="margin-top: 40px">
+      <div class="col" style="gap: 10px" data-at="1~0.05"><div class="stack"><i></i><i></i></div><div class="label">2</div></div>
+      <div class="col" style="gap: 10px" data-at="1:четыре"><div class="stack"><i></i><i></i><i></i><i></i></div><div class="label">4</div></div>
+      <div class="col" style="gap: 10px" data-at="1:четыре+0.4"><div class="stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="label">8</div></div>
+      <div class="col" style="gap: 10px" data-at="1:четыре+0.8"><div class="stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="label">16</div></div>
+      <div class="col" style="gap: 10px" data-at="1:Пять сгибов"><div class="stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="label">32</div></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1:Это два">2 · 2 · 2 · 2 · 2 = 32 <span data-at="2:два в пятой">&nbsp;=&nbsp;<span class="blue">2^{5}</span></span></div>
+  </section>
+
+  <!-- 2. Запись
+       КАДР:
+         aⁿ = a · a · … · a (n множителей). Подписи: a — основание, n — показатель, aⁿ — степень. Пример 3⁴ = 81.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="aⁿ = a · a · … · a (n раз).">Степень а в энной — это произведение эн одинаковых множителей, каждый равен а.</p>
+    <p class="say" data-sub="3⁴ = 81.">А — основание, эн — показатель. Три в четвёртой — три на три на три на три, восемьдесят один.</p>
+    <p class="say" data-sub="a¹ = a.">Вторую степень называют квадратом, третью — кубом. А первая степень числа — само число.</p>
+    <div class="h" data-at="0+0.2">Запись <em>степени</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="1"><span class="hl" data-hl="2">a</span>^{<span class="hl b" data-hl="2:показатель">n</span>} = a · a · … · a <span class="note">(n раз)</span></div>
+    <div class="lbl3">
+      <div class="card" data-at="2"><div class="label">a</div><div class="note">основание</div></div>
+      <div class="card" data-at="2:показатель"><div class="label">n</div><div class="note">показатель</div></div>
+      <div class="card" data-at="2:Три в четвёртой"><div class="m md">3^{4} = <span class="blue">81</span></div></div>
+    </div>
+    <div class="row" style="margin-top: 30px; gap: 20px">
+      <span class="chip" style="font-size: 34px" data-at="3"><span class="m">a^{2}</span> — квадрат</span><span class="chip" style="font-size: 34px" data-at="3:кубом"><span class="m">a^{3}</span> — куб</span><span class="chip m" style="font-size: 38px" data-at="3:первая">a^{1} = a</span>
+    </div>
+  </section>
+
+  <!-- 3. Не путать
+       КАДР:
+         2³ = 8, но 2 · 3 = 6 и 3² = 9. Красное предупреждение «показатель — не множитель».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Частая ошибка — умножить основание на показатель. Два в кубе — это восемь, а не шесть.</p>
+    <div class="h" data-at="0+0.2">Не <em>путать</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="m" style="font-size: 100px">2^{3} = <span class="blue">8</span></div></div>
+      <div class="card bad" style="flex: 1" data-at="1:а не шесть"><div class="m" style="font-size: 100px"><span class="strike" data-hl="1:а не шесть">2^{3} = 2 · 3 = 6</span></div></div>
+    </div>
+    <div class="odz" data-at="1:а не шесть"><span class="chip red">показатель — не множитель</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

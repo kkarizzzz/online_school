@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Четыре шага</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 30px; }
+  .steps .chip { font-size: 30px; justify-content: center; }
+  .steps .on { background: var(--primary); color: #fff; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Текст задачи: «За 3 тетради и 2 ручки заплатили 170 р. Ручка дороже тетради на 10 р. Сколько стоит тетрадь?». Ключевые слова подсвечиваются маркером.
+  -->
+  <section class="scene">
+    <p class="say">Три тетради и две ручки стоят сто семьдесят рублей. Ручка на десять рублей дороже тетради. Сколько стоит тетрадь?</p>
+    <p class="say">Решим задачу по шагам, которые подходят почти для любой текстовой задачи.</p>
+    <div class="h" data-at="0+0.2">Задача</div>
+    <div class="card" style="margin-top: 50px" data-at="1"><div class="note" style="font-size: 44px; color: var(--text-primary); line-height: 1.5"><span class="hl" data-hl="1:Три тетради">3 тетради и 2 ручки</span> стоят <span class="hl" data-hl="1:сто семьдесят">170 р.</span> Ручка <span class="hl b" data-hl="1:на десять">на 10 р. дороже</span> тетради. <b>Сколько стоит тетрадь?</b></div></div>
+    <div class="steps" data-at="2~0.1"><span class="chip">1. обозначить</span><span class="chip">2. выразить</span><span class="chip">3. уравнение</span><span class="chip">4. ответ</span></div>
+  </section>
+
+  <!-- 2. Шаг 1. Обозначение
+       КАДР:
+         «Пусть тетрадь стоит x р.» — карточка-шаг 1.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Шаг первый: обозначаем буквой то, что неизвестно. Обычно то, о чём спрашивают. Пусть тетрадь стоит икс рублей.</p>
+    <div class="steps"><span class="chip on">1. обозначить</span><span class="chip">2. выразить</span><span class="chip">3. уравнение</span><span class="chip">4. ответ</span></div>
+    <div class="card glow" style="margin-top: 80px" data-at="1:Пусть"><div class="m" style="font-size: 90px">Пусть тетрадь — x р.</div></div>
+    <div class="row" style="margin-top: 40px; gap: 24px" data-at="1:Пусть">
+      <div class="card" style="flex: 1"><div class="label">неизвестное</div><div class="m md">цена тетради</div></div>
+      <div class="card" style="flex: 1"><div class="label">обозначаем</div><div class="m md">x рублей</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Шаг 2. Выражения
+       КАДР:
+         «Ручка: x + 10. 3 тетради: 3x. 2 ручки: 2(x + 10)» — шаг 2.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="Ручка: x + 10; 3 тетради: 3x; 2 ручки: 2(x + 10).">Шаг второй: выражаем через икс остальные величины. Ручка стоит икс плюс десять. Три тетради — три икс, две ручки — два на икс плюс десять.</p>
+    <div class="steps"><span class="chip">1. обозначить</span><span class="chip on">2. выразить</span><span class="chip">3. уравнение</span><span class="chip">4. ответ</span></div>
+    <div class="col" style="margin-top: 60px; gap: 24px">
+      <div class="card" data-at="1:Ручка стоит"><div class="label">ручка</div><div class="m md">x + 10</div></div>
+      <div class="row" style="gap: 24px">
+        <div class="card" style="flex: 1" data-at="1:Три тетради"><div class="label">3 тетради</div><div class="m md">3x</div></div>
+        <div class="card" style="flex: 1" data-at="1:две ручки"><div class="label">2 ручки</div><div class="m md">2(x + 10)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Шаг 3. Уравнение
+       КАДР:
+         3x + 2(x + 10) = 170 → 5x + 20 = 170 → x = 30.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3x + 2(x + 10) = 170.">Шаг третий: находим в тексте равенство. Всё вместе стоит сто семьдесят.</p>
+    <p class="say" data-sub="5x = 150, x = 30.">Решаем: пять икс плюс двадцать равно ста семидесяти, икс равен тридцати.</p>
+    <div class="steps"><span class="chip">1. обозначить</span><span class="chip">2. выразить</span><span class="chip on">3. уравнение</span><span class="chip">4. ответ</span></div>
+    <div class="m" style="font-size: 100px; margin-top: 70px" data-at="1:Всё вместе">3x + 2(x + 10) = 170</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2">5x + 20 = 170 &nbsp;⇒&nbsp; x = <span class="blue">30</span></div>
+  </section>
+
+  <!-- 5. Шаг 4. Ответ
+       КАДР:
+         «Тетрадь — 30 р.» Проверка: 3·30 + 2·40 = 90 + 80 = 170 ✓.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Шаг четвёртый: отвечаем именно на вопрос задачи и проверяем по условию. Тетрадь стоит тридцать рублей, ручка — сорок. Три на тридцать плюс два на сорок — сто семьдесят. Всё сходится.</p>
+    <div class="steps"><span class="chip">1. обозначить</span><span class="chip">2. выразить</span><span class="chip">3. уравнение</span><span class="chip on">4. ответ</span></div>
+    <div class="row" style="margin-top: 70px; gap: 24px">
+      <div class="card glow" style="flex: 1" data-at="1:Тетрадь стоит"><div class="label">тетрадь</div><div class="m md"><span class="blue">30 р.</span></div></div>
+      <div class="card" style="flex: 1" data-at="1:ручка"><div class="label">ручка</div><div class="m md">40 р.</div></div>
+    </div>
+    <div class="odz" data-at="1:Три на тридцать"><span class="chip green">проверка</span><span class="m md">3 · 30 + 2 · 40 = 90 + 80 = 170 ✓</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Птолемей и медиана</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 50px; }
+  .note { font-size: 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Птолемей
+       КАДР:
+         Вписанный четырёхугольник ABCD: AC · BD = AB · CD + BC · AD. Произведения подсвечены парами.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="d₁d₂ = ac + bd.">Для вписанного четырёхугольника произведение диагоналей равно сумме произведений противоположных сторон. Это теорема Птолемея.</p>
+    <div class="h" data-at="0+0.2">Птолемей</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="784" height="780" viewBox="0 0 784 780">
+        <circle cx="392" cy="390" r="330" fill="none" stroke="#6c7077" stroke-width="3"/>
+        <polygon points="82,503 253,91 678,225 477,709" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="82" y1="503" x2="678" y2="225" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" data-at="1:диагоналей"/>
+        <line x1="253" y1="91" x2="477" y2="709" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" data-at="1:диагоналей+0.3"/>
+        <line x1="82" y1="503" x2="253" y2="91" stroke="var(--green)" stroke-width="8" stroke-linecap="round" data-at="1:противоположных"/>
+        <line x1="678" y1="225" x2="477" y2="709" stroke="var(--green)" stroke-width="8" stroke-linecap="round" data-at="1:противоположных+0.3"/>
+        <line x1="253" y1="91" x2="678" y2="225" stroke="#e9a23b" stroke-width="8" stroke-linecap="round" data-at="1:сторон"/>
+        <line x1="82" y1="503" x2="477" y2="709" stroke="#e9a23b" stroke-width="8" stroke-linecap="round" data-at="1:сторон+0.3"/>
+        <circle cx="82" cy="503" r="8" fill="var(--text-primary)"/>
+        <text x="49" y="525" text-anchor="middle">A</text>
+        <circle cx="253" cy="91" r="8" fill="var(--text-primary)"/>
+        <text x="237" y="76" text-anchor="middle">B</text>
+        <circle cx="678" cy="225" r="8" fill="var(--text-primary)"/>
+        <text x="710" y="230" text-anchor="middle">C</text>
+        <circle cx="477" cy="709" r="8" fill="var(--text-primary)"/>
+        <text x="487" y="756" text-anchor="middle">D</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 76px" data-at="1:равно" data-fx="write"><span class="blue">AC · BD</span> = <span style="color: var(--green)">AB · CD</span> + <span style="color: #e9a23b">BC · AD</span></div>
+        <div class="m" style="font-size: 76px" data-at="1:Птолемея" data-fx="write">d<sub>1</sub>d<sub>2</sub> = ac + bd</div>
+        <div class="chip blue" data-at="1:вписанного">только для вписанного четырёхугольника</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Медиана
+       КАДР:
+         m_a = ½√(2b² + 2c² − a²). Пример: стороны 6, 8, 10 → медиана к 10: ½√(72 + 128 − 100) = 5.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="m_a = ½√(2b² + 2c² − a²).">Длину медианы можно найти по формуле: половина корня из удвоенной суммы квадратов двух сторон минус квадрат третьей.</p>
+    <p class="say">Проверим на треугольнике шесть, восемь, десять: медиана к гипотенузе — пять, как и должно быть.</p>
+    <div class="h" data-at="0+0.2">Медиана</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="851" height="728" viewBox="0 0 851 728">
+        <polygon points="60,90 60,638 791,638" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 60 612 L 86 612 L 86 638" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <line x1="60" y1="638" x2="426" y2="364" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round" data-at="1:Длину"/>
+        <line x1="234" y1="238" x2="251" y2="216" stroke="var(--text-primary)" stroke-width="4" data-at="1:Длину" data-fx="fade"/>
+        <line x1="600" y1="512" x2="617" y2="490" stroke="var(--text-primary)" stroke-width="4" data-at="1:Длину" data-fx="fade"/>
+        <text x="26" y="379" text-anchor="middle" font-style="normal" data-at="2:шесть">6</text>
+        <text x="426" y="687" text-anchor="middle" font-style="normal" data-at="2:восемь">8</text>
+        <text x="370" y="300" text-anchor="middle" fill="var(--primary)" font-style="normal" data-at="2:десять">10</text>
+        <text x="274" y="534" text-anchor="middle" fill="var(--dark-red)" font-style="normal" data-at="2:пять">5</text>
+        <text x="47" y="73" text-anchor="middle">A</text>
+        <text x="28" y="666" text-anchor="middle">B</text>
+        <text x="823" y="666" text-anchor="middle">C</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 80px" data-at="1:половина" data-fx="write">m<sub>a</sub> = \frac{1}{2}\sqrt{2b^{2} + 2c^{2} − a^{2}}</div>
+        <div class="step" data-at="2:Проверим"><span class="m" style="font-size: 60px">m = \frac{1}{2}\sqrt{72 + 128 − 100} = \frac{1}{2}\sqrt{100}</span></div>
+        <div class="answer" data-at="2:пять"><span class="m">m = 5</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Стюарт
+       КАДР:
+         Чевиана AD к стороне BC (BD = m, DC = n): b²m + c²n = a(d² + mn).
+  -->
+  <section class="scene">
+    <p class="say">Теорема Стюарта даёт длину любого отрезка из вершины к противоположной стороне. Медиана — её частный случай.</p>
+    <div class="h" data-at="0+0.2">Стюарт</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="896" height="702" viewBox="0 0 896 702">
+        <polygon points="250,135 60,567 836,567" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="250" y1="135" x2="543" y2="567" stroke="var(--dark-red)" stroke-width="7" stroke-linecap="round" data-at="1:любого отрезка"/>
+        <text x="121" y="366" text-anchor="middle" fill="var(--green)" data-at="1:Стюарта">c</text>
+        <text x="567" y="342" text-anchor="middle" fill="var(--green)" data-at="1:Стюарта">b</text>
+        <text x="301" y="616" text-anchor="middle" fill="var(--primary)" data-at="1:противоположной">m</text>
+        <text x="689" y="616" text-anchor="middle" fill="var(--primary)" data-at="1:противоположной">n</text>
+        <text x="430" y="366" text-anchor="middle" fill="var(--dark-red)" data-at="1:любого отрезка">d</text>
+        <text x="250" y="116" text-anchor="middle">A</text>
+        <text x="28" y="594" text-anchor="middle">B</text>
+        <text x="868" y="594" text-anchor="middle">C</text>
+        <text x="543" y="616" text-anchor="middle">D</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 76px" data-at="1:даёт" data-fx="write">b^{2}m + c^{2}n = a(d^{2} + mn)</div>
+        <div class="note" data-at="1:даёт+0.4">a = m + n — сторона BC</div>
+        <div class="card" data-at="1:частный случай" style="padding: 22px 30px"><div class="note">медиана: m = n = a/2 → формула медианы</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

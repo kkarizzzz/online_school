@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Нулевая степень</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .lad { display: flex; gap: 20px; align-items: flex-end; }
+  .lad .card { padding: 80px 30px; flex: 1; }
+  .lad .m { font-size: 80px; }
+  .lad .ar { font-family: var(--font-mono); font-size: 30px; color: var(--text-secondary); align-self: center; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Закономерность
+       КАДР:
+         Лестница: 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = ?. Стрелки «: 2» между ступенями. На последней ступени появляется 1.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="8, 4, 2, …">Посмотрите на ряд: два в кубе — восемь, в квадрате — четыре, в первой — два. Каждый раз делим на два.</p>
+    <p class="say" data-sub="2⁰ = 1.">Следующий шаг — два в нулевой. Делим два на два — получаем единицу.</p>
+    <div class="h" data-at="0+0.2">Закономерность</div>
+    <div class="lad" style="margin-top: 150px">
+      <div class="card" data-at="1~0.05"><div class="m">2^{3} = 8</div></div>
+      <span class="ar" data-at="1:в квадрате">: 2 →</span>
+      <div class="card" data-at="1:в квадрате"><div class="m">2^{2} = 4</div></div>
+      <span class="ar" data-at="1:в первой">: 2 →</span>
+      <div class="card" data-at="1:в первой"><div class="m">2^{1} = 2</div></div>
+      <span class="ar" data-at="2">: 2 →</span>
+      <div class="card glow" data-at="2"><div class="m">2^{0} = <span class="blue" data-at="2:единицу">1</span></div></div>
+    </div>
+    <div class="odz" style="margin-top: 70px; padding: 40px 50px" data-at="2"><span class="chip" style="font-size: 52px">показатель −1</span><span class="chip" style="font-size: 52px">число : 2</span></div>
+  </section>
+
+  <!-- 2. Определение
+       КАДР:
+         Карточка: a⁰ = 1, a ≠ 0. Пояснение через закон частного: aⁿ : aⁿ = aⁿ⁻ⁿ = a⁰ = 1.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a⁰ = 1 при a ≠ 0.">Любое число, кроме нуля, в нулевой степени равно единице.</p>
+    <p class="say" data-sub="aⁿ : aⁿ = a⁰ = 1.">Это согласуется с законом деления: а в энной на а в энной — единица, а показатель получается ноль.</p>
+    <div class="h" data-at="0+0.2">Нулевая <em>степень</em></div>
+    <div class="card glow" style="margin-top: 65px" data-at="1"><div class="m" style="font-size: 143px">a^{0} = 1, &nbsp;a ≠ 0</div></div>
+    <div class="m" style="font-size: 117px; margin-top: 65px" data-at="2">a^{n} : a^{n} = a^{n − n} = a^{0} = <span class="blue">1</span></div>
+  </section>
+
+  <!-- 3. Ноль в нулевой
+       КАДР:
+         Выражение 0⁰ с вопросительным знаком и подписью «не определено».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">А ноль в нулевой степени не определён. Так же как деление на ноль, это выражение не имеет смысла.</p>
+    <div class="h" data-at="0+0.2">Ноль <em>в нулевой</em></div>
+    <div class="m" style="font-size: 190px; margin-top: 78px; text-align: center" data-at="1">0^{0} = ?</div>
+    <div class="odz" style="margin-top: 52px" data-at="1:не определён"><span class="chip red">не определено</span><span class="note">как и деление на ноль</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Смена знаков</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Вынести минус
+       КАДР:
+         b − a = −(a − b). Пример (x − 2)/(2 − x) = (x − 2)/(−(x − 2)) = −1.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="b − a = −(a − b).">Выражения а минус бэ и бэ минус а отличаются только знаком: бэ минус а — это минус скобка а минус бэ.</p>
+    <p class="say" data-sub="(x − 2)/(2 − x) = −1.">Поэтому икс минус два над два минус икс — это минус один.</p>
+    <div class="h" data-at="0+0.2">Выносим <em>минус</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="m" style="font-size: 100px">b − a = −(a − b)</div></div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="2">\frac{x − 2}{2 − x} = \frac{x − 2}{−(x − 2)} = <span class="blue">−1</span></div>
+  </section>
+
+  <!-- 2. Правило знаков дроби
+       КАДР:
+         (a − b)/(c − d) = (b − a)/(d − c). Минусы сверху и снизу «гасятся». Ещё: −a/b = (−a)/b = a/(−b).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(a − b)/(c − d) = (b − a)/(d − c).">Если поменять знак и в числителе, и в знаменателе, дробь не изменится.</p>
+    <p class="say">А если только в одном месте — перед дробью появляется минус.</p>
+    <div class="h" data-at="0+0.2">Знаки <em>дроби</em></div>
+    <div class="card glow" style="margin-top: 30px" data-at="1"><div class="m" style="font-size: 80px">\frac{a − b}{c − d} = \frac{b − a}{d − c}</div></div>
+    <div class="m" style="font-size: 80px; margin-top: 30px" data-at="2">−\frac{a}{b} = \frac{−a}{b} = \frac{a}{−b}</div>
+    <div class="card" style="margin-top: 24px" data-at="2"><div class="m" style="font-size: 50px">Проверка: \frac{5 − 3}{2 − 4} = \frac{3 − 5}{4 − 2} = −1</div></div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         (9 − x²)/(x² − 3x) = −(x − 3)(x + 3)/(x(x − 3)) = −(x + 3)/x.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="9 − x² = −(x − 3)(x + 3).">Девять минус икс в квадрате над икс в квадрате минус три икс. Числитель — это минус скобка икс минус три на икс плюс три.</p>
+    <p class="say" data-sub="(9 − x²)/(x² − 3x) = −(x + 3)/x.">Сокращаем икс минус три и получаем минус икс плюс три, делённое на икс.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1">\frac{9 − x^{2}}{x^{2} − 3x} = \frac{−(x − 3)(x + 3)}{x(x − 3)}</div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="2">= <span class="blue">−\frac{x + 3}{x}</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

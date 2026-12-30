@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Зажимаем переменные</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Дискриминант
+       КАДР:
+         x² + y² = x + y + 2. Как квадратное относительно x: x² − x + (y² − y − 2) = 0, D = 1 − 4(y² − y − 2) ≥ 0 → y ∈ [−1; 2].
+  -->
+  <section class="scene">
+    <p class="say">Уравнение икс квадрат плюс игрек квадрат равно икс плюс игрек плюс два. Рассмотрим его как квадратное относительно икс. Дискриминант должен быть неотрицательным.</p>
+    <p class="say" data-sub="D ≥ 0 ⇒ −1 ≤ y ≤ 2.">Это даёт оценку на игрек: от минус одного до двух. Остаётся перебрать четыре значения.</p>
+    <div class="h" data-at="0+0.2">Оцениваем <em>переменную</em></div>
+    <div class="col" style="margin-top: 20px; align-items: center; gap: 20px">
+      <div class="m" style="font-size: 76px" data-at="1">x^{2} + y^{2} = x + y + 2</div>
+      <div class="m" style="font-size: 66px" data-at="1:квадратное">x^{2} − x + (y^{2} − y − 2) = 0</div>
+      <div class="m" style="font-size: 66px" data-at="1:Дискриминант">D = 1 − 4(y^{2} − y − 2) ≥ 0</div>
+      <div class="card glow" data-at="2"><div class="m" style="font-size: 70px">−1 ≤ y ≤ 2</div></div>
+      <div class="row" style="gap: 24px">
+        <div class="chip" style="font-size: 44px" data-at="2:четыре">y = −1</div><div class="chip" style="font-size: 44px" data-at="2:четыре+0.3">y = 0</div><div class="chip" style="font-size: 44px" data-at="2:четыре+0.6">y = 1</div><div class="chip" style="font-size: 44px" data-at="2:четыре+0.9">y = 2</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Перебор
+       КАДР:
+         Таблица y = −1, 0, 1, 2 → решения по x. Итого 8 пар.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Для каждого игрека решаем квадратное уравнение и оставляем целые корни. Всего восемь решений.</p>
+    <div class="h" data-at="0+0.2">Перебор <em>значений</em></div>
+    <div class="m" style="font-size: 60px; margin-top: 10px" data-at="0+0.5">x^{2} − x + (y^{2} − y − 2) = 0</div>
+    <div class="col" style="margin-top: 6px; gap: 10px; align-items: center">
+      <div class="card" data-at="1"><div class="m" style="font-size: 42px">y = −1: x^{2} − x = 0 → x = 0; 1</div></div>
+      <div class="card" data-at="1+1.3"><div class="m" style="font-size: 42px">y = 0: x^{2} − x − 2 = 0 → x = −1; 2</div></div>
+      <div class="card" data-at="1+2.6"><div class="m" style="font-size: 42px">y = 1: x^{2} − x − 2 = 0 → x = −1; 2</div></div>
+      <div class="card" data-at="1+3.9"><div class="m" style="font-size: 42px">y = 2: x^{2} − x = 0 → x = 0; 1</div></div>
+      <div class="answer" data-at="1:Всего"><div class="m">8 решений</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Между квадратами
+       КАДР:
+         y² = x² + x + 1: при x > 0 x² < x² + x + 1 < (x + 1)² — нет полного квадрата.
+  -->
+  <section class="scene">
+    <p class="say">Второй приём: зажать выражение между соседними квадратами. Икс квадрат плюс икс плюс один при положительных икс строго между икс квадрат и икс плюс один в квадрате, поэтому полным квадратом быть не может.</p>
+    <div class="h" data-at="0+0.2">Между <em>квадратами</em></div>
+    <div class="col" style="margin-top: 20px; align-items: center; gap: 24px">
+      <div class="m" style="font-size: 80px" data-at="1">y^{2} = x^{2} + x + 1</div>
+      <div class="m" style="font-size: 76px" data-at="1:строго">x^{2} &lt; x^{2} + x + 1 &lt; (x + 1)^{2}</div>
+      <svg data-at="1:строго" width="1300" height="190" viewBox="0 0 1300 190" style="overflow: visible"><line x1="60" y1="90" x2="1240" y2="90" stroke="var(--text-primary)" stroke-width="5"/>
+        <circle cx="160" cy="90" r="20" fill="var(--primary)"/><text x="160" y="160" text-anchor="middle" font-size="42" font-weight="700" fill="var(--primary)">x²</text>
+        <circle cx="1140" cy="90" r="20" fill="var(--primary)"/><text x="1140" y="160" text-anchor="middle" font-size="42" font-weight="700" fill="var(--primary)">(x+1)²</text>
+        <circle cx="650" cy="90" r="22" fill="var(--dark-red)"/><text x="650" y="40" text-anchor="middle" font-size="42" font-weight="700" fill="var(--dark-red)">x² + x + 1</text></svg>
+      <div class="chip red" style="font-size: 44px" data-at="1:полным квадратом">между соседними квадратами — не квадрат</div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

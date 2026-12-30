@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Одинаковые знаменатели или числители</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Два друга с одинаковыми пиццами: у одного 5/8, у другого 3/8 (закрашенные куски). Вопрос «Кому досталось больше?».
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="5/8 или 3/8?">Двум друзьям дали по одинаковой пицце, нарезанной на восемь кусков. Один взял пять кусков, другой — три. Кто съел больше?</p>
+    <p class="say">Конечно, тот, у кого пять кусков. Куски одинаковые, значит, решает их количество.</p>
+    <div class="h" data-at="0+0.2">Кто съел <em>больше?</em></div>
+    <div class="row" style="margin-top: 50px; justify-content: center; gap: 120px">
+      <div class="col" style="align-items: center; gap: 24px" data-at="1:Один взял">
+        <div class="fig-pie" data-n="8" data-fill="5" data-fill-at="1:пять кусков" data-size="380"></div>
+        <div class="m lg">\frac{5}{8}</div>
+      </div>
+      <div class="col" style="align-items: center; gap: 24px" data-at="1:другой">
+        <div class="fig-pie" data-n="8" data-fill="3" data-fill-at="1:три" data-size="380"></div>
+        <div class="m lg">\frac{3}{8}</div>
+      </div>
+    </div>
+    <div class="note" style="text-align: center; margin-top: 20px; font-size: 34px" data-at="2:Куски">куски одинаковые — решает их <span class="blue">количество</span></div>
+  </section>
+
+  <!-- 2. Одинаковые знаменатели
+       КАДР:
+         Правило: «знаменатели равны → больше та дробь, у которой больше числитель». Пример 5/8 > 3/8, затем 11/15 > 7/15.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="При равных знаменателях больше дробь с большим числителем.">Если знаменатели одинаковые, больше та дробь, у которой больше числитель.</p>
+    <p class="say" data-sub="11/15 &gt; 7/15.">Одиннадцать пятнадцатых больше семи пятнадцатых.</p>
+    <div class="h" data-at="0+0.2">Одинаковые <em>знаменатели</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1">
+      <div class="label">Правило</div>
+      <div class="note" style="font-size: 38px; color: var(--text-primary)">больше та дробь, у которой <span class="hl b" data-hl="1:больше числитель">больше числитель</span></div>
+    </div>
+    <div class="row" style="margin-top: 50px; gap: 40px">
+      <div class="card" style="flex: 1" data-at="1:числитель"><div class="m" style="font-size: 110px">\frac{5}{8} <span class="op blue">&gt;</span> \frac{3}{8}</div></div>
+      <div class="card" style="flex: 1" data-at="2"><div class="m" style="font-size: 110px">\frac{11}{15} <span class="op blue">&gt;</span> \frac{7}{15}</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Одинаковые числители
+       КАДР:
+         Две полоски одинаковой длины: одна поделена на 3 части, другая на 5; в каждой закрашено по 2 части. Видно, что 2/3 длиннее 2/5.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="2/3 или 2/5?">А если одинаковые числители? Две трети и две пятых.</p>
+    <p class="say">Берём по две части, но трети крупнее пятых. Чем на большее число частей делим, тем мельче каждая часть.</p>
+    <p class="say" data-sub="2/3 &gt; 2/5.">Поэтому при равных числителях больше та дробь, у которой знаменатель меньше. Две трети больше двух пятых.</p>
+    <div class="h" data-at="0+0.2">Одинаковые <em>числители</em></div>
+    <div class="col" style="margin-top: 60px; gap: 46px">
+      <div class="row" style="align-items: center; gap: 50px" data-at="1:Две трети">
+        <div class="fig-bar" data-n="3" data-fill="2" data-fill-at="2:Берём" data-w="1200" data-h="100"></div>
+        <div class="m lg">\frac{2}{3}</div>
+      </div>
+      <div class="row" style="align-items: center; gap: 50px" data-at="1:две пятых">
+        <div class="fig-bar" data-n="5" data-fill="2" data-fill-at="2:Берём+0.4" data-w="1200" data-h="100"></div>
+        <div class="m lg">\frac{2}{5}</div>
+      </div>
+    </div>
+    <div class="odz" data-at="3">
+      <span class="chip green">при равных числителях больше та, у которой знаменатель <b>меньше</b></span>
+      <span class="m md" data-at="3:Две трети больше">\frac{2}{3} <span class="op blue">&gt;</span> \frac{2}{5}</span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

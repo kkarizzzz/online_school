@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Три случая</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Пересекающиеся и параллельные
+       КАДР:
+         Куб ABCDA₁B₁C₁D₁. Рёбра AB и AD — пересекаются в A. Рёбра AB и DC — параллельны.
+  -->
+  <section class="scene">
+    <p class="say">В пространстве две прямые могут располагаться тремя способами. Пересекающиеся имеют одну общую точку.</p>
+    <p class="say">Параллельные лежат в одной плоскости и не пересекаются.</p>
+    <div class="h" data-at="0+0.2">Пересекающиеся и параллельные</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="c1"></div>
+      <script>Fig3D('#c1', {w: 800, h: 640}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3'});
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .16, w: 0, at: '2:плоскости', under: true});
+        f.seg('A', 'B', {color: 'blue', w: 9, at: '1:Пересекающиеся'});
+        f.seg('A', 'D', {color: 'blue', w: 6, dash: '16 10', at: '1:Пересекающиеся+0.3'});
+        f.point('A', {r: 13, color: 'red', label: '', at: '1:общую'});
+        f.seg('D', 'C', {color: 'green', w: 6, dash: '16 10', at: '2:Параллельные'});
+        f.seg('A', 'B', {color: 'green', w: 9, at: '2:Параллельные+0.3'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:тремя"><div class="label">Три случая</div><div class="m" style="font-size:40px;margin-top:6px;white-space:normal">пересекаются · параллельны · <span class="blue">скрещиваются</span></div></div>
+        <div class="card" data-at="1:общую"><div class="m" style="font-size:54px;margin-top:6px">AB ∩ AD = <span style="color:#ef2c2c">A</span></div><div class="note" style="font-size:32px;color:var(--text-primary)">одна общая точка</div></div>
+        <div class="card glow" data-at="2:Параллельные"><div class="m" style="font-size:54px;margin-top:6px">AB ∥ DC</div><div class="note" style="font-size:32px;color:var(--text-primary)">обе лежат в плоскости ABCD и не пересекаются</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Скрещивающиеся
+       КАДР:
+         Рёбра AB и CC₁ куба: не пересекаются и не параллельны. Попытка «положить» их в одну плоскость не удаётся.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">А бывают прямые, которые не пересекаются и не параллельны, — скрещивающиеся. Они не лежат в одной плоскости. Например, ребро а-бэ и вертикальное ребро цэ-цэ-один куба.</p>
+    <div class="h" data-at="0+0.2">Скрещивающиеся</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="c2"></div>
+      <script>Fig3D('#c2', {w: 800, h: 640}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3'});
+        f.plane(['A', 'B', 'C', 'D'], {color: 'muted', fillOpacity: .18, w: 0, at: '1:лежат', under: true});
+        f.seg('A', 'B', {color: 'blue', w: 9, at: '1:скрещивающиеся'});
+        f.seg('C', 'C₁', {color: 'red', w: 9, at: '1:скрещивающиеся+0.4'});
+        f.point('C', {r: 11, color: 'muted', label: '', at: '1:лежат'});
+        f.point('C₁', {r: 13, color: 'red', label: '', at: '1:плоскости'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card glow" data-at="1:скрещивающиеся"><div class="m" style="font-size:48px;margin-top:6px"><span class="blue">AB</span> и <span style="color:#ef2c2c">CC₁</span> — скрещиваются</div><div class="note" style="font-size:32px;color:var(--text-primary)">не пересекаются и не параллельны</div></div>
+        <div class="card" data-at="1:лежат"><div class="label">Почему</div><div class="note" style="font-size:32px;color:var(--text-primary)">плоскость через AB и C — это ABCD, а точка C₁ в неё не попадает. Общей плоскости нет</div></div>
+        <div class="card" data-at="1:Например"><div class="m" style="font-size:38px;margin-top:6px">другие пары: AB и DD₁, AB и B₁C₁</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Признак
+       КАДР:
+         Прямая a в плоскости, прямая b пересекает плоскость в точке вне a → a и b скрещиваются.
+  -->
+  <section class="scene">
+    <p class="say">Признак: если одна прямая лежит в плоскости, а другая пересекает эту плоскость в точке, не лежащей на первой прямой, то прямые скрещиваются.</p>
+    <div class="h" data-at="0+0.2">Признак</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="c3"></div>
+      <script>Fig3D('#c3', {w: 800, h: 640}, f => {
+        f.para([0, 0, 0], [10, 0, 0], [0, 12, 0], {label: 'α', li: 2, fillOpacity: .12, at: '0+0.3'});
+        f.pt('M', [5.6, 8.4, 0]);
+        f.seg([5.6, 8.4, 0], [4.6, 10, -2.6], {color: 'green', w: 5, dash: '14 10', at: '1:другая+0.3'});
+        f.seg([1.2, 2, 0], [8.8, 3.6, 0], {color: 'blue', w: 8, at: '1:одна', label: 'a', lpos: 'w', lt: 0});
+        f.seg([7, 6.2, 4.6], [5.6, 8.4, 0], {color: 'green', w: 8, at: '1:другая', label: 'b', lpos: 'e', lt: 0});
+        f.point('M', {r: 12, color: 'red', lpos: [30, -24], at: '1:точке'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:лежит"><div class="m" style="font-size:50px;margin-top:6px">a ⊂ α</div></div>
+        <div class="card" data-at="1:другая"><div class="m" style="font-size:50px;margin-top:6px">b ∩ α = <span style="color:#ef2c2c">M</span>,  M ∉ a</div></div>
+        <div class="card glow" data-at="1:скрещиваются"><div class="m" style="font-size:52px;margin-top:6px">⇒ a и b <span class="blue">скрещиваются</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Угол между скрещивающимися
+       КАДР:
+         AB и CC₁: сдвигаем CC₁ параллельно в BB₁ → угол ABB₁ = 90°.
+  -->
+  <section class="scene">
+    <p class="say">Угол между скрещивающимися прямыми ищут так: одну из них сдвигают параллельно до пересечения с другой.</p>
+    <div class="h" data-at="0+0.2">Угол между скрещивающимися</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="c4"></div>
+      <script>Fig3D('#c4', {w: 800, h: 640}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3'});
+        f.seg('A', 'B', {color: 'blue', w: 9, at: '0+0.6'});
+        f.seg('C', 'C₁', {color: 'red', w: 9, at: '0+0.9'});
+        f.seg(f.mid('C', 'C₁'), f.lerp('B', 'B₁', .5), {color: 'orange', w: 4, dash: '10 8', arrow: true, at: '1:сдвигают'});
+        f.seg('B', 'B₁', {color: 'red', w: 9, at: '1:параллельно'});
+        f.right('B', 'A', 'B₁', {size: 34, color: 'red', w: 5, at: '1:пересечения'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:Угол"><div class="label">Как искать угол</div><div class="note" style="font-size:32px;color:var(--text-primary)">одну прямую сдвигаем параллельно, пока она не пересечёт другую</div></div>
+        <div class="card" data-at="1:сдвигают"><div class="m" style="font-size:52px;margin-top:6px"><span style="color:#ef2c2c">CC₁</span> ∥ <span style="color:#ef2c2c">BB₁</span></div></div>
+        <div class="card glow" data-at="1:пересечения"><div class="m" style="font-size:50px;margin-top:6px">∠(AB, CC₁) = ∠ABB₁ = <span class="blue">90°</span></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -11,19 +11,26 @@
 //   data-circle  — обвести элемент «от руки» (data-circle-color="red" — красным)
 //   data-focus   — камера наезжает на элемент; держит до data-focus-end или до начала следующей фразы
 //                  (data-zoom — свой масштаб)
-//   data-fx      — тип появления: rise | card | pop | write | words | left | right | blur | ghost
+//   data-fx      — тип появления: rise | card | pop | write | words | left | right | blur | ghost | draw | fade | nudge
+//                  (fade — только прозрачность; nudge — виден сразу, по метке сдвигается на data-dx/data-dy)
+//                  (draw — SVG-линии с pathLength="1" прорисовываются за data-dur секунд, по умолчанию 1,2)
 //                  (по умолчанию выбирается по классу: .h → words, .step → write, .chip/.answer → pop, .card → card)
-// У сцены: data-trans="fade" — без шторки, data-tail / data-min — паузы, data-poster — кадр для обложки.
+// У сцены: data-trans — переход в эту сцену: wipe (шторка, по умолчанию) | fade | iris (раскрытие кругом,
+//   data-origin="x% y%") | zoom (наезд с размытием) | slide (новая сцена выталкивает старую);
+//   data-tail / data-min — паузы, data-poster — кадр для обложки.
+//   data-shine — по карточке один раз пробегает блик (метка как у data-at).
 // Реальные длительности фраз (из TTS) build.py передаёт через __setVoice; в превью они оцениваются по длине текста.
 (() => {
-  const GAP = 0.35, LEAD = 0.6, TAIL = 0.9, LAST_TAIL = 2.5, CPS = 14;
-  const WIPE = 0.7, CAM = 0.9;
+  // GAP — пауза между фразами, Q_GAP — после вопроса (дать ученику подумать)
+  const GAP = 0.65, Q_GAP = 1.2, LEAD = 0.6, TAIL = 0.9, LAST_TAIL = 2.5, CPS = 14;
+  const gapAfter = (text) => (/[?？]\s*$/.test(text) ? Q_GAP : GAP);
+  const WIPE = 0.7, CAM = 0.9, TR = 0.9;
+  const FX_TRANS = ['iris', 'zoom', 'slide'];   // переходы, при которых старая сцена ещё видна под новой
 
   const stage = document.getElementById('stage');
+  // верхней плашки (бренд и счётчик сцен) нет — кадр целиком отдан содержанию
   stage.insertAdjacentHTML('afterbegin',
-    '<div class="dots" id="dots"></div><div class="blob" id="blob"></div><div class="noise"></div>' +
-    `<div class="topbar"><div class="brand"><span class="brand-dot"></span>${document.body.dataset.brand || ''}</div>` +
-    '<div class="counter" id="counter"></div></div>');
+    '<div class="dots" id="dots"></div><div class="blob" id="blob"></div><div class="noise"></div>');
   stage.insertAdjacentHTML('beforeend', '<div class="progress"></div><div class="wipe" id="wipe"><span></span></div>');
 
   // --- мини-разметка формул: log_{a}b, x^{k}, \frac{p}{q}; одиночные латинские буквы — курсивом
@@ -42,6 +49,7 @@
     while (i < s.length) {
       const c = s[i];
       if (s.startsWith('\\frac', i)) { i += 5; const a = grp(), b = grp(); out += `<span class="fr"><span>${tex(a)}</span><span>${tex(b)}</span></span>`; }
+      else if (s.startsWith('\\sqrt', i)) { i += 5; out += `<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M0.3 12.5 L3 11 L6.2 19.4 L10 0.5"/></svg><span>${tex(grp())}</span></span>`; }
       else if (c === '_') { i++; out += `<sub>${tex(grp())}</sub>`; }
       else if (c === '^') { i++; out += `<sup>${tex(grp())}</sup>`; }
       else if (c === '<') { const j = s.indexOf('>', i); out += s.slice(i, j + 1); i = j + 1; }
@@ -112,6 +120,7 @@
   const hls = scenes.map(s => [...s.querySelectorAll('[data-hl]')]);
   const circles = scenes.map(s => [...s.querySelectorAll('[data-circle]')].map(el => ({ el, path: el.querySelector('.circ path') })));
   const focuses = scenes.map(s => [...s.querySelectorAll('[data-focus]')]);
+  const shines = scenes.map(s => [...s.querySelectorAll('[data-shine]')]);
 
   const CUE = /^(\d+)(?::([^~+-]+))?(?:~([\d.]+))?([+-][\d.]+)?$/;
   function cue(spec, s, k) {
@@ -168,19 +177,22 @@
       s._beats = beats[k].map((b, i) => {
         const d = durs ? durs[k][i] : b.text.length / CPS;
         const r = { t0: t, d };
-        t += d + GAP;
+        t += d + gapAfter(b.text);
         return r;
       });
       const last = k === scenes.length - 1;
       const tail = s.dataset.tail ? +s.dataset.tail : (last ? LAST_TAIL : TAIL);
       s._start = acc;
-      s._dur = Math.max(t - GAP + tail, s.dataset.min ? +s.dataset.min : 0);
-      s._wipe = k > 0 && s.dataset.trans !== 'fade';
+      s._dur = Math.max(t - (beats[k].length ? gapAfter(beats[k][beats[k].length - 1].text) : 0) + tail, s.dataset.min ? +s.dataset.min : 0);
+      s._trans = k > 0 ? (s.dataset.trans || 'wipe') : null;
+      s._wipe = s._trans === 'wipe';
+      s._fx = FX_TRANS.includes(s._trans);
       acc += s._dur;
 
       items[k].forEach(it => { it.t = cue(it.el.dataset.at, s, k); });
       hls[k].forEach(el => { el._t = cue(el.dataset.hl, s, k); });
       circles[k].forEach(c => { c.t = cue(c.el.dataset.circle, s, k); });
+      shines[k].forEach(el => { el._t = cue(el.dataset.shine, s, k); });
 
       // камера: замеряем элементы без трансформаций
       s.style.transform = 'none';
@@ -208,10 +220,9 @@
 
       // звуки
       const at = (t, kind) => events.push({ t: s._start + t, kind });
-      if (s._wipe) events.push({ t: s._start, kind: 'whoosh' });
+      if (s._wipe || s._fx) events.push({ t: s._start, kind: 'whoosh' });
       items[k].forEach(it => {
         if (it.el.classList.contains('answer')) at(it.t, 'chime');
-        else if (it.fx === 'pop') at(it.t, 'pop');
         else if (it.fx === 'card') at(it.t, 'tick');
       });
       hls[k].forEach(el => { if (el.classList.contains('strike')) at(el._t, 'scratch'); });
@@ -288,6 +299,23 @@
         el.style.transform = `scale(${1.12 - 0.12 * p})`;
         return;
       }
+      case 'fade': {
+        el.style.opacity = ease(clamp(dt / 0.45));
+        return;
+      }
+      case 'nudge': {
+        // элемент виден всё время, в момент метки сдвигается на data-dx / data-dy
+        const p = ease2(clamp(dt / 0.6));
+        el.style.opacity = 1;
+        el.style.transform = `translate(${(+el.dataset.dx || 0) * p}px, ${(+el.dataset.dy || 0) * p}px)`;
+        return;
+      }
+      case 'draw': {
+        const p = ease2(clamp(dt / (el.dataset.dur ? +el.dataset.dur : 1.2)));
+        el.style.opacity = dt < 0 ? 0 : 1;
+        [el, ...el.querySelectorAll('[pathLength]')].forEach(x => { if (x.hasAttribute('pathLength')) x.style.strokeDashoffset = 1 - p; });
+        return;
+      }
       case 'ghost': {
         const p = ease(clamp(dt / 1.4));
         el.style.opacity = p;
@@ -302,7 +330,6 @@
     }
   }
 
-  const counter = document.getElementById('counter');
   const progress = stage.querySelector('.progress');
   const blob = document.getElementById('blob');
   const dots = document.getElementById('dots');
@@ -313,11 +340,12 @@
     scenes.forEach((s, k) => {
       const lt = t - s._start;
       const next = scenes[k + 1];
-      const end = s._dur + (next && !next._wipe ? 0.25 : 0);
+      const nextFx = next && next._fx;
+      const end = s._dur + (nextFx ? TR : next && !next._wipe ? 0.25 : 0);
       if (s._wipe && Math.abs(lt) < WIPE / 2) wipeU = (lt + WIPE / 2) / WIPE;
       let vis = lt < 0 || lt > end ? 0 : 1;
-      if (vis && k > 0 && !s._wipe) vis = clamp(lt / 0.35);
-      if (vis && next && !next._wipe) vis = Math.min(vis, clamp((end - lt) / 0.45));
+      if (vis && k > 0 && s._trans === 'fade') vis = clamp(lt / 0.35);
+      if (vis && next && next._trans === 'fade') vis = Math.min(vis, clamp((end - lt) / 0.45));
       s.style.opacity = vis;
       s.style.visibility = vis > 0 ? 'visible' : 'hidden';
       if (!vis) return;
@@ -325,7 +353,25 @@
       const c = camAt(s, lt);
       const drift = 1 + 0.03 * clamp(lt / s._dur);
       const enter = s._wipe ? (1 - ease(clamp(lt / 0.6))) * 60 : 0;
-      s.style.transform = `translate(${c.x + enter}px, ${c.y}px) scale(${c.z}) translate(960px, 540px) scale(${drift}) translate(-960px, -540px)`;
+      // переходы: входящая сцена (первые TR секунд) и уходящая (пока под ней раскрывается следующая)
+      let pre = '', filter = '', clip = '';
+      const pin = s._fx && lt < TR ? ease2(clamp(lt / TR)) : null;
+      const pout = nextFx && lt > s._dur ? ease2(clamp((lt - s._dur) / TR)) : null;
+      if (pin !== null) {
+        if (s._trans === 'iris') clip = `circle(${pin * 150}% at ${s.dataset.origin || '50% 50%'})`;
+        if (s._trans === 'zoom') { pre = `translate(960px, 540px) scale(${1.18 - 0.18 * pin}) translate(-960px, -540px) `; filter = `blur(${(1 - pin) * 18}px)`; vis = Math.min(vis, pin * 1.4); }
+        if (s._trans === 'slide') pre = `translateX(${(1 - pin) * 1920}px) `;
+      }
+      if (pout !== null) {
+        if (next._trans === 'zoom') { pre = `translate(960px, 540px) scale(${1 + 0.25 * pout}) translate(-960px, -540px) `; vis = Math.min(vis, 1 - pout); filter = `blur(${pout * 10}px)`; }
+        if (next._trans === 'slide') pre = `translateX(${-pout * 640}px) `;
+        if (next._trans === 'iris') pre = `translate(960px, 540px) scale(${1 - 0.06 * pout}) translate(-960px, -540px) `;
+      }
+      s.style.opacity = vis;
+      s.style.clipPath = clip;
+      s.style.filter = filter;
+      s.classList.toggle('opaque', pin !== null && s._trans !== 'zoom');
+      s.style.transform = `${pre}translate(${c.x + enter}px, ${c.y}px) scale(${c.z}) translate(960px, 540px) scale(${drift}) translate(-960px, -540px)`;
       if (k === 0 || lt >= 0) dots.style.transform = `translate(${c.x * 0.15}px, ${c.y * 0.15}px)`;
 
       items[k].forEach(it => show(it, lt));
@@ -335,7 +381,7 @@
         if (el.classList.contains('hl')) el.style.transform = `scale(${1 + 0.16 * Math.sin(Math.PI * clamp(dt / 0.55))})`;
       });
       circles[k].forEach(ci => { ci.path.style.strokeDashoffset = 1 - ease2(clamp((lt - ci.t) / 0.7)); });
-      if (lt >= 0 && lt <= s._dur) counter.innerHTML = `<b>${String(k + 1).padStart(2, '0')}</b> / ${String(scenes.length).padStart(2, '0')}`;
+      shines[k].forEach(el => el.style.setProperty('--shine', clamp((lt - el._t) / 0.9)));
     });
     wipe.style.visibility = wipeU < 0 ? 'hidden' : 'visible';
     if (wipeU >= 0) wipe.style.transform = `translateX(${(ease2(wipeU) * 2 - 1) * 135}%) skewX(-14deg)`;

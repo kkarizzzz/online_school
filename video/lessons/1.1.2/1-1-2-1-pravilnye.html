@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Правильные и неправильные дроби</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .basket { flex: 1; min-height: 430px; }
+  .basket .chips { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; }
+  .basket .chip { font-size: 30px; }
+  .basket .chip .m { font-size: 42px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Две карточки рядом: 3/4 и 7/4. Под каждой полоски-шоколадки по четвертям: у 3/4 закрашены 3 доли одной плитки, у 7/4 — одна целая плитка и ещё 3 доли второй.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="3/4 и 7/4 шоколадки — чувствуете разницу?">Три четвёртых шоколадки и семь четвёртых шоколадки. Чувствуете разницу?</p>
+    <p class="say">Во втором случае шоколадки больше, чем одна целая плитка.</p>
+    <div class="row" style="margin-top: 40px; gap: 40px">
+      <div class="card" style="flex: 1" data-at="1~0.1">
+        <div class="m" style="font-size: 130px">\frac{3}{4}</div>
+        <div class="label" style="margin-top: 30px">шоколадки</div>
+        <div class="fig-bar" data-n="4" data-fill="3" data-fill-at="1~0.2" data-w="320" data-h="90"></div>
+      </div>
+      <div class="card glow" style="flex: 1.4" data-at="1:семь" data-focus="2">
+        <div class="m" style="font-size: 130px">\frac{7}{4}</div>
+        <div class="label" style="margin-top: 30px">шоколадки</div>
+        <div class="row" style="gap: 24px">
+          <div class="fig-bar" data-n="4" data-fill="4" data-fill-at="1:семь+0.2" data-w="320" data-h="90"></div>
+          <div class="fig-bar" data-n="4" data-fill="3" data-fill-at="1:семь+1" data-w="320" data-h="90"></div>
+        </div>
+        <div class="note" style="margin-top: 26px" data-at="2:больше">больше одной целой плитки</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Правильные дроби
+       КАДР:
+         Заголовок «Правильная дробь». Формула-правило: числитель < знаменатель. Примеры-чипы: 1/2, 3/4, 5/8, 99/100. Справа луч от 0 до 1, все примеры отмечены точками внутри отрезка.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Дробь называется правильной, если числитель меньше знаменателя.</p>
+    <p class="say" data-sub="Правильная дробь всегда меньше 1.">Мы берём меньше частей, чем есть в целом, поэтому правильная дробь всегда меньше единицы.</p>
+    <div class="h" data-at="0+0.2">Правильная <em>дробь</em></div>
+    <div class="row" style="margin-top: 50px; align-items: center; gap: 60px">
+      <div class="card glow" style="flex: 0 0 auto" data-at="1~0.1">
+        <div class="label">Правило</div>
+        <div class="note" style="font-size: 36px; color: var(--text-primary)"><span class="hl b" data-hl="1:меньше">числитель &lt; знаменатель</span></div>
+      </div>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap">
+        <span class="chip" data-at="1:правильной"><span class="m">\frac{1}{2}</span></span>
+        <span class="chip" data-at="1:правильной+0.2"><span class="m">\frac{3}{4}</span></span>
+        <span class="chip" data-at="1:правильной+0.4"><span class="m">\frac{5}{8}</span></span>
+        <span class="chip" data-at="1:правильной+0.6"><span class="m">\frac{99}{100}</span></span>
+      </div>
+    </div>
+    <div style="margin-top: 110px" data-at="2">
+      <div class="fig-line" data-from="0" data-to="1" data-div="4" data-labels="0,1" data-w="1600" data-unit-at="2" data-points="1/2,3/4,5/8,99/100" data-points-at="2:меньше"></div>
+    </div>
+    <div class="odz" data-at="2:всегда">
+      <span class="chip green"><span class="m">\frac{a}{b} &lt; 1</span></span>
+      <span class="note">правильная дробь всегда меньше единицы — все точки внутри отрезка [0; 1]</span>
+    </div>
+  </section>
+
+  <!-- 3. Неправильные дроби
+       КАДР:
+         Заголовок «Неправильная дробь». Правило: числитель ≥ знаменателя. Чипы: 7/4, 5/3, 9/2 и отдельно 6/6. На луче точки правее единицы, 6/6 — ровно на единице, обведена.
+  -->
+  <section class="scene">
+    <p class="say">Если числитель больше знаменателя или равен ему, дробь неправильная.</p>
+    <p class="say" data-sub="Неправильная дробь ≥ 1.">Такая дробь больше единицы или равна ей.</p>
+    <p class="say" data-sub="6/6 = 1 — тоже неправильная дробь.">Обратите внимание: шесть шестых — тоже неправильная дробь, хотя она равна ровно единице.</p>
+    <div class="h" data-at="0+0.2">Неправильная <em>дробь</em></div>
+    <div class="row" style="margin-top: 50px; align-items: center; gap: 60px">
+      <div class="card glow" style="flex: 0 0 auto" data-at="1~0.1">
+        <div class="label">Правило</div>
+        <div class="note" style="font-size: 36px; color: var(--text-primary)"><span class="hl b" data-hl="1:больше">числитель ≥ знаменатель</span></div>
+      </div>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap">
+        <span class="chip" data-at="1:неправильная"><span class="m">\frac{7}{4}</span></span>
+        <span class="chip" data-at="1:неправильная+0.2"><span class="m">\frac{5}{3}</span></span>
+        <span class="chip" data-at="1:неправильная+0.4"><span class="m">\frac{9}{2}</span></span>
+        <span class="chip blue" data-at="3:шесть"><span class="m">\frac{6}{6}</span></span>
+      </div>
+    </div>
+    <div style="margin-top: 110px" data-at="2">
+      <div class="fig-line" data-from="0" data-to="5" data-labels="0,1,2,3,4,5" data-w="1600" data-points="7/4,5/3,9/2,6/6" data-points-at="2:больше" data-ring="6/6"></div>
+    </div>
+    <div class="odz" data-at="3:тоже">
+      <span class="chip green"><span class="m">\frac{6}{6} = 1</span></span>
+      <span class="note">ровно единица — тоже неправильная дробь</span>
+    </div>
+  </section>
+
+  <!-- 4. Быстрая проверка
+       КАДР:
+         Таблица-сортировщик с двумя корзинами «правильные» / «неправильные». Дроби 2/9, 11/10, 4/4, 13/15 по очереди падают в нужную корзину на соответствующих словах.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="2/9 — правильная, 11/10 — неправильная.">Сравниваем только числитель и знаменатель. Две девятых — правильная. Одиннадцать десятых — неправильная.</p>
+    <p class="say" data-sub="4/4 — неправильная, 13/15 — правильная.">Четыре четвёртых — неправильная. Тринадцать пятнадцатых — правильная.</p>
+    <p class="say">Неправильные дроби удобно превращать в смешанные числа. Об этом — следующий урок.</p>
+    <div class="h" data-at="0+0.2">Быстрая <em>проверка</em></div>
+    <div class="note" style="margin-top: 14px" data-at="1~0.05">сравниваем только числитель и знаменатель</div>
+    <div class="row" style="margin-top: 50px">
+      <div class="card basket" data-at="1~0.1">
+        <div class="label"><span class="num">&lt;</span>Правильные</div>
+        <div class="chips">
+          <span class="chip green" data-at="1:Две девятых"><span class="m">\frac{2}{9}</span></span>
+          <span class="chip green" data-at="2:Тринадцать"><span class="m">\frac{13}{15}</span></span>
+        </div>
+      </div>
+      <div class="card basket" data-at="1~0.1">
+        <div class="label"><span class="num">≥</span>Неправильные</div>
+        <div class="chips">
+          <span class="chip red" data-at="1:Одиннадцать"><span class="m">\frac{11}{10}</span></span>
+          <span class="chip red" data-at="2:Четыре"><span class="m">\frac{4}{4}</span></span>
+        </div>
+        <div class="note" style="margin-top: 40px" data-at="3:смешанные">→ удобно превращать в смешанные числа — следующий урок</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

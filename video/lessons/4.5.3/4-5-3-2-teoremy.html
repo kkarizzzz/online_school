@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Хорды и секущие</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Пересекающиеся хорды
+       КАДР:
+         Хорды AB и CD пересекаются в точке E. Отрезки AE·EB = CE·ED. Пример 3 · 8 = 4 · 6.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="AE · EB = CE · ED.">Если две хорды пересекаются, произведения отрезков одной хорды и другой равны.</p>
+    <p class="say">Три на восемь — двадцать четыре, и четыре на шесть — двадцать четыре.</p>
+    <div class="h" data-at="0+0.2">Пересекающиеся <em>хорды</em></div>
+    <div class="row" style="margin-top: 0; gap: 60px; align-items: center">
+      <svg class="geo" width="700" height="600" viewBox="0 0 700 600" data-at="0+0.6">
+        <circle cx="350" cy="300" r="240" fill="none" stroke="var(--text-primary)" stroke-width="5"/>
+        <line x1="124" y1="218" x2="576" y2="382" stroke="var(--primary)" stroke-width="6"/>
+        <line x1="160" y1="446" x2="500" y2="113" stroke="var(--green)" stroke-width="6"/>
+        <circle cx="320" cy="289" r="9" fill="var(--dark-red)"/>
+        <text x="85" y="215">A</text><text x="590" y="400">B</text><text x="115" y="480">C</text><text x="505" y="95">D</text><text x="275" y="270">E</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 90px" data-at="1">AE · EB = CE · ED</div>
+        <div class="m" style="font-size: 80px" data-at="2">3 · 8 = 4 · 6 = <span class="blue">24</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Касательная и секущая
+       КАДР:
+         Из точки P касательная PK и секущая, пересекающая окружность в A и B. PK² = PA · PB.
+  -->
+  <section class="scene" data-poster data-tail="1.8">
+    <p class="say" data-sub="PK² = PA · PB.">Если из одной точки провести касательную и секущую, квадрат касательной равен произведению всей секущей на её внешнюю часть.</p>
+    <p class="say" data-sub="PK = √(4 · 9) = 6.">Внешняя часть четыре, вся секущая девять — касательная равна шести.</p>
+    <div class="h" data-at="0+0.2">Касательная <em>и секущая</em></div>
+    <div class="row" style="margin-top: 0; gap: 40px; align-items: center">
+      <svg class="geo" width="1000" height="600" viewBox="0 0 1000 600" data-at="0+0.6">
+        <circle cx="350" cy="300" r="200" fill="none" stroke="var(--text-primary)" stroke-width="5"/>
+        <!-- P(950,300); касательная к (417,111); секущая через центр: A(550,300), B(150,300) -->
+        <line x1="950" y1="300" x2="417" y2="111" stroke="var(--primary)" stroke-width="6" data-at="1"/>
+        <line x1="950" y1="300" x2="150" y2="300" stroke="var(--green)" stroke-width="6" data-at="1"/>
+        <line x1="950" y1="300" x2="550" y2="300" stroke="var(--dark-red)" stroke-width="10" data-at="1:внешнюю"/>
+        <circle cx="550" cy="300" r="9" fill="var(--text-primary)"/><circle cx="150" cy="300" r="9" fill="var(--text-primary)"/>
+        <text x="965" y="315">P</text><text x="395" y="90">K</text><text x="556" y="358">A</text><text x="110" y="350">B</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 90px" data-at="1">PK^{2} = PA · PB</div>
+        <div class="m" style="font-size: 70px" data-at="2">PK = \sqrt{4 · 9} = <span class="blue">6</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

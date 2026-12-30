@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Части окружности и круга</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Окружность и круг
+       КАДР:
+         Окружность (только линия) и круг (закрашенная область) рядом. Центр O, радиус R.
+  -->
+  <section class="scene">
+    <p class="say">Окружность — все точки, удалённые от центра на одно и то же расстояние, радиус. Круг — часть плоскости внутри окружности вместе с ней.</p>
+    <div class="h" data-at="0+0.2">Окружность <em>и круг</em></div>
+    <svg class="geo" width="1500" height="560" viewBox="0 0 1500 560" style="margin-top: 10px">
+      <g data-at="1">
+        <circle cx="360" cy="290" r="220" fill="none" stroke="var(--primary)" stroke-width="6"/>
+        <circle cx="360" cy="290" r="8" fill="var(--text-primary)"/>
+        <line x1="360" y1="290" x2="580" y2="290" stroke="var(--text-primary)" stroke-width="4"/>
+        <text x="320" y="280">O</text><text x="450" y="275">R</text>
+        <text x="270" y="550" font-style="normal" font-size="34" fill="var(--text-secondary)">окружность</text>
+      </g>
+      <g data-at="1:Круг">
+        <circle cx="1060" cy="290" r="220" fill="var(--primary)" fill-opacity=".2" stroke="var(--primary)" stroke-width="6"/>
+        <circle cx="1060" cy="290" r="8" fill="var(--text-primary)"/>
+        <text x="1010" y="550" font-style="normal" font-size="34" fill="var(--text-secondary)">круг</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 2. Отрезки
+       КАДР:
+         Последовательно рисуются: радиус OA, хорда BC, диаметр DE через центр. Подпись d = 2R.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="d = 2R.">Хорда — отрезок, соединяющий две точки окружности. Самая длинная хорда проходит через центр — это диаметр, он равен двум радиусам.</p>
+    <div class="h" data-at="0+0.2">Хорда <em>и диаметр</em></div>
+    <div class="row" style="margin-top: 0; gap: 60px; align-items: center">
+      <svg class="geo" width="700" height="600" viewBox="0 0 700 600">
+        <circle cx="350" cy="300" r="240" fill="none" stroke="var(--text-primary)" stroke-width="5"/>
+        <circle cx="350" cy="300" r="8" fill="var(--text-primary)"/>
+        <line x1="158" y1="156" x2="542" y2="156" stroke="var(--green)" stroke-width="7" data-at="1"/>
+        <line x1="110" y1="300" x2="590" y2="300" stroke="var(--primary)" stroke-width="7" data-at="1:диаметр"/>
+        <text x="335" y="140" fill="var(--green)" data-at="1">хорда</text>
+        <text x="300" y="350" fill="var(--primary)" data-at="1:диаметр">d</text>
+      </svg>
+      <div class="m" style="font-size: 110px" data-at="1:двум радиусам">d = 2R</div>
+    </div>
+  </section>
+
+  <!-- 3. Дуги
+       КАДР:
+         Две точки делят окружность на две дуги — малую и большую, окрашены по-разному.
+  -->
+  <section class="scene">
+    <p class="say">Две точки делят окружность на две дуги. Дуги измеряют в градусах: вся окружность — триста шестьдесят.</p>
+    <div class="h" data-at="0+0.2">Дуги</div>
+    <div class="row" style="margin-top: 0; gap: 60px; align-items: center">
+      <svg class="geo" width="700" height="600" viewBox="0 0 700 600" data-at="1">
+        <path d="M 158 156 A 240 240 0 0 1 590 300" fill="none" stroke="var(--dark-red)" stroke-width="10"/>
+        <path d="M 590 300 A 240 240 0 1 1 158 156" fill="none" stroke="var(--green)" stroke-width="10"/>
+        <circle cx="158" cy="156" r="12" fill="var(--text-primary)"/><circle cx="590" cy="300" r="12" fill="var(--text-primary)"/>
+      </svg>
+      <div class="m" style="font-size: 100px" data-at="1:вся окружность">360°</div>
+    </div>
+  </section>
+
+  <!-- 4. Сектор и сегмент
+       КАДР:
+         Сектор — «кусок пиццы» между двумя радиусами. Сегмент — часть круга, отрезанная хордой.
+  -->
+  <section class="scene">
+    <p class="say">Сектор — часть круга между двумя радиусами, как кусок пиццы. Сегмент — часть круга, которую отрезает хорда.</p>
+    <div class="h" data-at="0+0.2">Сектор <em>и сегмент</em></div>
+    <svg class="geo" width="1500" height="560" viewBox="0 0 1500 560" style="margin-top: 10px">
+      <g data-at="1">
+        <circle cx="360" cy="290" r="220" fill="none" stroke="var(--text-primary)" stroke-width="5"/>
+        <path d="M 360 290 L 580 290 A 220 220 0 0 0 470 99 Z" fill="#e9a23b" fill-opacity=".5" stroke="#e9a23b" stroke-width="4"/>
+        <text x="300" y="550" font-style="normal" font-size="34" fill="var(--text-secondary)">сектор</text>
+      </g>
+      <g data-at="1:Сегмент">
+        <circle cx="1060" cy="290" r="220" fill="none" stroke="var(--text-primary)" stroke-width="5"/>
+        <path d="M 870 180 A 220 220 0 0 1 1250 180 Z" fill="var(--green)" fill-opacity=".35" stroke="var(--green)" stroke-width="4"/>
+        <text x="990" y="550" font-style="normal" font-size="34" fill="var(--text-secondary)">сегмент</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 5. Хорда и центр
+       КАДР:
+         Перпендикуляр из центра к хорде делит её пополам; прямоугольный треугольник O–середина–конец хорды.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Важное свойство: перпендикуляр из центра к хорде делит её пополам. Это даёт прямоугольный треугольник с гипотенузой-радиусом.</p>
+    <div class="h" data-at="0+0.2">Хорда <em>и центр</em></div>
+    <div class="row" style="margin-top: 0; gap: 60px; align-items: center">
+      <svg class="geo" width="700" height="600" viewBox="0 0 700 600" data-at="1">
+        <circle cx="350" cy="300" r="240" fill="none" stroke="var(--text-primary)" stroke-width="5"/>
+        <line x1="158" y1="444" x2="542" y2="444" stroke="var(--green)" stroke-width="6"/>
+        <line x1="350" y1="300" x2="350" y2="444" stroke="var(--dark-red)" stroke-width="6"/>
+        <line x1="350" y1="300" x2="542" y2="444" stroke="var(--primary)" stroke-width="5"/>
+        <path d="M 350 414 L 380 414 L 380 444" fill="none" stroke="var(--dark-red)" stroke-width="4"/>
+        <line x1="245" y1="430" x2="255" y2="458" stroke="var(--green)" stroke-width="5"/><line x1="445" y1="430" x2="455" y2="458" stroke="var(--green)" stroke-width="5"/>
+        <circle cx="350" cy="300" r="8" fill="var(--text-primary)"/><text x="310" y="290">O</text><text x="455" y="360" fill="var(--primary)">R</text>
+      </svg>
+      <div class="note" style="font-size: 40px" data-at="1:пополам">перпендикуляр из центра делит хорду пополам</div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

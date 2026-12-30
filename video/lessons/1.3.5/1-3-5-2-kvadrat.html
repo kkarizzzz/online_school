@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Минус а в квадрате</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Две записи: −3² и (−3)². Под ними вопрос «одно и то же?». Результаты −9 и 9 появляются позже.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="−3² = −9, а (−3)² = 9.">Минус три в квадрате и минус три в скобках в квадрате. Кажется, разницы нет, но ответы разные: минус девять и девять.</p>
+    <div class="row" style="margin-top: 110px; justify-content: center; gap: 80px">
+      <div class="card" style="padding: 40px 70px" data-at="1~0.05"><div class="m" style="font-size: 150px">−3^{2} <span class="op" data-at="1:минус девять">=</span> <span class="blue" data-at="1:минус девять">−9</span></div></div>
+      <div class="card" style="padding: 40px 70px" data-at="1~0.1"><div class="m" style="font-size: 150px">(−3)^{2} <span class="op" data-at="1:и девять">=</span> <span class="blue" data-at="1:и девять">9</span></div></div>
+    </div>
+    <div class="note" style="text-align: center; margin-top: 40px; font-size: 36px" data-at="1:ответы разные">одно и то же? <span class="blue">Нет!</span></div>
+  </section>
+
+  <!-- 2. Порядок действий
+       КАДР:
+         −3²: подсвечивается только «3²» — сначала степень (9), потом минус → −9. (−3)²: подсвечиваются скобки целиком — (−3)·(−3) = 9.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Дело в порядке действий: степень выполняется раньше, чем минус.</p>
+    <p class="say" data-sub="−3² = −(3²) = −9.">В записи минус три в квадрате в квадрат возводится только тройка, а минус ставится потом.</p>
+    <p class="say" data-sub="(−3)² = (−3) · (−3) = 9.">А в скобках в квадрат возводится всё число минус три вместе со знаком.</p>
+    <div class="h" data-at="0+0.2">Порядок <em>действий</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">Сначала степень</div><div class="m" style="font-size: 110px">−<span class="hl b" data-hl="2:только тройка">3^{2}</span> = −9</div></div>
+      <div class="card glow" style="flex: 1" data-at="3"><div class="label">Скобки — всё число</div><div class="m" style="font-size: 110px"><span class="hl b" data-hl="3:вместе со знаком">(−3)</span>^{2} = 9</div></div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="1:раньше">степень выполняется раньше, чем минус</div>
+  </section>
+
+  <!-- 3. С буквами
+       КАДР:
+         Подставляем a = −2: −a² = −(−2)² = −4; (−a)² = (2)² = 4. Плашка «подставляйте отрицательные числа в скобках!».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="a = −2: −a² = −(−2)² = −4.">Особенно опасно при подстановке. Если а равно минус двум, то минус а в квадрате — это минус четыре.</p>
+    <p class="say">Правило: отрицательное число при подстановке всегда берите в скобки.</p>
+    <div class="h" data-at="0+0.2">При <em>подстановке</em></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1"><div class="label">подставили −2</div><div class="m md">−a^{2} = −(−2)^{2} = <span class="blue">−4</span></div></div>
+      <div class="card" style="flex: 1" data-at="1+0.4"><div class="label">подставили −2</div><div class="m md">(−a)^{2} = 2^{2} = <span class="blue">4</span></div></div>
+    </div>
+    <div class="odz" data-at="2"><span class="chip red">отрицательные числа подставляйте в скобках!</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

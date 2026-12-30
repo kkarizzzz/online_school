@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Углы и площадь</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Сумма углов
+       КАДР:
+         Выпуклый четырёхугольник ABCD, диагональ AC делит его на два треугольника, в каждом подписано 180°.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="∠A + ∠B + ∠C + ∠D = 360°.">Проведём диагональ — четырёхугольник распадётся на два треугольника. Поэтому сумма его углов — два раза по сто восемьдесят, триста шестьдесят градусов.</p>
+    <div class="h" data-at="0+0.2">Сумма <em>углов</em></div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="560" viewBox="0 0 900 560">
+        <polygon points="120,460 300,100 720,140 820,460" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="120,460 300,100 720,140" fill="var(--primary)" fill-opacity=".15" data-at="1"/>
+        <polygon points="120,460 720,140 820,460" fill="var(--green)" fill-opacity=".15" data-at="1"/>
+        <line x1="120" y1="460" x2="720" y2="140" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="12 10" data-at="1"/>
+        <text x="330" y="260" font-style="normal" font-size="36" data-at="1:два раза">180°</text><text x="560" y="380" font-style="normal" font-size="36" data-at="1:два раза">180°</text>
+        <text x="80" y="505">A</text><text x="280" y="80">B</text><text x="730" y="120">C</text><text x="830" y="505">D</text>
+      </svg>
+      <div class="m" style="font-size: 80px" data-at="1:триста">∠A + ∠B + ∠C + ∠D<br>= <span class="blue">360°</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Площадь через диагонали
+       КАДР:
+         Диагонали d₁ и d₂ пересекаются под углом φ. Формула S = ½ d₁ d₂ sin φ.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="S = ½ · d₁ · d₂ · sin φ.">Площадь любого выпуклого четырёхугольника равна половине произведения диагоналей на синус угла между ними.</p>
+    <div class="h" data-at="0+0.2">Площадь <em>через диагонали</em></div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="560" viewBox="0 0 900 560" data-at="1">
+        <polygon points="120,460 300,100 720,140 820,460" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="120" y1="460" x2="720" y2="140" stroke="var(--primary)" stroke-width="6"/>
+        <line x1="300" y1="100" x2="820" y2="460" stroke="var(--green)" stroke-width="6"/>
+        <text x="200" y="380" fill="var(--primary)">d₁</text><text x="720" y="360" fill="var(--green)">d₂</text>
+        <text x="470" y="330" font-size="38">φ</text>
+      </svg>
+      <div class="card glow" data-at="1"><div class="m" style="font-size: 90px">S = \frac{1}{2}d_{1}d_{2} sin φ</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Перпендикулярные диагонали
+       КАДР:
+         φ = 90°, sin 90° = 1 → S = ½ d₁ d₂. Пример d₁ = 6, d₂ = 10 → S = 30.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="S = ½ · 6 · 10 = 30.">Если диагонали перпендикулярны, синус равен единице, и площадь — просто половина произведения диагоналей. Шесть и десять дают тридцать.</p>
+    <div class="h" data-at="0+0.2">Перпендикулярные <em>диагонали</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 60px" data-at="1">φ = 90°: &nbsp;S = \frac{1}{2}d_{1}d_{2}</div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="1:Шесть">S = \frac{1}{2} · 6 · 10 = <span class="blue">30</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

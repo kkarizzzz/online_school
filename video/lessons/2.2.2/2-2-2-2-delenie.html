@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Умножение и деление обеих частей</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Делим
+       КАДР:
+         Весы с четырьмя одинаковыми коробками x и гирей 12: делим всё на 4 — одна коробка против гири 3. Запись 4x = 12 ⇒ x = 3.
+  -->
+  <section class="scene">
+    <p class="say">Обе части уравнения можно умножить или разделить на одно и то же число, не равное нулю.</p>
+    <p class="say" data-sub="4x = 12 ⇒ x = 3.">Четыре икс равно двенадцати — делим на четыре: икс равен трём.</p>
+    <div class="h" data-at="0+0.2">Делим <em>обе части</em></div>
+    <div class="note" style="margin-top: 40px; font-size: 40px" data-at="1">на одно и то же число, не равное нулю</div>
+    <div class="m" style="font-size: 120px; margin-top: 60px" data-at="2">4x = 12 <span data-at="2:делим">&nbsp;| : 4</span></div>
+    <div class="m" style="font-size: 120px; margin-top: 30px" data-at="2:икс равен">x = <span class="blue">3</span></div>
+    <div class="row" style="margin-top: 40px; gap: 30px" data-at="2:икс равен">
+      <div class="card" style="flex: 1"><div class="label">Слева</div><div class="m" style="font-size: 80px">4x : 4 = x</div></div>
+      <div class="card" style="flex: 1"><div class="label">Справа</div><div class="m" style="font-size: 80px">12 : 4 = <span class="blue">3</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Избавляемся от дробей
+       КАДР:
+         x/3 + x/2 = 5: обе части умножаются на 6 (НОК знаменателей): 2x + 3x = 30 → 5x = 30 → x = 6.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Если в уравнении есть дроби, умножьте обе части на общий знаменатель. Дроби исчезнут.</p>
+    <p class="say" data-sub="x/3 + x/2 = 5 ⇒ 2x + 3x = 30 ⇒ x = 6.">Икс на три плюс икс на два равно пяти. Умножаем на шесть: два икс плюс три икс равно тридцати, икс равен шести.</p>
+    <div class="h" data-at="0+0.2">Избавляемся <em>от дробей</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">\frac{x}{3} + \frac{x}{2} = 5 <span data-at="2:Умножаем">&nbsp;| · 6</span></div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2:два икс">2x + 3x = 30</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2:икс равен">x = <span class="blue">6</span></div>
+  </section>
+
+  <!-- 3. Почему не на ноль
+       КАДР:
+         Равенство 2 = 3, умноженное на 0: 0 = 0 — «ложь превратилась в правду». Предупреждение «на 0 умножать нельзя».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Почему число не должно быть нулём? Умножьте на ноль неверное равенство два равно трём — получится верное: ноль равно нулю. Такие преобразования ломают уравнение.</p>
+    <p class="say">Преобразования, которые сохраняют корни, называют равносильными. Перенос и деление на ненулевое число — равносильные.</p>
+    <div class="h" data-at="0+0.2">Почему <em>не на ноль</em></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card bad" style="flex: 1" data-at="1"><div class="m md">2 = 3 &nbsp;<span class="note">неверно</span></div></div>
+      <div class="card" style="flex: 1" data-at="1:получится"><div class="m md">2 · 0 = 3 · 0 &nbsp;⇒&nbsp; 0 = 0 <span class="note">верно?!</span></div></div>
+    </div>
+    <div class="card glow" style="margin-top: 40px" data-at="2"><div class="label">Равносильные преобразования</div><div class="note" style="font-size: 38px">сохраняют корни: перенос слагаемых, деление на число ≠ 0</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

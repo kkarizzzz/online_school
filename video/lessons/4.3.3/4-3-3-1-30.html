@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Катет против 30 градусов</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Свойство
+       КАДР:
+         Прямоугольный треугольник с углом 30°; катет напротив него подсвечен, длина a, гипотенуза 2a.
+  -->
+  <section class="scene">
+    <p class="say">В прямоугольном треугольнике катет, лежащий против угла в тридцать градусов, равен половине гипотенузы.</p>
+    <div class="h" data-at="0+0.2">Против <em>30°</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="860" height="520" viewBox="0 0 860 520" data-at="0+0.5">
+        <!-- C(160,440) прямой, B(160,140) короткий катет a=300, A(680,440) угол 30°, гипотенуза 600 -->
+        <polygon points="160,140 160,440 680,440" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 160 405 L 195 405 L 195 440" fill="none" stroke="var(--text-primary)" stroke-width="4"/>
+        <path d="M 680 440 L 580 440 A 100 100 0 0 1 593 390 Z" fill="#e9a23b" fill-opacity=".5"/>
+        <text x="520" y="425" font-style="normal" font-size="34">30°</text>
+        <line x1="160" y1="140" x2="160" y2="440" stroke="var(--dark-red)" stroke-width="8" data-at="1"/>
+        <text x="110" y="300" fill="var(--dark-red)" data-at="1">a</text>
+        <text x="430" y="270" fill="var(--primary)" data-at="1:половине">2a</text>
+      </svg>
+      <div class="m" style="font-size: 90px" data-at="1:половине">a = \frac{c}{2}</div>
+    </div>
+  </section>
+
+  <!-- 2. Почему
+       КАДР:
+         Треугольник отражается относительно длинного катета — получается равносторонний треугольник со стороной 2a; короткий катет — половина его стороны.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Отразим треугольник относительно длинного катета. Получится треугольник со всеми углами по шестьдесят градусов — равносторонний. Короткий катет — ровно половина его стороны.</p>
+    <div class="h" data-at="0+0.2">Почему</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="860" height="640" viewBox="0 0 860 640">
+        <polygon points="160,20 160,320 680,320" fill="var(--primary)" fill-opacity=".1" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="160,620 160,320 680,320" fill="var(--green)" fill-opacity=".1" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round" stroke-dasharray="14 10" data-at="1"/>
+        <line x1="160" y1="20" x2="160" y2="620" stroke="var(--dark-red)" stroke-width="7" data-at="1:Короткий"/>
+        <g font-style="normal" font-size="36"><text x="180" y="110" data-at="1:шестьдесят">60°</text><text x="180" y="545" data-at="1:шестьдесят">60°</text><text x="690" y="335" data-at="1:шестьдесят">60°</text></g>
+        <text x="100" y="180" fill="var(--dark-red)" data-at="1:Короткий">a</text><text x="100" y="480" fill="var(--dark-red)" data-at="1:Короткий">a</text>
+        <text x="450" y="150" fill="var(--primary)" data-at="1:равносторонний">2a</text>
+      </svg>
+      <div class="col" style="gap: 24px"><span class="chip green" style="font-size: 38px" data-at="1:равносторонний">все углы по 60°</span><div class="note" style="font-size: 38px" data-at="1:Короткий">короткий катет — половина стороны равностороннего треугольника</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Обратно
+       КАДР:
+         Катет = половина гипотенузы → угол против него 30°.
+  -->
+  <section class="scene">
+    <p class="say">Верно и обратное: если катет равен половине гипотенузы, угол против него — тридцать градусов.</p>
+    <div class="h" data-at="0+0.2">Обратно</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="760" height="460" viewBox="0 0 860 520">
+        <polygon points="160,140 160,440 680,440" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 160 405 L 195 405 L 195 440" fill="none" stroke="var(--text-primary)" stroke-width="4"/>
+        <line x1="160" y1="140" x2="160" y2="440" stroke="var(--dark-red)" stroke-width="8"/>
+        <text x="110" y="300" fill="var(--dark-red)">a</text><text x="430" y="270" fill="var(--primary)">2a</text>
+        <path d="M 680 440 L 580 440 A 100 100 0 0 1 593 390 Z" fill="#e9a23b" fill-opacity=".5" data-at="1:тридцать"/>
+        <text x="520" y="425" font-style="normal" font-size="34" data-at="1:тридцать">30°</text>
+      </svg>
+      <div class="card glow" style="flex: 1" data-at="1"><div class="note" style="font-size: 44px; color: var(--text-primary)">катет = половина гипотенузы &nbsp;⇒&nbsp; угол против него <b>30°</b></div></div>
+    </div>
+  </section>
+
+  <!-- 4. Второй катет
+       КАДР:
+         Стороны a, a√3, 2a — подпись «треугольник 30–60–90».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="a : a√3 : 2a.">Второй катет находим по Пифагору: он в корень из трёх раз больше короткого. Стороны относятся как один, корень из трёх, два.</p>
+    <div class="h" data-at="0+0.2">Треугольник <em>30–60–90</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="860" height="520" viewBox="0 0 860 520" data-at="0+0.5">
+        <polygon points="160,140 160,440 680,440" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 160 405 L 195 405 L 195 440" fill="none" stroke="var(--text-primary)" stroke-width="4"/>
+        <text x="110" y="300">a</text><text x="420" y="270">2a</text><text x="380" y="500" fill="var(--green)" data-at="1">a√3</text>
+      </svg>
+      <div class="m" style="font-size: 90px" data-at="1:Стороны">a : a\sqrt{3} : 2a</div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сколько нулей в 100!</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Факториал
+       КАДР:
+         n! = 1 · 2 · … · n. 5! = 120, 10! = 3 628 800.
+  -->
+  <section class="scene">
+    <p class="say">Факториал эн — произведение всех натуральных чисел от одного до эн. Растёт он невероятно быстро.</p>
+    <div class="h" data-at="0+0.2">Факториал</div>
+    <div class="col" style="margin-top:40px;gap:30px">
+      <div class="m" style="font-size:100px" data-at="1">n! = 1 · 2 · 3 · … · n</div>
+      <div style="display:flex;justify-content:center;gap:30px;align-items:center;" data-at="1:Растёт">
+        <div class="card"><div class="label">5!</div><div class="m" style="font-size:90px">120</div></div>
+        <div class="card"><div class="label">10!</div><div class="m" style="font-size:90px">3 628 800</div></div>
+        <div class="card glow"><div class="label">20!</div><div class="m" style="font-size:60px">2 432 902 008 176 640 000</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Формула Лежандра
+       КАДР:
+         E_p(n!) = [n/p] + [n/p²] + [n/p³] + … Для p = 2, n = 10: 5 + 2 + 1 = 8.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="E_p(n!) = [n/p] + [n/p²] + …">Сколько раз простое пэ входит в эн факториал? Считаем кратные пэ, затем кратные пэ квадрат, пэ куб и так далее, и складываем.</p>
+    <p class="say">Двойка входит в десять факториал восемь раз: пять плюс два плюс один.</p>
+    <div class="h" data-at="0+0.2">Формула Лежандра</div>
+    <div class="col" style="margin-top:30px;gap:24px">
+      <div class="m" style="font-size:80px" data-at="1">E_p(n!) = <span class="hl" data-hl="1:кратные пэ,">[n/p]</span> + <span class="hl" data-hl="1:пэ квадрат">[n/p²]</span> + <span class="hl" data-hl="1:пэ куб">[n/p³]</span> + …</div>
+      <div class="card" data-at="2">
+        <div class="label">p = 2, n = 10</div>
+        <div style="display:flex;justify-content:center;gap:30px;align-items:center;">
+          <div class="chip" data-at="2:пять">[10/2] = 5</div>
+          <div class="chip" data-at="2:два">[10/4] = 2</div>
+          <div class="chip" data-at="2:один">[10/8] = 1</div>
+        </div>
+        <div class="m" style="font-size:90px;margin-top:20px" data-at="2:восемь раз">5 + 2 + 1 = <span class="blue">8</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Нули на конце
+       КАДР:
+         Нули ← множители 10 = 2 · 5, пятёрок меньше. E₅(100!) = 20 + 4 = 24.
+  -->
+  <section class="scene">
+    <p class="say">Каждый ноль на конце — это множитель десять, то есть пара двойки и пятёрки. Пятёрок меньше, поэтому считаем пятёрки. В сто факториал их двадцать плюс четыре — двадцать четыре нуля.</p>
+    <div class="h" data-at="0+0.2">Нули на конце</div>
+    <div class="col" style="margin-top:40px;gap:30px">
+      <div style="display:flex;justify-content:center;gap:30px;align-items:center;" data-at="1">
+        <div class="m" style="font-size:90px">0 ← 10 =</div>
+        <div class="chip" style="font-size:60px">2</div><div class="m" style="font-size:80px">·</div><div class="chip" style="font-size:60px">5</div>
+      </div>
+      <div class="note" style="font-size:42px;color:var(--text-primary)" data-at="1:Пятёрок меньше">пятёрок меньше, чем двоек — считаем <b>пятёрки</b></div>
+      <div class="card glow" data-at="1:В сто"><div class="m" style="font-size:90px">E₅(100!) = 20 + 4 = <span class="blue">24</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

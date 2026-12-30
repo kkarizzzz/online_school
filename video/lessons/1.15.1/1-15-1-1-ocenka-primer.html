@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Оценка и пример</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Структура
+       КАДР:
+         Две колонки: «Оценка: доказать, что больше M нельзя» и «Пример: показать, что M достигается». Между ними знак «+».
+  -->
+  <section class="scene">
+    <p class="say">В задании двадцать вопрос «какое наибольшее значение?» требует двух частей. Оценка — доказательство, что больше нельзя. Пример — набор, на котором значение достигается.</p>
+    <div class="h" data-at="0+0.2">Структура</div>
+    <div class="row" style="margin-top:60px;align-items:center;gap:50px">
+      <div class="card" style="width:680px" data-at="1:Оценка"><div class="label">Оценка</div><div class="note" style="font-size:44px;color:var(--text-primary)">доказать, что <b>больше M нельзя</b></div><div class="m" style="font-size:80px;margin-top:20px">x ≤ M</div></div>
+      <div class="m" style="font-size:150px;color:var(--primary)" data-at="1:Пример" data-fx="pop">+</div>
+      <div class="card glow" style="width:680px" data-at="1:Пример"><div class="label">Пример</div><div class="note" style="font-size:44px;color:var(--text-primary)">показать, что <b>M достигается</b></div><div class="m" style="font-size:80px;margin-top:20px">x = M</div></div>
+    </div>
+    <div class="chip green" style="font-size:46px;margin-top:50px" data-at="1:набор">вместе: наибольшее значение равно M</div>
+  </section>
+
+  <!-- 2. Пример задачи
+       КАДР:
+         «10 различных натуральных чисел, наименьшая возможная сумма?» Оценка: сумма ≥ 1 + 2 + … + 10 = 55. Пример: 1, 2, …, 10.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Десять различных натуральных чисел. Какой может быть наименьшая сумма? Оценка: упорядочим числа — каждое не меньше своего номера, значит, сумма не меньше пятидесяти пяти.</p>
+    <p class="say">Пример: числа от одного до десяти. Ответ — пятьдесят пять.</p>
+    <div class="h" data-at="0+0.2">Пример задачи</div>
+    <div class="card" style="margin-top:20px" data-at="1"><div class="label">задача</div><div class="note" style="font-size:44px;color:var(--text-primary)">10 различных натуральных чисел. Наименьшая сумма?</div></div>
+    <div class="row" style="margin-top:36px;gap:36px;align-items:stretch">
+      <div class="card" style="flex:1" data-at="1:Оценка"><div class="label">Оценка</div><div class="m" style="font-size:60px">a₁ ≥ 1, a₂ ≥ 2, …, a₁₀ ≥ 10</div><div class="m" style="font-size:68px;margin-top:20px" data-at="1:не меньше пятидесяти">сумма ≥ 1 + … + 10 = <span class="blue">55</span></div></div>
+      <div class="card glow" style="flex:1" data-at="2"><div class="label">Пример</div><div class="m" style="font-size:60px">1, 2, 3, …, 10</div><div class="m" style="font-size:68px;margin-top:20px" data-at="2:пятьдесят пять">сумма = <span class="blue">55</span></div></div>
+    </div>
+    <div class="answer m" style="font-size:90px;margin-top:30px" data-at="2:Ответ">Ответ: 55</div>
+  </section>
+
+  <!-- 3. Типичные ошибки
+       КАДР:
+         Красные плашки: «только пример — не доказывает оптимум», «только оценка — не гарантирует достижимость».
+  -->
+  <section class="scene">
+    <p class="say">Пример без оценки ничего не доказывает: может, есть вариант лучше. А оценка без примера может оказаться недостижимой. Нужны обе части.</p>
+    <div class="h" data-at="0+0.2">Типичные ошибки</div>
+    <div class="row" style="margin-top:70px;gap:50px">
+      <div class="card bad" style="flex:1" data-at="1"><div class="label">только пример</div><div class="note" style="font-size:46px;color:var(--dark-red)">не доказывает оптимум: вдруг есть вариант лучше</div><div class="m" style="font-size:70px;margin-top:20px">55 … а если 50?</div></div>
+      <div class="card bad" style="flex:1" data-at="1:А оценка"><div class="label">только оценка</div><div class="note" style="font-size:46px;color:var(--dark-red)">не гарантирует достижимость: граница может не достигаться</div><div class="m" style="font-size:70px;margin-top:20px">x ≤ 55 … а x = 55?</div></div>
+    </div>
+    <div class="chip green" style="font-size:52px;margin-top:50px" data-at="1:Нужны">нужны обе части</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Иррациональность в знаменателе</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Простой корень
+       КАДР:
+         6/√3 · √3/√3 = 6√3/3 = 2√3. Домножение «на единицу» подсвечено.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="6/√3 = 6√3/3 = 2√3.">Корень в знаменателе считается неудобным. От него избавляются, домножая числитель и знаменатель на тот же корень.</p>
+    <div class="h" data-at="0+0.2">Корень <em>в знаменателе</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 70px" data-at="1">\frac{6}{\sqrt{3}} · <span class="hl b" data-hl="1:домножая">\frac{\sqrt{3}}{\sqrt{3}}</span> = \frac{6\sqrt{3}}{3} = <span class="blue">2\sqrt{3}</span></div>
+    <div class="row" style="margin-top: 60px; gap: 30px" data-at="1:домножая">
+      <div class="card" style="flex: 1"><div class="label">знаменатель</div><div class="m md">\sqrt{3} · \sqrt{3} = 3</div></div>
+      <div class="card" style="flex: 1"><div class="label">числитель</div><div class="m md">6 · \sqrt{3} = 6\sqrt{3}</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Сопряжённое
+       КАДР:
+         4/(√5 − 1): домножаем на (√5 + 1). Знаменатель: (√5 − 1)(√5 + 1) = 5 − 1 = 4. Итог √5 + 1.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">А если в знаменателе сумма или разность с корнем, домножаем на сопряжённое выражение — ту же скобку с противоположным знаком.</p>
+    <p class="say" data-sub="(√5 − 1)(√5 + 1) = 5 − 1 = 4.">Корень из пяти минус один на корень из пяти плюс один — это пять минус один, четыре. Корни исчезают по формуле разности квадратов.</p>
+    <p class="say" data-sub="4/(√5 − 1) = √5 + 1.">Четыре делить на четыре сокращается, остаётся корень из пяти плюс один.</p>
+    <div class="h" data-at="0+0.2">Сопряжённое</div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">\frac{4}{\sqrt{5} − 1} · \frac{<span class="hl b" data-hl="1:противоположным">\sqrt{5} + 1</span>}{<span class="hl b" data-hl="1:противоположным">\sqrt{5} + 1</span>}</div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2">(\sqrt{5} − 1)(\sqrt{5} + 1) = 5 − 1 = 4</div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="3">\frac{4(\sqrt{5} + 1)}{4} = <span class="blue">\sqrt{5} + 1</span></div>
+  </section>
+
+  <!-- 3. Где пригодится
+       КАДР:
+         Пример 1/(√3 + √2) = √3 − √2. Подпись «пригодится в задании 8 ЕГЭ».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="1/(√3 + √2) = √3 − √2.">Этот приём часто встречается в задаче на вычисление значения выражения. Одна делить на корень из трёх плюс корень из двух — это просто корень из трёх минус корень из двух.</p>
+    <div class="h" data-at="0+0.2">Где <em>пригодится</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 80px" data-at="1">\frac{1}{\sqrt{3} + \sqrt{2}} = <span class="blue" data-at="1:это просто">\sqrt{3} − \sqrt{2}</span></div>
+    <div class="row" style="margin-top: 50px; gap: 30px" data-at="1:это просто">
+      <div class="card" style="flex: 1"><div class="label">знаменатель</div><div class="m md">(\sqrt{3} + \sqrt{2})(\sqrt{3} − \sqrt{2}) = 3 − 2 = 1</div></div>
+      <div class="card" style="flex: 1"><div class="label">числитель</div><div class="m md">1 · (\sqrt{3} − \sqrt{2}) = \sqrt{3} − \sqrt{2}</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

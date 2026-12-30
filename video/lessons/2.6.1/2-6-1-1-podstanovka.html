@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Выражаем и подставляем</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .sys { display: flex; align-items: center; gap: 16px; font-family: var(--font-serif); }
+  .sys .br { font-size: 2.4em; line-height: 1; font-weight: 300; }
+  .sys .rows { display: flex; flex-direction: column; gap: 10px; }
+  .chip { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Система
+       КАДР:
+         Фигурная скобка: x + y = 10, x − y = 2. Подпись «пара (x; y), подходящая к обоим уравнениям».
+  -->
+  <section class="scene">
+    <p class="say">Система — это несколько уравнений, которые должны выполняться одновременно. Её решение — пара чисел икс и игрек, подходящая к каждому уравнению.</p>
+    <div class="h" data-at="0+0.2">Система</div>
+        <div class="row" style="margin-top: 50px; gap: 60px; align-items: center">
+      <div class="sys m" style="font-size:90px;" data-at="1~0.5"><span class="br">{</span><span class="rows"><span>x + y = 10</span><span>x − y = 2</span></span></div>
+      <div class="card" data-at="1:пара чисел"><div class="label">решение — пара (x; y), подходящая к обоим уравнениям</div><div class="m md">(<span class="blue">6</span>; <span class="blue">4</span>)</div></div>
+    </div>
+  <svg width="520" height="420" viewBox="0 0 520 420" style="position:absolute;right:70px;top:560px;overflow:visible" data-at="1:пара чисел"><rect x="0" y="0" width="520" height="420" rx="22" fill="#fff" stroke="#EBEBEB" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="420" stroke="#EBEBEB" stroke-width="2"/><line x1="87" y1="0" x2="87" y2="420" stroke="#EBEBEB" stroke-width="2"/><line x1="173" y1="0" x2="173" y2="420" stroke="#EBEBEB" stroke-width="2"/><line x1="260" y1="0" x2="260" y2="420" stroke="#EBEBEB" stroke-width="2"/><line x1="347" y1="0" x2="347" y2="420" stroke="#EBEBEB" stroke-width="2"/><line x1="433" y1="0" x2="433" y2="420" stroke="#EBEBEB" stroke-width="2"/><line x1="520" y1="0" x2="520" y2="420" stroke="#EBEBEB" stroke-width="2"/><line x1="0" y1="420" x2="520" y2="420" stroke="#EBEBEB" stroke-width="2"/><line x1="0" y1="360" x2="520" y2="360" stroke="#EBEBEB" stroke-width="2"/><line x1="0" y1="300" x2="520" y2="300" stroke="#EBEBEB" stroke-width="2"/><line x1="0" y1="240" x2="520" y2="240" stroke="#EBEBEB" stroke-width="2"/><line x1="0" y1="180" x2="520" y2="180" stroke="#EBEBEB" stroke-width="2"/><line x1="0" y1="120" x2="520" y2="120" stroke="#EBEBEB" stroke-width="2"/><line x1="0" y1="60" x2="520" y2="60" stroke="#EBEBEB" stroke-width="2"/><line x1="0" y1="0" x2="520" y2="0" stroke="#EBEBEB" stroke-width="2"/><line x1="43" y1="0" x2="43" y2="420" stroke="#6c7077" stroke-width="3"/><line x1="0" y1="330" x2="520" y2="330" stroke="#6c7077" stroke-width="3"/><path d="M0.0,0.0 L6.5,4.5 L13.0,9.0 L19.5,13.5 L26.0,18.0 L32.5,22.5 L39.0,27.0 L45.5,31.5 L52.0,36.0 L58.5,40.5 L65.0,45.0 L71.5,49.5 L78.0,54.0 L84.5,58.5 L91.0,63.0 L97.5,67.5 L104.0,72.0 L110.5,76.5 L117.0,81.0 L123.5,85.5 L130.0,90.0 L136.5,94.5 L143.0,99.0 L149.5,103.5 L156.0,108.0 L162.5,112.5 L169.0,117.0 L175.5,121.5 L182.0,126.0 L188.5,130.5 L195.0,135.0 L201.5,139.5 L208.0,144.0 L214.5,148.5 L221.0,153.0 L227.5,157.5 L234.0,162.0 L240.5,166.5 L247.0,171.0 L253.5,175.5 L260.0,180.0 L266.5,184.5 L273.0,189.0 L279.5,193.5 L286.0,198.0 L292.5,202.5 L299.0,207.0 L305.5,211.5 L312.0,216.0 L318.5,220.5 L325.0,225.0 L331.5,229.5 L338.0,234.0 L344.5,238.5 L351.0,243.0 L357.5,247.5 L364.0,252.0 L370.5,256.5 L377.0,261.0 L383.5,265.5 L390.0,270.0 L396.5,274.5 L403.0,279.0 L409.5,283.5 L416.0,288.0 L422.5,292.5 L429.0,297.0 L435.5,301.5 L442.0,306.0 L448.5,310.5 L455.0,315.0 L461.5,319.5 L468.0,324.0 L474.5,328.5 L481.0,333.0 L487.5,337.5 L494.0,342.0 L500.5,346.5 L507.0,351.0 L513.5,355.5 L520.0,360.0 " fill="none" stroke="#1219F3" stroke-width="7" stroke-linecap="round"/><path d="M0.0,420.0 L6.5,415.5 L13.0,411.0 L19.5,406.5 L26.0,402.0 L32.5,397.5 L39.0,393.0 L45.5,388.5 L52.0,384.0 L58.5,379.5 L65.0,375.0 L71.5,370.5 L78.0,366.0 L84.5,361.5 L91.0,357.0 L97.5,352.5 L104.0,348.0 L110.5,343.5 L117.0,339.0 L123.5,334.5 L130.0,330.0 L136.5,325.5 L143.0,321.0 L149.5,316.5 L156.0,312.0 L162.5,307.5 L169.0,303.0 L175.5,298.5 L182.0,294.0 L188.5,289.5 L195.0,285.0 L201.5,280.5 L208.0,276.0 L214.5,271.5 L221.0,267.0 L227.5,262.5 L234.0,258.0 L240.5,253.5 L247.0,249.0 L253.5,244.5 L260.0,240.0 L266.5,235.5 L273.0,231.0 L279.5,226.5 L286.0,222.0 L292.5,217.5 L299.0,213.0 L305.5,208.5 L312.0,204.0 L318.5,199.5 L325.0,195.0 L331.5,190.5 L338.0,186.0 L344.5,181.5 L351.0,177.0 L357.5,172.5 L364.0,168.0 L370.5,163.5 L377.0,159.0 L383.5,154.5 L390.0,150.0 L396.5,145.5 L403.0,141.0 L409.5,136.5 L416.0,132.0 L422.5,127.5 L429.0,123.0 L435.5,118.5 L442.0,114.0 L448.5,109.5 L455.0,105.0 L461.5,100.5 L468.0,96.0 L474.5,91.5 L481.0,87.0 L487.5,82.5 L494.0,78.0 L500.5,73.5 L507.0,69.0 L513.5,64.5 L520.0,60.0 " fill="none" stroke="#ef2c2c" stroke-width="7" stroke-linecap="round"/><circle cx="303" cy="210" r="13" fill="#007c49"/><text x="303" y="150" text-anchor="middle" font-size="30" font-weight="700" fill="#007c49">(6; 4)</text><text x="300" y="95" text-anchor="middle" font-size="28" font-weight="700" fill="#1219F3">x + y = 10</text><text x="330" y="400" text-anchor="middle" font-size="28" font-weight="700" fill="#ef2c2c">x − y = 2</text></svg>
+  </section>
+
+  <!-- 2. Метод
+       КАДР:
+         Система { y = 2x − 1; 3x + y = 9 }. Первое уравнение уже даёт y — стрелка переносит 2x − 1 во второе: 3x + 2x − 1 = 9 → x = 2 → y = 3.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Метод подстановки: из одного уравнения выражаем переменную и подставляем во второе.</p>
+    <p class="say" data-sub="3x + (2x − 1) = 9 ⇒ x = 2.">Игрек равен два икс минус один. Подставляем: три икс плюс два икс минус один равно девяти, икс равен двум.</p>
+    <p class="say" data-sub="y = 3; (2; 3).">Возвращаемся: игрек равен два на два минус один, три. Ответ: два и три.</p>
+    <div class="h" data-at="0+0.2">Метод</div>
+        <div class="row" style="margin-top: 30px; gap: 50px; align-items: center">
+      <div class="sys m" style="font-size:84px;" data-at="0+0.8"><span class="br">{</span><span class="rows"><span><span data-hl="1:выражаем">y = 2x − 1</span></span><span>3x + y = 9</span></span></div>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 76px" data-at="2:Подставляем">3x + <span class="blue">(2x − 1)</span> = 9</div>
+        <div class="m" style="font-size: 76px" data-at="2:икс равен">5x = 10 ⇒ <span class="blue">x = 2</span></div>
+      </div>
+    </div>
+    <div class="m" style="font-size: 76px; margin-top: 40px" data-at="3">y = 2 · 2 − 1 = <span class="blue">3</span></div>
+    <div class="chip green" style="margin-top: 36px; font-size: 64px" data-at="3:Ответ" data-circle="3:Ответ">(2; 3)</div>
+  </section>
+
+  <!-- 3. Что выражать
+       КАДР:
+         Система { 2x + y = 7; 5x − 3y = 1 }: y с коэффициентом 1 подсвечено: y = 7 − 2x.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2x + y = 7 ⇒ y = 7 − 2x.">Выражайте ту переменную, у которой коэффициент один или минус один, — тогда не будет дробей.</p>
+    <p class="say" data-sub="5x − 3(7 − 2x) = 1 ⇒ x = 2, y = 3.">Подставим: пять икс минус три на семь минус два икс равно одному. Одиннадцать икс равно двадцати двум, икс — два, игрек — три.</p>
+    <div class="h" data-at="0+0.2">Что выражать</div>
+        <div class="row" style="margin-top: 30px; gap: 50px; align-items: center">
+      <div class="sys m" style="font-size:84px;" data-at="0+0.8"><span class="br">{</span><span class="rows"><span>2x + <span class="blue" data-hl="1:один">y</span> = 7</span><span>5x − 3y = 1</span></span></div>
+      <div class="m" style="font-size: 76px" data-at="1:один">y = 7 − 2x</div>
+    </div>
+    <div class="m" style="font-size: 76px; margin-top: 40px" data-at="2">5x − 3(7 − 2x) = 1 ⇒ 11x = 22</div>
+    <div class="m" style="font-size: 80px; margin-top: 30px" data-at="2:икс — два"><span class="blue">x = 2</span>, <span class="blue" data-at="2:игрек">y = 3</span></div>
+  </section>
+
+  <!-- 4. Проверка
+       КАДР:
+         Подставляем (2; 3) в оба уравнения — две галочки.
+  -->
+  <section class="scene">
+    <p class="say">Обязательно проверяйте ответ подстановкой в оба уравнения.</p>
+    <div class="h" data-at="0+0.2">Проверка</div>
+        <div class="row" style="margin-top: 50px; gap: 40px">
+      <div class="card" style="flex: 1" data-at="1+0.5"><div class="label">первое уравнение</div><div class="m md">2x + y = 7 → 4 + 3 = 7</div><div class="chip green" data-at="1+1.5">✓</div></div>
+      <div class="card" style="flex: 1" data-at="1+2"><div class="label">второе уравнение</div><div class="m md">5x − 3y = 1 → 10 − 9 = 1</div><div class="chip green" data-at="1+3">✓</div></div>
+    </div>
+    <div class="m" style="font-size: 80px; margin-top: 50px" data-at="1~0.5">Ответ: <span class="blue">(2; 3)</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

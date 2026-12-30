@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Дробь на координатном луче</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Луч и единичный отрезок -->
+  <section class="scene" data-tail="0.6">
+    <p class="say">Дроби можно отмечать на координатном луче — так же, как целые числа.</p>
+    <p class="say">Отрезок от нуля до единицы — это наше целое. Его называют единичным отрезком.</p>
+    <div class="h" data-at="0+0.2">Дробь на <em>координатном луче</em></div>
+    <div style="margin-top: 150px" data-at="1~0.2">
+      <div class="fig-line" data-from="0" data-to="2" data-labels="0,1,2" data-w="1600" data-unit-at="2:единицы"></div>
+    </div>
+    <div class="row" style="margin-top: 70px; align-items: center; gap: 24px" data-at="2:единичным">
+      <span class="chip blue">единичный отрезок</span>
+      <span class="note">от 0 до 1 — это целое</span>
+    </div>
+  </section>
+
+  <!-- 2. Отмечаем 3/5: делим на 5 частей и отсчитываем три -->
+  <section class="scene" data-poster>
+    <p class="say">Хотим отметить три пятых. Делим единичный отрезок на пять равных частей.</p>
+    <p class="say" data-sub="Отсчитываем от нуля 3 такие части — это точка 3/5.">И отсчитываем от нуля три таких части. Это и есть точка три пятых.</p>
+    <div class="row" style="align-items: center; gap: 40px">
+      <div class="h" data-at="0+0.2">Отмечаем</div>
+      <div class="m" style="font-size: 120px; color: var(--primary)" data-at="1:три пятых" data-fx="blur">\frac{3}{5}</div>
+    </div>
+    <div style="margin-top: 110px" data-at="0">
+      <div class="fig-line" data-from="0" data-to="1" data-div="5" data-labels="0,1" data-w="1600"
+           data-ticks-at="1:Делим" data-unit-at="1:единичный"
+           data-walk="3" data-walk-at="2:отсчитываем" data-point-label="\frac{3}{5}"></div>
+    </div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:пять равных">
+        <div class="label">Знаменатель 5</div>
+        <div class="note">делим единичный отрезок на <span class="blue">5 равных частей</span></div>
+      </div>
+      <div class="card" style="flex: 1" data-at="2:три таких">
+        <div class="label">Числитель 3</div>
+        <div class="note">откладываем от нуля <span class="blue">3 такие части</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Дальше единицы: 5/5 = 1, 7/5 правее единицы -->
+  <section class="scene">
+    <p class="say" data-sub="5/5 = 1.">Пять пятых — это целая единица, точка совпадает с единицей.</p>
+    <p class="say" data-sub="7/5 лежит правее 1.">А семь пятых уже лежат правее единицы. Такие дроби разберём в следующем уроке.</p>
+    <div class="h" data-at="0+0.2">Дальше <em>единицы</em></div>
+    <div style="margin-top: 140px" data-at="0">
+      <div class="fig-line" data-from="0" data-to="2" data-div="5" data-labels="0,1,2" data-w="1600"
+           data-walk="7" data-walk-at="1" data-point-label="\frac{7}{5}"></div>
+    </div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:единица">
+        <div class="m md">\frac{5}{5} <span class="op">=</span> <span class="hl b" data-hl="1:совпадает">1</span></div>
+      </div>
+      <div class="card" style="flex: 1" data-at="2">
+        <div class="m md">\frac{7}{5} <span class="op">&gt;</span> 1</div>
+        <div class="note" style="margin-top: 10px" data-at="2:следующем">разберём в следующем уроке</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Итог: шпаргалка -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Итак: знаменатель говорит, на сколько частей делить единичный отрезок, а числитель — сколько частей отложить от нуля.</p>
+    <p class="say">Проверим, как это работает.</p>
+    <div class="h" data-at="0+0.2">Как отметить <em>дробь</em></div>
+    <div class="row" style="margin-top: 70px; align-items: center; gap: 70px">
+      <div class="m" style="font-size: 260px" data-at="1~0.05" data-fx="blur">\frac{<span class="hl b" data-hl="1:числитель">a</span>}{<span class="hl b" data-hl="1:знаменатель">b</span>}</div>
+      <div class="col" style="flex: 1">
+        <div class="card" data-at="1:знаменатель">
+          <div class="label"><span class="num">1</span>Знаменатель</div>
+          <div class="note">на сколько равных частей делим единичный отрезок</div>
+        </div>
+        <div class="card glow" data-at="1:числитель">
+          <div class="label"><span class="num">2</span>Числитель</div>
+          <div class="note">сколько таких частей откладываем от нуля</div>
+        </div>
+      </div>
+    </div>
+    <div class="answer" data-at="2">Проверим <span class="m">→</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

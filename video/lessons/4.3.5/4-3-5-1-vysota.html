@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Три подобных треугольника</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Конструкция
+       КАДР:
+         Треугольник ABC, ∠C = 90°, высота CH к гипотенузе. Гипотенуза разбивается на отрезки AH и HB — проекции катетов. Три треугольника ABC, ACH, CBH окрашены разными цветами.
+  -->
+  <section class="scene">
+    <p class="say">Проведём высоту из прямого угла. Она делит гипотенузу на два отрезка — проекции катетов.</p>
+    <p class="say">Получаются три прямоугольных треугольника: большой и два маленьких. Все три подобны по двум углам.</p>
+    <div class="h" data-at="0+0.2">Высота <em>из прямого угла</em></div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="1000" height="540" viewBox="0 0 1000 540">
+        <!-- A(80,440), B(920,440), C(320,60): AC ⟂ CB; H(320,440) -->
+        <polygon points="80,440 320,60 320,440" fill="var(--primary)" fill-opacity=".18" data-at="2"/>
+        <polygon points="320,440 320,60 920,440" fill="var(--green)" fill-opacity=".18" data-at="2+0.4"/>
+        <polygon points="80,440 320,60 920,440" fill="none" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="320" y1="60" x2="320" y2="440" stroke="var(--dark-red)" stroke-width="6" data-at="1"/>
+        <path d="M 320 405 L 355 405 L 355 440" fill="none" stroke="var(--dark-red)" stroke-width="4" data-at="1"/>
+        <text x="40" y="490">A</text><text x="930" y="490">B</text><text x="335" y="60">C</text><text x="305" y="490">H</text>
+      </svg>
+      <div class="note" style="font-size: 36px" data-at="2:подобны">три треугольника подобны по двум углам</div>
+    </div>
+  </section>
+
+  <!-- 2. Высота
+       КАДР:
+         Формула CH² = AH · HB. Пример AH = 4, HB = 9 → CH = 6.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="h² = a_c · b_c; h = √(4 · 9) = 6.">Из подобия: квадрат высоты равен произведению проекций. Если проекции четыре и девять, высота — шесть.</p>
+    <div class="h" data-at="0+0.2">Высота</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="820" height="473" viewBox="0 0 900 520" style="flex: none">
+        <polygon points="60,430 300,70 840,430" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="300" y1="70" x2="300" y2="430" stroke="var(--dark-red)" stroke-width="6"/>
+        <path d="M 300 395 L 335 395 L 335 430" fill="none" stroke="var(--dark-red)" stroke-width="4"/>
+        <text x="20" y="480">A</text><text x="850" y="480">B</text><text x="315" y="70">C</text><text x="285" y="480">H</text>
+        <text x="170" y="505" font-style="normal" fill="var(--green)" data-at="1:Если">4</text><text x="560" y="505" font-style="normal" fill="var(--green)" data-at="1:Если">9</text>
+        <text x="330" y="270" font-style="normal" fill="var(--dark-red)" data-at="1:Если">6</text>
+      </svg>
+      <div class="col" style="gap: 30px">
+        <div class="card glow" data-at="1"><div class="m" style="font-size: 80px">CH^{2} = AH · HB</div></div>
+        <div class="m" style="font-size: 72px" data-at="1:Если">CH = \sqrt{4 · 9} = <span class="blue">6</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Катет
+       КАДР:
+         AC² = AB · AH, BC² = AB · HB. Пример: AB = 13, AH = 4 → AC² = 52.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a² = c · a_c.">Ещё: квадрат катета равен произведению гипотенузы на проекцию этого катета.</p>
+    <div class="h" data-at="0+0.2">Катет</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="820" height="473" viewBox="0 0 900 520" style="flex: none">
+        <polygon points="60,430 300,70 840,430" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="300" y1="70" x2="300" y2="430" stroke="var(--dark-red)" stroke-width="6"/>
+        <path d="M 300 395 L 335 395 L 335 430" fill="none" stroke="var(--dark-red)" stroke-width="4"/>
+        <text x="20" y="480">A</text><text x="850" y="480">B</text><text x="315" y="70">C</text><text x="285" y="480">H</text>
+        <line x1="60" y1="430" x2="300" y2="70" stroke="var(--dark-red)" stroke-width="8" data-at="1:катета"/>
+        <line x1="60" y1="430" x2="840" y2="430" stroke="var(--green)" stroke-width="8" data-at="1:гипотенузы"/>
+        <line x1="60" y1="430" x2="300" y2="430" stroke="#e9a23b" stroke-width="8" data-at="1:проекцию"/>
+      </svg>
+      <div class="col" style="gap: 30px">
+        <div class="card glow" data-at="1"><div class="m" style="font-size: 80px">AC^{2} = AB · AH</div></div>
+        <div class="card" data-at="1+1"><div class="m" style="font-size: 80px">BC^{2} = AB · HB</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Через площадь
+       КАДР:
+         h = ab/c. Пример катеты 6 и 8: h = 48/10 = 4,8.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="h = ab/c = 6 · 8 / 10 = 4,8.">А если известны катеты, высоту проще найти через площадь: произведение катетов, делённое на гипотенузу. Для шести и восьми — четыре и восемь десятых.</p>
+    <div class="h" data-at="0+0.2">Через <em>площадь</em></div>
+    <div class="card glow" style="margin-top: 60px" data-at="1"><div class="m" style="font-size: 110px">h = \frac{ab}{c}</div></div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1:Для шести">h = \frac{6 · 8}{10} = <span class="blue">4,8</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Квадрат суммы и разности</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Квадрат со стороной a + b, разрезанный на квадрат a², квадрат b² и два прямоугольника ab. Подпись (a + b)² = a² + 2ab + b².
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(a + b)² = a² + 2ab + b².">Возьмём квадрат со стороной а плюс бэ. Внутри — квадрат а в квадрате, квадрат бэ в квадрате и два одинаковых прямоугольника а на бэ.</p>
+    <div class="h" data-at="0+0.2">Квадрат <em>со стороной a + b</em></div>
+    <div class="row" style="margin-top: 20px; gap: 80px; align-items: center">
+      <svg width="520" height="520" viewBox="0 0 520 520" data-at="1~0.05">
+        <rect x="60" y="60" width="280" height="280" fill="var(--primary)" opacity=".2" stroke="var(--primary)" stroke-width="4"/>
+        <rect x="340" y="60" width="140" height="280" fill="var(--green)" opacity=".2" stroke="var(--green)" stroke-width="4"/>
+        <rect x="60" y="340" width="280" height="140" fill="var(--green)" opacity=".2" stroke="var(--green)" stroke-width="4"/>
+        <rect x="340" y="340" width="140" height="140" fill="var(--dark-red)" opacity=".18" stroke="var(--dark-red)" stroke-width="4"/>
+        <g font-family="serif" font-style="italic" font-size="40">
+          <text x="200" y="45" text-anchor="middle">a</text><text x="410" y="45" text-anchor="middle">b</text>
+          <text x="35" y="210" text-anchor="middle">a</text><text x="35" y="420" text-anchor="middle">b</text>
+          <text x="200" y="215" text-anchor="middle" font-size="56">a²</text><text x="410" y="215" text-anchor="middle" font-size="48">ab</text>
+          <text x="200" y="425" text-anchor="middle" font-size="48">ab</text><text x="410" y="425" text-anchor="middle" font-size="48">b²</text>
+        </g>
+      </svg>
+      <div class="m" style="font-size: 90px" data-at="1:два одинаковых">(a + b)^{2} =<br><span class="blue">a^{2} + 2ab + b^{2}</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Формулы
+       КАДР:
+         Две карточки: (a + b)² = a² + 2ab + b² и (a − b)² = a² − 2ab + b². Слова «квадрат первого, удвоенное произведение, квадрат второго» подсвечивают части формулы.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Квадрат суммы равен квадрату первого, плюс удвоенное произведение, плюс квадрат второго.</p>
+    <p class="say" data-sub="(a − b)² = a² − 2ab + b².">Квадрат разности — то же самое, только удвоенное произведение со знаком минус.</p>
+    <div class="h" data-at="0+0.2">Формулы</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 100px">(a + b)^{2} = <span class="hl" data-hl="1:квадрату первого">a^{2}</span> + <span class="hl b" data-hl="1:удвоенное">2ab</span> + <span class="hl" data-hl="1:квадрат второго">b^{2}</span></div></div>
+    <div class="card" style="margin-top: 30px" data-at="2"><div class="m" style="font-size: 100px">(a − b)^{2} = a^{2} <span class="hl b" data-hl="2:со знаком минус">− 2ab</span> + b^{2}</div></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <span class="chip green" style="font-size: 38px" data-at="1:квадрату первого">квадрат первого</span>
+      <span class="chip" style="font-size: 38px" data-at="1:удвоенное">удвоенное произведение</span>
+      <span class="chip green" style="font-size: 38px" data-at="1:квадрат второго">квадрат второго</span>
+      <span class="chip red" style="font-size: 38px" data-at="2:со знаком минус">у разности — минус</span>
+    </div>
+  </section>
+
+  <!-- 3. Ловушка
+       КАДР:
+         Красным: (a + b)² ≠ a² + b². Проверка числами: (3 + 4)² = 49, а 9 + 16 = 25.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(3 + 4)² = 49 ≠ 3² + 4².">Главная ошибка — забыть удвоенное произведение. Три плюс четыре в квадрате — сорок девять, а не двадцать пять.</p>
+    <div class="h" data-at="0+0.2">Ловушка</div>
+    <div class="card bad" style="margin-top: 50px" data-at="1"><div class="m" style="font-size: 100px"><span class="strike" data-hl="1:забыть">(a + b)^{2} = a^{2} + b^{2}</span></div></div>
+    <div class="row" style="margin-top: 30px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:Три плюс"><div class="m md">(3 + 4)^{2} = <span class="blue">49</span></div></div>
+      <div class="card" style="flex: 1" data-at="1:а не"><div class="m md">3^{2} + 4^{2} = 25</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Пример
+       КАДР:
+         (2x − 3)² = 4x² − 12x + 9. Части: (2x)², 2 · 2x · 3, 3².
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(2x − 3)² = 4x² − 12x + 9.">Два икс минус три в квадрате: квадрат первого — четыре икс в квадрате, удвоенное произведение — двенадцать икс, квадрат второго — девять.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top: 40px; gap: 60px; align-items: flex-start">
+      <div class="col">
+        <div class="m" style="font-size: 110px" data-at="1">(2x − 3)^{2}</div>
+        <div class="m" style="font-size: 80px; margin-top: 40px">= <span data-at="1:четыре икс">(2x)^{2}</span> <span data-at="1:двенадцать икс">− 2 · 2x · 3</span> <span data-at="1:девять">+ 3^{2}</span></div>
+        <div class="m" style="font-size: 90px; margin-top: 30px" data-at="1:девять+0.6">= <span class="blue">4x^{2} − 12x + 9</span></div>
+      </div>
+      <div class="col" style="gap: 20px">
+        <div class="card" style="padding:18px 26px" data-at="1:четыре икс"><div class="label">квадрат первого</div><div class="m" style="font-size:46px">(2x)^{2} = 4x^{2}</div></div><div class="card" style="padding:18px 26px" data-at="1:двенадцать икс"><div class="label">удвоенное произведение</div><div class="m" style="font-size:46px">2 · 2x · 3 = 12x</div></div><div class="card" style="padding:18px 26px" data-at="1:девять"><div class="label">квадрат второго</div><div class="m" style="font-size:46px">3^{2} = 9</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

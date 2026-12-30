@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Корень равен числу</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Идея -->
+  <section class="scene">
+    <p class="say" data-sub="√(x + 5) = 3 ⇒ x + 5 = 9 ⇒ x = 4.">Корень из икс плюс пять равен трём. Возведём обе части в квадрат: икс плюс пять равно девяти, икс — четыре.</p>
+    <p class="say">Проверка: корень из девяти — три. Верно.</p>
+    <div class="h" data-at="0+0.2"><em>Идея</em></div>
+    <div class="col" style="margin-top: 40px; gap: 22px">
+      <div class="m" style="font-size: 100px" data-at="1">√(x + 5) = 3</div>
+      <div class="note" style="font-size: 38px" data-at="1:Возведём">обе части в квадрат</div>
+      <div class="m" style="font-size: 100px" data-at="1:Возведём">x + 5 = 9</div>
+      <div class="m" style="font-size: 100px" data-at="1:четыре">x = <span class="blue">4</span></div>
+    </div>
+    <div class="card glow" style="margin-top: 36px" data-at="2"><div class="label">проверка</div><div class="m md">√9 = 3 <span style="color: var(--green)">✓</span></div></div>
+  </section>
+
+  <!-- 2. Когда корней нет -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="√f = −2 — нет корней.">Если справа отрицательное число, корней нет сразу: арифметический корень не бывает отрицательным.</p>
+    <div class="h" data-at="0+0.2">Когда <em>корней нет</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="1">√(2x − 1) = <span class="hl b" data-hl="1:отрицательное">−2</span></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card bad" style="flex: 1" data-at="1:корней нет"><div class="m md">√(…) ≥ 0</div><div class="note">корень не бывает отрицательным</div></div>
+      <div class="card bad" style="flex: 1" data-at="1:корней нет"><div class="m md">−2 &lt; 0</div><div class="note">справа отрицательное число</div></div>
+    </div>
+    <div class="row" style="margin-top: 40px"><span class="chip red" style="font-size: 44px" data-at="1:не бывает">✗ корней нет</span></div>
+  </section>
+
+  <!-- 3. Почему проверка не нужна -->
+  <section class="scene">
+    <p class="say">Когда справа неотрицательное число, после возведения в квадрат подкоренное выражение равно а в квадрате — оно точно неотрицательно. Посторонних корней не будет.</p>
+    <div class="h" data-at="0+0.2">Почему проверка <em>не нужна</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="1">√f(x) = a, &nbsp;a ≥ 0</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1:возведения">f(x) = <span class="hl b" data-hl="1:а в квадрате">a^{2}</span> ≥ 0</div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:точно"><div class="label">подкоренное выражение</div><div class="m md">f(x) ≥ 0 <span style="color: var(--green)">✓</span></div></div>
+      <div class="card glow" style="flex: 1" data-at="1:Посторонних"><div class="label">вывод</div><div class="note" style="font-size: 38px">посторонних корней не будет</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Пример ЕГЭ -->
+  <section class="scene">
+    <p class="say">Корень из пятнадцати минус два икс равен трём. Пятнадцать минус два икс — девять, икс равен трём.</p>
+    <div class="h" data-at="0+0.2">Пример <em>ЕГЭ</em></div>
+    <div class="col" style="margin-top: 40px; gap: 22px">
+      <div class="m" style="font-size: 100px" data-at="1">√(15 − 2x) = 3</div>
+      <div class="m" style="font-size: 100px" data-at="1:Пятнадцать минус два икс —">15 − 2x = 9</div>
+      <div class="m" style="font-size: 100px" data-at="1:икс равен">2x = 6</div>
+    </div>
+    <div class="card glow" style="margin-top: 40px" data-at="1:икс равен"><div class="label">Ответ</div><div class="m md">x = <span class="blue">3</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

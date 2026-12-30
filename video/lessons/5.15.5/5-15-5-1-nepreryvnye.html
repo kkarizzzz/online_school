@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Когда значений бесконечно много</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .dt { display: grid; gap: 14px; justify-content: center; }
+  .dt .c { min-width: 170px; padding: 16px 10px; border: 3px solid #cfd3da; border-radius: 16px; text-align: center; background: #fff; }
+  .dt .c.hd { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .dt .c.hd .m { color: #fff; }
+  .sp { display: flex; justify-content: center; align-items: center; gap: 70px; margin-top: 30px; }
+  .tag { font-size: 40px; font-weight: 700; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Часы с бегущей секундной стрелкой; пассажир приходит на остановку «в любой момент».
+  -->
+  <section class="scene">
+    <p class="say">Время ожидания автобуса может быть любым числом — десять минут, три целых семь десятых. Таблицей такую величину не описать.</p>
+    <div class="h" data-at="0+0.2">Когда значений <em>бесконечно много</em></div>
+    <div class="sp" style="margin-top:30px;gap:80px"><svg width="360" height="360" viewBox="0 0 360 360" data-at="0+0.3"><circle cx="180" cy="180" r="165" fill="#fff" stroke="var(--primary)" stroke-width="10"/><line x1="180.0" y1="40.0" x2="180.0" y2="25.0" stroke="#6c7077" stroke-width="5"/><line x1="250.0" y1="58.8" x2="257.5" y2="45.8" stroke="#6c7077" stroke-width="5"/><line x1="301.2" y1="110.0" x2="314.2" y2="102.5" stroke="#6c7077" stroke-width="5"/><line x1="320.0" y1="180.0" x2="335.0" y2="180.0" stroke="#6c7077" stroke-width="5"/><line x1="301.2" y1="250.0" x2="314.2" y2="257.5" stroke="#6c7077" stroke-width="5"/><line x1="250.0" y1="301.2" x2="257.5" y2="314.2" stroke="#6c7077" stroke-width="5"/><line x1="180.0" y1="320.0" x2="180.0" y2="335.0" stroke="#6c7077" stroke-width="5"/><line x1="110.0" y1="301.2" x2="102.5" y2="314.2" stroke="#6c7077" stroke-width="5"/><line x1="58.8" y1="250.0" x2="45.8" y2="257.5" stroke="#6c7077" stroke-width="5"/><line x1="40.0" y1="180.0" x2="25.0" y2="180.0" stroke="#6c7077" stroke-width="5"/><line x1="58.8" y1="110.0" x2="45.8" y2="102.5" stroke="#6c7077" stroke-width="5"/><line x1="110.0" y1="58.8" x2="102.5" y2="45.8" stroke="#6c7077" stroke-width="5"/><line x1="180" y1="180" x2="180" y2="85" stroke="var(--text-primary)" stroke-width="10" stroke-linecap="round"/><line x1="180" y1="180" x2="250" y2="130" stroke="var(--dark-red)" stroke-width="5" stroke-linecap="round"/><circle cx="180" cy="180" r="12" fill="var(--text-primary)"/></svg><svg width="900" height="300" viewBox="0 0 900 300" data-at="0+1"><line x1="30" y1="170" x2="870" y2="170" stroke="#6c7077" stroke-width="5"/><line x1="30" y1="155" x2="30" y2="185" stroke="#6c7077" stroke-width="4"/><text x="30" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">0</text><line x1="114" y1="155" x2="114" y2="185" stroke="#6c7077" stroke-width="4"/><text x="114" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">2</text><line x1="198" y1="155" x2="198" y2="185" stroke="#6c7077" stroke-width="4"/><text x="198" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">4</text><line x1="282" y1="155" x2="282" y2="185" stroke="#6c7077" stroke-width="4"/><text x="282" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">6</text><line x1="366" y1="155" x2="366" y2="185" stroke="#6c7077" stroke-width="4"/><text x="366" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">8</text><line x1="450" y1="155" x2="450" y2="185" stroke="#6c7077" stroke-width="4"/><text x="450" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">10</text><line x1="534" y1="155" x2="534" y2="185" stroke="#6c7077" stroke-width="4"/><text x="534" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">12</text><line x1="618" y1="155" x2="618" y2="185" stroke="#6c7077" stroke-width="4"/><text x="618" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">14</text><line x1="702" y1="155" x2="702" y2="185" stroke="#6c7077" stroke-width="4"/><text x="702" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">16</text><line x1="786" y1="155" x2="786" y2="185" stroke="#6c7077" stroke-width="4"/><text x="786" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">18</text><line x1="870" y1="155" x2="870" y2="185" stroke="#6c7077" stroke-width="4"/><text x="870" y="225" font-size="30" text-anchor="middle" fill="#6c7077" font-weight="700">20</text><text x="450" y="270" font-size="30" text-anchor="middle" fill="#6c7077">минуты ожидания</text><circle cx="192" cy="170" r="14" fill="var(--primary)"/><circle cx="450" cy="170" r="14" fill="var(--dark-red)"/><text x="192" y="130" font-size="34" font-weight="800" text-anchor="middle" fill="var(--primary)">3,7</text><text x="450" y="130" font-size="34" font-weight="800" text-anchor="middle" fill="var(--dark-red)">10</text></svg></div><div class="card glow" style="margin:50px auto 0;width:1750px;text-align:center" data-at="1:Таблицей"><div class="m" style="font-size:60px;">любое число из промежутка — таблицей не описать</div></div>
+  </section>
+
+  <!-- 2. Плотность
+       КАДР:
+         График плотности над осью; площадь под ним на отрезке [a; b] закрашена и подписана P(a < X < b).
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Для непрерывной величины задают плотность. Вероятность попасть в промежуток равна площади под графиком плотности над этим промежутком.</p>
+    <p class="say">Вся площадь под графиком равна единице.</p>
+    <div class="h" data-at="0+0.2">Плотность <em>распределения</em></div>
+    <svg width="1500" height="640" viewBox="0 0 1500 640" style="display:block;margin:20px auto 0"><g stroke="#6c7077" stroke-width="4"><line x1="60" y1="560" x2="1460" y2="560"/><line x1="60" y1="560" x2="60" y2="30"/></g><path data-at="1:плотность" d="M60.0,549.3 L74.0,547.7 L88.0,545.9 L102.0,544.0 L116.0,541.8 L130.0,539.4 L144.0,536.7 L158.0,533.7 L172.0,530.5 L186.0,527.0 L200.0,523.2 L214.0,519.0 L228.0,514.6 L242.0,509.8 L256.0,504.7 L270.0,499.2 L284.0,493.4 L298.0,487.3 L312.0,480.9 L326.0,474.1 L340.0,467.1 L354.0,459.8 L368.0,452.2 L382.0,444.5 L396.0,436.6 L410.0,428.5 L424.0,420.3 L438.0,412.1 L452.0,403.9 L466.0,395.8 L480.0,387.7 L494.0,379.8 L508.0,372.2 L522.0,364.8 L536.0,357.7 L550.0,351.1 L564.0,344.8 L578.0,339.1 L592.0,334.0 L606.0,329.4 L620.0,325.4 L634.0,322.1 L648.0,319.6 L662.0,317.7 L676.0,316.6 L690.0,316.2 L704.0,316.6 L718.0,317.7 L732.0,319.6 L746.0,322.1 L760.0,325.4 L774.0,329.4 L788.0,334.0 L802.0,339.1 L816.0,344.8 L830.0,351.1 L844.0,357.7 L858.0,364.8 L872.0,372.2 L886.0,379.8 L900.0,387.7 L914.0,395.8 L928.0,403.9 L942.0,412.1 L956.0,420.3 L970.0,428.5 L984.0,436.6 L998.0,444.5 L1012.0,452.2 L1026.0,459.8 L1040.0,467.1 L1054.0,474.1 L1068.0,480.9 L1082.0,487.3 L1096.0,493.4 L1110.0,499.2 L1124.0,504.7 L1138.0,509.8 L1152.0,514.6 L1166.0,519.0 L1180.0,523.2 L1194.0,527.0 L1208.0,530.5 L1222.0,533.7 L1236.0,536.7 L1250.0,539.4 L1264.0,541.8 L1278.0,544.0 L1292.0,545.9 L1306.0,547.7 L1320.0,549.3 L1334.0,550.7 L1348.0,551.9 L1362.0,553.0 L1376.0,554.0 L1390.0,554.9 L1404.0,555.6 L1418.0,556.2 L1432.0,556.8 L1446.0,557.3 L1460.0,557.7" fill="none" stroke="var(--primary)" stroke-width="7" stroke-linecap="round"/><path data-at="1:площади" d="M480,560 480.0,387.7 L494.0,379.8 L508.0,372.2 L522.0,364.8 L536.0,357.7 L550.0,351.1 L564.0,344.8 L578.0,339.1 L592.0,334.0 L606.0,329.4 L620.0,325.4 L634.0,322.1 L648.0,319.6 L662.0,317.7 L676.0,316.6 L690.0,316.2 L704.0,316.6 L718.0,317.7 L732.0,319.6 L746.0,322.1 L760.0,325.4 L774.0,329.4 L788.0,334.0 L802.0,339.1 L816.0,344.8 L830.0,351.1 L844.0,357.7 L858.0,364.8 L872.0,372.2 L886.0,379.8 L900.0,387.7 L914.0,395.8 L928.0,403.9 L942.0,412.1 L956.0,420.3 L970.0,428.5 L984.0,436.6 L998.0,444.5 L1012.0,452.2 L1026.0,459.8 L1040.0,467.1 L1040,560 Z" fill="var(--primary)" fill-opacity="0.28"/><line x1="480" y1="560" x2="480" y2="590" stroke="#6c7077" stroke-width="4"/><line x1="1040" y1="560" x2="1040" y2="590" stroke="#6c7077" stroke-width="4"/><text x="480" y="630" font-size="40" font-weight="800" text-anchor="middle" font-style="italic">a</text><text x="1040" y="630" font-size="40" font-weight="800" text-anchor="middle" font-style="italic">b</text><text x="760" y="470" font-size="44" font-weight="800" text-anchor="middle" fill="var(--primary)" data-at="1:площади">P(a &lt; X &lt; b)</text></svg><div class="card glow" style="position:absolute;right:120px;top:260px" data-at="2"><div class="m" style="font-size:54px;">вся площадь = <span class="blue">1</span></div></div>
+  </section>
+
+  <!-- 3. Равномерное распределение
+       КАДР:
+         Плотность — прямоугольник над отрезком [a; b]; закрашена полоса [c; d].
+  -->
+  <section class="scene">
+    <p class="say" data-sub="P = (d − c)/(b − a).">Если все значения отрезка равноправны, распределение равномерное. Вероятность попасть в часть отрезка равна отношению длин.</p>
+    <p class="say" data-sub="E(X) = (a + b)/2.">Среднее значение — середина отрезка.</p>
+    <div class="h" data-at="0+0.2">Равномерное <em>распределение</em></div>
+    <svg width="1500" height="480" viewBox="0 0 1500 480" style="display:block;margin:30px auto 0"><g stroke="#6c7077" stroke-width="4"><line x1="60" y1="400" x2="1460" y2="400"/><line x1="60" y1="400" x2="60" y2="40"/></g><rect data-at="1:равноправны" x="260" y="140" width="1000" height="260" fill="var(--primary)" fill-opacity="0.12" stroke="var(--primary)" stroke-width="6"/><rect data-at="1:часть" x="620" y="140" width="400" height="260" fill="var(--primary)" fill-opacity="0.45"/><g font-size="40" font-weight="800" text-anchor="middle" fill="var(--text-primary)" font-style="italic"><text x="260" y="460">a</text><text x="1260" y="460">b</text><text x="620" y="460" fill="var(--primary)">c</text><text x="1020" y="460" fill="var(--primary)">d</text></g><line data-at="2" x1="760" y1="60" x2="760" y2="400" stroke="var(--dark-red)" stroke-width="5" stroke-dasharray="14 10"/><text data-at="2" x="760" y="46" font-size="36" font-weight="800" text-anchor="middle" fill="var(--dark-red)">середина</text></svg><div class="sp" style="margin-top:20px;gap:60px"><div class="m" style="font-size:76px" data-at="1:Вероятность"><i>P</i> = \frac{<i>d</i> − <i>c</i>}{<i>b</i> − <i>a</i>}</div><div class="card glow" data-at="2"><div class="m" style="font-size:76px;"><i>E</i>(<i>X</i>) = \frac{<i>a</i> + <i>b</i>}{2}</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

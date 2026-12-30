@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Замена в неравенствах</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Показательная замена
+       КАДР:
+         4ˣ − 5 · 2ˣ + 4 ≤ 0. Замена t = 2ˣ, t > 0 → t² − 5t + 4 ≤ 0 → 1 ≤ t ≤ 4.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="t = 2ˣ, t &gt; 0.">Задание пятнадцать: четыре в степени икс минус пять на два в степени икс плюс четыре меньше или равно нулю. Четыре в степени икс — это два в степени икс в квадрате.</p>
+    <p class="say" data-sub="t² − 5t + 4 ≤ 0 ⇒ 1 ≤ t ≤ 4.">Получаем квадратное неравенство: тэ от одного до четырёх.</p>
+    <div class="h" data-at="0+0.2">Показательная замена</div>
+    <div class="row" style="margin-top:70px;gap:90px;justify-content:center"><div class="col" style="margin-top:0px;gap:30px;align-items:center"><div class="m " style="font-size:64px;margin:0" data-at="1">4<sup>x</sup> − 5 · 2<sup>x</sup> + 4 ≤ 0</div><div class="m " style="font-size:64px;color:var(--text-secondary)" data-at="1:квадрате">(2<sup>x</sup>)² − 5 · 2<sup>x</sup> + 4 ≤ 0</div><div class="card glow" style="" data-at="1:квадрате"><div class="label">замена</div><div class="m blue" style="font-size:64px;">t = 2<sup>x</sup>, &nbsp;t &gt; 0</div></div></div><div class="col" style="margin-top:0px;gap:22px;align-items:center"><div class="card" style="" data-at="2"><div class="label">квадратное неравенство</div><div class="m " style="font-size:60px;">t² − 5t + 4 ≤ 0</div></div><div data-at="2:от одного" style="width:900px;height:150px"><svg width="900" height="150" viewBox="0 0 900 150" style="overflow:visible"><rect x="268.57142857142856" y="75" width="342.8571428571429" height="18" rx="9" fill="var(--primary)" opacity=".85"/><line x1="14" y1="84" x2="874" y2="84" stroke="var(--text-primary)" stroke-width="4"/><path d="M892 84 L866 71 L866 97 Z" fill="var(--text-primary)"/><line x1="154.28571428571428" y1="72" x2="154.28571428571428" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="154.28571428571428" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">0</text><line x1="268.57142857142856" y1="72" x2="268.57142857142856" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="268.57142857142856" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">1</text><line x1="611.4285714285714" y1="72" x2="611.4285714285714" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="611.4285714285714" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">4</text><circle cx="154.28571428571428" cy="84" r="17" fill="#fff" stroke="var(--text-secondary)" stroke-width="6"/><circle cx="268.57142857142856" cy="84" r="17" fill="var(--primary)" stroke="var(--primary)" stroke-width="6"/><circle cx="611.4285714285714" cy="84" r="17" fill="var(--primary)" stroke="var(--primary)" stroke-width="6"/><text x="14" y="50" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">t</text></svg></div><div class="answer" data-at="2:четырёх"><div class="m">1 ≤ t ≤ 4</div></div></div></div>
+  </section>
+
+  <!-- 2. Возврат
+       КАДР:
+         1 ≤ 2ˣ ≤ 4 → 0 ≤ x ≤ 2.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="0 ≤ x ≤ 2.">Возвращаемся к иксу: два в степени икс от одного до четырёх, значит, икс от нуля до двух.</p>
+    <div class="h" data-at="0+0.2">Возврат</div>
+    <div class="col" style="margin-top:50px;gap:24px;align-items:center"><div class="m " style="font-size:90px;" data-at="0+0.8">1 ≤ 2<sup>x</sup> ≤ 4</div><div class="m " style="font-size:90px;color:var(--text-secondary)" data-at="1:значит">2<sup>0</sup> ≤ 2<sup>x</sup> ≤ 2<sup>2</sup></div><div data-at="1:значит" style="width:1300px;height:150px"><svg width="1300" height="150" viewBox="0 0 1300 150" style="overflow:visible"><rect x="440.0" y="75" width="400.0" height="18" rx="9" fill="var(--primary)" opacity=".85"/><line x1="14" y1="84" x2="1274" y2="84" stroke="var(--text-primary)" stroke-width="4"/><path d="M1292 84 L1266 71 L1266 97 Z" fill="var(--text-primary)"/><line x1="440.0" y1="72" x2="440.0" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="440.0" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">0</text><line x1="640.0" y1="72" x2="640.0" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="640.0" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">1</text><line x1="840.0" y1="72" x2="840.0" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="840.0" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">2</text><circle cx="440.0" cy="84" r="17" fill="var(--primary)" stroke="var(--primary)" stroke-width="6"/><circle cx="840.0" cy="84" r="17" fill="var(--primary)" stroke="var(--primary)" stroke-width="6"/><text x="14" y="50" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">x</text></svg></div><div class="answer" data-at="1:от нуля"><div class="m">0 ≤ x ≤ 2</div></div></div>
+  </section>
+
+  <!-- 3. Условие t > 0
+       КАДР:
+         Пример, где одна часть ответа по t отрицательна: t < −1 или t > 3 → t < −1 отбрасывается.
+  -->
+  <section class="scene">
+    <p class="say">Не забывайте условие тэ больше нуля: показательная функция положительна. Если в ответе по тэ есть отрицательная часть, она не даёт решений.</p>
+    <div class="h" data-at="0+0.2">Условие t &gt; 0</div>
+    <div class="col" style="margin-top:40px;gap:26px;align-items:center"><div class="card" style="" data-at="0+0.5"><div class="label">пример: t = 2<sup>x</sup></div><div class="m " style="font-size:58px;">t² − 2t − 3 &gt; 0 &nbsp;⇒&nbsp; t &lt; −1 &nbsp;или&nbsp; t &gt; 3</div></div><div style="position:relative;width:1500px;height:150px"><div data-at="1~0.1" style="position:absolute;left:0;top:0;width:1500px;height:150px"><svg width="1500" height="150" viewBox="0 0 1500 150" style="overflow:visible"><rect x="18" y="75" width="372.0" height="18" rx="9" fill="var(--text-secondary)" opacity=".85"/><rect x="1090.0" y="75" width="380.0" height="18" rx="9" fill="var(--primary)" opacity=".85"/><line x1="14" y1="84" x2="1474" y2="84" stroke="var(--text-primary)" stroke-width="4"/><path d="M1492 84 L1466 71 L1466 97 Z" fill="var(--text-primary)"/><line x1="390.0" y1="72" x2="390.0" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="390.0" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">−1</text><line x1="565.0" y1="72" x2="565.0" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="565.0" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">0</text><line x1="1090.0" y1="72" x2="1090.0" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="1090.0" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">3</text><circle cx="390.0" cy="84" r="17" fill="#fff" stroke="var(--text-secondary)" stroke-width="6"/><circle cx="565.0" cy="84" r="17" fill="#fff" stroke="var(--dark-red)" stroke-width="6"/><circle cx="1090.0" cy="84" r="17" fill="#fff" stroke="var(--primary)" stroke-width="6"/><text x="14" y="50" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">t</text></svg></div><div style="position:absolute;left:0;top:0;width:1500px;height:150px" data-at="1:положительна"><svg width="1500" height="150"><rect x="40" y="62" width="525" height="44" rx="10" fill="#ef2c2c" opacity=".18"/><text x="300" y="44" text-anchor="middle" font-size="30" font-family="var(--font-sans)" fill="#ef2c2c">t &gt; 0 не выполняется</text></svg></div></div><div class="note" style="font-size:40px;color:var(--text-primary)" data-at="1:отрицательная">2<sup>x</sup> &gt; 0 всегда, поэтому <b>t &lt; −1</b> решений не даёт</div><div class="answer" data-at="1:решений"><div class="m">остаётся t &gt; 3 ⇒ x &gt; log₂ 3</div></div></div>
+  </section>
+
+  <!-- 4. Логарифмическая замена
+       КАДР:
+         log₂²x − 3log₂x + 2 > 0, t = log₂x (t — любое) → t < 1 или t > 2 → 0 < x < 2 или x > 4.
+  -->
+  <section class="scene">
+    <p class="say">С логарифмом замена тэ — логарифм икс, и тэ может быть любым. Но при возврате помним о главном ограничении: икс больше нуля.</p>
+    <div class="h" data-at="0+0.2">Логарифмическая замена</div>
+    <div class="col" style="margin-top:30px;gap:22px;align-items:center"><div class="m " style="font-size:70px;" data-at="0+0.8">log₂²x − 3 log₂x + 2 &gt; 0</div><div class="row" style="margin-top:0px;gap:40px;justify-content:center"><div class="card" style="" data-at="1:замена"><div class="label">t — любое</div><div class="m " style="font-size:56px;">t = log₂ x</div></div><div class="card" style="" data-at="1:любым"><div class="label">ответ по t</div><div class="m " style="font-size:56px;">t &lt; 1 &nbsp;или&nbsp; t &gt; 2</div></div></div><div data-at="1:ограничении" style="width:1400px;height:150px"><svg width="1400" height="150" viewBox="0 0 1400 150" style="overflow:visible"><rect x="202.5" y="75" width="325.0" height="18" rx="9" fill="var(--primary)" opacity=".85"/><rect x="852.5" y="75" width="517.5" height="18" rx="9" fill="var(--primary)" opacity=".85"/><line x1="14" y1="84" x2="1374" y2="84" stroke="var(--text-primary)" stroke-width="4"/><path d="M1392 84 L1366 71 L1366 97 Z" fill="var(--text-primary)"/><line x1="202.5" y1="72" x2="202.5" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="202.5" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">0</text><line x1="527.5" y1="72" x2="527.5" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="527.5" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">2</text><line x1="852.5" y1="72" x2="852.5" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="852.5" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">4</text><circle cx="202.5" cy="84" r="17" fill="#fff" stroke="var(--dark-red)" stroke-width="6"/><circle cx="527.5" cy="84" r="17" fill="#fff" stroke="var(--primary)" stroke-width="6"/><circle cx="852.5" cy="84" r="17" fill="#fff" stroke="var(--primary)" stroke-width="6"/><text x="14" y="50" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">x</text></svg></div><div class="answer" data-at="1:ограничении"><div class="m">0 &lt; x &lt; 2 &nbsp;или&nbsp; x &gt; 4</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

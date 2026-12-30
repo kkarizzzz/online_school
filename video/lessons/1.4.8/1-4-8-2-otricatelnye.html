@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Остатки отрицательных чисел</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Ловушка
+       КАДР:
+         −13 : 5. Наивный ответ «−2, остаток −3» перечёркнут: остаток не может быть отрицательным.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say">А как разделить с остатком минус тринадцать на пять? Ответ «частное минус два, остаток минус три» не годится: остаток должен быть неотрицательным.</p>
+    <div class="h" data-at="0+0.2">Ловушка</div>
+    <div class="m" style="font-size: 130px; margin-top: 70px" data-at="1~0.05">−13 : 5 = ?</div>
+    <div class="card bad" style="margin-top: 50px" data-at="1:Ответ"><div class="m md"><span class="strike" data-hl="1:не годится">частное −2, остаток −3</span></div><div class="note" data-at="1:неотрицательным">остаток не может быть отрицательным</div></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:остаток должен"><div class="label">Условие</div><div class="m md">0 ≤ r &lt; 5</div></div>
+      <div class="card bad" style="flex: 1" data-at="1:Ответ"><div class="label">Проверка</div><div class="m md">−13 = 5 · (−2) + (−3): r &lt; 0</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Правильно
+       КАДР:
+         Числовая прямая: кратные 5 отмечены: −15, −10, −5, 0. Число −13 лежит между −15 и −10. Ближайшее кратное слева −15 = 5 · (−3); от −15 до −13 расстояние 2. Запись −13 = 5 · (−3) + 2.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="−15 = 5 · (−3).">Ищем ближайшее кратное пяти, которое не больше минус тринадцати. Это минус пятнадцать — пять на минус три.</p>
+    <p class="say" data-sub="−13 = 5 · (−3) + 2.">От минус пятнадцати до минус тринадцати — два. Значит, неполное частное минус три, а остаток два.</p>
+    <div class="h" data-at="0+0.2">Правильно</div>
+    <div style="margin-top: 170px" data-at="1~0.05">
+      <div class="fig-line" data-from="-16" data-to="1" data-div="1" data-labels="-15,-13,-10,-5,0" data-w="1700" data-points="-15,-10,-5,0" data-jumps="-15>-13" data-jumps-at="2"></div>
+    </div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:минус пятнадцать"><div class="m md">−15 = 5 · (−3)</div></div>
+      <div class="card glow" style="flex: 1" data-at="2"><div class="m md">−13 = 5 · (−3) + <span class="blue">2</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Правило быстро
+       КАДР:
+         Схема: «остаток для −a = b − (остаток для a), если он не 0». Пример: 13 : 5 → ост. 3, значит −13 : 5 → ост. 5 − 3 = 2.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="−13: r = 5 − 3 = 2.">Быстрый способ: найдите остаток для числа без минуса и вычтите его из делителя. Тринадцать на пять даёт остаток три, значит, минус тринадцать даёт пять минус три, то есть два.</p>
+    <div class="h" data-at="0+0.2">Быстрое <em>правило</em></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:Тринадцать"><div class="label">Без минуса</div><div class="m md">13 = 5 · 2 + <span class="hl b" data-hl="1:остаток три">3</span></div></div>
+      <div class="card glow" style="flex: 1" data-at="1:значит"><div class="label">С минусом</div><div class="m md">r = 5 − 3 = <span class="blue">2</span></div></div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="1">остаток для −a равен b минус остаток для a (если он не 0)</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1:значит"><div class="label">Проверка условия</div><div class="m md">−13 = 5 · (−3) + 2, &nbsp;0 ≤ 2 &lt; 5</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

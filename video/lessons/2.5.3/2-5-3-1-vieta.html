@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сумма и произведение корней</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Уравнение x² − 7x + 12 = 0. Корни 3 и 4 «выпрыгивают» сами, без дискриминанта. Подпись: 3 + 4 = 7, 3 · 4 = 12.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="x² − 7x + 12 = 0: 3 и 4.">Посмотрите на уравнение икс в квадрате минус семь икс плюс двенадцать. Его корни — три и четыре. Заметили? Три плюс четыре — семь, три на четыре — двенадцать.</p>
+    <div class="h" data-at="0+0.2">Заметили?</div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="1~0.05">x^{2} − <span class="hl b" data-hl="1:три плюс">7</span>x + <span class="hl" data-hl="1:три на">12</span> = 0</div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <span class="chip" style="font-size: 50px" data-at="1:три и">3</span><span class="chip" style="font-size: 50px" data-at="1:три и">4</span>
+    </div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:Три плюс"><div class="m md">3 + 4 = 7</div></div>
+      <div class="card" style="flex: 1" data-at="1:три на"><div class="m md">3 · 4 = 12</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Теорема
+       КАДР:
+         Для x² + px + q = 0: x₁ + x₂ = −p, x₁ · x₂ = q. Для общего вида: x₁ + x₂ = −b/a, x₁x₂ = c/a.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x₁ + x₂ = −p, x₁ · x₂ = q.">Это теорема Виета. Для приведённого уравнения, где а равно единице, сумма корней равна второму коэффициенту с противоположным знаком, а произведение — свободному члену.</p>
+    <p class="say" data-sub="x₁ + x₂ = −b/a, x₁x₂ = c/a.">В общем случае: сумма — минус бэ на а, произведение — цэ на а.</p>
+    <div class="h" data-at="0+0.2">Теорема <em>Виета</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="label">x² + px + q = 0</div><div class="m" style="font-size: 90px">x_{1} + x_{2} = −p, &nbsp; x_{1} · x_{2} = q</div></div>
+    <div class="card" style="margin-top: 30px" data-at="2"><div class="label">ax² + bx + c = 0</div><div class="m" style="font-size: 90px">x_{1} + x_{2} = −\frac{b}{a}, &nbsp; x_{1}x_{2} = \frac{c}{a}</div></div>
+  </section>
+
+  <!-- 3. Подбор
+       КАДР:
+         x² + 2x − 15 = 0: произведение −15, сумма −2. Перебор пар: (3, −5) ✓. Таблица множителей −15.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="x₁x₂ = −15, x₁ + x₂ = −2.">Обратная теорема позволяет подбирать корни. Икс в квадрате плюс два икс минус пятнадцать: нужны два числа с произведением минус пятнадцать и суммой минус два.</p>
+    <p class="say" data-sub="x₁ = 3, x₂ = −5.">Это три и минус пять. Готово.</p>
+    <div class="h" data-at="0+0.2">Подбор <em>корней</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">x^{2} + 2x − 15 = 0</div>
+    <div class="row" style="margin-top: 30px; gap: 24px" data-at="1:нужны~0.15">
+      <span class="chip m" style="font-size: 40px">x_{1}x_{2} = −15</span><span class="chip m" style="font-size: 40px">x_{1} + x_{2} = −2</span>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="2">x_{1} = <span class="blue">3</span>, &nbsp;x_{2} = <span class="blue">−5</span></div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">произведение</div><div class="m md">3 · (−5) = −15 &nbsp; ✓</div></div>
+      <div class="card" style="flex: 1" data-at="2"><div class="label">сумма</div><div class="m md">3 + (−5) = −2 &nbsp; ✓</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Знаки корней
+       КАДР:
+         Подсказки: q > 0 — корни одного знака; q < 0 — разных знаков.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">По свободному члену сразу видно знаки: если он положительный, корни одного знака, если отрицательный — разных.</p>
+    <p class="say">Важно: теорема Виета работает, только если корни существуют. Если дискриминант отрицательный, подбирать нечего.</p>
+    <div class="h" data-at="0+0.2">Знаки <em>корней</em></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:положительный"><div class="m md">q &gt; 0</div><div class="note">корни одного знака</div></div>
+      <div class="card" style="flex: 1" data-at="1:отрицательный"><div class="m md">q &lt; 0</div><div class="note">корни разных знаков</div></div>
+    </div>
+    <div class="row" style="margin-top: 30px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:положительный"><div class="m md">x^{2} − 7x + 12 = 0</div><div class="note">корни 3 и 4: оба плюс</div></div>
+      <div class="card" style="flex: 1" data-at="1:отрицательный"><div class="m md">x^{2} + 2x − 15 = 0</div><div class="note">корни 3 и −5: разные знаки</div></div>
+    </div>
+    <div class="odz" data-at="2"><span class="chip red">только если D ≥ 0</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Одна часть — это x</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .bricks { display: flex; gap: 8px; }
+  .bricks i { width: 260px; height: 90px; border-radius: 12px; background: var(--primary); opacity: .85; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-style: italic; font-size: 54px; color: #fff; }
+  .bricks.g i { background: var(--green); }
+  .shelf { display: flex; gap: 30px; align-items: center; }
+  .shelf .label { width: 200px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Две полки с книгами: на нижней в 3 раза больше, чем на верхней; всего 48 книг. Верхняя полка — один блок, нижняя — три таких же блока.
+  -->
+  <section class="scene">
+    <p class="say">На двух полках сорок восемь книг, причём на нижней в три раза больше, чем на верхней. Сколько книг на каждой полке?</p>
+    <div class="h" data-at="0+0.2">Две <em>полки</em></div>
+    <div class="col" style="margin-top: 60px; gap: 30px">
+      <div class="row" style="gap: 20px; font-size: 80px" data-at="1~0.05"><span>📚</span><span class="note" style="font-size: 40px; align-self: center">верхняя</span></div>
+      <div class="row" style="gap: 20px; font-size: 80px" data-at="1:в три раза"><span>📚📚📚</span><span class="note" style="font-size: 40px; align-self: center">нижняя — в 3 раза больше</span></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1~0.1">всего 48</div>
+    <div class="card" style="margin-top: 40px" data-at="1~0.2"><div class="label">части</div><div class="m md">1 + 3 = 4 одинаковые части</div></div>
+  </section>
+
+  <!-- 2. Рисуем части
+       КАДР:
+         Отрезки-«кирпичики»: верхняя — 1 кирпичик, нижняя — 3. Над всеми фигурная скобка «48». Затем кирпичик подписывается «x».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Нарисуем: верхняя полка — один кусочек, нижняя — три таких же. Всего четыре одинаковых кусочка.</p>
+    <p class="say" data-sub="1 часть = x.">Обозначим один кусочек буквой икс. Это и есть одна часть.</p>
+    <div class="h" data-at="0+0.2">Рисуем <em>части</em></div>
+    <div class="col" style="margin-top: 60px; gap: 24px">
+      <div class="shelf" data-at="1"><span class="label">верхняя</span><div class="bricks"><i><span data-at="2">x</span></i></div></div>
+      <div class="shelf" data-at="1:нижняя"><span class="label">нижняя</span><div class="bricks g"><i><span data-at="2">x</span></i><i><span data-at="2">x</span></i><i><span data-at="2">x</span></i></div></div>
+    </div>
+    <div class="m md" style="margin-top: 40px" data-at="1:Всего">4 одинаковые части = 48</div>
+    <div class="row" style="margin-top: 30px"><span class="chip" style="font-size: 40px" data-at="2:одна часть">1 часть = x</span></div>
+  </section>
+
+  <!-- 3. Уравнение
+       КАДР:
+         x + 3x = 48 → 4x = 48 → x = 12. Затем: верхняя 12, нижняя 36, проверка 12 + 36 = 48.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="x + 3x = 48.">Тогда на верхней полке икс книг, на нижней — три икс, а вместе сорок восемь.</p>
+    <p class="say" data-sub="x = 12; 3x = 36.">Четыре икс равно сорока восьми, икс равен двенадцати. На верхней полке двенадцать книг, на нижней — тридцать шесть.</p>
+    <div class="h" data-at="0+0.2">Уравнение</div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="1">x + 3x = 48</div>
+    <div class="m" style="font-size: 110px; margin-top: 30px" data-at="2">4x = 48 &nbsp;⇒&nbsp; x = <span class="blue">12</span></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2:На верхней"><div class="label">верхняя</div><div class="m md">12</div></div>
+      <div class="card" style="flex: 1" data-at="2:на нижней"><div class="label">нижняя</div><div class="m md">3 · 12 = 36</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Совет
+       КАДР:
+         Правило-карточка: «x — это то, что меньше всего, или то, с чем сравнивают». Пример «на 5 больше» → x и x + 5.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Удобнее всего брать за икс меньшую величину или ту, с которой всё сравнивается. Тогда не придётся делить.</p>
+    <p class="say">«В три раза больше» — это три икс. «На пять больше» — икс плюс пять.</p>
+    <div class="h" data-at="0+0.2">Совет</div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="note" style="font-size: 42px; color: var(--text-primary)">за x берите <b>меньшую</b> величину или ту, <b>с которой сравнивают</b></div></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">в 3 раза больше</div><div class="m md">3x</div></div>
+      <div class="card" style="flex: 1" data-at="2:На пять"><div class="label">на 5 больше</div><div class="m md">x + 5</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

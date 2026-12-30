@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Полная вероятность</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Задача
+       КАДР:
+         Две фабрики делают стёкла для фар: первая — 45% продукции, брак 3%; вторая — 55%, брак 1%. Найти вероятность брака у случайного стекла.
+  -->
+  <section class="scene">
+    <p class="say">Две фабрики выпускают одинаковые стёкла. Первая делает сорок пять процентов всех стёкол, и у неё три процента брака. Вторая — пятьдесят пять процентов, брак — один процент. Какова вероятность купить бракованное?</p>
+    <div class="h" data-at="0+0.2">Задача</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:50px;margin-top:10px"><div class="card" data-at="1:Первая" style=""><div class="label">первая фабрика</div><div class="m" style="font-size:100px;color:var(--primary)">45%</div><div class="note" style="font-size:40px;color:var(--text-primary);">продукции<br>брак — <b>3%</b></div></div><div class="card" data-at="1:Вторая" style=""><div class="label">вторая фабрика</div><div class="m" style="font-size:100px;color:var(--green)">55%</div><div class="note" style="font-size:40px;color:var(--text-primary);">продукции<br>брак — <b>1%</b></div></div><div class="card glow" data-at="1:Какова" style=""><div class="label">вопрос</div><div class="m" style="font-size:84px;color:var(--dark-red)">P(брак) = ?</div><div class="note" style="font-size:36px;color:var(--text-primary);">для случайного стекла</div></div></div><div style="display:flex;align-items:center;justify-content:center;gap:0px;margin-top:40px"><svg data-at="1~0.3" width="1560" height="150" viewBox="0 0 1560 150" style="overflow: visible"><rect x="0" y="40" width="702" height="80" rx="14" fill="var(--primary)" opacity=".85"/><rect x="708" y="40" width="852" height="80" rx="14" fill="var(--green)" opacity=".85"/><text x="351" y="95" font-size="40" font-weight="700" fill="#fff" text-anchor="middle" >Ф1 · 45%</text><text x="1134" y="95" font-size="40" font-weight="700" fill="#fff" text-anchor="middle" >Ф2 · 55%</text></svg></div>
+  </section>
+
+  <!-- 2. Дерево
+       КАДР:
+         Дерево: «Ф1 0,45 → брак 0,03», «Ф2 0,55 → брак 0,01». Пути к браку подсвечены.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Рисуем дерево: сначала — с какой фабрики стекло, потом — бракованное ли оно. Нужные пути — те, что ведут к браку.</p>
+    <div class="h" data-at="0+0.2">Дерево</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:0px;margin-top:20px"><svg width="1500" height="580" viewBox="0 0 1500 580" style="overflow: visible"><circle cx="40" cy="290.0" r="18" fill="var(--text-primary)"/><line data-at="1:Рисуем" x1="40" y1="290.0" x2="475.0" y2="145.0" stroke="#9aa0aa" stroke-width="4" stroke-linecap="round"/><text data-at="1:Рисуем" x="247.5" y="199.5" font-size="36" font-weight="700" fill="var(--primary)" text-anchor="middle" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,45</text><g data-at="1:Рисуем"><rect x="475.0" y="114.0" width="170" height="62" rx="31.0" fill="#fff" stroke="var(--primary)" stroke-width="3"/><text x="560" y="156.52" font-size="32" font-weight="700" fill="var(--primary)" text-anchor="middle">Ф1</text></g><line data-at="1:потом" x1="645.0" y1="145.0" x2="955.0" y2="72.5" stroke="#9aa0aa" stroke-width="4" stroke-linecap="round"/><text data-at="1:потом" x="790.0" y="90.75" font-size="36" font-weight="700" fill="var(--green)" text-anchor="middle" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,03</text><g data-at="1:потом"><rect x="955.0" y="41.5" width="170" height="62" rx="31.0" fill="#fff" stroke="var(--green)" stroke-width="3"/><text x="1040" y="84.02" font-size="32" font-weight="700" fill="var(--green)" text-anchor="middle">брак</text></g><text data-at="1:Нужные" x="1149.0" y="84.5" font-size="36" font-weight="700" fill="var(--text-primary)" text-anchor="start" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,45 · 0,03</text><line data-at="1:потом" x1="645.0" y1="145.0" x2="955.0" y2="217.5" stroke="#9aa0aa" stroke-width="4" stroke-linecap="round"/><text data-at="1:потом" x="790.0" y="225.25" font-size="36" font-weight="700" fill="var(--dark-red)" text-anchor="middle" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,97</text><g data-at="1:потом"><rect x="955.0" y="186.5" width="170" height="62" rx="31.0" fill="#fff" stroke="var(--dark-red)" stroke-width="3"/><text x="1040" y="229.02" font-size="32" font-weight="700" fill="var(--dark-red)" text-anchor="middle">годен</text></g><line data-at="1:Рисуем" x1="40" y1="290.0" x2="475.0" y2="435.0" stroke="#9aa0aa" stroke-width="4" stroke-linecap="round"/><text data-at="1:Рисуем" x="247.5" y="406.5" font-size="36" font-weight="700" fill="var(--green)" text-anchor="middle" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,55</text><g data-at="1:Рисуем"><rect x="475.0" y="404.0" width="170" height="62" rx="31.0" fill="#fff" stroke="var(--green)" stroke-width="3"/><text x="560" y="446.52" font-size="32" font-weight="700" fill="var(--green)" text-anchor="middle">Ф2</text></g><line data-at="1:потом" x1="645.0" y1="435.0" x2="955.0" y2="362.5" stroke="#9aa0aa" stroke-width="4" stroke-linecap="round"/><text data-at="1:потом" x="790.0" y="380.75" font-size="36" font-weight="700" fill="var(--green)" text-anchor="middle" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,01</text><g data-at="1:потом"><rect x="955.0" y="331.5" width="170" height="62" rx="31.0" fill="#fff" stroke="var(--green)" stroke-width="3"/><text x="1040" y="374.02" font-size="32" font-weight="700" fill="var(--green)" text-anchor="middle">брак</text></g><text data-at="1:Нужные" x="1149.0" y="374.5" font-size="36" font-weight="700" fill="var(--text-primary)" text-anchor="start" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,55 · 0,01</text><line data-at="1:потом" x1="645.0" y1="435.0" x2="955.0" y2="507.5" stroke="#9aa0aa" stroke-width="4" stroke-linecap="round"/><text data-at="1:потом" x="790.0" y="515.25" font-size="36" font-weight="700" fill="var(--dark-red)" text-anchor="middle" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,99</text><g data-at="1:потом"><rect x="955.0" y="476.5" width="170" height="62" rx="31.0" fill="#fff" stroke="var(--dark-red)" stroke-width="3"/><text x="1040" y="519.02" font-size="32" font-weight="700" fill="var(--dark-red)" text-anchor="middle">годен</text></g><line data-at="1:Нужные" x1="40" y1="290.0" x2="475.0" y2="145.0" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round"/><line data-at="1:Нужные" x1="645.0" y1="145.0" x2="955.0" y2="72.5" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round"/><line data-at="1:Нужные" x1="40" y1="290.0" x2="475.0" y2="435.0" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round"/><line data-at="1:Нужные" x1="645.0" y1="435.0" x2="955.0" y2="362.5" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round"/></svg></div>
+  </section>
+
+  <!-- 3. Формула
+       КАДР:
+         P(A) = P(H₁)P(A|H₁) + P(H₂)P(A|H₂) = 0,45 · 0,03 + 0,55 · 0,01 = 0,0135 + 0,0055 = 0,019.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="0,45 · 0,03 + 0,55 · 0,01 = 0,019.">Складываем вероятности путей: ноль сорок пять на ноль ноль три плюс ноль пятьдесят пять на ноль ноль один. Получаем ноль ноль девятнадцать.</p>
+    <p class="say">Это и есть формула полной вероятности: перебираем все гипотезы и складываем.</p>
+    <div class="h" data-at="0+0.2">Формула</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:60px"><div class="col" style="gap:28px;align-items:flex-start"><div class="card" data-at="1:Складываем" style=""><div class="label">путь через Ф1</div><div class="m" style="font-size:64px;">0,45 · 0,03 = 0,0135</div></div><div class="card" data-at="1:плюс" style=""><div class="label">путь через Ф2</div><div class="m" style="font-size:64px;">0,55 · 0,01 = 0,0055</div></div></div><div class="col" style="gap:28px;align-items:flex-start"><div class="card glow" data-at="2" style=""><div class="label">формула полной вероятности</div><div class="m" style="font-size:40px;">P(A) = P(H_{1})P(A|H_{1}) + P(H_{2})P(A|H_{2})</div></div><div class="card glow" data-at="1:девятнадцать" style=""><div class="label">итог</div><div class="m" style="font-size:72px;">0,0135 + 0,0055 = <span class="blue">0,019</span></div></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Основание с иксом</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Проблема
+       КАДР:
+         log_x(2x − 3) > 1. Знак неравенства зависит от того, больше ли основание единицы.
+  -->
+  <section class="scene">
+    <p class="say">Если в основании логарифма стоит икс, мы не знаем, возрастает функция или убывает. Значит, нужно рассмотреть два случая.</p>
+    <div class="h" data-at="0+0.2">Проблема</div>
+    <div class="col" style="margin-top:30px;gap:24px;align-items:center"><div class="m " style="font-size:90px;" data-at="0+0.5">log<sub>x</sub>(2x − 3) &gt; 1</div><div data-at="1:не знаем" style="width:1500px;height:150px"><svg width="1500" height="150" viewBox="0 0 1500 150" style="overflow:visible"><rect x="273.3333333333333" y="75" width="388.88888888888897" height="18" rx="9" fill="var(--dark-red)" opacity=".85"/><rect x="662.2222222222223" y="75" width="807.7777777777777" height="18" rx="9" fill="var(--green)" opacity=".85"/><line x1="14" y1="84" x2="1474" y2="84" stroke="var(--text-primary)" stroke-width="4"/><path d="M1492 84 L1466 71 L1466 97 Z" fill="var(--text-primary)"/><line x1="273.3333333333333" y1="72" x2="273.3333333333333" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="273.3333333333333" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">0</text><line x1="662.2222222222223" y1="72" x2="662.2222222222223" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="662.2222222222223" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">1</text><circle cx="273.3333333333333" cy="84" r="17" fill="#fff" stroke="var(--text-primary)" stroke-width="6"/><circle cx="662.2222222222223" cy="84" r="17" fill="#fff" stroke="var(--text-primary)" stroke-width="6"/><text x="14" y="50" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">основание x</text></svg></div><div class="row" style="margin-top:0px;gap:60px;justify-content:center"><div class="card glow" style="" data-at="1:нужно"><div class="label">случай 1</div><div class="note" style="font-size:44px;color:var(--text-primary)">x &gt; 1</div><div class="note" style="font-size:34px;color:var(--text-primary)">функция возрастает</div></div><div class="card" style="" data-at="1:нужно"><div class="label">случай 2</div><div class="note" style="font-size:44px;color:var(--text-primary)">0 &lt; x &lt; 1</div><div class="note" style="font-size:34px;color:var(--text-primary)">функция убывает</div></div></div></div>
+  </section>
+
+  <!-- 2. Два случая
+       КАДР:
+         Совокупность: { x > 1; 2x − 3 > x } или { 0 < x < 1; 0 < 2x − 3 < x }.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Первый случай: основание больше единицы — знак сохраняется. Второй: основание от нуля до единицы — знак меняется, и не забываем, что аргумент положителен.</p>
+    <div class="h" data-at="0+0.2">Два случая</div>
+    <div class="row" style="margin-top:70px;gap:60px;justify-content:center"><div class="card glow" style="" data-at="1:Первый"><div class="label">случай 1</div><div class="m " style="font-size:60px;">x &gt; 1</div><div class="m " style="font-size:60px;">2x − 3 &gt; x</div><div class="note" style="font-size:36px;color:var(--text-primary)">знак сохраняется</div></div><div class="card" style="" data-at="1:Второй"><div class="label">случай 2</div><div class="m " style="font-size:60px;">0 &lt; x &lt; 1</div><div class="m " style="font-size:60px;">0 &lt; 2x − 3 &lt; x</div><div class="note" style="font-size:36px;color:var(--text-primary)">знак меняется</div></div></div>
+  </section>
+
+  <!-- 3. Решение
+       КАДР:
+         Случай 1: x > 3. Случай 2: x > 1,5 и x < 3, но x < 1 — пусто. Ответ (3; +∞).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="x ∈ (3; +∞).">В первом случае получаем икс больше трёх. Во втором — противоречие: икс одновременно меньше единицы и больше полутора. Ответ: икс больше трёх.</p>
+    <div class="h" data-at="0+0.2">Решение</div>
+    <div class="col" style="margin-top:20px;gap:10px;align-items:center"><div class="row" style="margin-top:0px;gap:60px;justify-content:center"><div class="m " style="font-size:56px;" data-at="1:В первом">x &gt; 1</div><div class="m blue" style="font-size:56px;" data-at="1:икс больше трёх">x &gt; 3</div></div><div data-at="1:икс больше трёх" style="width:1300px;height:130px"><svg width="1300" height="130" viewBox="0 0 1300 130" style="overflow:visible"><rect x="725.7142857142857" y="55" width="544.2857142857143" height="18" rx="9" fill="var(--green)" opacity=".85"/><line x1="14" y1="64" x2="1274" y2="64" stroke="var(--text-primary)" stroke-width="4"/><path d="M1292 64 L1266 51 L1266 77 Z" fill="var(--text-primary)"/><line x1="382.85714285714283" y1="52" x2="382.85714285714283" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="382.85714285714283" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">1</text><line x1="725.7142857142857" y1="52" x2="725.7142857142857" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="725.7142857142857" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">3</text><circle cx="725.7142857142857" cy="64" r="17" fill="#fff" stroke="var(--green)" stroke-width="6"/><text x="14" y="30" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">случай 1</text></svg></div><div data-at="1:Во втором" style="width:1300px;height:130px"><svg width="1300" height="130" viewBox="0 0 1300 130" style="overflow:visible"><rect x="18" y="55" width="364.85714285714283" height="18" rx="9" fill="var(--primary)" opacity=".85"/><rect x="468.57142857142856" y="55" width="801.4285714285714" height="18" rx="9" fill="var(--dark-red)" opacity=".85"/><line x1="14" y1="64" x2="1274" y2="64" stroke="var(--text-primary)" stroke-width="4"/><path d="M1292 64 L1266 51 L1266 77 Z" fill="var(--text-primary)"/><line x1="382.85714285714283" y1="52" x2="382.85714285714283" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="382.85714285714283" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">1</text><line x1="468.57142857142856" y1="52" x2="468.57142857142856" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="468.57142857142856" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">1,5</text><circle cx="382.85714285714283" cy="64" r="17" fill="#fff" stroke="var(--primary)" stroke-width="6"/><circle cx="468.57142857142856" cy="64" r="17" fill="#fff" stroke="var(--dark-red)" stroke-width="6"/><text x="14" y="30" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">случай 2: x &lt; 1 и x &gt; 1,5</text></svg></div><div class="note" style="font-size:38px;color:var(--text-primary)" data-at="1:противоречие">промежутки не пересекаются — решений нет</div><div class="answer" data-at="1:Ответ"><div class="m">x ∈ (3; +∞)</div></div></div>
+  </section>
+
+  <!-- 4. Главное — два случая
+       КАДР:
+         Подсказка: «основание > 1 — знак сохраняется, 0 < основание < 1 — меняется; не забыть ОДЗ».
+  -->
+  <section class="scene">
+    <p class="say">Главное — не забыть рассмотреть оба случая для основания и учесть о-дэ-зэ.</p>
+    <div class="h" data-at="0+0.2">Главное — два случая</div>
+    <div class="col" style="margin-top:50px;gap:26px;align-items:center"><div class="card" style="" data-at="1:оба"><div class="label">1</div><div class="note" style="font-size:46px;color:var(--text-primary)"><b>основание &gt; 1</b> — знак сохраняется</div></div><div class="card" style="" data-at="1:оба+0.8"><div class="label">2</div><div class="note" style="font-size:46px;color:var(--text-primary)"><b>0 &lt; основание &lt; 1</b> — знак меняется</div></div><div class="card glow" style="" data-at="1:учесть"><div class="label">3</div><div class="note" style="font-size:46px;color:var(--text-primary)"><b>ОДЗ</b>: основание &gt; 0, ≠ 1, аргумент &gt; 0</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

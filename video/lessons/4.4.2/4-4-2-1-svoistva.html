@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Свойства параллелограмма</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+  .crit3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Параллелограмм ABCD, стрелки-метки параллельности на противоположных сторонах.
+  -->
+  <section class="scene">
+    <p class="say">Параллелограмм — четырёхугольник, у которого противоположные стороны попарно параллельны.</p>
+    <div class="h" data-at="0+0.2">Параллелограмм</div>
+    <svg class="geo" width="1100" height="500" viewBox="0 0 1100 500" style="margin-top: 20px" data-at="1">
+      <!-- A(120,420) B(320,100) C(960,100) D(760,420) -->
+      <polygon points="120,420 320,100 960,100 760,420" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="320" y1="100" x2="960" y2="100" stroke="var(--primary)" stroke-width="8"/><line x1="120" y1="420" x2="760" y2="420" stroke="var(--primary)" stroke-width="8"/>
+      <line x1="120" y1="420" x2="320" y2="100" stroke="var(--green)" stroke-width="8"/><line x1="760" y1="420" x2="960" y2="100" stroke="var(--green)" stroke-width="8"/>
+      <text x="80" y="465">A</text><text x="300" y="80">B</text><text x="970" y="80">C</text><text x="770" y="465">D</text>
+    </svg>
+    <div class="m md" data-at="1:попарно">AB ∥ CD, &nbsp;BC ∥ AD</div>
+  </section>
+
+  <!-- 2. Стороны и углы
+       КАДР:
+         Равные стороны отмечены одинаковыми штрихами, равные углы — одинаковыми дугами; соседние углы A и B подписаны «в сумме 180°».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Противоположные стороны параллелограмма равны, противоположные углы тоже равны.</p>
+    <p class="say" data-sub="∠A + ∠B = 180°.">А углы, прилежащие к одной стороне, в сумме дают сто восемьдесят градусов: это односторонние углы при параллельных прямых.</p>
+    <div class="h" data-at="0+0.2">Стороны <em>и углы</em></div>
+    <div class="row" style="margin-top: 10px; gap: 40px; align-items: center">
+      <svg class="geo" width="1100" height="500" viewBox="0 0 1100 500">
+        <polygon points="120,420 320,100 960,100 760,420" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <g stroke="var(--primary)" stroke-width="5" data-at="1"><line x1="630" y1="85" x2="630" y2="115"/><line x1="430" y1="405" x2="430" y2="435"/><line x1="205" y1="250" x2="235" y2="270"/><line x1="845" y1="250" x2="875" y2="270"/><line x1="210" y1="245" x2="240" y2="265" opacity="0"/></g>
+        <path d="M 120 420 L 210 420 A 90 90 0 0 0 168 344 Z" fill="var(--green)" fill-opacity=".45" data-at="1:углы тоже"/>
+        <path d="M 960 100 L 870 100 A 90 90 0 0 0 912 176 Z" fill="var(--green)" fill-opacity=".45" data-at="1:углы тоже"/>
+        <path d="M 320 100 L 272 176 A 90 90 0 0 0 410 100 Z" fill="#e9a23b" fill-opacity=".5" data-at="2"/>
+        <text x="80" y="465">A</text><text x="300" y="80">B</text><text x="970" y="80">C</text><text x="770" y="465">D</text>
+      </svg>
+      <div class="m" style="font-size: 76px" data-at="2:сто восемьдесят">∠A + ∠B = <span class="blue">180°</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Диагонали
+       КАДР:
+         Диагонали AC и BD пересекаются в O; AO = OC, BO = OD подсвечены.
+  -->
+  <section class="scene">
+    <p class="say">Диагонали параллелограмма точкой пересечения делятся пополам.</p>
+    <div class="h" data-at="0+0.2">Диагонали</div>
+    <svg class="geo" width="1100" height="500" viewBox="0 0 1100 500" style="margin-top: 20px" data-at="0+0.6">
+      <polygon points="120,420 320,100 960,100 760,420" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="120" y1="420" x2="540" y2="260" stroke="var(--primary)" stroke-width="7" data-at="1"/><line x1="540" y1="260" x2="960" y2="100" stroke="var(--primary)" stroke-width="7" data-at="1"/>
+      <line x1="320" y1="100" x2="540" y2="260" stroke="var(--green)" stroke-width="7" data-at="1+0.4"/><line x1="540" y1="260" x2="760" y2="420" stroke="var(--green)" stroke-width="7" data-at="1+0.4"/>
+      <circle cx="540" cy="260" r="10" fill="var(--dark-red)" data-at="1"/>
+      <text x="80" y="465">A</text><text x="300" y="80">B</text><text x="970" y="80">C</text><text x="770" y="465">D</text><text x="525" y="320">O</text>
+    </svg>
+    <div class="m md" data-at="1:пополам">AO = OC, &nbsp;BO = OD</div>
+  </section>
+
+  <!-- 4. Признаки
+       КАДР:
+         Три карточки: «две стороны параллельны и равны», «противоположные стороны попарно равны», «диагонали делятся пополам».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Чтобы доказать, что четырёхугольник — параллелограмм, достаточно одного из признаков. Например, две противоположные стороны равны и параллельны.</p>
+    <div class="h" data-at="0+0.2">Признаки</div>
+    <div class="crit3">
+      <div class="card glow" data-at="1:Например"><div class="note" style="font-size: 36px; color: var(--text-primary)">две стороны параллельны и равны</div></div>
+      <div class="card" data-at="1+0.6"><div class="note" style="font-size: 36px; color: var(--text-primary)">противоположные стороны попарно равны</div></div>
+      <div class="card" data-at="1+0.9"><div class="note" style="font-size: 36px; color: var(--text-primary)">диагонали делятся пополам</div></div>
+    </div>
+    <div class="crit3" style="margin-top: 10px">
+      <svg class="geo" width="560" height="300" viewBox="0 0 560 300" style="justify-self:center" data-at="1:Например"><polygon points="60,250 400,250 500,50 160,50" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="5"/><line x1="160" y1="50" x2="500" y2="50" stroke="var(--primary)" stroke-width="7"/><line x1="60" y1="250" x2="400" y2="250" stroke="var(--primary)" stroke-width="7"/></svg>
+      <svg class="geo" width="560" height="300" viewBox="0 0 560 300" style="justify-self:center" data-at="1+0.6"><polygon points="60,250 400,250 500,50 160,50" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="5"/><g stroke="var(--primary)" stroke-width="5"><path d="M280 40V60M280 240V260"/></g><g stroke="var(--green)" stroke-width="5"><path d="M100 140L120 150M440 140L460 150"/></g></svg>
+      <svg class="geo" width="560" height="300" viewBox="0 0 560 300" style="justify-self:center" data-at="1+0.9"><polygon points="60,250 400,250 500,50 160,50" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="5"/><line x1="60" y1="250" x2="500" y2="50" stroke="var(--primary)" stroke-width="5"/><line x1="400" y1="250" x2="160" y2="50" stroke="var(--green)" stroke-width="5"/><circle cx="280" cy="150" r="10" fill="var(--dark-red)"/></svg>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

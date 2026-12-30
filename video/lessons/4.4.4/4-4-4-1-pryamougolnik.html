@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Равные диагонали</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Прямоугольник ABCD с четырьмя прямыми углами. Подпись «параллелограмм с прямым углом».
+  -->
+  <section class="scene">
+    <p class="say">Прямоугольник — параллелограмм, у которого все углы прямые. Достаточно и одного прямого угла: остальные станут прямыми автоматически.</p>
+    <div class="h" data-at="0+0.2">Прямоугольник</div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="520" viewBox="0 0 900 520" data-at="1">
+        <rect x="120" y="100" width="660" height="340" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5"/>
+        <g fill="none" stroke="var(--dark-red)" stroke-width="4"><path d="M 120 405 L 155 405 L 155 440"/><path d="M 745 440 L 745 405 L 780 405" data-at="1:автоматически"/><path d="M 745 100 L 745 135 L 780 135" data-at="1:автоматически"/><path d="M 120 135 L 155 135 L 155 100" data-at="1:автоматически"/></g>
+        <text x="80" y="485">A</text><text x="80" y="90">B</text><text x="790" y="90">C</text><text x="790" y="485">D</text>
+      </svg>
+      <div class="note" style="font-size: 40px" data-at="1">параллелограмм, у которого все углы прямые</div>
+    </div>
+  </section>
+
+  <!-- 2. Диагонали
+       КАДР:
+         Диагонали AC и BD равны и делятся точкой O пополам; четыре отрезка AO, BO, CO, DO равны — окружность с центром O проходит через вершины.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Диагонали прямоугольника равны. А так как они ещё и делятся пополам, точка пересечения равноудалена от всех вершин.</p>
+    <p class="say">Значит, вокруг прямоугольника можно описать окружность, и её диаметр — диагональ.</p>
+    <div class="h" data-at="0+0.2">Равные <em>диагонали</em></div>
+    <div class="row" style="margin-top: 0; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="600" viewBox="0 0 900 600">
+        <circle cx="450" cy="300" r="246" fill="none" stroke="var(--green)" stroke-width="4" data-at="2"/>
+        <rect x="230" y="190" width="440" height="220" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5"/>
+        <line x1="230" y1="410" x2="670" y2="190" stroke="var(--primary)" stroke-width="6" data-at="1"/>
+        <line x1="230" y1="190" x2="670" y2="410" stroke="var(--primary)" stroke-width="6" data-at="1"/>
+        <circle cx="450" cy="300" r="10" fill="var(--dark-red)" data-at="1:равноудалена"/>
+        <text x="430" y="355">O</text><text x="190" y="455">A</text><text x="190" y="180">B</text><text x="680" y="180">C</text><text x="680" y="455">D</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 90px" data-at="1">AC = BD</div>
+        <div class="m" style="font-size: 70px" data-at="1:равноудалена">OA = OB = OC = OD</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Признак
+       КАДР:
+         Параллелограмм с равными диагоналями «выпрямляется» в прямоугольник.
+  -->
+  <section class="scene">
+    <p class="say">Обратно: если у параллелограмма диагонали равны, это прямоугольник. Так строители проверяют, ровно ли размечен фундамент.</p>
+    <div class="h" data-at="0+0.2">Признак</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="760" height="520" viewBox="0 0 760 520" data-at="1">
+        <polygon points="150,420 610,420 610,100 150,100" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" data-at="1"/>
+        <line x1="150" y1="420" x2="610" y2="100" stroke="var(--primary)" stroke-width="6" data-at="1:равны"/>
+        <line x1="610" y1="420" x2="150" y2="100" stroke="var(--primary)" stroke-width="6" data-at="1:равны"/>
+        <text x="110" y="470">A</text><text x="620" y="470">D</text><text x="620" y="90">C</text><text x="110" y="90">B</text>
+        <text x="290" y="505" font-size="36" fill="var(--primary)" data-at="1:равны">AC = BD</text>
+      </svg>
+      <div class="col" style="gap: 28px; flex: 1">
+        <div class="card glow" data-at="1"><div class="note" style="font-size: 44px; color: var(--text-primary)">параллелограмм с <b>равными диагоналями</b> — прямоугольник</div></div>
+        <div class="note" data-at="1:строители">так проверяют разметку фундамента</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Треугольники
+       КАДР:
+         Диагональ делит прямоугольник на два прямоугольных треугольника; d² = a² + b².
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="d² = a² + b².">Диагональ делит прямоугольник на два прямоугольных треугольника, поэтому её находят по теореме Пифагора.</p>
+    <div class="h" data-at="0+0.2">Диагональ <em>по Пифагору</em></div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="520" viewBox="0 0 900 520" data-at="0+0.6">
+        <rect x="120" y="100" width="660" height="340" fill="none" stroke="var(--text-primary)" stroke-width="5"/>
+        <polygon points="120,440 780,440 780,100" fill="var(--primary)" fill-opacity=".15"/>
+        <line x1="120" y1="440" x2="780" y2="100" stroke="var(--dark-red)" stroke-width="6"/>
+        <text x="440" y="490">a</text><text x="800" y="280">b</text><text x="420" y="250" fill="var(--dark-red)">d</text>
+      </svg>
+      <div class="m" style="font-size: 100px" data-at="1">d^{2} = a^{2} + b^{2}</div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

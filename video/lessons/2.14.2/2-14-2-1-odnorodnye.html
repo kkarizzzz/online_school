@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Делим на косинус</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Первой степени
+       КАДР:
+         sin x − √3 cos x = 0. Делим на cos x: tg x = √3 → x = π/3 + πk. Пометка: «cos x = 0 — не корень, проверка».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="sin x − √3 cos x = 0 ⇒ tg x = √3.">Однородное уравнение первой степени: а синус плюс бэ косинус равно нулю. Делим на косинус и получаем тангенс.</p>
+    <p class="say">Делить можно: если косинус равен нулю, то и синус должен быть нулём, а так не бывает.</p>
+    <div class="h" data-at="0+0.2">Первой степени</div>
+<div class="row" style="margin-top:16px;gap:60px;align-items:center;justify-content:center">
+<div class="col" style="gap:14px;align-items:flex-start">
+<div class="m" style="font-size:74px;" data-at="0+0.6">sin x − √3 cos x = 0</div>
+<div class="chip blue" data-at="1:Делим" style=""><div class="m" style="font-size:44px;color:#fff">÷ cos x</div></div>
+<div class="card glow" data-at="1:тангенс" style=""><div class="m" style="font-size:80px;">tg x = √3</div></div>
+<div class="card" data-at="1:тангенс" style=""><div class="m" style="font-size:66px;color:var(--primary)">x = \frac{π}{3} + πk</div></div>
+<div class="chip red" data-at="2:Делить">cos x = 0 — не корень, проверка</div>
+<div class="note" data-at="2:синус" style="font-size:28px">при cos x = 0 синус равен ±1, а не 0</div>
+</div><svg data-at="0+0.3" width="470" height="470" viewBox="0 0 470 470" style="overflow: visible"><circle cx="235.0" cy="235.0" r="178.6" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="8" y1="235.0" x2="462" y2="235.0"/><line x1="235.0" y1="8" x2="235.0" y2="462"/></g><circle cx="235.0" cy="235.0" r="178.6" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="462" y="264.4" font-size="21" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="245.0" y="25" font-size="21" font-weight="700" fill="#6c7077">y</text><g data-at="2:Делить"><line x1="235.0" y1="235.0" x2="235.0" y2="56.4" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="235.0" cy="56.4" r="9" fill="var(--dark-red)"/><text x="254" y="52" font-size="23" font-weight="700" fill="var(--dark-red)" text-anchor="start">(0; 1)</text></g><g data-at="2:Делить"><line x1="235.0" y1="235.0" x2="235.0" y2="413.6" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="235.0" cy="413.6" r="9" fill="var(--dark-red)"/><text x="254" y="436" font-size="23" font-weight="700" fill="var(--dark-red)" text-anchor="start">(0; −1)</text></g></svg></div>
+  </section>
+
+  <!-- 2. Второй степени
+       КАДР:
+         sin²x − 4sin x cos x + 3cos²x = 0 → ÷cos²x → tg²x − 4tg x + 3 = 0 → tg x = 1 или 3.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="tg²x − 4tg x + 3 = 0.">Однородное второй степени — все слагаемые второй степени: синус квадрат, синус на косинус, косинус квадрат. Делим на косинус в квадрате.</p>
+    <p class="say">Тангенс равен единице или трём. Икс — пи на четыре плюс пи ка или арктангенс трёх плюс пи ка.</p>
+    <div class="h" data-at="0+0.2">Второй степени</div>
+<div class="col" style="margin-top:0;gap:18px;align-items:center">
+<div class="row" style="gap:18px;align-items:center" data-at="0+0.6">
+<div class="card" data-at="1:синус квадрат"><div class="m" style="font-size:50px;">sin²x</div><div class="label">2-я степень</div></div><div class="m" style="font-size:50px;">− 4</div>
+<div class="card" data-at="1:синус на"><div class="m" style="font-size:50px;">sin x cos x</div><div class="label">2-я степень</div></div><div class="m" style="font-size:50px;">+ 3</div>
+<div class="card" data-at="1:косинус квадрат"><div class="m" style="font-size:50px;">cos²x</div><div class="label">2-я степень</div></div><div class="m" style="font-size:50px;">= 0</div></div>
+<div class="chip blue" data-at="1:Делим" style=""><div class="m" style="font-size:44px;color:#fff">÷ cos²x</div></div>
+<div class="card glow" data-at="1:Делим" style=""><div class="m" style="font-size:64px;">tg²x − 4tg x + 3 = 0</div></div>
+<div class="row" style="gap:30px">
+<div class="card" data-at="2:единице" style=""><div class="m" style="font-size:46px;">tg x = 1</div><div class="m" style="font-size:46px;color:var(--primary)">x = \frac{π}{4} + πk</div></div>
+<div class="card" data-at="2:арктангенс" style=""><div class="m" style="font-size:46px;">tg x = 3</div><div class="m" style="font-size:46px;color:var(--primary)">x = arctg 3 + πk</div></div></div></div>
+  </section>
+
+  <!-- 3. Число в правой части
+       КАДР:
+         sin²x + sin x cos x = 1 → 1 = sin²x + cos²x → sin x cos x − cos²x = 0.
+  -->
+  <section class="scene">
+    <p class="say">Если справа стоит число, превратите его в однородное слагаемое: единица — это синус квадрат плюс косинус квадрат.</p>
+    <div class="h" data-at="0+0.2">Число в правой части</div>
+<div class="col" style="margin-top:40px;gap:28px;align-items:center">
+<div class="m" style="font-size:86px;" data-at="0+0.6">sin²x + sin x cos x = 1</div>
+<div class="row" style="gap:24px;align-items:center"><div class="chip blue" data-at="1:единица">1 = sin²x + cos²x</div></div>
+<div class="m" style="font-size:70px;" data-at="1:превратите">sin²x + sin x cos x = sin²x + cos²x</div>
+<div class="card glow" data-at="1:слагаемое" style=""><div class="m" style="font-size:84px;">sin x cos x − cos²x = 0</div></div>
+<div class="note" data-at="1:слагаемое" style="font-size:36px">теперь все слагаемые одной степени — уравнение однородное</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

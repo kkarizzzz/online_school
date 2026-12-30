@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Лотереи и свойства</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .dt { display: grid; gap: 14px; justify-content: center; }
+  .dt .c { min-width: 170px; padding: 16px 10px; border: 3px solid #cfd3da; border-radius: 16px; text-align: center; background: #fff; }
+  .dt .c.hd { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .dt .c.hd .m { color: #fff; }
+  .sp { display: flex; justify-content: center; align-items: center; gap: 70px; margin-top: 30px; }
+  .tag { font-size: 40px; font-weight: 700; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Выигрыш на один билет
+       КАДР:
+         Таблица выигрышей лотереи: суммы и число билетов. Под таблицей — дробь «сумма всех выигрышей / число билетов».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="E = (сумма всех выигрышей) / (число билетов).">В задачах про лотерею удобно считать так: сложите все выигрыши и разделите на число выпущенных билетов.</p>
+    <p class="say">Билеты без выигрыша дают ноль и в сумму ничего не добавляют.</p>
+    <div class="h" data-at="0+0.2">Задачи про <em>лотерею</em></div>
+    <div style="margin-top:40px"><div class="dt" style="grid-template-columns: repeat(4, auto)"><div class="c hd" data-at="0+0.3"><div class="m" style="font-size:70px;">выигрыш</div></div><div class="c" data-at="0+0.3"><div class="m" style="font-size:70px;">0</div></div><div class="c" data-at="0+0.3"><div class="m" style="font-size:70px;">100</div></div><div class="c" data-at="0+0.3"><div class="m" style="font-size:70px;">1000</div></div><div class="c hd" data-at="0+0.6"><div class="m" style="font-size:70px;">билетов</div></div><div class="c" data-at="0+0.6"><div class="m" style="font-size:70px;">88</div></div><div class="c" data-at="0+0.6"><div class="m" style="font-size:70px;">10</div></div><div class="c" data-at="0+0.6"><div class="m" style="font-size:70px;">2</div></div></div></div><div class="m" style="font-size:84px;text-align:center;margin-top:50px" data-at="1:сложите">E = \frac{<span class="hl b" data-hl="1:сложите">0·88 + 100·10 + 1000·2</span>}{<span class="hl b" data-hl="1:число">100</span>} = <span class="blue">30</span></div><div class="sp" style="margin-top:40px;gap:30px" data-at="2"><div class="chip red" style="font-size:44px">билет без выигрыша</div><div class="m" style="font-size:60px">→ 0 в сумме</div></div>
+  </section>
+
+  <!-- 2. Свойства
+       КАДР:
+         Две формулы: E(aX + b) = aE(X) + b и E(X + Y) = E(X) + E(Y).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="E(aX + b) = aE(X) + b.">Если величину умножить на число и прибавить число, ожидание изменится так же.</p>
+    <p class="say" data-sub="E(X + Y) = E(X) + E(Y).">А ожидание суммы двух величин равно сумме их ожиданий.</p>
+    <div class="h" data-at="0+0.2">Свойства <em>ожидания</em></div>
+    <div class="sp" style="margin-top:60px;gap:50px;align-items:stretch"><div class="card glow" data-at="1" style="text-align:center;padding:40px 50px"><div class="label">умножили и прибавили</div><div class="m" style="font-size:62px;"><i>E</i>(<i>aX</i> + <i>b</i>) = <i>aE</i>(<i>X</i>) + <i>b</i></div><div style="margin-top:24px"><div class="m" style="font-size:54px;"><i>E</i>(<i>X</i>) = 3 → <i>E</i>(2<i>X</i> + 1) = <span class="blue">7</span></div></div></div><div class="card glow" data-at="2" style="text-align:center;padding:40px 50px"><div class="label">сумма величин</div><div class="m" style="font-size:62px;"><i>E</i>(<i>X</i> + <i>Y</i>) = <i>E</i>(<i>X</i>) + <i>E</i>(<i>Y</i>)</div><div style="margin-top:24px"><div class="m" style="font-size:54px;">2 + 5 = <span class="blue">7</span></div></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

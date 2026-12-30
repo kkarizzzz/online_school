@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>180 градусов</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 46px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Бумажный треугольник, у которого отрывают три уголка и прикладывают вершинами друг к другу — они складываются в развёрнутый угол.
+  -->
+  <section class="scene">
+    <p class="say">Оторвите у бумажного треугольника три уголка и сложите их вместе. Они всегда образуют прямую линию — развёрнутый угол.</p>
+    <div class="h" data-at="0+0.2">Три <em>уголка</em></div>
+    <div class="row" style="margin-top: 30px; gap: 80px; align-items: center">
+      <svg class="geo" width="760" height="460" viewBox="0 0 760 460" data-at="1~0.05">
+        <polygon points="80,420 300,60 700,420" fill="var(--bg-primary)" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 80 420 L 170 420 A 90 90 0 0 0 127 343 Z" fill="var(--primary)" fill-opacity=".5"/>
+        <path d="M 300 60 L 253 137 A 90 90 0 0 0 367 120 Z" fill="var(--green)" fill-opacity=".5"/>
+        <path d="M 700 420 L 633 360 A 90 90 0 0 0 610 420 Z" fill="#e9a23b" fill-opacity=".6"/>
+      </svg>
+      <svg class="geo" width="640" height="300" viewBox="0 0 640 300" data-at="1:сложите">
+        <line x1="20" y1="240" x2="620" y2="240" stroke="var(--text-primary)" stroke-width="5"/>
+        <path d="M 320 240 L 470 240 A 150 150 0 0 0 409 119 Z" fill="var(--primary)" fill-opacity=".5"/>
+        <path d="M 320 240 L 409 119 A 150 150 0 0 0 220 128 Z" fill="var(--green)" fill-opacity=".5"/>
+        <path d="M 320 240 L 220 128 A 150 150 0 0 0 170 240 Z" fill="#e9a23b" fill-opacity=".6"/>
+        <text x="270" y="290" font-style="normal" font-size="40">180°</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2. Теорема
+       КАДР:
+         Треугольник ABC, через вершину B проведена прямая, параллельная AC. Накрест лежащие углы подсвечены одинаковыми цветами.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="∠A + ∠B + ∠C = 180°.">Сумма углов любого треугольника равна ста восьмидесяти градусам.</p>
+    <p class="say">Доказательство: через вершину проведём прямую, параллельную основанию. Накрест лежащие углы равны, и три угла собираются в развёрнутый.</p>
+    <div class="h" data-at="0+0.2">Сумма <em>углов</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="520" viewBox="0 0 900 520">
+        <polygon points="120,460 420,100 780,460" fill="var(--bg-primary)" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round" data-at="1"/>
+        <path d="M 120 460 L 200 460 A 80 80 0 0 0 171 399 Z" fill="var(--primary)" fill-opacity=".45" data-at="1"/>
+        <path d="M 780 460 L 724 403 A 80 80 0 0 0 700 460 Z" fill="var(--green)" fill-opacity=".45" data-at="1"/>
+        <path d="M 420 100 L 369 161 A 80 80 0 0 0 476 157 Z" fill="#e9a23b" fill-opacity=".55" data-at="1"/>
+        <g data-at="2">
+          <line x1="40" y1="100" x2="860" y2="100" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="14 10"/>
+          <path d="M 420 100 L 340 100 A 80 80 0 0 0 369 161 Z" fill="var(--primary)" fill-opacity=".45"/>
+          <path d="M 420 100 L 476 157 A 80 80 0 0 0 500 100 Z" fill="var(--green)" fill-opacity=".45"/>
+        </g>
+        <text x="80" y="505">A</text><text x="405" y="80">B</text><text x="790" y="505">C</text>
+      </svg>
+      <div class="m" style="font-size: 76px" data-at="1">∠A + ∠B + ∠C<br>= <span class="blue">180°</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Внешний угол
+       КАДР:
+         Продолжение стороны AC за вершину C; внешний угол при C отмечен. Подпись: внешний = ∠A + ∠B.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="∠внешн = ∠A + ∠B.">Внешний угол треугольника — это угол, смежный с внутренним. Он равен сумме двух других внутренних углов, не смежных с ним.</p>
+    <p class="say">Почему? И внешний угол, и сумма двух других дополняют третий угол до ста восьмидесяти.</p>
+    <div class="h" data-at="0+0.2">Внешний <em>угол</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="1000" height="520" viewBox="0 0 1000 520">
+        <polygon points="80,460 380,100 680,460" fill="var(--bg-primary)" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="680" y1="460" x2="960" y2="460" stroke="var(--text-primary)" stroke-width="5" stroke-dasharray="14 10" data-at="1"/>
+        <path d="M 680 460 L 780 460 A 100 100 0 0 0 616 383 Z" fill="var(--dark-red)" fill-opacity=".3" data-at="1"/>
+        <path d="M 80 460 L 160 460 A 80 80 0 0 0 131 399 Z" fill="var(--primary)" fill-opacity=".45" data-at="1:сумме"/>
+        <path d="M 380 100 L 329 161 A 80 80 0 0 0 431 161 Z" fill="var(--primary)" fill-opacity=".45" data-at="1:сумме"/>
+        <text x="40" y="505">A</text><text x="365" y="80">B</text><text x="670" y="510">C</text>
+      </svg>
+      <div class="m" style="font-size: 70px" data-at="1:Он равен">∠<sub>внеш</sub> = ∠A + ∠B</div>
+    </div>
+  </section>
+
+  <!-- 4. Пример
+       КАДР:
+         ∠A = 50°, ∠B = 70° → ∠C = 60°, внешний при C = 120°.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="∠C = 60°, внешний = 120°.">Если два угла — пятьдесят и семьдесят градусов, третий — шестьдесят, а внешний угол при нём — сто двадцать.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top: 30px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="0+0.6"><div class="label">∠A</div><div class="m md">50°</div></div>
+      <div class="card" style="flex: 1" data-at="0+0.8"><div class="label">∠B</div><div class="m md">70°</div></div>
+      <div class="card glow" style="flex: 1" data-at="1:третий"><div class="label">∠C</div><div class="m md">180° − 120° = <span class="blue">60°</span></div></div>
+      <div class="card" style="flex: 1" data-at="1:внешний"><div class="label">внешний при C</div><div class="m md"><span class="blue">120°</span></div></div>
+    </div>
+    <svg class="geo" width="1000" height="470" viewBox="0 0 1000 470" style="margin: 10px auto 0; display: block" data-at="0+0.6">
+      <polygon points="80,420 388,53 600,420" fill="var(--bg-primary)" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="600" y1="420" x2="860" y2="420" stroke="var(--text-primary)" stroke-width="5" stroke-dasharray="14 10"/>
+      <path d="M 80 420 L 160 420 A 80 80 0 0 0 131 359 Z" fill="var(--primary)" fill-opacity=".45"/>
+      <path d="M 388 53 L 337 114 A 80 80 0 0 0 428 122 Z" fill="var(--primary)" fill-opacity=".45"/>
+      <path d="M 600 420 L 560 351 A 80 80 0 0 0 520 420 Z" fill="var(--green)" fill-opacity=".5" data-at="1:третий"/>
+      <path d="M 600 420 L 680 420 A 80 80 0 0 0 560 351 Z" fill="var(--dark-red)" fill-opacity=".3" data-at="1:внешний"/>
+      <text x="40" y="455">A</text><text x="373" y="38">B</text><text x="590" y="462">C</text>
+      <text x="170" y="400" font-style="normal" font-size="34">50°</text>
+      <text x="365" y="170" font-style="normal" font-size="34">70°</text>
+      <text x="445" y="400" font-style="normal" font-size="34" data-at="1:третий">60°</text>
+      <text x="705" y="400" font-style="normal" font-size="34" data-at="1:внешний">120°</text>
+    </svg>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

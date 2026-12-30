@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Выше и ниже оси</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. По графику
+       КАДР:
+         Волнистый график. Части над осью Ox окрашены зелёным, под осью — красным. Под осью отмечены промежутки «+» и «−».
+  -->
+  <section class="scene">
+    <p class="say">Функция положительна там, где её график выше оси икс, и отрицательна там, где ниже.</p>
+    <p class="say">Такие промежутки называют промежутками знакопостоянства.</p>
+    <div class="h" data-at="0+0.2">Выше и ниже <em>оси</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-5,6" data-y="-5,5" data-w="800" data-h="600" data-fns="0.12*(x+3)*(x-1)*(x-4); x>-3&&x<1 ? 0.12*(x+3)*(x-1)*(x-4) : NaN|green; x>4 ? 0.12*(x+3)*(x-1)*(x-4) : NaN|green; x<-3 ? 0.12*(x+3)*(x-1)*(x-4) : NaN|red; x>1&&x<4 ? 0.12*(x+3)*(x-1)*(x-4) : NaN|red" data-fns-at="0+0.5; 1; 1; 1:отрицательна; 1:отрицательна"></div>
+      <div class="col" style="gap: 24px">
+        <span class="chip green" style="font-size: 38px" data-at="1">выше оси — f(x) &gt; 0</span>
+        <span class="chip red" style="font-size: 38px" data-at="1:отрицательна">ниже оси — f(x) &lt; 0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Нули — границы
+       КАДР:
+         Нули функции (−3, 1, 4) делят ось на интервалы. Над каждым интервалом знак.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Границы промежутков — нули функции и точки, где функция не определена. Между ними знак сохраняется.</p>
+    <div class="h" data-at="0+0.2">Нули — <em>границы</em></div>
+    <div style="margin-top: 160px" data-at="1">
+      <div class="fig-line" data-from="-6" data-to="7" data-labels="-3,1,4" data-w="1600" data-crit="-3:o,1:o,4:o" data-signs="-,+,-,+" data-signs-at="1:Между"></div>
+    </div>
+    <div class="row" style="margin-top: 70px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="note" style="font-size: 38px; color: var(--text-primary)">границы: нули <span class="blue">−3, 1, 4</span> и точки, где f не определена</div></div>
+      <div class="card" style="flex: 1" data-at="1:Между"><div class="note" style="font-size: 38px; color: var(--text-primary)">между границами знак <b>сохраняется</b></div></div>
+    </div>
+  </section>
+
+  <!-- 3. По формуле — метод интервалов
+       КАДР:
+         f(x) = (x − 1)(x + 3): точки −3 и 1, знаки +, −, +. Ответ: f > 0 на (−∞; −3) ∪ (1; +∞), f < 0 на (−3; 1).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(x − 1)(x + 3): + − +.">По формуле — это знакомый метод интервалов. Икс минус один на икс плюс три: плюс, минус, плюс.</p>
+    <p class="say" data-sub="f &gt; 0: (−∞; −3) ∪ (1; +∞); f &lt; 0: (−3; 1).">Функция положительна левее минус трёх и правее единицы, а отрицательна между ними.</p>
+    <div class="h" data-at="0+0.2">Метод <em>интервалов</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 20px" data-at="0+0.6">f(x) = (x − 1)(x + 3)</div>
+    <div style="margin-top: 150px" data-at="1">
+      <div class="fig-line" data-from="-6" data-to="4" data-labels="-3,1" data-w="1600" data-crit="-3:o,1:o" data-signs="+,-,+" data-signs-at="1:плюс, минус"></div>
+    </div>
+    <div class="col" style="margin-top: 40px; gap: 16px">
+      <div class="m md" data-at="2">f &gt; 0: &nbsp;<span class="blue">(−∞; −3) ∪ (1; +∞)</span></div>
+      <div class="m md" data-at="2:а отрицательна">f &lt; 0: &nbsp;<span class="blue">(−3; 1)</span></div>
+    </div>
+  </section>
+
+  <!-- 4. Нули не входят
+       КАДР:
+         Подпись «на концах f = 0 — ни +, ни −, скобки круглые».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">В самих нулях функция равна нулю, поэтому в промежутки знакопостоянства они не входят — скобки круглые.</p>
+    <div class="h" data-at="0+0.2">Нули <em>не входят</em></div>
+    <div class="card glow" style="margin-top: 80px" data-at="1"><div class="note" style="font-size: 42px; color: var(--text-primary)">в нулях f = 0 — ни «+», ни «−», скобки <b>круглые</b></div></div>
+    <div style="margin-top: 110px" data-at="1+1">
+      <div class="fig-line" data-from="-6" data-to="4" data-labels="-3,1" data-w="1600" data-crit="-3:o,1:o" data-signs="+,-,+"></div>
+    </div>
+    <div class="m md" style="margin-top: 40px" data-at="1+1">f &lt; 0: &nbsp;<span class="blue">(−3; 1)</span>, &nbsp;а не [−3; 1]</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

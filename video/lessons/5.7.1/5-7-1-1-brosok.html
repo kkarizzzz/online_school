@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Задача про брошенный мяч</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Как устроено задание 10
+       КАДР:
+         Текст задачи с формулой h(t) = 1,6 + 8t − 5t². Ключевые фразы подсвечены: «формула», «известные величины», «вопрос».
+  -->
+  <section class="scene">
+    <p class="say">Задание девять выглядит страшно: длинный физический текст и формула. Но по сути это обычное уравнение. Нужно понять, что подставить и что найти.</p>
+    <div class="h" data-at="0+0.2">Как устроено задание 10</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:20px"><svg width="760" height="520" viewBox="0 0 760 520" style="overflow: visible"><line x1="20" y1="460.0" x2="760" y2="460.0" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><line x1="40.0" y1="20" x2="40.0" y2="460" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><text x="760" y="504.0" font-size="28" fill="#6c7077" text-anchor="end">t, с</text><text x="56.0" y="34" font-size="28" fill="#6c7077" text-anchor="start">h, м</text><path d="M40.0,336.9 L48.4,323.5 L56.7,310.4 L65.1,297.8 L73.4,285.5 L81.8,273.6 L90.2,262.0 L98.5,250.8 L106.9,240.0 L115.2,229.6 L123.6,219.6 L131.9,209.9 L140.3,200.7 L148.7,191.7 L157.0,183.2 L165.4,175.1 L173.7,167.3 L182.1,159.9 L190.4,152.8 L198.8,146.2 L207.2,139.9 L215.5,134.0 L223.9,128.5 L232.2,123.4 L240.6,118.6 L249.0,114.2 L257.3,110.2 L265.7,106.6 L274.0,103.3 L282.4,100.4 L290.8,97.9 L299.1,95.8 L307.5,94.0 L315.8,92.6 L324.2,91.6 L332.5,91.0 L340.9,90.8 L349.3,90.9 L357.6,91.4 L366.0,92.3 L374.3,93.5 L382.7,95.2 L391.1,97.2 L399.4,99.6 L407.8,102.3 L416.1,105.5 L424.5,109.0 L432.8,112.9 L441.2,117.2 L449.6,121.8 L457.9,126.8 L466.3,132.2 L474.6,138.0 L483.0,144.2 L491.3,150.7 L499.7,157.6 L508.1,164.9 L516.4,172.6 L524.8,180.6 L533.1,189.0 L541.5,197.8 L549.9,207.0 L558.2,216.5 L566.6,226.4 L574.9,236.7 L583.3,247.4 L591.6,258.4 L600.0,269.9 L608.4,281.7 L616.7,293.8 L625.1,306.4 L633.4,319.3 L641.8,332.6 L650.2,346.3 L658.5,360.4 L666.9,374.8 L675.2,389.6 L683.6,404.8 L691.9,420.4 L700.3,436.3 L708.7,452.7" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><circle cx="40.0" cy="336.9230769230769" r="14" fill="var(--dark-red)"/><text x="60.0" y="380.9230769230769" font-size="28" fill="var(--dark-red)" text-anchor="start">бросок: 1,6 м</text><circle cx="342.22222222222223" cy="90.76923076923077" r="14" fill="var(--green)"/></svg><div class="col" style="gap:32px;align-items:flex-start;"><div class="card" style="width:860px" data-at="1~0.1"><div class="label">задача</div><div class="note" style="font-size:38px;color:var(--text-primary);line-height:1.5">Мяч брошен вверх. Его высота над землёй задана <span class="hl b" data-hl="1:формула">формулой</span><div class="m " style="font-size:64px;margin:12px 0">h(t) = 1,6 + 8t − 5t^{2}</div>Сколько секунд мяч будет на высоте не менее 3 м?</div></div><div class="row" style="gap:20px"><span class="chip blue" data-at="1:формула">формула</span><span class="chip green" data-at="1:подставить">известные величины</span><span class="chip red" data-at="1:найти">вопрос</span></div></div></div>
+  </section>
+
+  <!-- 2. Пример
+       КАДР:
+         «Мяч брошен вверх, h(t) = 1,6 + 8t − 5t². Сколько секунд мяч будет на высоте не менее 3 м?» Неравенство 1,6 + 8t − 5t² ≥ 3 → 5t² − 8t + 1,4 ≤ 0 → t от 0,2 до 1,4 → 1,2 с.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="1,6 + 8t − 5t² ≥ 3.">Высота мяча задана формулой. Сколько секунд он находится на высоте не меньше трёх метров? Составляем неравенство: высота больше или равна трём.</p>
+    <p class="say" data-sub="5t² − 8t + 1,4 ≤ 0: t ∈ [0,2; 1,4].">Получаем пять тэ в квадрате минус восемь тэ плюс одна целая четыре десятых меньше или равно нулю. Корни — ноль целых две десятых и одна целая четыре десятых.</p>
+    <p class="say">Мяч был выше трёх метров одну целую две десятых секунды — это разность корней.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:10px"><svg width="760" height="560" viewBox="0 0 760 560" style="overflow: visible"><line x1="20" y1="500.0" x2="760" y2="500.0" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><line x1="40.0" y1="20" x2="40.0" y2="500" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><text x="760" y="544.0" font-size="28" fill="#6c7077" text-anchor="end">t, с</text><text x="56.0" y="34" font-size="28" fill="#6c7077" text-anchor="start">h, м</text><path d="M40.0,364.6 L48.4,349.8 L56.7,335.5 L65.1,321.5 L73.4,308.0 L81.8,294.9 L90.2,282.2 L98.5,269.9 L106.9,258.1 L115.2,246.6 L123.6,235.6 L131.9,224.9 L140.3,214.7 L148.7,204.9 L157.0,195.5 L165.4,186.6 L173.7,178.0 L182.1,169.9 L190.4,162.1 L198.8,154.8 L207.2,147.9 L215.5,141.4 L223.9,135.4 L232.2,129.7 L240.6,124.5 L249.0,119.6 L257.3,115.2 L265.7,111.2 L274.0,107.6 L282.4,104.5 L290.8,101.7 L299.1,99.4 L307.5,97.4 L315.8,95.9 L324.2,94.8 L332.5,94.1 L340.9,93.9 L349.3,94.0 L357.6,94.5 L366.0,95.5 L374.3,96.9 L382.7,98.7 L391.1,100.9 L399.4,103.5 L407.8,106.6 L416.1,110.0 L424.5,113.9 L432.8,118.2 L441.2,122.9 L449.6,128.0 L457.9,133.5 L466.3,139.5 L474.6,145.8 L483.0,152.6 L491.3,159.8 L499.7,167.4 L508.1,175.4 L516.4,183.8 L524.8,192.6 L533.1,201.9 L541.5,211.6 L549.9,221.7 L558.2,232.1 L566.6,243.1 L574.9,254.4 L583.3,266.1 L591.6,278.3 L600.0,290.8 L608.4,303.8 L616.7,317.2 L625.1,331.0 L633.4,345.3 L641.8,359.9 L650.2,375.0 L658.5,390.4 L666.9,406.3 L675.2,422.6 L683.6,439.3 L691.9,456.4 L700.3,474.0 L708.7,491.9" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><line data-at="1:трёх" x1="40" y1="246.15384615384616" x2="760" y2="246.15384615384616" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="14 10" stroke-linecap="round"/><text data-at="1:трёх" x="34" y="222" font-size="30" fill="var(--dark-red)" text-anchor="end" font-weight="700">h = 3</text><line data-at="2" x1="115.55555555555556" y1="246.15384615384616" x2="115.55555555555556" y2="500.0" stroke="#6c7077" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/><line data-at="2" x1="568.8888888888888" y1="246.15384615384616" x2="568.8888888888888" y2="500.0" stroke="#6c7077" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/><circle data-at="2" cx="115.55555555555556" cy="246.15384615384616" r="13" fill="var(--green)"/><circle data-at="2" cx="568.8888888888888" cy="246.15384615384616" r="13" fill="var(--green)"/><text data-at="2" x="115.55555555555556" y="536.0" font-size="30" fill="var(--green)" text-anchor="middle" font-weight="700">0,2</text><text data-at="2" x="568.8888888888888" y="536.0" font-size="30" fill="var(--green)" text-anchor="middle" font-weight="700">1,4</text><g data-at="3"><path d="M116,176 L116,156 L569,156 L569,176" stroke="var(--green)" stroke-width="5" fill="none"/><text x="342.2222222222222" y="142.15384615384616" font-size="36" fill="var(--green)" text-anchor="middle" font-weight="700">1,2 с</text></g></svg><div class="col" style="gap:22px;align-items:flex-start;"><div class="m " style="font-size:68px;" data-at="1:Составляем">1,6 + 8t − 5t^{2} ≥ 3</div><div class="m " style="font-size:68px;" data-at="2">5t^{2} − 8t + 1,4 ≤ 0</div><div class="m blue" style="font-size:68px;" data-at="2:Корни">t ∈ [0,2; 1,4]</div><div class="card glow" style="" data-at="3"><div class="label">время над 3 м — разность корней</div><div class="m " style="font-size:76px;">1,4 − 0,2 = <span class="blue hl" data-hl="3:одну целую">1,2</span> с</div></div></div></div>
+  </section>
+
+  <!-- 3. Алгоритм
+       КАДР:
+         Шаги: «1. Выписать формулу. 2. Подставить числа. 3. Решить. 4. Отобрать ответ по смыслу».
+  -->
+  <section class="scene">
+    <p class="say">Алгоритм всегда один: выписали формулу, подставили известные числа, решили уравнение или неравенство и выбрали ответ, который подходит по смыслу задачи.</p>
+    <div class="h" data-at="0+0.2">Алгоритм</div>
+    <div class="row" style="gap:26px;margin-top:70px;justify-content:center"><div class="card" style="width:390px;min-height:380px" data-at="1:выписали"><div class="label"><span class="chip blue">1</span></div><div style="font-size:40px;font-weight:700;margin-bottom:28px">выписать формулу</div><div class="m " style="font-size:36px;">h(t) = 1,6 + 8t − 5t^{2}</div></div><div class="card" style="width:390px;min-height:380px" data-at="1:подставили"><div class="label"><span class="chip blue">2</span></div><div style="font-size:40px;font-weight:700;margin-bottom:28px">подставить числа</div><div class="m " style="font-size:36px;">1,6 + 8t − 5t^{2} ≥ 3</div></div><div class="card" style="width:390px;min-height:380px" data-at="1:решили"><div class="label"><span class="chip blue">3</span></div><div style="font-size:40px;font-weight:700;margin-bottom:28px">решить</div><div class="m " style="font-size:36px;">t ∈ [0,2; 1,4]</div></div><div class="card glow" style="width:390px;min-height:380px" data-at="1:выбрали"><div class="label"><span class="chip blue">4</span></div><div style="font-size:40px;font-weight:700;margin-bottom:28px">отобрать по смыслу</div><div class="m " style="font-size:36px;">ответ: 1,2 с</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

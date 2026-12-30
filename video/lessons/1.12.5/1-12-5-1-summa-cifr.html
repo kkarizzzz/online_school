@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Число и сумма цифр</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Почему признак работает -->
+  <section class="scene">
+    <p class="say" data-sub="n ≡ S(n) (mod 9).">Признак делимости на девять — следствие сравнений. Десять даёт остаток один при делении на девять, значит, любое число сравнимо с суммой своих цифр по модулю девять.</p>
+    <div class="h" data-at="0+0.2">Почему признак <em>работает</em></div>
+    <div class="card" style="margin-top: 36px; text-align: center" data-at="1"><div class="label">Разложим число</div><div class="m" style="font-size: 76px">4725 = 4·1000 + 7·100 + 2·10 + 5</div></div>
+    <div class="card" style="margin-top: 28px; text-align: center" data-at="1:Десять"><div class="m" style="font-size: 76px">10 ≡ <span class="blue">1</span> (mod 9)</div><div class="note">значит 100 ≡ 1, 1000 ≡ 1</div></div>
+    <div class="card glow" style="margin-top: 28px; text-align: center" data-at="1:любое"><div class="m" style="font-size: 76px">4725 ≡ 4 + 7 + 2 + 5 = <span class="blue">18</span> ≡ 0 (mod 9)</div></div>
+  </section>
+
+  <!-- 2. Следствие -->
+  <section class="scene" data-poster>
+    <p class="say">Отсюда важное свойство: число минус сумма его цифр всегда делится на девять.</p>
+    <div class="h" data-at="0+0.2">Следствие</div>
+    <div class="card glow" style="margin-top: 44px; text-align: center" data-at="1"><div class="m" style="font-size: 110px">n − S(n) <span class="blue">⋮ 9</span></div></div>
+    <div class="card" style="margin-top: 36px; text-align: center" data-at="1:число">
+      <div class="label">Пример: n = 4725</div>
+      <div class="m md">4725 − 18 = 4707 = 9 · <span class="blue">523</span></div>
+    </div>
+    <div class="row" style="margin-top: 26px; justify-content: center" data-at="1:всегда">
+      <span class="chip green">S(n) — сумма цифр</span>
+    </div>
+  </section>
+
+  <!-- 3. Модуль 11 -->
+  <section class="scene">
+    <p class="say">По модулю одиннадцать десять сравнимо с минус единицей. Поэтому работает знакочередующаяся сумма цифр.</p>
+    <div class="h" data-at="0+0.2">Модуль <em>11</em></div>
+    <div class="card" style="margin-top: 40px; text-align: center" data-at="1:По модулю"><div class="m" style="font-size: 100px">10 ≡ <span class="blue">−1</span> (mod 11)</div></div>
+    <div class="card glow" style="margin-top: 32px; text-align: center" data-at="1:знакочередующаяся"><div class="label">Пример: 987654</div><div class="m" style="font-size: 70px">4 − 5 + 6 − 7 + 8 − 9 = −3 ≡ <span class="blue">8</span></div><div class="note">цифры берём с конца, знаки чередуем</div></div>
+  </section>
+
+  <!-- 4. Оценки -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="S(n) ≤ 9k, n ≥ 10^(k−1).">В задачах девятнадцать часто используют оценку: сумма цифр не больше девяти, умноженного на число цифр, а само число растёт гораздо быстрее.</p>
+    <div class="h" data-at="0+0.2">Оценки</div>
+    <div class="card glow" style="margin-top: 36px; text-align: center" data-at="1:сумма"><div class="label">k-значное число n</div><div class="m" style="font-size: 90px">S(n) ≤ <span class="blue">9k</span></div></div>
+    <div class="card" style="margin-top: 28px; text-align: center" data-at="1:само"><div class="m" style="font-size: 90px">n ≥ <span class="blue">10^{k−1}</span></div></div>
+    <div class="card" style="margin-top: 28px" data-at="1:быстрее">
+      <div class="label">Сравним</div>
+      <div class="row" style="gap: 24px; justify-content: center">
+        <div class="m md">k = 3: S ≤ 27, n ≥ 100</div>
+        <div class="m md">k = 6: S ≤ 54, n ≥ 100 000</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Каждому x — один y</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; align-items: center; }
+  .xt { display: inline-grid; grid-template-columns: repeat(4, 90px); grid-auto-rows: 70px; border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; font-family: var(--font-serif); font-size: 36px; text-align: center; }
+  .xt > div { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Автомат с газировкой: нажимаешь кнопку (x) — выпадает напиток (y). Одна кнопка — один напиток. Сломанный автомат: одна кнопка — два разных напитка, красный крест.
+  -->
+  <section class="scene">
+    <p class="say">Нажимаете кнопку в автомате — получаете напиток. Хороший автомат на одну и ту же кнопку всегда выдаёт одно и то же.</p>
+    <p class="say">Функция — это такой правильный автомат: каждому входному значению соответствует ровно одно выходное.</p>
+    <div class="h" data-at="0+0.2">Автомат</div>
+    <div class="row" style="margin-top: 70px; gap: 40px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="m md">кнопка x → напиток y</div><span class="chip green" style="font-size: 34px">одна кнопка — один напиток</span></div>
+      <div class="card bad" style="flex: 1" data-at="1:всегда"><div class="m md">x → y<sub>1</sub>, y<sub>2</sub>?</div><span class="chip red" style="font-size: 34px">сломанный автомат</span></div>
+    </div>
+    <div class="note" style="margin-top: 40px; font-size: 40px" data-at="2">функция: каждому входу — <b>ровно одно</b> значение</div>
+  </section>
+
+  <!-- 2. Определение
+       КАДР:
+         Карточка: «Функция — правило, по которому каждому x из области определения соответствует ровно одно y». Запись y = f(x). Пример f(x) = x² + 1, f(2) = 5.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="y = f(x).">Функция — правило, по которому каждому икс соответствует ровно одно значение игрек. Пишут: игрек равно эф от икс.</p>
+    <p class="say" data-sub="f(x) = x² + 1, f(2) = 5.">Икс называют аргументом, игрек — значением функции. Если эф от икс — икс в квадрате плюс один, то эф от двух равно пяти.</p>
+    <div class="h" data-at="0+0.2">Определение</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 110px">y = f(x)</div></div>
+    <div class="row" style="margin-top: 30px; gap: 24px">
+      <span class="chip" style="font-size: 36px" data-at="2">x — аргумент</span><span class="chip" style="font-size: 36px" data-at="2:значением">y — значение функции</span>
+    </div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <div class="m" style="font-size: 90px" data-at="2:Если">f(x) = x^{2} + 1, &nbsp;f(2) = <span class="blue">5</span></div>
+      <div class="xt m" data-at="2:Если"><div>x</div><div>0</div><div>1</div><div>2</div><div>f</div><div>1</div><div>2</div><div class="blue">5</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Способы задания
+       КАДР:
+         Три карточки: формула y = 2x + 1; таблица x | y; график на плоскости.
+  -->
+  <section class="scene">
+    <p class="say">Функцию задают формулой, таблицей или графиком. График — это все точки с координатами икс и эф от икс.</p>
+    <div class="h" data-at="0+0.2">Способы <em>задания</em></div>
+    <div class="three">
+      <div class="card" data-at="1:формулой"><div class="label">формула</div><div class="m md">y = 2x + 1</div></div>
+      <div class="card" data-at="1:таблицей"><div class="label">таблица</div><div class="xt m"><div>x</div><div>0</div><div>1</div><div>2</div><div>y</div><div>1</div><div>3</div><div>5</div></div></div>
+      <div class="card" data-at="1:графиком"><div class="label">график</div><div class="fig-plot" data-x="-2,3" data-y="-2,6" data-w="380" data-h="300" data-fns="2*x+1"></div></div>
+    </div>
+  </section>
+
+  <!-- 4. Тест вертикальной прямой
+       КАДР:
+         Два рисунка: парабола — вертикальная линия пересекает её один раз ✓; окружность — дважды ✗.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Как по рисунку понять, функция это или нет? Проведите вертикальную прямую. Если где-то она пересекает линию дважды, это не график функции: одному икс соответствуют два игрека.</p>
+    <div class="h" data-at="0+0.2">Вертикальная <em>прямая</em></div>
+    <div class="row" style="margin-top: 50px; gap: 60px">
+      <div class="card" style="flex: 1" data-at="1">
+        <div class="fig-plot" data-x="-3,3" data-y="-1,5" data-w="560" data-h="400" data-fns="x*x" data-vlines="1"></div>
+        <span class="chip green" style="font-size: 34px">одно пересечение — функция</span>
+      </div>
+      <div class="card bad" style="flex: 1" data-at="1:дважды">
+        <div class="fig-plot" data-x="-3,3" data-y="-3,3" data-w="560" data-h="400" data-fns="sqrt(4-x*x); -sqrt(4-x*x)" data-vlines="1"></div>
+        <span class="chip red" style="font-size: 34px">два пересечения — не функция</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

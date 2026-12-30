@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Высота и средняя линия</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Высота
+       КАДР:
+         Три треугольника: остроугольный (высота внутри), прямоугольный (высота — катет), тупоугольный (высота вне, к продолжению стороны, пунктиром).
+  -->
+  <section class="scene">
+    <p class="say">Высота — перпендикуляр из вершины к прямой, содержащей противоположную сторону.</p>
+    <p class="say">В остроугольном треугольнике все высоты внутри. В прямоугольном две высоты — это катеты. В тупоугольном высоты из острых углов падают на продолжение сторон.</p>
+    <div class="h" data-at="0+0.2">Высота</div>
+    <div class="note" style="margin-top: 20px" data-at="1">перпендикуляр из вершины к прямой, содержащей противоположную сторону</div>
+    <svg class="geo" width="1760" height="460" viewBox="0 0 1760 460" style="margin-top: 20px">
+      <g data-at="2">
+        <polygon points="40,400 230,80 500,400" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="230" y1="80" x2="230" y2="400" stroke="var(--dark-red)" stroke-width="5"/>
+        <path d="M 230 370 L 260 370 L 260 400" fill="none" stroke="var(--dark-red)" stroke-width="3"/>
+        <text x="150" y="450" font-style="normal" font-size="30" fill="var(--text-secondary)">остроугольный</text>
+      </g>
+      <g data-at="2:В прямоугольном">
+        <polygon points="620,400 620,80 1000,400" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="620" y1="80" x2="620" y2="400" stroke="var(--dark-red)" stroke-width="7"/>
+        <path d="M 620 370 L 650 370 L 650 400" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <text x="700" y="450" font-style="normal" font-size="30" fill="var(--text-secondary)">прямоугольный</text>
+      </g>
+      <g data-at="2:В тупоугольном">
+        <polygon points="1300,400 1180,140 1700,400" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="1300" y1="400" x2="1120" y2="400" stroke="var(--text-secondary)" stroke-width="3" stroke-dasharray="10 8"/>
+        <line x1="1180" y1="140" x2="1180" y2="400" stroke="var(--dark-red)" stroke-width="5" stroke-dasharray="12 8"/>
+        <path d="M 1180 370 L 1210 370 L 1210 400" fill="none" stroke="var(--dark-red)" stroke-width="3"/>
+        <text x="1350" y="450" font-style="normal" font-size="30" fill="var(--text-secondary)">тупоугольный</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 2. Средняя линия
+       КАДР:
+         Средняя линия MN соединяет середины AB и BC; MN ∥ AC, MN = AC/2. Нижняя сторона подсвечена, верхний «маленький» треугольник подобен большому.
+  -->
+  <section class="scene" data-poster data-tail="1.8">
+    <p class="say" data-sub="MN ∥ AC, MN = AC/2.">Средняя линия соединяет середины двух сторон. Она параллельна третьей стороне и равна её половине.</p>
+    <div class="h" data-at="0+0.2">Средняя <em>линия</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="540" viewBox="0 0 900 540">
+        <polygon points="215,270 330,80 515,270" fill="var(--green)" fill-opacity=".12" data-at="1:равна"/>
+        <polygon points="100,460 330,80 700,460" fill="none" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="215" y1="270" x2="515" y2="270" stroke="var(--primary)" stroke-width="7" data-at="1"/>
+        <line x1="100" y1="460" x2="700" y2="460" stroke="var(--primary)" stroke-width="7" stroke-opacity=".35" data-at="1:параллельна"/>
+        <circle cx="215" cy="270" r="10" fill="var(--primary)" data-at="1"/><circle cx="515" cy="270" r="10" fill="var(--primary)" data-at="1"/>
+        <text x="60" y="510">A</text><text x="315" y="60">B</text><text x="710" y="510">C</text><text x="165" y="270">M</text><text x="530" y="270">N</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 90px" data-at="1:параллельна">MN ∥ AC</div>
+        <div class="m" style="font-size: 90px" data-at="1:половине">MN = \frac{AC}{2}</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

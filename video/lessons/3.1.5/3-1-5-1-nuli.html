@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Где график пересекает ось x</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         График кубической кривой пересекает ось Ox в трёх точках — они вспыхивают. Подпись «нули: f(x) = 0».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="f(x) = 0.">Нули функции — это значения икс, при которых функция равна нулю.</p>
+    <p class="say">На графике это точки, где он пересекает или касается оси икс.</p>
+    <div class="h" data-at="0+0.2">Нули <em>функции</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-4,5" data-y="-5,5" data-w="760" data-h="600" data-fns="0.3*(x+2)*(x-1)*(x-3.5)" data-fns-at="0+0.5" data-pts="-2,0,; 1,0,; 3.5,0," data-pts-at="2"></div>
+      <div class="m" style="font-size: 100px" data-at="1">f(x) = 0</div>
+    </div>
+  </section>
+
+  <!-- 2. По формуле
+       КАДР:
+         f(x) = x² − x − 6 = 0 → x = 3, x = −2. Точки (3; 0) и (−2; 0) на параболе.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x² − x − 6 = 0 ⇒ x = 3, x = −2.">Чтобы найти нули, решаем уравнение эф от икс равно нулю. Икс в квадрате минус икс минус шесть равен нулю при трёх и минус двух.</p>
+    <div class="h" data-at="0+0.2">По <em>формуле</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-4,5" data-y="-8,4" data-w="700" data-h="600" data-fns="x*x-x-6" data-fns-at="0+0.5" data-pts="-2,0,; 3,0," data-pts-at="1:при трёх"></div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 80px" data-at="1">x^{2} − x − 6 = 0</div>
+        <div class="m" style="font-size: 80px" data-at="1:при трёх">x = 3, &nbsp;x = −2</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Важно: x, а не точка
+       КАДР:
+         Ответ «нули: −2 и 3» (зелёным). Перечёркнуто «(−2; 0)» с подписью «в ответ пишем x».
+  -->
+  <section class="scene">
+    <p class="say">Ответ — это значения икс, а не точки. Нули функции: минус два и три.</p>
+    <div class="h" data-at="0+0.2">Ответ — <em>значения x</em></div>
+    <div class="row" style="margin-top: 80px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="m md">нули: <span class="blue">−2 и 3</span></div>
+        <div class="fig-line" data-from="-5" data-to="6" data-labels="-2,3" data-w="760" data-points="-2,3"></div></div>
+      <div class="card bad" style="flex: 1" data-at="1+0.8"><div class="m md"><span class="strike" data-hl="1+1.2">(−2; 0)</span></div>
+        <div class="note" style="margin-top: 20px">это точка на плоскости, а не значение x</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Ось y
+       КАДР:
+         Отдельно: пересечение с Oy — f(0). Для этой параболы f(0) = −6, точка (0; −6).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="f(0) = −6.">Не путайте с пересечением оси игрек: там икс равен нулю, и значение просто эф от нуля. Здесь это минус шесть.</p>
+    <div class="h" data-at="0+0.2">Пересечение <em>с осью y</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-4,5" data-y="-8,4" data-w="700" data-h="600" data-fns="x*x-x-6" data-pts="0,-6," data-pts-at="1:минус шесть"></div>
+      <div class="m" style="font-size: 100px" data-at="1:эф от нуля">f(0) = <span class="blue">−6</span></div>
+    </div>
+  </section>
+
+  <!-- 5. С ОДЗ
+       КАДР:
+         f(x) = (x² − 1)/(x − 1): корни числителя ±1, но x = 1 не в D(f) → нуль только −1. На графике «дырка» в точке (1; 2).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">И помните об области определения: у дроби икс в квадрате минус один на икс минус один нуль только один — минус один. В единице функция не существует.</p>
+    <div class="h" data-at="0+0.2">Помните <em>про ОДЗ</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div style="position: relative" data-at="0+0.5">
+        <div class="fig-plot" data-x="-3,4" data-y="-2,5" data-w="700" data-h="600" data-fns="x+1" data-pts="-1,0,"></div>
+        <svg width="740" height="600" style="position: absolute; left: 0; top: 0; overflow: visible"><circle cx="400" cy="257" r="14" fill="#fff" stroke="#1219F3" stroke-width="5"/></svg>
+      </div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 80px" data-at="1">f(x) = \frac{x^{2} − 1}{x − 1}</div>
+        <div class="m" style="font-size: 70px" data-at="1:нуль только">нуль: <span class="blue">x = −1</span></div>
+        <div class="note" data-at="1:не существует">x = 1 — не в D(f)</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Монеты и кубики</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .ball { display:inline-block; width:var(--s,96px); height:var(--s,96px); border-radius:50%; background:var(--primary); box-shadow: inset -8px -10px 0 rgba(0,0,0,.18); }
+  .ball.r { background: var(--dark-red); }
+  .bx { display:grid; gap:14px; padding:34px; border-radius:28px; background:var(--bg-secondary); border:3px solid var(--text-primary); justify-self:start; }
+  .big { font-size: 96px; }
+  .two { display:grid; grid-template-columns: auto 1fr; gap:56px; align-items:center; margin-top:44px; }
+  .bar { display:flex; height:90px; border-radius:20px; overflow:hidden; border:3px solid var(--text-primary); }
+  .bar > span { display:flex; align-items:center; justify-content:center; font-weight:700; font-size:34px; color:#fff; }
+  .cell { width:var(--c,84px); height:var(--c,84px); display:flex; align-items:center; justify-content:center; border-radius:14px; background:var(--bg-secondary); font-family:var(--font-mono); font-size:28px; color:var(--text-secondary); }
+  .cell.on { background: var(--primary); color:#fff; font-weight:700; }
+  .cell.hd { background:none; font-weight:700; color:var(--text-primary); }
+  .tag { font-family:var(--font-mono); font-size:34px; font-weight:700; }
+  .vn { position:relative; width:var(--w,900px); height:var(--h,520px); }
+  .vn .c { position:absolute; border-radius:50%; width:var(--d,420px); height:var(--d,420px); top:50px; mix-blend-mode:multiply; display:flex; align-items:center; font-family:var(--font-serif); font-size:70px; }
+  .vn .a { left:var(--ax,60px); background:rgba(18,25,243,.28); border:4px solid var(--primary); justify-content:flex-start; padding-left:90px; }
+  .vn .b { left:var(--bx,420px); background:rgba(239,44,44,.25); border:4px solid var(--dark-red); justify-content:flex-end; padding-right:90px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Монета
+       КАДР:
+         Две монеты: исходы ОО, ОР, РО, РР — четыре карточки. Подпись 2² = 4.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2ⁿ исходов.">Бросаем монету дважды. Возможны четыре исхода: орёл-орёл, орёл-решка, решка-орёл, решка-решка. Для эн бросков — два в степени эн исходов.</p>
+    <p class="say">Ровно один орёл — два исхода из четырёх, вероятность одна вторая.</p>
+    <div class="h" data-at="0+0.2">Две монеты</div>
+    <div class="row" style="margin-top:50px; gap:28px; justify-content:center"><div class="card" style="padding:26px 40px; text-align:center" data-at="1~0.45"><div class="m" style="font-size:90px">ОО</div></div><div class="card glow" style="padding:26px 40px; text-align:center" data-at="1~0.55"><div class="m" style="font-size:90px">ОР</div></div><div class="card glow" style="padding:26px 40px; text-align:center" data-at="1~0.65"><div class="m" style="font-size:90px">РО</div></div><div class="card" style="padding:26px 40px; text-align:center" data-at="1~0.75"><div class="m" style="font-size:90px">РР</div></div></div>
+    <div class="row" style="margin-top:56px; gap:60px; justify-content:center; align-items:center">
+      <div class="m" style="font-size:96px" data-at="1:четыре">2<sup>2</sup> = 4</div>
+      <div class="m" style="font-size:96px" data-at="1:эн">2^{n} исходов</div>
+      <div class="chip green" style="font-size:36px" data-at="2:один">ровно один орёл: 2 из 4 = 1/2</div>
+    </div>
+  </section>
+
+  <!-- 2. Ловушка
+       КАДР:
+         ОР и РО — разные исходы, подсвечены отдельно.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Не объединяйте орёл-решка и решка-орёл в один исход: это разные события, и без этого вероятности получатся неправильными.</p>
+    <div class="h" data-at="0+0.2">Разные <em>исходы</em></div>
+    <div class="row" style="margin-top:70px; gap:120px; justify-content:center; align-items:center">
+      <div class="card glow" style="text-align:center; padding:50px 90px" data-at="1~0.3"><div class="label" style="justify-content:center">сначала орёл</div><div class="m" style="font-size:140px">О Р</div></div>
+      <div class="m" style="font-size:150px; color:var(--dark-red)" data-at="1:разные">≠</div>
+      <div class="card glow" style="text-align:center; padding:50px 90px" data-at="1~0.5"><div class="label" style="justify-content:center">сначала решка</div><div class="m" style="font-size:140px">Р О</div></div>
+    </div>
+    <div class="row" style="margin-top:60px; justify-content:center"><div class="chip red" style="font-size:38px" data-at="1:Не">нельзя склеивать в один исход</div></div>
+  </section>
+
+  <!-- 3. Кубики
+       КАДР:
+         Таблица 6 × 6 сумм двух кубиков. Сумма 8 подсвечена: (2,6), (3,5), (4,4), (5,3), (6,2) — 5 клеток из 36.
+  -->
+  <section class="scene">
+    <p class="say">С двумя кубиками исходов тридцать шесть — удобно рисовать таблицу шесть на шесть.</p>
+    <p class="say" data-sub="P = 5/36.">Сумма восемь встречается в пяти клетках. Вероятность — пять тридцать шестых.</p>
+    <div class="h" data-at="0+0.2">Два <em>кубика</em></div>
+    <div class="row" style="margin-top:34px; gap:70px; align-items:center">
+      <div data-at="0+0.6"><div style="display:grid; grid-template-columns:repeat(7,auto); gap:8px"><div class="cell hd"></div><div class="cell hd">1</div><div class="cell hd">2</div><div class="cell hd">3</div><div class="cell hd">4</div><div class="cell hd">5</div><div class="cell hd">6</div><div class="cell hd">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell hd">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell on">8</div><div class="cell hd">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell on">8</div><div class="cell">9</div><div class="cell hd">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell on">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell hd">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell on">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell hd">6</div><div class="cell">7</div><div class="cell on">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div></div></div>
+      <div class="col" style="gap:30px">
+        <div class="chip" style="font-size:36px" data-at="1:тридцать">6 · 6 = 36 исходов</div>
+        <div class="chip blue" style="font-size:36px" data-at="2:восемь">сумма 8: 5 клеток</div>
+        <div class="note" style="font-size:30px" data-at="2:пяти">(2,6) (3,5) (4,4) (5,3) (6,2)</div>
+        <div class="answer" data-at="2:Вероятность"><div class="m">P = \frac{5}{36}</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Округление
+       КАДР:
+         5/36 ≈ 0,138… → 0,14.
+  -->
+  <section class="scene">
+    <p class="say">Если в задаче просят округлить, делите и округляйте до сотых.</p>
+    <div class="h" data-at="0+0.2">Округление</div>
+    <div class="col" style="margin-top:60px; gap:46px; align-items:flex-start">
+      <div class="m" style="font-size:110px" data-at="0+0.6">\frac{5}{36} ≈ 0,138…</div>
+      <div class="note" style="font-size:36px" data-at="1:округляйте">округляем до сотых: третий знак 8 → вверх</div>
+      <div class="answer" data-at="1:сотых"><div class="m">≈ 0,14</div></div>
+    </div>
+  <svg width="560" height="300" viewBox="0 0 560 300" style="position:absolute;right:70px;top:420px;overflow:visible" data-at="1"><line x1="30" y1="200" x2="530" y2="200" stroke="#6c7077" stroke-width="6"/><text x="40" y="260" text-anchor="middle" font-size="34" font-weight="700" fill="#6c7077">0,13</text><text x="520" y="260" text-anchor="middle" font-size="34" font-weight="700" fill="#6c7077">0,14</text><rect x="28" y="185" width="6" height="30" fill="#6c7077"/><rect x="526" y="185" width="6" height="30" fill="#6c7077"/><line x1="280" y1="185" x2="280" y2="215" stroke="#6c7077" stroke-width="4"/><text x="280" y="260" text-anchor="middle" font-size="28" font-weight="700" fill="#6c7077">0,135</text><circle cx="410" cy="200" r="14" fill="#1219F3"/><text x="360" y="150" text-anchor="middle" font-size="36" font-weight="700" fill="#1219F3">0,138</text><path d="M410,176 Q470,130 520,180" fill="none" stroke="#007c49" stroke-width="5" marker-end="none"/><text x="440" y="90" text-anchor="middle" font-size="36" font-weight="700" fill="#007c49">ближе к 0,14</text></svg>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

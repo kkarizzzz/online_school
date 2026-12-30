@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>И / ИЛИ</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .it { display: inline-flex; align-items: center; justify-content: center; min-width: 150px; height: 110px; padding: 0 20px; border-radius: 24px; font-size: 40px; color: #fff; font-weight: 700; }
+  .it.s { background: var(--primary); }
+  .it.r { background: var(--dark-red); }
+  .it.g { background: var(--green); }
+  .grp { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+  .lab { font-family: var(--font-mono); font-size: 34px; color: var(--text-secondary); margin-bottom: 14px; text-align: center; }
+  .tree { display: flex; gap: 40px; justify-content: center; align-items: flex-start; }
+  .br { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .lf { display: flex; gap: 8px; }
+  .lf span { width: 66px; height: 66px; border-radius: 14px; background: var(--green); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .pw { display: flex; gap: 24px; justify-content: center; align-items: center; }
+  .box { width: 170px; height: 150px; border-radius: 24px; border: 4px solid var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 70px; font-family: var(--font-mono); }
+  .box small { font-size: 26px; color: var(--text-secondary); }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 50px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Правило суммы -->
+  <section class="scene">
+    <p class="say" data-sub="3 + 4 = 7.">Если можно выбрать одно из трёх супов или одно из четырёх салатов, то вариантов — семь. Слово «или» — складываем.</p>
+    <div class="h" data-at="0+0.2">Правило суммы</div>
+    <div class="row" style="margin-top: 60px; gap: 80px; justify-content: center">
+      <div data-at="1~0.05"><div class="lab">3 супа</div><div class="grp" style="width: 560px"><span class="it s">суп 1</span><span class="it s">суп 2</span><span class="it s">суп 3</span></div></div>
+      <div class="m" style="font-size: 90px; align-self: center" data-at="1:или">или</div>
+      <div data-at="1:четырёх"><div class="lab">4 салата</div><div class="grp" style="width: 560px"><span class="it r">салат 1</span><span class="it r">салат 2</span><span class="it r">салат 3</span><span class="it r">салат 4</span></div></div>
+    </div>
+    <div class="card glow" style="margin-top: 70px" data-at="1:семь"><div class="label">«или» — складываем</div><div class="m" style="font-size: 110px"><span class="hl" data-hl="1:семь">3 + 4 = <span class="blue">7</span></span></div></div>
+  </section>
+
+  <!-- 2. Правило произведения -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="3 · 4 = 12.">А если нужно выбрать футболку и шорты: три футболки и четверо шорт. К каждой футболке подходит любая пара шорт — вариантов двенадцать. Слово «и» — умножаем.</p>
+    <div class="h" data-at="0+0.2">Правило произведения</div>
+    <div class="tree" style="margin-top: 50px" data-at="1:футболку">
+      <div class="br"><span class="it s">футболка 1</span><svg width="60" height="40"><path d="M30 0 V40" stroke="#888" stroke-width="4"/></svg><div class="lf"><span>ш1</span><span>ш2</span><span>ш3</span><span>ш4</span></div></div>
+      <div class="br" data-at="1:К каждой"><span class="it s">футболка 2</span><svg width="60" height="40"><path d="M30 0 V40" stroke="#888" stroke-width="4"/></svg><div class="lf"><span>ш1</span><span>ш2</span><span>ш3</span><span>ш4</span></div></div>
+      <div class="br" data-at="1:К каждой+0.8"><span class="it s">футболка 3</span><svg width="60" height="40"><path d="M30 0 V40" stroke="#888" stroke-width="4"/></svg><div class="lf"><span>ш1</span><span>ш2</span><span>ш3</span><span>ш4</span></div></div>
+    </div>
+    <div class="lab" style="margin-top: 20px" data-at="1:К каждой+0.8">3 футболки × 4 шорт: у каждой футболки 4 ветки</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1:двенадцать"><div class="label">«и» — умножаем</div><div class="m" style="font-size: 110px">3 · 4 = <span class="blue">12</span></div></div>
+  </section>
+
+  <!-- 3. Цепочка выборов -->
+  <section class="scene">
+    <p class="say">Правило произведения работает для любого числа шагов. Трёхзначный код из любых цифр: десять на десять на десять — тысяча вариантов.</p>
+    <p class="say" data-sub="10 · 9 · 8 = 720.">Если цифры не повторяются, на каждом шаге выбор уменьшается: десять, девять, восемь — семьсот двадцать.</p>
+    <div class="h" data-at="0+0.2">Цепочка <em>выборов</em></div>
+    <div class="lab" style="margin-top: 50px" data-at="1~0.05">код из 3 цифр, цифры могут повторяться</div>
+    <div class="pw" data-at="1~0.05">
+      <div class="box" data-at="1:десять"><span>10</span><small>1-я цифра</small></div><span class="m" style="font-size: 70px">·</span>
+      <div class="box" data-at="1:на десять"><span>10</span><small>2-я цифра</small></div><span class="m" style="font-size: 70px">·</span>
+      <div class="box" data-at="1:на десять+0.8"><span>10</span><small>3-я цифра</small></div>
+      <span class="m" style="font-size: 90px" data-at="1:тысяча">= <span class="blue">1000</span></span>
+    </div>
+    <div class="lab" style="margin-top: 60px" data-at="2">цифры не повторяются</div>
+    <div class="pw" data-at="2">
+      <div class="box" style="border-color: var(--dark-red)" data-at="2:десять"><span>10</span><small>1-я цифра</small></div><span class="m" style="font-size: 70px">·</span>
+      <div class="box" style="border-color: var(--dark-red)" data-at="2:девять"><span>9</span><small>2-я цифра</small></div><span class="m" style="font-size: 70px">·</span>
+      <div class="box" style="border-color: var(--dark-red)" data-at="2:восемь"><span>8</span><small>3-я цифра</small></div>
+      <span class="m" style="font-size: 90px" data-at="2:семьсот"><span class="hl" data-hl="2:семьсот">= <span class="blue">720</span></span></span>
+    </div>
+  </section>
+
+  <!-- 4. Как понять -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Спросите себя: выбор делается одним действием из нескольких групп — складываем. Делается в несколько шагов — умножаем.</p>
+    <div class="h" data-at="0+0.2">Как <em>понять</em></div>
+    <div class="cmp">
+      <div class="card" data-at="1:одним действием"><div class="label">одно действие из групп</div><div class="m" style="font-size: 90px">ИЛИ → <span class="blue">+</span></div><div class="note" style="font-size: 36px; color: var(--text-primary)">суп <b>или</b> салат: 3 + 4</div></div>
+      <div class="card glow" data-at="1:несколько шагов"><div class="label">несколько шагов подряд</div><div class="m" style="font-size: 90px">И → <span class="blue">·</span></div><div class="note" style="font-size: 36px; color: var(--text-primary)">футболка <b>и</b> шорты: 3 · 4</div></div>
+    </div>
+  <div style="display:flex;justify-content:center;margin-top:30px"><svg width="1500" height="320" viewBox="0 0 1500 320" style="overflow:visible" data-at="1"><g data-at="1:одним действием"><rect x="100" y="30" width="56" height="56" rx="12" fill="#1219F3"/><rect x="166" y="30" width="56" height="56" rx="12" fill="#1219F3"/><rect x="232" y="30" width="56" height="56" rx="12" fill="#1219F3"/><rect x="328" y="30" width="56" height="56" rx="12" fill="#007c49"/><rect x="394" y="30" width="56" height="56" rx="12" fill="#007c49"/><rect x="460" y="30" width="56" height="56" rx="12" fill="#007c49"/><rect x="526" y="30" width="56" height="56" rx="12" fill="#007c49"/><text x="290" y="130" text-anchor="middle" font-size="44" font-weight="700" fill="#171819">3 + 4 = 7</text><text x="290" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#6c7077">супы и салаты — в один ряд</text></g><g data-at="1:несколько шагов"><rect x="900" y="30" width="56" height="56" rx="10" fill="#1219F3"/><rect x="966" y="30" width="56" height="56" rx="10" fill="#1219F3"/><rect x="1032" y="30" width="56" height="56" rx="10" fill="#1219F3"/><rect x="1098" y="30" width="56" height="56" rx="10" fill="#1219F3"/><rect x="900" y="96" width="56" height="56" rx="10" fill="#1219F3"/><rect x="966" y="96" width="56" height="56" rx="10" fill="#1219F3"/><rect x="1032" y="96" width="56" height="56" rx="10" fill="#1219F3"/><rect x="1098" y="96" width="56" height="56" rx="10" fill="#1219F3"/><rect x="900" y="162" width="56" height="56" rx="10" fill="#1219F3"/><rect x="966" y="162" width="56" height="56" rx="10" fill="#1219F3"/><rect x="1032" y="162" width="56" height="56" rx="10" fill="#1219F3"/><rect x="1098" y="162" width="56" height="56" rx="10" fill="#1219F3"/><text x="1030" y="270" text-anchor="middle" font-size="44" font-weight="700" fill="#171819">3 · 4 = 12</text><text x="1030" y="305" text-anchor="middle" font-size="26" font-weight="700" fill="#6c7077">каждая футболка с каждыми шортами</text></g></svg></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

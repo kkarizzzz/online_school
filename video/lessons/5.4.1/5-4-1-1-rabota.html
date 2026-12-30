@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Работа как путь</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+  .pair { display: grid; grid-template-columns: 1fr 120px 1fr; gap: 20px; align-items: center; margin-top: 40px; }
+  .pair .ar { font-size: 80px; text-align: center; color: var(--text-secondary); }
+  .tbl { border-collapse: collapse; margin-top: 40px; }
+  .tbl td, .tbl th { border: 3px solid var(--text-primary); padding: 18px 60px; font-size: 56px; text-align: center; font-family: var(--font-mono); }
+  .tbl th { color: var(--primary); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок -->
+  <section class="scene">
+    <p class="say">Мастер делает двенадцать деталей в час и работает пять часов. Сделает шестьдесят деталей. Похоже на задачу про путь, правда?</p>
+    <div class="h" data-at="0+0.2">Работа как <em>путь</em></div>
+    <div class="cmp">
+      <div class="card" data-at="0+1"><div class="label">мастер</div><div class="m" style="font-size: 64px">12 дет/ч · 5 ч = <span class="blue">60 дет</span></div></div>
+      <div class="card glow" data-at="1:путь"><div class="label">машина</div><div class="m" style="font-size: 64px">60 км/ч · 5 ч = <span class="blue">300 км</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Формула -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="A = p · t.">Работа равна производительности, умноженной на время. Производительность — это сколько работы делается за единицу времени.</p>
+    <p class="say">Всё как в движении: работа — это путь, производительность — скорость.</p>
+    <div class="h" data-at="0+0.2">Формула</div>
+    <div class="m" style="font-size: 130px; margin-top: 40px" data-at="1" data-fx="write" data-focus="1" data-focus-end="1~0.6">A = <span class="blue">p</span> · t</div>
+    <div class="pair" data-at="2">
+      <div class="card"><div class="label">работа</div><div class="m" style="font-size: 80px"><span class="hl" data-hl="2:работа">A</span> = p · t</div></div>
+      <div class="ar">↔</div>
+      <div class="card"><div class="label">путь</div><div class="m" style="font-size: 80px"><span class="hl" data-hl="2:путь">S</span> = v · t</div></div>
+    </div>
+    <div class="note" style="font-size: 44px; margin-top: 30px" data-at="2:производительность">p ↔ v · t ↔ t</div>
+  </section>
+
+  <!-- 3. Две другие формулы -->
+  <section class="scene">
+    <p class="say" data-sub="p = A/t, t = A/p.">Отсюда производительность — работа, делённая на время, а время — работа, делённая на производительность.</p>
+    <div class="h" data-at="0+0.2">Две другие <em>формулы</em></div>
+    <div class="col" style="margin-top: 50px; gap: 40px">
+      <div class="card" data-at="0+0.8"><div class="m" style="font-size: 100px">A = p · t</div></div>
+      <div class="cmp" style="margin-top: 0">
+        <div class="step" data-at="1:производительность"><div class="m" style="font-size: 100px"><span class="hl" data-hl="1:работа">p = \frac{A}{t}</span></div></div>
+        <div class="step" data-at="1:время"><div class="m" style="font-size: 100px"><span class="hl" data-hl="1:а время">t = \frac{A}{p}</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Таблица -->
+  <section class="scene" data-tail="1.5">
+    <p class="say">В задачах удобно рисовать таблицу: производительность, время, работа. Заполняем известное, неизвестное обозначаем буквой.</p>
+    <div class="h" data-at="0+0.2"><em>Таблица</em></div>
+    <table class="tbl" data-at="1~0.1" data-fx="card">
+      <tr><th></th><th>p</th><th>t</th><th>A</th></tr>
+      <tr><td>1-й</td><td>12</td><td>5</td><td>60</td></tr>
+      <tr><td>2-й</td><td>x</td><td>5</td><td><span class="hl" data-hl="1:буквой">?</span></td></tr>
+    </table>
+  <div style="display:flex;justify-content:center;margin-top:30px"><svg width="1300" height="300" viewBox="0 0 1300 300" style="overflow:visible" data-at="1"><rect x="0" y="40" width="500" height="200" rx="14" fill="#C8F8E4" stroke="#007c49" stroke-width="4"/><text x="250" y="150" text-anchor="middle" font-size="40" font-weight="700" fill="#007c49">A = 12 · 5 = 60</text><text x="250" y="280" text-anchor="middle" font-size="30" font-weight="700" fill="#6c7077">t = 5</text><text x="-40" y="145" text-anchor="end" font-size="30" font-weight="700" fill="#6c7077">p = 12</text><g data-at="1:буквой"><rect x="700" y="40" width="500" height="120" rx="14" fill="#fff" stroke="#1219F3" stroke-width="4" stroke-dasharray="14 10"/><text x="950" y="115" text-anchor="middle" font-size="40" font-weight="700" fill="#1219F3">A = x · 5 = ?</text><text x="950" y="280" text-anchor="middle" font-size="30" font-weight="700" fill="#6c7077">t = 5</text><text x="660" y="105" text-anchor="end" font-size="30" font-weight="700" fill="#6c7077">p = x</text></g></svg></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

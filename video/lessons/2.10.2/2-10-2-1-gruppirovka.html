@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Выносим общую степень</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .eq { font-size: 90px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene">
+    <p class="say">Если слева сумма степеней, сравнивать показатели нельзя. Два в степени икс плюс три плюс два в степени икс равно семидесяти двум.</p>
+    <div class="h" data-at="0+0.2">Проблема</div>
+    <div class="m eq" style="margin-top: 60px; font-size: 110px" data-at="1">2^{x+3} + 2^{x} = 72</div>
+    <div class="card" style="margin-top: 50px; border-color: var(--dark-red)" data-at="1:сравнивать"><div class="label">сумма</div><div class="note" style="font-size: 44px; color: var(--text-primary)">показатели не сравнить: слева две разные степени</div></div>
+  <div style="display:flex;justify-content:center;margin-top:30px"><svg width="1500" height="270" viewBox="0 0 1500 270" style="overflow:visible" data-at="1"><text x="750" y="30" text-anchor="middle" font-size="34" font-weight="700" fill="#1219F3">2<tspan dy="-9" font-size="0.7em">x+3</tspan><tspan dy="9"> = 8 · 2<tspan dy="-9" font-size="0.7em">x</tspan><tspan dy="9"></tspan></text><rect x="100" y="50" width="70" height="70" rx="12" fill="#1219F3"/><rect x="180" y="50" width="70" height="70" rx="12" fill="#1219F3"/><rect x="260" y="50" width="70" height="70" rx="12" fill="#1219F3"/><rect x="340" y="50" width="70" height="70" rx="12" fill="#1219F3"/><rect x="420" y="50" width="70" height="70" rx="12" fill="#1219F3"/><rect x="500" y="50" width="70" height="70" rx="12" fill="#1219F3"/><rect x="580" y="50" width="70" height="70" rx="12" fill="#1219F3"/><rect x="660" y="50" width="70" height="70" rx="12" fill="#1219F3"/><rect x="780" y="50" width="70" height="70" rx="12" fill="#ef2c2c"/><text x="415" y="170" text-anchor="middle" font-size="30" font-weight="700" fill="#1219F3">8 блоков 2ˣ</text><text x="815" y="170" text-anchor="middle" font-size="30" font-weight="700" fill="#ef2c2c">+ 1 блок</text><g data-at="1:сравнивать"><text x="750" y="240" text-anchor="middle" font-size="40" font-weight="700" fill="#007c49">9 · 2ˣ = 72 ⇒ 2ˣ = 8 ⇒ x = 3</text></g></svg></div>
+  </section>
+
+  <section class="scene" data-poster>
+    <p class="say" data-sub="2^(x+3) = 8 · 2^x.">Распишем: два в степени икс плюс три — это восемь на два в степени икс.</p>
+    <p class="say" data-sub="9 · 2^x = 72, 2^x = 8, x = 3.">Теперь выносим два в степени икс: девять на два в степени икс равно семидесяти двум. Два в степени икс — восемь, икс равен трём.</p>
+    <div class="h" data-at="0+0.2">Разбираем степень</div>
+    <div class="col" style="margin-top: 30px; gap: 14px">
+      <div class="m eq" data-at="1">2^{x+3} = 2^{x} · 2^{3} = <span class="hl b" data-hl="1:восемь">8</span> · 2^{x}</div>
+      <div class="m eq" data-at="2">8 · 2^{x} + 2^{x} = <span class="hl b" data-hl="2:девять">9</span> · 2^{x} = 72</div>
+      <div class="m eq" data-at="2:Два в степени икс — восемь">2^{x} = 8</div>
+      <div class="m eq" data-at="2:икс равен трём"><span style="display:inline-block;padding:0 24px" data-circle="2:икс равен трём+1" data-circle-color="red">x = <span class="blue">3</span></span></div>
+    </div>
+  </section>
+
+  <section class="scene">
+    <p class="say" data-sub="3^(x−1)(3² − 1) = 24.">Удобно выносить степень с наименьшим показателем — тогда в скобке останутся целые числа.</p>
+    <p class="say" data-sub="x − 1 = 1, x = 2.">Восемь на три в степени икс минус один равно двадцати четырём. Три в степени икс минус один — три, икс равен двум.</p>
+    <div class="h" data-at="0+0.2">Выносим меньшую</div>
+    <div class="col" style="margin-top: 30px; gap: 14px">
+      <div class="m eq" data-at="0+0.5">3^{x+1} − 3^{x-1} = 24</div>
+      <div class="m eq" data-at="1">3^{x-1}(<span class="hl b" data-hl="1:целые числа">3^{2} − 1</span>) = 24</div>
+      <div class="m eq" data-at="2">8 · 3^{x-1} = 24</div>
+      <div class="m eq" data-at="2:Три в степени икс минус один — три">3^{x-1} = 3</div>
+      <div class="m eq" data-at="2:икс равен двум"><span style="display:inline-block;padding:0 24px" data-circle="2:икс равен двум+1" data-circle-color="red">x = <span class="blue">2</span></span></div>
+    </div>
+  <svg width="580" height="360" viewBox="0 0 580 360" style="position:absolute;right:90px;top:260px;overflow:visible" data-at="1"><text x="280" y="28" text-anchor="middle" font-size="32" font-weight="700" fill="#1219F3">3<tspan dy="-9" font-size="0.7em">x+1</tspan><tspan dy="9"> = 9 блоков</tspan></text><rect x="0" y="50" width="56" height="56" rx="12" fill="#1219F3"/><rect x="64" y="50" width="56" height="56" rx="12" fill="#1219F3"/><rect x="128" y="50" width="56" height="56" rx="12" fill="#1219F3"/><rect x="192" y="50" width="56" height="56" rx="12" fill="#1219F3"/><rect x="256" y="50" width="56" height="56" rx="12" fill="#1219F3"/><rect x="320" y="50" width="56" height="56" rx="12" fill="#1219F3"/><rect x="384" y="50" width="56" height="56" rx="12" fill="#1219F3"/><rect x="448" y="50" width="56" height="56" rx="12" fill="#1219F3"/><rect x="512" y="50" width="56" height="56" rx="12" fill="#1219F3"/><text x="280" y="190" text-anchor="middle" font-size="32" font-weight="700" fill="#ef2c2c">3<tspan dy="-9" font-size="0.7em">x−1</tspan><tspan dy="9"> = 1 блок</tspan></text><rect x="0" y="210" width="56" height="56" rx="12" fill="#ef2c2c"/><g data-at="1:целые числа"><text x="280" y="330" text-anchor="middle" font-size="34" font-weight="700" fill="#007c49">9 − 1 = 8 блоков</text></g></svg>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

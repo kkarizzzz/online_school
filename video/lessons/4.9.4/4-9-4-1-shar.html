@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Шар и сфера</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Понятия
+       КАДР:
+         Сфера — «оболочка» (как мыльный пузырь), шар — «тело» (как бильярдный шар). Центр O, радиус R.
+  -->
+  <section class="scene">
+    <p class="say">Сфера — поверхность, все точки которой на одном расстоянии от центра. Шар — тело, ограниченное сферой.</p>
+    <div class="h" data-at="0+0.2">Понятия</div>
+    <div class="row" style="margin-top:20px;gap:80px;align-items:flex-start;justify-content:center">
+      <div class="col" style="align-items:center;gap:16px">
+        <div id="s1"></div>
+        <script>Fig3D('#s1', {w: 600, h: 560, view: 'ortho', az: 0, el: 15}, f => {
+          f.sphere([0, 0, 0], 4, {names: ['O'], color: 'blue', at: '1:Сфера'});
+          [[4, 0, 0], [-2.4, 0, 3.2], [-2.8, 0, -2.86], [1.2, 0, -3.8]].forEach((p, i) => {
+            f.seg('O', p, {color: 'red', w: 5, label: i ? '' : 'R', lpos: 'n', at: `1:расстоянии+${(i * 0.25).toFixed(2)}`});
+            f.point(p, {r: 9, color: 'red', label: '', at: `1:расстоянии+${(i * 0.25).toFixed(2)}`});
+          });
+          f.point('O', {r: 10, lpos: [-26, 26], at: '1:центра'});
+        });</script>
+        <div class="card" data-at="1:поверхность"><div class="note" style="font-size:34px;color:var(--text-primary)"><b class="blue">Сфера</b> — поверхность, «оболочка»,<br>как мыльный пузырь</div></div>
+      </div>
+      <div class="col" style="align-items:center;gap:16px">
+        <div id="s2"></div>
+        <script>Fig3D('#s2', {w: 600, h: 560, view: 'ortho', az: 0, el: 15}, f => {
+          f.sphere([0, 0, 0], 4, {names: ['O'], fill: 'blue', fillOpacity: .28, at: '1:Шар'});
+          f.seg('O', [4, 0, 0], {color: 'red', w: 5, label: 'R', lpos: 'n', at: '1:Шар+0.4'});
+          f.point('O', {r: 10, lpos: [-26, 26], at: '1:Шар+0.4'});
+        });</script>
+        <div class="card glow" data-at="1:тело"><div class="note" style="font-size:34px;color:var(--text-primary)"><b class="blue">Шар</b> — тело внутри сферы,<br>как бильярдный шар</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Формулы
+       КАДР:
+         V = 4/3 πR³, S = 4πR². Апельсин: кожура покрывает ровно 4 круга радиуса R.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="V = 4/3 πR³, S = 4πR².">Объём шара — четыре третьих пи эр куб. Площадь сферы — четыре пи эр квадрат: ровно четыре больших круга.</p>
+    <div class="h" data-at="0+0.2">Формулы</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="s3"></div>
+      <script>Fig3D('#s3', {w: 640, h: 620, view: 'ortho', az: 0, el: 18}, f => {
+        f.sphere([0, 0, 0], 4, {names: ['O'], fill: 'blue', fillOpacity: .1, equator: false, at: '0+0.3'});
+        f.circle([0, 0, 0], 4, {back: true, fill: 'orange', fillOpacity: .3, color: 'orange', w: 6, at: '1:больших'});
+        f.seg('O', [4, 0, 0], {color: 'red', w: 5, label: 'R', lpos: 'n', at: '0+0.5'});
+        f.point('O', {r: 10, lpos: [-26, -22], at: '0+0.5'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:Объём"><div class="label">Объём шара</div><div class="m" style="font-size:60px;margin-top:6px">V = <span class="hl" data-hl="1:третьих">⁴⁄₃</span> πR³</div></div>
+        <div class="card" data-at="1:Площадь"><div class="label">Площадь сферы</div><div class="m" style="font-size:60px;margin-top:6px">S = 4 · <span style="color:#e8890c">πR²</span></div></div>
+        <div class="card glow" data-at="1:больших">
+          <div class="label">Кожура апельсина = 4 больших круга</div>
+          <svg width="760" height="190" viewBox="0 0 760 190" style="margin-top:8px">
+            <g fill="#e8890c" fill-opacity=".28" stroke="#e8890c" stroke-width="5">
+              <circle cx="95" cy="95" r="80" data-at="1:больших" data-fx="pop"/>
+              <circle cx="285" cy="95" r="80" data-at="1:больших+0.25" data-fx="pop"/>
+              <circle cx="475" cy="95" r="80" data-at="1:больших+0.5" data-fx="pop"/>
+              <circle cx="665" cy="95" r="80" data-at="1:больших+0.75" data-fx="pop"/>
+            </g>
+            <g style="font-family:var(--font-serif);font-style:italic;font-size:38px" fill="#171819" text-anchor="middle">
+              <text x="95" y="108">πR²</text><text x="285" y="108">πR²</text><text x="475" y="108">πR²</text><text x="665" y="108">πR²</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Масштаб
+       КАДР:
+         Радиус ×2 → площадь ×4, объём ×8.
+  -->
+  <section class="scene">
+    <p class="say">Если радиус увеличить вдвое, площадь вырастет в четыре раза, а объём — в восемь.</p>
+    <div class="h" data-at="0+0.2">Масштаб</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="s4"></div>
+      <script>Fig3D('#s4', {w: 860, h: 600, view: 'ortho', az: 0, el: 15}, f => {
+        f.sphere([0, 0, -2], 2, {fill: 'blue', fillOpacity: .14, at: '0+0.3'});
+        f.seg([0, 0, -2], [2, 0, -2], {color: 'red', w: 5, label: 'R', lpos: 'n', at: '0+0.5'});
+        f.sphere([7.5, 0, 0], 4, {fill: 'blue', fillOpacity: .22, at: '1:вдвое'});
+        f.seg([7.5, 0, 0], [11.5, 0, 0], {color: 'red', w: 6, label: '2R', lpos: 'n', at: '1:вдвое'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:радиус"><div class="m" style="font-size:54px">R → <span style="color:#ef2c2c">2R</span>  <span class="muted">(×2)</span></div></div>
+        <div class="card" data-at="1:площадь"><div class="m" style="font-size:54px">S: 4πR² → <span class="hl" data-hl="1:четыре">×4</span></div><div class="note" style="font-size:28px;color:var(--text-primary)">2² = 4</div></div>
+        <div class="card glow" data-at="1:объём"><div class="m" style="font-size:54px">V: ⁴⁄₃πR³ → <span class="hl" data-hl="1:восемь">×8</span></div><div class="note" style="font-size:28px;color:var(--text-primary)">2³ = 8</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Сечение
+       КАДР:
+         Плоскость на расстоянии d от центра даёт круг радиуса r = √(R² − d²).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="r = √(R² − d²).">Любое сечение шара плоскостью — круг. Его радиус находим по Пифагору из радиуса шара и расстояния до центра.</p>
+    <div class="h" data-at="0+0.2">Сечение</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="s5"></div>
+      <script>Fig3D('#s5', {w: 780, h: 660, view: 'ortho', az: 0, el: 15}, f => {
+        const el = 15 * Math.PI / 180;
+        f.sphere([0, 0, 0], 5, {names: ['O'], fill: 'blue', fillOpacity: .08, equator: false, at: '0+0.3'});
+        f.para([-7, -6, 3], [14, 0, 0], [0, 12, 0], {color: 'blue', fillOpacity: .06, w: 2.5, label: 'α', at: '1:плоскостью'});
+        f.circle([0, 0, 3], 4, {fill: 'orange', fillOpacity: .35, color: 'orange', w: 6,
+          vis: t => -4 * Math.sin(t) * Math.cos(el) + 3 * Math.sin(el) > 0, at: '1:круг'});
+        f.pt('Q', [0, 0, 3]); f.pt('M', [4, 0, 3]);
+        f.seg('O', 'Q', {color: 'ink', w: 5, dash: '14 9', label: 'd', lpos: 'w', lt: 0.3, at: '1:расстояния'});
+        f.seg('Q', 'M', {color: 'green', w: 7, label: 'r', lpos: 'n', at: '1:радиус'});
+        f.seg('O', 'M', {color: 'blue', w: 6, label: 'R', lpos: 'se', at: '1:радиуса'});
+        f.right('Q', 'O', 'M', {size: 22, at: '1:Пифагору'});
+        f.point('O', {r: 10, lpos: 'w', at: '0+0.3'});
+        f.point('Q', {r: 8, label: '', at: '1:круг'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:круг"><div class="note" style="font-size:36px;color:var(--text-primary)">Сечение шара — <span style="color:#e8890c">круг</span></div></div>
+        <div class="card" data-at="1:Пифагору"><div class="m" style="font-size:52px"><span style="color:var(--green)">r²</span> + d² = <span class="blue">R²</span></div></div>
+        <div class="card glow" data-at="1:расстояния"><div class="m" style="font-size:60px"><span style="color:var(--green)">r</span> = √(R² − d²)</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

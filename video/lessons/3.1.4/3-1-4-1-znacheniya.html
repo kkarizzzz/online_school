@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Какие y получаются</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         E(f) — «все значения y, которые функция принимает». График с проекцией на ось Oy — «тень» на вертикальной оси.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="E(f).">Область значений — все значения игрек, которые функция действительно принимает. Обозначают е от эф.</p>
+    <p class="say">По графику это проекция на ось игрек: тень графика на вертикальной оси.</p>
+    <div class="h" data-at="0+0.2">Область <em>значений</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-5,5" data-y="-2,6" data-w="760" data-h="560" data-fns="(x>=-4 && x<=4) ? 4 - 0.25*x*x + 0.5*sin(2*x) : NaN" data-proj="y|0,4.4" data-proj-at="2"></div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 90px" data-at="1">E(f)</div>
+        <div class="note" data-at="2">тень графика на оси y</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. По формуле: квадрат
+       КАДР:
+         y = x² + 3: x² ≥ 0 → y ≥ 3 → E = [3; +∞). Парабола с вершиной (0; 3).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x² ≥ 0 ⇒ x² + 3 ≥ 3.">По формуле помогают оценки. Икс в квадрате не меньше нуля, значит, икс в квадрате плюс три не меньше трёх.</p>
+    <p class="say" data-sub="E = [3; +∞).">Все значения от трёх и выше достигаются, поэтому е от эф — от трёх до плюс бесконечности.</p>
+    <div class="h" data-at="0+0.2">Оценка: <em>квадрат</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-4,4" data-y="-1,9" data-w="640" data-h="560" data-fns="x*x+3" data-fns-at="1" data-proj="y|3,inf" data-proj-at="2"></div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 80px" data-at="1">x^{2} ≥ 0 &nbsp;⇒&nbsp; x^{2} + 3 ≥ 3</div>
+        <div class="m" style="font-size: 90px" data-at="2">E = <span class="blue">[3; +∞)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Корень и модуль
+       КАДР:
+         y = 5 − √x: √x ≥ 0 → y ≤ 5 → E = (−∞; 5]. y = |x| − 2 → E = [−2; +∞).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="y = 5 − √x ⇒ E = (−∞; 5].">С корнем так же: корень из икс не меньше нуля, значит, пять минус корень не больше пяти.</p>
+    <div class="h" data-at="0+0.2">Корень <em>и модуль</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1; min-width: 0" data-at="1"><div class="m md">y = 5 − \sqrt{x}</div><div class="m md">\sqrt{x} ≥ 0 ⇒ E = <span class="blue">(−∞; 5]</span></div>
+        <div class="fig-plot" data-x="-2,10" data-y="-3,6" data-w="560" data-h="330" style="margin-top: 50px" data-fns="x>=0 ? 5-sqrt(x) : NaN" data-proj="y|-inf,5" data-proj-at="1"></div></div>
+      <div class="card" style="flex: 1; min-width: 0" data-at="1+1.5"><div class="m md">y = |x| − 2</div><div class="m md">|x| ≥ 0 ⇒ E = <span class="blue">[−2; +∞)</span></div>
+        <div class="fig-plot" data-x="-6,6" data-y="-3,6" data-w="560" data-h="330" style="margin-top: 50px" data-fns="abs(x)-2" data-proj="y|-2,inf" data-proj-at="1+1.5"></div></div>
+    </div>
+  </section>
+
+  <!-- 4. Чего нет
+       КАДР:
+         y = 1/x: значение 0 не достигается — горизонтальная линия y = 0 не пересекает гиперболу. E = (−∞; 0) ∪ (0; +∞).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="y = 1/x: E — все числа, кроме 0.">Бывают выпавшие значения. Один делить на икс никогда не равен нулю, поэтому ноль в область значений не входит.</p>
+    <div class="h" data-at="0+0.2">Выпавшие <em>значения</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-5,5" data-y="-4,4" data-w="760" data-h="560" data-fns="1/x" data-hlines="0"></div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 90px" data-at="1">y = \frac{1}{x} ≠ 0</div>
+        <div class="m" style="font-size: 70px" data-at="1:поэтому">E = (−∞; 0) ∪ (0; +∞)</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

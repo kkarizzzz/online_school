@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Смешанные числа</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Сложение
+       КАДР:
+         2 1/4 + 3 2/4: целые части складываются отдельно (2 + 3 = 5), дробные отдельно (1/4 + 2/4 = 3/4). Итог 5 3/4.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2 1/4 + 3 2/4 = 5 3/4.">Смешанные числа складывают по частям: целые с целыми, дроби с дробями.</p>
+    <p class="say" data-sub="Например, 1 3/5 + 2 4/5 = 3 7/5 = 4 2/5.">Если дробная часть получилась неправильной, выделяем из неё целую и добавляем к целым.</p>
+    <div class="h" data-at="0+0.2">Сложение <em>по частям</em></div>
+    <div class="m" style="font-size: 130px; margin-top: 60px" data-at="1~0.05">2\frac{1}{4} <span class="op">+</span> 3\frac{2}{4} <span class="op">=</span> <span class="blue" data-at="1:дроби с дробями+0.4">5\frac{3}{4}</span></div>
+    <div class="row" style="margin-top: 40px; gap: 40px">
+      <div class="card" style="flex: 1" data-at="1:целые"><div class="label">Целые</div><div class="m md">2 <span class="op">+</span> 3 <span class="op">=</span> 5</div></div>
+      <div class="card" style="flex: 1" data-at="1:дроби с дробями"><div class="label">Дроби</div><div class="m md">\frac{1}{4} <span class="op">+</span> \frac{2}{4} <span class="op">=</span> \frac{3}{4}</div></div>
+    </div>
+    <div class="odz" data-at="2">
+      <span class="chip green">дробная часть стала неправильной?</span>
+      <span class="note">выделяем целую и добавляем к целым</span>
+    </div>
+  </section>
+
+  <!-- 2. Вычитание с займом
+       КАДР:
+         5 1/4 − 2 3/4. Красная пометка: 1/4 меньше 3/4. Из 5 «отщипывается» единица: 5 1/4 = 4 5/4. Затем 4 5/4 − 2 3/4 = 2 2/4 = 2 1/2.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="5 1/4 − 2 3/4: 1/4 &lt; 3/4.">При вычитании бывает подвох: пять целых одна четвёртая минус две целых три четвёртых. Из одной четвёртой три четвёртых не вычесть.</p>
+    <p class="say" data-sub="5 1/4 = 4 5/4.">Занимаем единицу у целой части: пять целых одна четвёртая — это четыре целых пять четвёртых.</p>
+    <p class="say" data-sub="4 5/4 − 2 3/4 = 2 2/4 = 2 1/2.">Теперь всё просто: два целых и две четвёртых, то есть две целых одна вторая.</p>
+    <div class="h" data-at="0+0.2">Вычитание <em>с займом</em></div>
+    <div class="m" style="font-size: 120px; margin-top: 50px" data-at="1~0.05">5\frac{<span class="hl" data-hl="1:не вычесть">1</span>}{4} <span class="op">−</span> 2\frac{<span class="hl" data-hl="1:не вычесть">3</span>}{4}</div>
+    <div class="steps" style="margin-top: 30px; gap: 26px">
+      <div class="step" data-at="2"><span class="arrow">→</span><span class="m md">5\frac{1}{4} <span class="op">=</span> <span class="hl b" data-hl="2:четыре целых">4\frac{5}{4}</span></span><span class="note">занимаем единицу</span></div>
+      <div class="step" data-at="3"><span class="arrow">=</span><span class="m md">4\frac{5}{4} <span class="op">−</span> 2\frac{3}{4} <span class="op">=</span> 2\frac{2}{4} <span class="op">=</span> <span class="blue"><span class="hl" data-hl="3:одна вторая">2\frac{1}{2}</span></span></span></div>
+    </div>
+  </section>
+
+  <!-- 3. Универсальный путь
+       КАДР:
+         То же вычисление через неправильные дроби: 21/4 − 11/4 = 10/4 = 5/2 = 2 1/2.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="21/4 − 11/4 = 10/4 = 2 1/2.">Если запутались, переведите всё в неправильные дроби — так всегда надёжно.</p>
+    <div class="h" data-at="0+0.2">Универсальный <em>путь</em></div>
+    <div class="m" style="font-size: 84px; margin-top: 80px" data-at="1~0.05">5\frac{1}{4} <span class="op">−</span> 2\frac{3}{4} <span class="op">=</span> \frac{21}{4} <span class="op">−</span> \frac{11}{4} <span class="op">=</span> \frac{10}{4} <span class="op">=</span> <span class="blue">2\frac{1}{2}</span></div>
+    <div class="odz" data-at="1:неправильные">
+      <span class="chip blue">запутались?</span>
+      <span class="note">переведите всё в неправильные дроби — так всегда надёжно</span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

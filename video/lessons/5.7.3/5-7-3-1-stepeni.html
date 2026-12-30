@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Степени и корни в физике</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Адиабата
+       КАДР:
+         Формула pV^1,4 = const; p₁V₁^1,4 = p₂V₂^1,4. Цилиндр с поршнем, газ сжимается.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="pV^1,4 = const.">При адиабатическом сжатии газа давление и объём связаны: пэ на вэ в степени одна целая четыре десятых — постоянная величина.</p>
+    <div class="h" data-at="0+0.2">Адиабата</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:50px;margin-top:30px"><div data-at="1~0.05"><svg width="300" height="540" viewBox="0 0 300 540" style="overflow: visible"><path d="M30,140 L30,480 L270,480 L270,140" fill="none" stroke="var(--text-primary)" stroke-width="8" stroke-linejoin="round"/><rect x="38" y="154" width="224" height="26" fill="var(--primary)"/><line x1="150.0" y1="154" x2="150.0" y2="70" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"/><line x1="90.0" y1="70" x2="210.0" y2="70" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"/><circle cx="102.83363287654045" cy="341.32268167576365" r="9" fill="var(--dark-red)"/><circle cx="126.59192997865426" cy="356.6035298806258" r="9" fill="var(--dark-red)"/><circle cx="172.62965473944973" cy="218.77538796539216" r="9" fill="var(--dark-red)"/><circle cx="62.370238479877344" cy="416.3920850166937" r="9" fill="var(--dark-red)"/><circle cx="106.68372257904137" cy="261.98872602795427" r="9" fill="var(--dark-red)"/><circle cx="239.2160703918833" cy="322.3874579257467" r="9" fill="var(--dark-red)"/><circle cx="210.56306122938997" cy="323.94642142702975" r="9" fill="var(--dark-red)"/><circle cx="175.03226529794915" cy="240.55780455002213" r="9" fill="var(--dark-red)"/><circle cx="174.27491849133392" cy="424.21959862868397" r="9" fill="var(--dark-red)"/><circle cx="154.17261786899422" cy="391.7604751875815" r="9" fill="var(--dark-red)"/><circle cx="180.85406556652666" cy="218.3920481861113" r="9" fill="var(--dark-red)"/><circle cx="196.48144433162713" cy="353.32149323041733" r="9" fill="var(--dark-red)"/><circle cx="114.22817871282822" cy="209.939008376256" r="9" fill="var(--dark-red)"/><circle cx="215.7949026562102" cy="323.0237666983595" r="9" fill="var(--dark-red)"/><circle cx="189.38830633184455" cy="426.97607686540334" r="9" fill="var(--dark-red)"/><circle cx="188.54330705001647" cy="437.8012589014719" r="9" fill="var(--dark-red)"/><text x="150.0" y="530" font-size="36" fill="var(--text-primary)" text-anchor="middle" font-weight="700">V₁</text></svg></div><div class="m" style="font-size:80px;color:var(--primary)" data-at="1~0.4">→</div><div data-at="1~0.5"><svg width="300" height="540" viewBox="0 0 300 540" style="overflow: visible"><path d="M30,140 L30,480 L270,480 L270,140" fill="none" stroke="var(--text-primary)" stroke-width="8" stroke-linejoin="round"/><rect x="38" y="364" width="224" height="26" fill="var(--primary)"/><line x1="150.0" y1="364" x2="150.0" y2="280" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"/><line x1="90.0" y1="280" x2="210.0" y2="280" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"/><circle cx="102.83363287654045" cy="437.0345443636138" r="9" fill="var(--dark-red)"/><circle cx="126.59192997865426" cy="439.78032177542497" r="9" fill="var(--dark-red)"/><circle cx="172.62965473944973" cy="415.0143275250314" r="9" fill="var(--dark-red)"/><circle cx="62.370238479877344" cy="450.52357777643715" r="9" fill="var(--dark-red)"/><circle cx="106.68372257904137" cy="422.77922420814804" r="9" fill="var(--dark-red)"/><circle cx="239.2160703918833" cy="433.6321213460326" r="9" fill="var(--dark-red)"/><circle cx="210.56306122938997" cy="433.9122476001694" r="9" fill="var(--dark-red)"/><circle cx="175.03226529794915" cy="418.9283555050821" r="9" fill="var(--dark-red)"/><circle cx="174.27491849133392" cy="451.93008412859166" r="9" fill="var(--dark-red)"/><circle cx="154.17261786899422" cy="446.09758538526853" r="9" fill="var(--dark-red)"/><circle cx="180.85406556652666" cy="414.9454461584419" r="9" fill="var(--dark-red)"/><circle cx="196.48144433162713" cy="439.1905808148406" r="9" fill="var(--dark-red)"/><circle cx="114.22817871282822" cy="413.4265405676085" r="9" fill="var(--dark-red)"/><circle cx="215.7949026562102" cy="433.74645807861145" r="9" fill="var(--dark-red)"/><circle cx="189.38830633184455" cy="452.42538881175216" r="9" fill="var(--dark-red)"/><circle cx="188.54330705001647" cy="454.37053870885825" r="9" fill="var(--dark-red)"/><text x="150.0" y="530" font-size="36" fill="var(--text-primary)" text-anchor="middle" font-weight="700">V₂</text></svg></div><div class="col" style="gap:26px;align-items:flex-start;"><div class="m " style="font-size:84px;" data-at="1:Объём">pV^{1,4} = const</div><div class="m " style="font-size:64px;" data-at="1:постоянная">p_{1}V_{1}^{1,4} = p_{2}V_{2}^{1,4}</div></div></div>
+  </section>
+
+  <!-- 2. Пример
+       КАДР:
+         V уменьшили в 32 раза → p выросло в 32^1,4 = 2^7 = 128 раз.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="p₂/p₁ = 32^1,4.">Объём уменьшили в тридцать два раза. Давление выросло в тридцать два в степени одна целая четыре десятых.</p>
+    <p class="say" data-sub="32^1,4 = 2^(5 · 1,4) = 2⁷ = 128.">Тридцать два — два в пятой, пять на одну целую четыре десятых — семь. Ответ: в сто двадцать восемь раз.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:10px"><div class="col" style="gap:24px;align-items:flex-start;"><div class="card" style="width:760px" data-at="1~0.05"><div class="label">объём уменьшили в 32 раза</div><div data-at="1~0.1" style="display:flex;align-items:center;gap:20px"><div style="height:46px;width:520px;background:var(--dark-red);border-radius:10px"></div><span class="m" style="font-size:40px">V₁</span></div><div data-at="1~0.3" style="display:flex;align-items:center;gap:20px"><div style="height:46px;width:16px;background:var(--dark-red);border-radius:10px"></div><span class="m" style="font-size:40px">V₂ = V₁ / 32</span></div></div><div class="card" style="width:760px" data-at="1:Давление"><div class="label">давление выросло</div><div data-at="1:Давление" style="display:flex;align-items:center;gap:20px"><div style="height:46px;width:16px;background:var(--primary);border-radius:10px"></div><span class="m" style="font-size:40px">p₁</span></div><div data-at="1:Давление" style="display:flex;align-items:center;gap:20px"><div style="height:46px;width:520px;background:var(--primary);border-radius:10px"></div><span class="m" style="font-size:40px">p₂ = ? · p₁</span></div></div></div><div class="col" style="gap:22px;align-items:flex-start;"><div class="m " style="font-size:76px;" data-at="1:Давление">\frac{p_{2}}{p_{1}} = 32^{1,4}</div><div class="m " style="font-size:64px;" data-at="2:Тридцать два">32^{1,4} = (2^{5})^{1,4}</div><div class="m " style="font-size:64px;" data-at="2:пять на">= 2^{5 · 1,4} = 2^{7}</div><div class="answer" data-at="2:Ответ">в <span class="m">128</span> раз</div></div></div>
+  </section>
+
+  <!-- 3. Корень
+       КАДР:
+         Период маятника T = 2√l (условные единицы). T = 6 → l = 9.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2√l = 6 ⇒ l = 9.">С корнями так же. Если тэ равно два корня из эл и период шесть, то корень из эл — три, а эл — девять.</p>
+    <div class="h" data-at="0+0.2">Корень</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:100px;margin-top:20px"><div data-at="0+0.4"><svg width="420" height="560" viewBox="0 0 420 560" style="overflow: visible"><line x1="60" y1="40" x2="360" y2="40" stroke="var(--text-primary)" stroke-width="8" stroke-linecap="round"/><line x1="60" y1="40" x2="50" y2="26" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><line x1="110" y1="40" x2="100" y2="26" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><line x1="160" y1="40" x2="150" y2="26" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><line x1="210" y1="40" x2="200" y2="26" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><line x1="260" y1="40" x2="250" y2="26" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><line x1="310" y1="40" x2="300" y2="26" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><line x1="360" y1="40" x2="350" y2="26" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><line x1="210.0" y1="40" x2="210.0" y2="430" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/><circle cx="210.0" cy="455" r="32" fill="var(--primary)"/><text data-at="1:Если" x="230.0" y="260" font-size="40" fill="var(--dark-red)" text-anchor="start" font-weight="700">l = ?</text><g><line x1="150.0" y1="300" x2="150.0" y2="170" stroke="var(--dark-red)" stroke-width="3" stroke-linecap="round"/><path d="M150.0,170 L157.0,186.6 M150.0,170 L143.0,186.6" stroke="var(--dark-red)" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></div><div class="col" style="gap:26px;align-items:flex-start;"><div class="m " style="font-size:100px;" data-at="1:Если">T = 2\sqrt{l}</div><div class="m " style="font-size:88px;" data-at="1:период">2\sqrt{l} = 6</div><div class="m " style="font-size:88px;" data-at="1:три">\sqrt{l} = 3</div><div class="answer" data-at="1:девять">l = <span class="m">9</span></div></div></div>
+  </section>
+
+  <!-- 4. Совет
+       КАДР:
+         «Дробная степень — переводим основание в степень простого числа».
+  -->
+  <section class="scene">
+    <p class="say">Главный приём: представьте число как степень двойки, тройки или пятёрки — тогда дробный показатель превратится в целый.</p>
+    <div class="h" data-at="0+0.2">Совет</div>
+    <div class="col" style="gap:40px;align-items:center;margin-top:50px"><div class="row" style="gap:30px;justify-content:center"><div class="card" style="text-align:center;width:420px" data-at="1~0.05"><div class="label">степень простого</div><div class="m " style="font-size:70px;">32 = 2^{5}</div></div><div class="card" style="text-align:center;width:420px" data-at="1:тройки"><div class="label">степень простого</div><div class="m " style="font-size:70px;">27 = 3^{3}</div></div><div class="card" style="text-align:center;width:420px" data-at="1:пятёрки"><div class="label">степень простого</div><div class="m " style="font-size:70px;">125 = 5^{3}</div></div></div><div class="card glow" style="" data-at="1:дробный"><div class="label">дробный показатель становится целым</div><div class="m " style="font-size:72px;" data-at="1:дробный">32^{1,4} = (2^{5})^{1,4} = 2^{7}</div><div class="m " style="font-size:72px;" data-at="1:целый">27^{2/3} = (3^{3})^{2/3} = 3^{2} = 9</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

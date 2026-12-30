@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Какие остатки дают квадраты</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Перебор остатков -->
+  <section class="scene">
+    <p class="say">Чтобы узнать остатки квадратов, достаточно перебрать остатки самих чисел. По модулю четыре квадрат даёт только ноль или один.</p>
+    <div class="h" data-at="0+0.2">Перебор <em>остатков</em></div>
+    <div class="card" style="margin-top: 44px" data-at="1">
+      <div class="label">По модулю 4</div>
+      <div class="row" style="gap: 20px; justify-content: center">
+        <div class="card" style="flex: 1; text-align: center" data-at="1+0.5"><div class="label">n mod 4</div><div class="m lg">0</div><div class="m">↓</div><div class="label">n² mod 4</div><div class="m lg blue">0</div></div>
+        <div class="card" style="flex: 1; text-align: center" data-at="1+1.5"><div class="label">n mod 4</div><div class="m lg">1</div><div class="m">↓</div><div class="label">n² mod 4</div><div class="m lg blue">1</div></div>
+        <div class="card" style="flex: 1; text-align: center" data-at="1+2.5"><div class="label">n mod 4</div><div class="m lg">2</div><div class="m">↓</div><div class="label">n² mod 4</div><div class="m lg blue">0</div></div>
+        <div class="card" style="flex: 1; text-align: center" data-at="1+3.5"><div class="label">n mod 4</div><div class="m lg">3</div><div class="m">↓</div><div class="label">n² mod 4</div><div class="m lg blue">1</div></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 34px; justify-content: center" data-at="1:только">
+      <span class="chip green">квадрат ≡ 0 или 1 (mod 4)</span>
+    </div>
+  </section>
+
+  <!-- 2. Таблица -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="mod 3: 0, 1; mod 5: 0, 1, 4; mod 8: 0, 1, 4.">По модулю три — ноль или один. По модулю пять — ноль, один или четыре. По модулю восемь — ноль, один или четыре, а квадрат нечётного числа всегда даёт остаток один.</p>
+    <div class="h" data-at="0+0.2">Таблица <em>квадратов</em></div>
+    <div class="col" style="margin-top: 40px; gap: 20px">
+      <div class="card row" style="align-items: center; gap: 30px" data-at="1:три"><div class="label" style="width: 200px">mod 3</div><div class="m md">{ 0, 1 }</div></div>
+      <div class="card row" style="align-items: center; gap: 30px" data-at="1:пять"><div class="label" style="width: 200px">mod 5</div><div class="m md">{ 0, 1, 4 }</div></div>
+      <div class="card row" style="align-items: center; gap: 30px" data-at="1:восемь"><div class="label" style="width: 200px">mod 8</div><div class="m md">{ 0, 1, 4 }</div></div>
+      <div class="card glow row" style="align-items: center; gap: 30px" data-at="1:нечётного"><div class="label" style="width: 200px">нечётный</div><div class="m md">n² ≡ <span class="blue hl" data-hl="1:один">1</span> (mod 8)</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Доказательство невозможности -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Это даёт мощный приём. Может ли сумма двух квадратов давать остаток три при делении на четыре? Остатки слагаемых — ноль или один, сумма — ноль, один или два. Тройки не бывает.</p>
+    <p class="say" data-sub="x² + y² = 4k + 3 — нет решений в Z.">Значит, уравнение икс квадрат плюс игрек квадрат равно четыре ка плюс три не имеет решений в целых числах.</p>
+    <div class="h" data-at="0+0.2">Решений <em>нет</em></div>
+    <div class="card glow" style="margin-top: 36px" data-at="1:Может"><div class="m" style="font-size: 84px">x² + y² ≡ 3 (mod 4) ?</div></div>
+    <div class="card" style="margin-top: 32px" data-at="1:Остатки">
+      <div class="label">Остатки слагаемых — 0 или 1</div>
+      <div class="row" style="gap: 20px; justify-content: center">
+        <div class="m md" data-at="1:Остатки">0 + 0 = 0</div>
+        <div class="m md" data-at="1:слагаемых">0 + 1 = 1</div>
+        <div class="m md" data-at="1:сумма">1 + 1 = 2</div>
+        <div class="m md" style="color: var(--dark-red)" data-at="1:Тройки">3 — нет</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 30px; text-align: center" data-at="2"><div class="m md">x² + y² = 4k + 3 — <span style="color: var(--dark-red)">нет решений в Z</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

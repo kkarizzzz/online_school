@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Четыре правила</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Сумма и число
+       КАДР:
+         (3x² − 5x + 7)′ = 6x − 5. Каждое слагаемое дифференцируется отдельно, множитель-число выносится.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(u ± v)′ = u′ ± v′.">Производная суммы — сумма производных, а числовой множитель выносится. Три икс в квадрате минус пять икс плюс семь: шесть икс минус пять.</p>
+    <div class="h" data-at="0+0.2">Сумма и число</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:40px"><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:84px" data-at="1">(u ± v)′ = u′ ± v′</div><div class="card" data-at="1"><div class="label">каждое слагаемое отдельно</div><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:56px" data-at="1:Три">(3x^{2})′ = 3·2x = 6x</div><div class="m" style="font-size:56px" data-at="1:минус пять">(−5x)′ = −5</div><div class="m" style="font-size:56px" data-at="1:семь">(7)′ = 0</div></div></div><div class="m" style="font-size:64px" data-at="1:множитель">(c·u)′ = c·u′</div></div><div class="card glow" data-at="1:Три"><div class="label">по слагаемым</div><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:68px">f(x) = 3x^{2} − 5x + 7</div><div class="m" style="font-size:68px" data-at="1:шесть">f′(x) = <span class="blue">6x</span> − <span class="red">5</span> + 0</div></div></div></div>
+  </section>
+
+  <!-- 2. Произведение
+       КАДР:
+         (u·v)′ = u′v + uv′. Пример (x·eˣ)′ = eˣ + x·eˣ.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(uv)′ = u′v + uv′.">Производная произведения: производная первого на второе плюс первое на производную второго. Икс на е в степени икс: е в степени икс плюс икс на е в степени икс.</p>
+    <div class="h" data-at="0+0.2">Произведение</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:36px;margin-top:30px"><div class="m" style="font-size:88px" data-at="1">(u·v)′</div><div class="m" style="font-size:88px" data-at="1">=</div><div class="m" style="font-size:88px" data-at="1:производная"><span class="blue">u′</span>·v</div><div class="m" style="font-size:88px" data-at="1:плюс">+</div><div class="m" style="font-size:88px" data-at="1:плюс">u·<span class="red">v′</span></div></div><div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:60px"><div class="card glow" data-at="1:Икс на"><div class="label">пример</div><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:56px">u = x,   v = e^{x}</div><div class="m" style="font-size:68px" data-at="1:Икс на">(x·e^{x})′ = e^{x} + x·e^{x}</div></div></div></div>
+  </section>
+
+  <!-- 3. Частное
+       КАДР:
+         (u/v)′ = (u′v − uv′)/v². Пример (x/(x + 1))′ = 1/(x + 1)².
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(u/v)′ = (u′v − uv′)/v².">Частное: в числителе производная верхнего на нижнее минус верхнее на производную нижнего, а в знаменателе — нижнее в квадрате.</p>
+    <div class="h" data-at="0+0.2">Частное</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:60px"><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:96px" data-at="1">(\frac{u}{v})′ = \frac{<span class="blue">u′v</span> − <span class="red">uv′</span>}{v^{2}}</div><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:48px" data-at="1:числителе">числитель: u′v − uv′</div><div class="m" style="font-size:48px" data-at="1:знаменателе">знаменатель: v в квадрате</div></div></div><div class="card glow" data-at="1:знаменателе"><div class="label">пример</div><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:64px">(\frac{x}{x + 1})′ = \frac{1·(x + 1) − x·1}{(x + 1)^{2}}</div><div class="m" style="font-size:72px">= \frac{1}{(x + 1)^{2}}</div></div></div></div>
+  </section>
+
+  <!-- 4. Сложная функция
+       КАДР:
+         (f(g(x)))′ = f′(g(x)) · g′(x). Пример ((2x + 1)⁵)′ = 5(2x + 1)⁴ · 2. «Матрёшка»: внешняя функция, затем внутренняя.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(f(g))′ = f′(g) · g′.">Сложная функция — как матрёшка. Берём производную внешней функции, не трогая внутреннюю, и умножаем на производную внутренней.</p>
+    <p class="say" data-sub="((2x + 1)⁵)′ = 10(2x + 1)⁴.">Два икс плюс один в пятой: пять на скобку в четвёртой и ещё на два.</p>
+    <div class="h" data-at="0+0.2">Сложная функция</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:30px"><svg data-at="1" width="560" height="420" viewBox="0 0 560 420" style="overflow: visible"><rect x="10" y="10" width="540" height="400" rx="44" fill="none" stroke="var(--primary)" stroke-width="6"/><text data-at="1:внешней" x="40.0" y="70.0" font-size="36" font-weight="700" fill="var(--primary)">внешняя: (…)⁵</text><rect data-at="1:внутреннюю" x="100" y="110" width="360" height="260" rx="36" fill="none" stroke="var(--green)" stroke-width="6"/><text data-at="1:внутреннюю" x="116.0" y="170.0" font-size="29" font-weight="700" fill="var(--green)">внутренняя: 2x + 1</text><circle cx="280" cy="280" r="60" fill="var(--primary)" opacity=".25"/><text x="262.0" y="294.0" font-size="44" font-weight="700" fill="var(--primary)">x</text></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card glow" data-at="1"><div class="m" style="font-size:88px">(f(g))′ = <span class="blue">f′(g)</span> · <span class="red">g′</span></div></div><div class="card" data-at="2"><div class="label">пример</div><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:60px">((2x + 1)^{5})′ = 5(2x + 1)^{4} · 2</div><div class="m" style="font-size:72px" data-at="2:ещё">= <span class="blue">10</span>(2x + 1)^{4}</div></div></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

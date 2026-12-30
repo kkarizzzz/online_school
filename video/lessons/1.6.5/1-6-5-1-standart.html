@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Мантисса и порядок</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .zeros { font-family: var(--font-serif); font-size: 76px; white-space: nowrap; overflow: hidden; width: 1780px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Масса Земли «5 970 000 000 000 000 000 000 000 кг» — нули бегут за край экрана. Затем всё сворачивается в 5,97 · 10²⁴ кг. Рядом масса бактерии 0,000 000 000 001 г → 1 · 10⁻¹² г.
+  -->
+  <section class="scene">
+    <p class="say">Масса Земли — это пять, девять, семь и ещё двадцать два нуля килограммов. Считать нули неудобно.</p>
+    <p class="say" data-sub="5,97 · 10²⁴ кг.">Учёные записывают так: пять целых девяносто семь сотых, умноженное на десять в двадцать четвёртой степени.</p>
+    <div class="h" data-at="0+0.2">Масса <em>Земли</em></div>
+    <div class="zeros" style="margin-top: 70px" data-at="1~0.05">5 970 000 000 000 000 000 000 000 кг</div>
+    <div class="note" style="margin-top: 20px" data-at="1:двадцать два">22 нуля — считать неудобно</div>
+    <div class="m" style="font-size: 130px; margin-top: 60px" data-at="2"><span class="blue">5,97 · 10^{24}</span> кг</div>
+  </section>
+
+  <!-- 2. Определение
+       КАДР:
+         Карточка: a · 10ᵏ, где 1 ≤ a < 10, k — целое. a подписано «мантисса», k — «порядок».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a · 10ᵏ, 1 ≤ a &lt; 10.">Стандартный вид числа — это а умножить на десять в степени ка, где а от единицы до десяти, а ка — целое число.</p>
+    <p class="say">Число а называют мантиссой, а ка — порядком числа.</p>
+    <div class="h" data-at="0+0.2">Стандартный <em>вид</em></div>
+    <div class="card glow" style="margin-top: 65px" data-at="1"><div class="m" style="font-size: 144px"><span class="hl" data-hl="2:мантиссой">a</span> · 10^{<span class="hl b" data-hl="2:порядком">k</span>}, &nbsp;1 ≤ a &lt; 10</div></div>
+    <div class="row" style="margin-top: 52px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">a</div><div class="note">мантисса</div></div>
+      <div class="card" style="flex: 1" data-at="2:порядком"><div class="label">k — целое</div><div class="note">порядок</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Как записать
+       КАДР:
+         34 500 → запятая прыгает влево на 4 знака → 3,45 · 10⁴. 0,00072 → запятая вправо на 4 → 7,2 · 10⁻⁴.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="34 500 = 3,45 · 10⁴.">Ставим запятую после первой ненулевой цифры и считаем, на сколько её сдвинули. Тридцать четыре тысячи пятьсот — сдвиг на четыре влево: три целых сорок пять сотых на десять в четвёртой.</p>
+    <p class="say" data-sub="0,00072 = 7,2 · 10⁻⁴.">Для маленьких чисел сдвиг вправо, и порядок отрицательный. Ноль целых семьдесят две стотысячных — семь целых две десятых на десять в минус четвёртой.</p>
+    <div class="h" data-at="0+0.2">Как <em>записать</em></div>
+    <div class="card" style="margin-top: 65px" data-at="1"><div class="label">запятая влево на 4</div><div class="m" style="font-size: 108px">34 500 = <span class="blue" data-at="1:три целых">3,45 · 10^{4}</span></div></div>
+    <div class="card" style="margin-top: 39px" data-at="2"><div class="label">запятая вправо на 4</div><div class="m" style="font-size: 108px">0,00072 = <span class="blue" data-at="2:семь целых">7,2 · 10^{−4}</span></div></div>
+  </section>
+
+  <!-- 4. Ловушка
+       КАДР:
+         25 · 10³ — не стандартный вид (25 > 10) → 2,5 · 10⁴.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="25 · 10³ = 2,5 · 10⁴.">Внимание: двадцать пять на десять в кубе — не стандартный вид, мантисса больше десяти. Правильно: два и пять на десять в четвёртой.</p>
+    <div class="h" data-at="0+0.2">Ловушка</div>
+    <div class="card bad" style="margin-top: 50px; padding: 30px 50px" data-at="1"><div class="m" style="font-size: 120px"><span class="strike" data-hl="1:мантисса больше">25 · 10^{3}</span> <span class="note" style="font-size: 64px">25 &gt; 10</span></div></div>
+    <div class="card glow" style="margin-top: 30px; padding: 30px 50px" data-at="1:Правильно"><div class="m" style="font-size: 120px">= <span class="blue">2,5 · 10^{4}</span></div></div>
+    <div class="odz" style="margin-top: 40px" data-at="1:Правильно+0.8"><span class="chip green" style="font-size: 48px">1 ≤ мантисса &lt; 10</span><span class="m" style="font-size: 56px">25 · 10^{3} = 2,5 · 10 · 10^{3}</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

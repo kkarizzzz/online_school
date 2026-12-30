@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сравнения по модулю</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение -->
+  <section class="scene">
+    <p class="say" data-sub="a ≡ b (mod m).">Два числа сравнимы по модулю эм, если у них одинаковые остатки при делении на эм, или, что то же самое, их разность делится на эм.</p>
+    <p class="say">Так устроены часы: пятнадцать часов — это три часа по модулю двенадцать.</p>
+    <div class="h" data-at="0+0.2">Сравнения <em>по модулю</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 88px">a ≡ b (mod m) ⇔ <span class="blue">(a − b) ⋮ m</span></div></div>
+    <div class="row" style="margin-top: 40px; gap: 30px; align-items: stretch">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">Часы</div><div class="m md">15 ч ≡ <span class="blue">3 ч</span> (mod 12)</div><div class="note">15 = 12 + 3, стрелка пошла на второй круг</div></div>
+      <div class="card" style="flex: 1" data-at="2:три"><div class="label">Проверка</div><div class="m md">15 − 3 = 12 ⋮ 12</div><div class="note">остатки при делении на 12 равны: 3 и 3</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Действия -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a ± c ≡ b ± d, ac ≡ bd, aᵏ ≡ bᵏ.">Сравнения можно складывать, вычитать, умножать и возводить в степень. Это позволяет заменять большие числа их остатками.</p>
+    <p class="say">Остаток от деления две тысячи двадцать шесть на две тысячи двадцать семь на пять: остатки один и два, произведение — два.</p>
+    <div class="h" data-at="0+0.2">Действия</div>
+    <div class="card glow" style="margin-top: 36px" data-at="1"><div class="label">Если a ≡ b и c ≡ d</div>
+      <div class="col" style="gap: 8px; align-items: center">
+        <div class="m md" data-at="1:складывать">a ± c ≡ b ± d</div>
+        <div class="m md" data-at="1:умножать">ac ≡ bd</div>
+        <div class="m md" data-at="1:возводить">aᵏ ≡ bᵏ</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 34px; gap: 20px; align-items: center; justify-content: center">
+      <div class="card" data-at="2:остатки"><div class="label">2026 mod 5</div><div class="m md">1</div></div>
+      <div class="card" data-at="2:один и"><div class="label">2027 mod 5</div><div class="m md">2</div></div>
+      <div class="m md" data-at="2:произведение">1 · 2 = <span class="blue hl" data-hl="2:два.">2</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Степени -->
+  <section class="scene">
+    <p class="say">Особенно удобно со степенями: семь сравнимо с единицей по модулю шесть, значит, семь в сотой степени тоже даёт остаток один.</p>
+    <div class="h" data-at="0+0.2">Степени</div>
+    <div class="card" style="margin-top: 44px; text-align: center" data-at="1:семь"><div class="label">7 = 6 + 1</div><div class="m" style="font-size: 100px">7 ≡ <span class="blue">1</span> (mod 6)</div></div>
+    <div class="m" style="font-size: 80px; text-align: center; margin-top: 20px" data-at="1:значит">⇓ возводим обе части в 100-ю степень</div>
+    <div class="card glow" style="margin-top: 20px; text-align: center" data-at="1:сотой"><div class="m" style="font-size: 110px">7^{100} ≡ 1^{100} = <span class="blue hl" data-hl="1:один">1</span> (mod 6)</div></div>
+  </section>
+
+  <!-- 4. Деление -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="2·3 ≡ 2·6, но 3 ≢ 6 (mod 6).">А вот делить сравнения нельзя бездумно. Два на три и два на шесть сравнимы по модулю шесть, но три и шесть — нет. Сокращая на цэ, модуль нужно разделить на эн-о-дэ цэ и эм.</p>
+    <div class="h" data-at="0+0.2">Деление — <em>осторожно</em></div>
+    <div class="row" style="margin-top: 40px; gap: 30px; align-items: center">
+      <div class="card" style="flex: 1" data-at="1:Два на три"><div class="label">Верно</div><div class="m md">2 · 3 ≡ 2 · 6 (mod 6)</div><div class="note">6 ≡ 12: разность 6 ⋮ 6</div></div>
+      <div class="m" style="font-size: 70px" data-at="1:но">→</div>
+      <div class="card" style="flex: 1" data-at="1:но три"><div class="label">Сокращаем на 2 — неверно</div><div class="m md" style="color: var(--dark-red)">3 ≢ 6 (mod 6)</div><div class="note">разность 3 не делится на 6</div></div>
+    </div>
+    <div class="card glow" style="margin-top: 36px" data-at="1:Сокращая">
+      <div class="label">Правило</div>
+      <div class="m" style="font-size: 76px">ac ≡ bc (mod m) ⇒ a ≡ b (mod <span class="blue">\frac{m}{НОД(c, m)}</span>)</div>
+      <div class="note">Здесь: 3 ≡ 6 (mod 6 / 2 = 3) — теперь верно</div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

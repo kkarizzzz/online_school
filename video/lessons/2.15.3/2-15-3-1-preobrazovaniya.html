@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Преобразования с ОДЗ</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. ОДЗ сначала
+       КАДР:
+         log₂ x + log₂(x − 2) ≤ 3. Карточка ОДЗ: x > 0, x − 2 > 0 → x > 2.
+  -->
+  <section class="scene">
+    <p class="say">Первым делом выписываем о-дэ-зэ — по исходному неравенству, до любых преобразований. Здесь икс больше двух.</p>
+    <div class="h" data-at="0+0.2">ОДЗ сначала</div>
+    <div class="col" style="margin-top:30px;gap:24px;align-items:center"><div class="m " style="font-size:76px;" data-at="0+0.8">log₂ x + log₂(x − 2) ≤ 3</div><div class="card glow" style="" data-at="1:Первым"><div class="label">ОДЗ — по исходному неравенству</div><div class="row" style="margin-top:0px;gap:70px;justify-content:center"><div class="m " style="font-size:60px;">x &gt; 0</div><div class="m " style="font-size:60px;">x − 2 &gt; 0</div><div class="m blue" style="font-size:60px;">⇒ &nbsp;x &gt; 2</div></div></div><div data-at="1:больше двух" style="width:1300px;height:150px"><svg width="1300" height="150" viewBox="0 0 1300 150" style="overflow:visible"><rect x="706.6666666666667" y="75" width="563.3333333333333" height="18" rx="9" fill="var(--green)" opacity=".85"/><line x1="14" y1="84" x2="1274" y2="84" stroke="var(--text-primary)" stroke-width="4"/><path d="M1292 84 L1266 71 L1266 97 Z" fill="var(--text-primary)"/><line x1="440.0" y1="72" x2="440.0" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="440.0" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">0</text><line x1="706.6666666666667" y1="72" x2="706.6666666666667" y2="96" stroke="var(--text-primary)" stroke-width="4"/><text x="706.6666666666667" y="136" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">2</text><circle cx="706.6666666666667" cy="84" r="17" fill="#fff" stroke="var(--green)" stroke-width="6"/><text x="14" y="50" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">ОДЗ</text></svg></div></div>
+  </section>
+
+  <!-- 2. Сборка
+       КАДР:
+         log₂(x(x − 2)) ≤ 3 → x² − 2x ≤ 8 → −2 ≤ x ≤ 4. Пересечение с ОДЗ: (2; 4].
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x² − 2x − 8 ≤ 0.">Сумму логарифмов собираем в логарифм произведения. Икс на икс минус два не больше восьми — икс от минус двух до четырёх.</p>
+    <p class="say" data-sub="x ∈ (2; 4].">С учётом о-дэ-зэ ответ — от двух не включая до четырёх.</p>
+    <div class="h" data-at="0+0.2">Сборка</div>
+    <div class="col" style="margin-top:20px;gap:6px;align-items:center"><div class="row" style="margin-top:0px;gap:80px;justify-content:center"><div class="m " style="font-size:58px;" data-at="1">log₂(x(x − 2)) ≤ 3</div><div class="m " style="font-size:58px;" data-at="1:Икс на">x² − 2x − 8 ≤ 0</div></div><div data-at="1:от минус двух" style="width:1300px;height:130px"><svg width="1300" height="130" viewBox="0 0 1300 130" style="overflow:visible"><rect x="280.0" y="55" width="720.0" height="18" rx="9" fill="var(--primary)" opacity=".85"/><line x1="14" y1="64" x2="1274" y2="64" stroke="var(--text-primary)" stroke-width="4"/><path d="M1292 64 L1266 51 L1266 77 Z" fill="var(--text-primary)"/><line x1="280.0" y1="52" x2="280.0" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="280.0" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">−2</text><line x1="760.0" y1="52" x2="760.0" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="760.0" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">2</text><line x1="1000.0" y1="52" x2="1000.0" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="1000.0" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">4</text><circle cx="280.0" cy="64" r="17" fill="var(--primary)" stroke="var(--primary)" stroke-width="6"/><circle cx="1000.0" cy="64" r="17" fill="var(--primary)" stroke="var(--primary)" stroke-width="6"/><text x="14" y="30" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">−2 ≤ x ≤ 4</text></svg></div><div data-at="2" style="width:1300px;height:130px"><svg width="1300" height="130" viewBox="0 0 1300 130" style="overflow:visible"><rect x="760.0" y="55" width="510.0" height="18" rx="9" fill="var(--green)" opacity=".85"/><line x1="14" y1="64" x2="1274" y2="64" stroke="var(--text-primary)" stroke-width="4"/><path d="M1292 64 L1266 51 L1266 77 Z" fill="var(--text-primary)"/><line x1="280.0" y1="52" x2="280.0" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="280.0" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">−2</text><line x1="760.0" y1="52" x2="760.0" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="760.0" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">2</text><line x1="1000.0" y1="52" x2="1000.0" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="1000.0" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">4</text><circle cx="760.0" cy="64" r="17" fill="#fff" stroke="var(--green)" stroke-width="6"/><text x="14" y="30" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">ОДЗ: x &gt; 2</text></svg></div><div data-at="2:не включая" style="width:1300px;height:130px"><svg width="1300" height="130" viewBox="0 0 1300 130" style="overflow:visible"><rect x="760.0" y="55" width="240.0" height="18" rx="9" fill="var(--dark-red)" opacity=".85"/><line x1="14" y1="64" x2="1274" y2="64" stroke="var(--text-primary)" stroke-width="4"/><path d="M1292 64 L1266 51 L1266 77 Z" fill="var(--text-primary)"/><line x1="280.0" y1="52" x2="280.0" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="280.0" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">−2</text><line x1="760.0" y1="52" x2="760.0" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="760.0" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">2</text><line x1="1000.0" y1="52" x2="1000.0" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="1000.0" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">4</text><circle cx="760.0" cy="64" r="17" fill="#fff" stroke="var(--dark-red)" stroke-width="6"/><circle cx="1000.0" cy="64" r="17" fill="var(--dark-red)" stroke="var(--dark-red)" stroke-width="6"/><text x="14" y="30" font-size="34" font-family="var(--font-mono)" fill="var(--text-secondary)">пересечение</text></svg></div><div class="answer" data-at="2:до четырёх"><div class="m">x ∈ (2; 4]</div></div></div>
+  </section>
+
+  <!-- 3. Почему важна ОДЗ
+       КАДР:
+         Если собрать логарифмы, ОДЗ расширяется: x(x − 2) > 0 допускает x < 0.
+  -->
+  <section class="scene">
+    <p class="say">Почему о-дэ-зэ нужно брать из исходной записи? После сборки логарифм произведения существует и при отрицательных икс — появились бы лишние решения.</p>
+    <div class="h" data-at="0+0.2">Почему важна ОДЗ</div>
+    <div class="row" style="margin-top:50px;gap:50px;justify-content:center"><div class="card" style="" data-at="0+0.6"><div class="label">исходная запись</div><div class="m " style="font-size:50px;">log₂ x + log₂(x − 2)</div><div class="m blue" style="font-size:64px;">x &gt; 2</div><div class="note" style="font-size:34px;color:var(--text-primary)">аргументы по отдельности</div></div><div class="card glow" style="" data-at="1:После сборки"><div class="label">после сборки</div><div class="m " style="font-size:50px;">log₂ (x(x − 2))</div><div class="m " style="font-size:64px;">x &lt; 0 &nbsp;или&nbsp; x &gt; 2</div><div data-at="1:и при отрицательных" style="width:720px;height:130px"><svg width="720" height="130" viewBox="0 0 720 130" style="overflow:visible"><rect x="18" y="55" width="254.5" height="18" rx="9" fill="var(--dark-red)" opacity=".85"/><rect x="427.5" y="55" width="262.5" height="18" rx="9" fill="var(--green)" opacity=".85"/><line x1="14" y1="64" x2="694" y2="64" stroke="var(--text-primary)" stroke-width="4"/><path d="M712 64 L686 51 L686 77 Z" fill="var(--text-primary)"/><line x1="272.5" y1="52" x2="272.5" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="272.5" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">0</text><line x1="427.5" y1="52" x2="427.5" y2="76" stroke="var(--text-primary)" stroke-width="4"/><text x="427.5" y="116" text-anchor="middle" font-size="38" font-family="var(--font-mono)" fill="var(--text-primary)">2</text><circle cx="272.5" cy="64" r="17" fill="#fff" stroke="var(--dark-red)" stroke-width="6"/><circle cx="427.5" cy="64" r="17" fill="#fff" stroke="var(--green)" stroke-width="6"/></svg></div><div class="note" style="font-size:36px;color:var(--text-primary)" data-at="1:лишние"><span style="color:var(--dark-red)">x &lt; 0 — лишнее</span></div></div></div>
+  </section>
+
+  <!-- 4. Чётная степень
+       КАДР:
+         log₃ x² = 2 log₃|x| — модуль подсвечен.
+  -->
+  <section class="scene">
+    <p class="say">И снова ловушка с чётной степенью: вынося двойку, ставьте модуль.</p>
+    <div class="h" data-at="0+0.2">Чётная степень</div>
+    <div class="col" style="margin-top:50px;gap:30px;align-items:center"><div class="m " style="font-size:100px;" data-at="0+0.5">log₃ x² = 2 log₃ <span class="hl" data-hl="1:модуль">|x|</span></div><div class="row" style="margin-top:0px;gap:50px;justify-content:center"><div class="card glow" style="" data-at="1:вынося"><div class="label">с модулем</div><div class="m " style="font-size:56px;">x = −3</div><div class="m " style="font-size:56px;">log₃ 9 = 2</div><div class="note" style="font-size:36px;color:var(--text-primary)">✓ &nbsp;2 log₃|−3| = 2</div></div><div class="card" style="" data-at="1:вынося"><div class="label">без модуля</div><div class="m " style="font-size:56px;">x = −3</div><div class="m " style="font-size:56px;">2 log₃(−3)</div><div class="note" style="font-size:36px;color:var(--text-primary)"><span style="color:var(--dark-red)">✗ не существует</span></div></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

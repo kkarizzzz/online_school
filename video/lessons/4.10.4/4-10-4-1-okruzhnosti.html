@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Две окружности</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 50px; }
+  .note { font-size: 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Касание
+       КАДР:
+         Внешнее касание: d = R + r. Внутреннее касание: d = R − r. Точка касания лежит на линии центров.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="d = R + r; d = R − r.">Две окружности касаются внешним образом, если расстояние между центрами равно сумме радиусов, и внутренним — если разности. Точка касания всегда на линии центров.</p>
+    <div class="h" data-at="0+0.2">Касание</div>
+    <div class="row" style="margin-top: 10px; gap: 70px; align-items: flex-end; justify-content: center">
+      <div class="col" style="gap: 18px; align-items: center"><svg class="geo" width="694" height="572" viewBox="0 0 694 572">
+        <circle cx="232" cy="286" r="192" fill="none" stroke="var(--primary)" stroke-width="5" data-at="0+0.4"/>
+        <circle cx="539" cy="286" r="115" fill="none" stroke="var(--green)" stroke-width="5" data-at="0+0.7"/>
+        <line x1="232" y1="286" x2="539" y2="286" stroke="var(--dark-red)" stroke-width="5" stroke-linecap="round" data-at="1:сумме"/>
+        <circle cx="232" cy="286" r="8" fill="var(--primary)" data-at="0+0.4" data-fx="pop"/>
+        <circle cx="539" cy="286" r="8" fill="var(--green)" data-at="0+0.7" data-fx="pop"/>
+        <text x="225" y="334" text-anchor="middle" fill="var(--primary)" data-at="0+0.4">O₁</text>
+        <text x="546" y="334" text-anchor="middle" fill="var(--green)" data-at="0+0.7">O₂</text>
+        <circle cx="424" cy="286" r="8" fill="var(--dark-red)" data-at="1:линии центров" data-fx="pop"/>
+        <text x="432" y="198" text-anchor="middle" fill="var(--dark-red)" data-at="1:линии центров">K</text>
+      </svg>
+        <div class="m" style="font-size: 72px" data-at="1:сумме" data-fx="write">d = R + r</div>
+        <div class="note" data-at="1:внешним">внешнее касание</div></div>
+      <div class="col" style="gap: 18px; align-items: center"><svg class="geo" width="493" height="572" viewBox="0 0 493 572">
+        <circle cx="246" cy="286" r="206" fill="none" stroke="var(--primary)" stroke-width="5" data-at="1:внутренним"/>
+        <circle cx="343" cy="286" r="110" fill="none" stroke="var(--green)" stroke-width="5" data-at="1:внутренним+0.3"/>
+        <line x1="246" y1="286" x2="343" y2="286" stroke="var(--dark-red)" stroke-width="5" stroke-linecap="round" data-at="1:разности"/>
+        <circle cx="246" cy="286" r="8" fill="var(--primary)" data-at="1:внутренним" data-fx="pop"/>
+        <circle cx="343" cy="286" r="8" fill="var(--green)" data-at="1:внутренним+0.3" data-fx="pop"/>
+        <circle cx="453" cy="286" r="8" fill="var(--dark-red)" data-at="1:линии центров" data-fx="pop"/>
+        <text x="482" y="284" text-anchor="middle" fill="var(--dark-red)" data-at="1:линии центров">K</text>
+      </svg>
+        <div class="m" style="font-size: 72px" data-at="1:разности" data-fx="write">d = R − r</div>
+        <div class="note" data-at="1:внутренним">внутреннее касание</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Пересечение
+       КАДР:
+         Окружности пересекаются в A и B; линия центров O₁O₂ перпендикулярна AB и делит её пополам.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Если окружности пересекаются, общая хорда перпендикулярна линии центров и делится ею пополам.</p>
+    <div class="h" data-at="0+0.2">Пересечение</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="963" height="754" viewBox="0 0 963 754">
+        <circle cx="335" cy="377" r="275" fill="none" stroke="var(--primary)" stroke-width="5"/>
+        <circle cx="701" cy="377" r="202" fill="none" stroke="var(--green)" stroke-width="5"/>
+        <line x1="566" y1="228" x2="566" y2="526" stroke="var(--dark-red)" stroke-width="7" stroke-linecap="round" data-at="1:общая хорда"/>
+        <line x1="335" y1="377" x2="701" y2="377" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round" data-at="1:линии центров"/>
+        <path d="M 590 377 L 590 353 L 566 353" fill="none" stroke="var(--text-primary)" stroke-width="3" data-at="1:перпендикулярна" data-fx="fade"/>
+        <line x1="552" y1="302" x2="580" y2="302" stroke="var(--dark-red)" stroke-width="4" data-at="1:пополам" data-fx="fade"/>
+        <line x1="552" y1="452" x2="580" y2="452" stroke="var(--dark-red)" stroke-width="4" data-at="1:пополам" data-fx="fade"/>
+        <circle cx="335" cy="377" r="8" fill="var(--primary)"/>
+        <circle cx="701" cy="377" r="8" fill="var(--green)"/>
+        <text x="328" y="425" text-anchor="middle" fill="var(--primary)">O₁</text>
+        <text x="708" y="425" text-anchor="middle" fill="var(--green)">O₂</text>
+        <circle cx="566" cy="228" r="8" fill="var(--dark-red)"/>
+        <text x="566" y="209" text-anchor="middle">A</text>
+        <circle cx="566" cy="526" r="8" fill="var(--dark-red)"/>
+        <text x="566" y="575" text-anchor="middle">B</text>
+        <circle cx="566" cy="377" r="8" fill="var(--dark-red)"/>
+        <text x="535" y="417" text-anchor="middle">M</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 84px" data-at="1:перпендикулярна" data-fx="write">O<sub>1</sub>O<sub>2</sub> ⊥ AB</div>
+        <div class="m" style="font-size: 84px" data-at="1:пополам" data-fx="write">AM = MB</div>
+        <div class="note" data-at="1:пополам+0.4">O<sub>1</sub>A = O<sub>1</sub>B и O<sub>2</sub>A = O<sub>2</sub>B —<br>линия центров — серединный перпендикуляр к AB</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Общая касательная
+       КАДР:
+         Две окружности, касающиеся внешне, и общая внешняя касательная MN. Длина MN = 2√(Rr). Угол MKN = 90° (K — точка касания окружностей).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="MN = 2√(Rr).">Длина общей внешней касательной двух касающихся окружностей — два корня из эр на эр малое.</p>
+    <p class="say">А отрезки из точки касания окружностей к точкам касания на общей касательной образуют прямой угол.</p>
+    <div class="h" data-at="0+0.2">Общая касательная</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="963" height="780" viewBox="0 0 963 780">
+        <circle cx="365" cy="390" r="305" fill="none" stroke="var(--primary)" stroke-width="5"/>
+        <circle cx="751" cy="573" r="122" fill="none" stroke="var(--green)" stroke-width="5"/>
+        <line x1="251" y1="695" x2="903" y2="695" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round" data-at="0+0.5"/>
+        <line x1="365" y1="390" x2="365" y2="695" stroke="#6c7077" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10" data-at="0+0.8" data-fx="fade"/>
+        <line x1="751" y1="573" x2="751" y2="695" stroke="#6c7077" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10" data-at="0+0.8" data-fx="fade"/>
+        <line x1="365" y1="695" x2="751" y2="695" stroke="var(--dark-red)" stroke-width="9" stroke-linecap="round" data-at="1:Длина"/>
+        <line x1="640" y1="521" x2="365" y2="695" stroke="#e9a23b" stroke-width="5" stroke-linecap="round" data-at="2:прямой угол"/>
+        <line x1="640" y1="521" x2="751" y2="695" stroke="#e9a23b" stroke-width="5" stroke-linecap="round" data-at="2:прямой угол"/>
+        <path d="M 620 533 L 633 554 L 653 541" fill="none" stroke="#e9a23b" stroke-width="3" data-at="2:прямой угол+0.4" data-fx="fade"/>
+        <circle cx="365" cy="390" r="8" fill="var(--primary)"/>
+        <circle cx="751" cy="573" r="8" fill="var(--green)"/>
+        <text x="400" y="400" text-anchor="middle" fill="var(--primary)">O₁</text>
+        <text x="785" y="582" text-anchor="middle" fill="var(--green)">O₂</text>
+        <circle cx="365" cy="695" r="8" fill="var(--dark-red)"/>
+        <circle cx="751" cy="695" r="8" fill="var(--dark-red)"/>
+        <circle cx="640" cy="521" r="8" fill="var(--text-primary)"/>
+        <text x="347" y="739" text-anchor="middle">M</text>
+        <text x="768" y="739" text-anchor="middle">N</text>
+        <text x="601" y="508" text-anchor="middle">K</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 92px" data-at="1:два корня" data-fx="write">MN = 2\sqrt{Rr}</div>
+        <div class="note" data-at="1:два корня+0.6">трапеция O<sub>1</sub>MNO<sub>2</sub>: MN² = (R + r)² − (R − r)² = 4Rr</div>
+        <div class="m" style="font-size: 84px; color: #e9a23b" data-at="2:прямой угол" data-fx="write">∠MKN = 90°</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Радикальная ось
+       КАДР:
+         Точки, из которых касательные к обеим окружностям равны, лежат на прямой — радикальной оси (для пересекающихся — прямая общей хорды).
+  -->
+  <section class="scene">
+    <p class="say">Точки, из которых касательные к двум окружностям равны, образуют прямую — радикальную ось. Для пересекающихся окружностей это прямая, содержащая общую хорду.</p>
+    <div class="h" data-at="0+0.2">Радикальная ось</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="963" height="728" viewBox="0 0 963 728">
+        <circle cx="256" cy="402" r="196" fill="none" stroke="var(--primary)" stroke-width="5"/>
+        <circle cx="783" cy="402" r="120" fill="none" stroke="var(--green)" stroke-width="5"/>
+        <line x1="542" y1="627" x2="542" y2="101" stroke="var(--dark-red)" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10" data-at="1:образуют прямую" data-fx="fade"/>
+        <line x1="542" y1="183" x2="241" y2="207" stroke="#e9a23b" stroke-width="7" stroke-linecap="round" data-at="1:касательные"/>
+        <line x1="542" y1="183" x2="825" y2="289" stroke="#e9a23b" stroke-width="7" stroke-linecap="round" data-at="1:касательные+0.3"/>
+        <line x1="395" y1="181" x2="397" y2="209" stroke="#e9a23b" stroke-width="4" data-at="1:равны" data-fx="fade"/>
+        <line x1="385" y1="181" x2="387" y2="209" stroke="#e9a23b" stroke-width="4" data-at="1:равны" data-fx="fade"/>
+        <line x1="674" y1="247" x2="683" y2="221" stroke="#e9a23b" stroke-width="4" data-at="1:равны" data-fx="fade"/>
+        <line x1="683" y1="251" x2="693" y2="225" stroke="#e9a23b" stroke-width="4" data-at="1:равны" data-fx="fade"/>
+        <circle cx="256" cy="402" r="8" fill="var(--primary)"/>
+        <circle cx="783" cy="402" r="8" fill="var(--green)"/>
+        <text x="249" y="464" text-anchor="middle" fill="var(--primary)">O₁</text>
+        <text x="789" y="464" text-anchor="middle" fill="var(--green)">O₂</text>
+        <circle cx="542" cy="183" r="8" fill="var(--dark-red)"/>
+        <text x="542" y="164" text-anchor="middle">P</text>
+        <circle cx="241" cy="207" r="8" fill="#e9a23b"/>
+        <circle cx="825" cy="289" r="8" fill="#e9a23b"/>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 80px" data-at="1:касательные" data-fx="write">PT<sub>1</sub> = PT<sub>2</sub></div>
+        <div class="chip red" data-at="1:радикальную">радикальная ось</div>
+        <div class="note" data-at="1:пересекающихся">пересекающиеся окружности:<br>ось — прямая общей хорды AB</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

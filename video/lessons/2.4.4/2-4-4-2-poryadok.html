@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Упрощение по действиям</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. План
+       КАДР:
+         Выражение (1/(x − 1) − 1/(x + 1)) : 2/(x² − 1). Нумерация действий: ① скобка, ② деление.
+  -->
+  <section class="scene">
+    <p class="say">Длинные выражения упрощаем по действиям, как в арифметике: сначала скобки, потом умножение и деление.</p>
+    <div class="h" data-at="0+0.2">По <em>действиям</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 60px" data-at="1">(<span class="hl" data-hl="1:сначала скобки">\frac{1}{x − 1} − \frac{1}{x + 1}</span>) <span class="hl b" data-hl="1:потом">:</span> \frac{2}{x^{2} − 1}</div>
+    <div class="row" style="margin-top: 40px; gap: 20px">
+      <span class="chip" style="font-size: 36px" data-at="1:сначала скобки">① скобка</span><span class="chip" style="font-size: 36px" data-at="1:потом">② деление</span>
+    </div>
+    <div class="card" style="margin-top: 40px" data-at="1:потом"><div class="m" style="font-size: 46px">скобки → умножение и деление → сложение и вычитание</div></div>
+  </section>
+
+  <!-- 2. Действие первое
+       КАДР:
+         1/(x − 1) − 1/(x + 1) = 2/((x − 1)(x + 1)).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="① 2/((x − 1)(x + 1)).">В скобке вычитаем дроби: общий знаменатель икс минус один на икс плюс один. В числителе получается два.</p>
+    <div class="h" data-at="0+0.2">Действие <em>первое</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 60px" data-at="1">\frac{1}{x − 1} − \frac{1}{x + 1} = \frac{(x + 1) − (x − 1)}{(x − 1)(x + 1)}</div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="1:В числителе">= <span class="blue">\frac{2}{x^{2} − 1}</span></div>
+  </section>
+
+  <!-- 3. Действие второе
+       КАДР:
+         2/(x² − 1) : 2/(x² − 1) = 1.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="② 2/(x² − 1) : 2/(x² − 1) = 1.">Теперь делим на два над икс в квадрате минус один. Это та же самая дробь! Ответ — единица.</p>
+    <div class="h" data-at="0+0.2">Действие <em>второе</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 80px" data-at="1">\frac{2}{x^{2} − 1} : \frac{2}{x^{2} − 1} = <span class="blue" data-at="1:Ответ">1</span></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1:самая"><div class="m" style="font-size: 64px">A : A = 1, &nbsp;если A ≠ 0</div></div>
+  </section>
+
+  <!-- 4. Многоэтажная дробь
+       КАДР:
+         (1 + 1/x)/(1 − 1/x²) → домножить «этажи» на x²: (x² + x)/(x² − 1) = x/(x − 1).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(1 + 1/x)/(1 − 1/x²) = (x² + x)/(x² − 1).">Многоэтажную дробь удобно упростить, умножив верхний и нижний этажи на общий знаменатель маленьких дробей.</p>
+    <p class="say" data-sub="= x/(x − 1).">Дальше сокращаем на икс плюс один и получаем икс над икс минус один.</p>
+    <div class="h" data-at="0+0.2">Многоэтажная <em>дробь</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1">\frac{1 + \frac{1}{x}}{1 − \frac{1}{x^{2}}} <span class="note" style="font-size: 36px">| · x²</span> = \frac{x^{2} + x}{x^{2} − 1}</div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2">= \frac{x<span class="strike" data-hl="2:сокращаем">(x + 1)</span>}{(x − 1)<span class="strike" data-hl="2:сокращаем">(x + 1)</span>} = <span class="blue">\frac{x}{x − 1}</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

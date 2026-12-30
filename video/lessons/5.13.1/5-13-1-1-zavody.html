@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Два завода</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Сюжет
+       КАДР:
+         Два завода, на каждом рабочие и часы. Подпись: «за t = x² человеко-часов завод делает x изделий». Фонд оплаты один на двоих.
+  -->
+  <section class="scene">
+    <p class="say">Типичная экономическая задача: у владельца два завода. На каждом, если рабочие трудятся суммарно икс в квадрате часов, они выпускают икс изделий.</p>
+    <p class="say">Платить приходится за часы, а производить нужно как можно больше. Так и возникает задача на максимум.</p>
+    <div class="h" data-at="0+0.2">Сюжет</div>
+    <div class="row" style="margin-top:40px;gap:60px;align-items:flex-end">
+      <div class="col" data-at="1:два завода"><svg width="300" height="220" viewBox="0 0 300 220" style="overflow:visible"><rect x="20" y="90" width="260" height="110" rx="8" fill="var(--primary)" opacity=".15" stroke="var(--primary)" stroke-width="5"/><rect x="200" y="30" width="36" height="70" fill="var(--primary)" opacity=".35"/><path d="M40 90 L40 60 L90 90 L90 60 L140 90 L140 60 L190 90" fill="none" stroke="var(--primary)" stroke-width="5"/><rect x="60" y="140" width="40" height="60" fill="var(--primary)" opacity=".4"/><rect x="130" y="130" width="50" height="35" fill="#fff" stroke="var(--primary)" stroke-width="4"/></svg><div class="label">завод 1</div></div>
+      <div class="col" data-at="1:два завода"><svg width="300" height="220" viewBox="0 0 300 220" style="overflow:visible"><rect x="20" y="90" width="260" height="110" rx="8" fill="var(--green)" opacity=".15" stroke="var(--green)" stroke-width="5"/><rect x="200" y="30" width="36" height="70" fill="var(--green)" opacity=".35"/><path d="M40 90 L40 60 L90 90 L90 60 L140 90 L140 60 L190 90" fill="none" stroke="var(--green)" stroke-width="5"/><rect x="60" y="140" width="40" height="60" fill="var(--green)" opacity=".4"/><rect x="130" y="130" width="50" height="35" fill="#fff" stroke="var(--green)" stroke-width="4"/></svg><div class="label">завод 2</div></div>
+    </div>
+    <div class="card glow" style="margin-top:30px" data-at="1:если"><div class="label">за t человеко-часов завод делает x изделий</div><div class="m" style="font-size:80px">t = x^{2}</div></div>
+    <div class="chip" style="margin-top:24px" data-at="2:Платить">фонд оплаты один на двоих</div>
+  </section>
+
+  <!-- 2. Переменные
+       КАДР:
+         x — изделий на первом, y — на втором. Часы x² и y². Оплата w₁x² + w₂y².
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Обозначим за икс и игрек количество изделий на заводах. Тогда часов нужно икс квадрат и игрек квадрат.</p>
+    <div class="h" data-at="0+0.2">Переменные</div>
+    <div class="row" style="margin-top:50px;gap:40px">
+      <div class="card" style="flex:1" data-at="1:Обозначим"><div class="label">завод 1</div><div class="m md"><span class="blue">x</span> изделий</div><div class="m md" data-at="1:Тогда">часов: x^{2}</div></div>
+      <div class="card" style="flex:1" data-at="1:Обозначим"><div class="label">завод 2</div><div class="m md"><span class="blue">y</span> изделий</div><div class="m md" data-at="1:Тогда">часов: y^{2}</div></div>
+    </div>
+    <div class="card glow" style="margin-top:40px" data-at="1:игрек квадрат"><div class="label">оплата</div><div class="m" style="font-size:84px">w_{1}x^{2} + w_{2}y^{2}</div></div>
+  </section>
+
+  <!-- 3. Бюджет
+       КАДР:
+         Пример: 200 р./ч и 300 р./ч, фонд 12 000 р.: 200x² + 300y² = 12 000.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="200x² + 300y² = 12 000.">Если час на первом заводе стоит двести рублей, на втором — триста, а фонд — двенадцать тысяч, получаем ограничение: двести икс квадрат плюс триста игрек квадрат равно двенадцати тысячам.</p>
+    <p class="say">Цель — сделать сумму икс плюс игрек наибольшей. Как это сделать — в следующих уроках.</p>
+    <div class="h" data-at="0+0.2">Бюджет</div>
+    <div class="row" style="margin-top:40px;gap:30px">
+      <div class="card" style="flex:1" data-at="1:двести"><div class="label">завод 1, час</div><div class="m md">200 р.</div></div>
+      <div class="card" style="flex:1" data-at="1:триста"><div class="label">завод 2, час</div><div class="m md">300 р.</div></div>
+      <div class="card" style="flex:1" data-at="1:двенадцать"><div class="label">фонд</div><div class="m md">12 000 р.</div></div>
+    </div>
+    <div class="card glow" style="margin-top:40px" data-at="1:получаем"><div class="m" style="font-size:90px">200x^{2} + 300y^{2} = <span class="blue">12 000</span></div></div>
+    <div class="card" style="margin-top:36px" data-at="2:Цель"><div class="label">цель</div><div class="m md">x + y → <span class="blue">max</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

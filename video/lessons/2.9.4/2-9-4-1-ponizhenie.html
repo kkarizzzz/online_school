@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Квадрат в двойной угол</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene" data-tail="1.5">
+    <p class="say" data-sub="sin²x = (1 − cos 2x)/2, cos²x = (1 + cos 2x)/2.">Формулы понижения — это те же формулы косинуса двойного угла, только выраженные через квадрат.</p>
+    <p class="say">Квадрат исчезает, зато угол удваивается.</p>
+    <div class="h" data-at="0+0.2">Откуда</div>
+    <div class="cmp">
+      <div class="card" data-at="1~0.05"><div class="label">из cos 2x = 1 − 2sin²x</div><div class="m" style="font-size: 70px">sin^{2}x = \frac{1 − cos 2x}{2}</div></div>
+      <div class="card" data-at="1:выраженные"><div class="label">из cos 2x = 2cos²x − 1</div><div class="m" style="font-size: 70px">cos^{2}x = \frac{1 + cos 2x}{2}</div></div>
+    </div>
+    <div class="chip" style="margin-top: 40px; font-size: 56px" data-at="2">квадрат исчезает, угол 2x</div>
+  </section>
+
+  <section class="scene" data-poster data-tail="1.5">
+    <p class="say">Запомните: у синуса в квадрате минус, у косинуса — плюс. Проверить легко: при нуле синус в квадрате равен нулю, и формула даёт один минус один пополам.</p>
+    <div class="h" data-at="0+0.2">Как запомнить</div>
+    <div class="cmp">
+      <div class="card" data-at="1:у синуса"><div class="label">синус — минус</div><div class="m" style="font-size: 70px">sin^{2}x = \frac{1 − cos 2x}{2}</div></div>
+      <div class="card" data-at="1:у косинуса"><div class="label">косинус — плюс</div><div class="m" style="font-size: 70px">cos^{2}x = \frac{1 + cos 2x}{2}</div></div>
+    </div>
+    <div class="card glow" style="margin-top: 40px" data-at="1:Проверить"><div class="label">проверка при x = 0</div><div class="m" style="font-size: 76px">sin^{2}0 = \frac{1 − 1}{2} = <span class="blue">0</span></div></div>
+  </section>
+
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="cos²(π/8) = (1 + √2/2)/2 = (2 + √2)/4.">Косинус в квадрате пи на восемь — это один плюс косинус пи на четыре, пополам.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="col" style="margin-top: 20px; gap: 14px">
+      <div class="m" style="font-size: 80px" data-at="1~0.05">cos^{2}\frac{π}{8} = \frac{1 + cos \frac{π}{4}}{2}</div>
+      <div class="m" style="font-size: 74px" data-at="1:пополам">= \frac{1 + \frac{√2}{2}}{2}</div>
+      <div class="card glow" data-at="1:пополам+0.8"><div class="m" style="font-size: 80px">= <span class="blue">\frac{2 + √2}{4}</span></div></div>
+    </div>
+  </section>
+
+  <section class="scene" data-tail="1.8">
+    <p class="say">На экзамене: два синуса в квадрате пятнадцати градусов — один минус косинус тридцати.</p>
+    <div class="h" data-at="0+0.2">Пример ЕГЭ</div>
+    <div class="col" style="margin-top: 50px; gap: 30px">
+      <div class="m" style="font-size: 96px" data-at="1~0.05">2sin^{2}15° = 2 · \frac{1 − cos 30°}{2}</div>
+      <div class="card glow" data-at="1:один минус"><div class="m" style="font-size: 100px">= 1 − cos 30° = <span class="blue">1 − \frac{√3}{2}</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

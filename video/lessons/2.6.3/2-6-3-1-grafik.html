@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пересечение прямых</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .sys { display: flex; align-items: center; gap: 16px; font-family: var(--font-serif); }
+  .sys .br { font-size: 2.4em; line-height: 1; font-weight: 300; }
+  .sys .rows { display: flex; flex-direction: column; gap: 10px; }
+  .chip { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Уравнение — прямая
+       КАДР:
+         Координатная плоскость. Уравнение x + y = 4 — отмечаются точки (0; 4), (1; 3), (4; 0), через них проводится прямая.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="x + y = 4 — прямая.">Каждое линейное уравнение с двумя переменными задаёт на плоскости прямую: это все точки, координаты которых подходят к уравнению.</p>
+    <div class="h" data-at="0+0.2">Уравнение — прямая</div>
+        <div class="row" style="margin-top: 50px; gap: 70px; align-items: center">
+      <div data-at="0+0.6"><div class="fig-plot" data-x="-1,6" data-y="-3,5" data-w="700" data-h="560" data-labels="1" data-fns="4-x" data-fns-at="1:прямую" data-pts="0,4,A;1,3,B;4,0,C" data-pts-at="1:все точки"></div></div>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 80px" data-at="1">x + y = 4</div>
+        <div class="chip" data-at="1:все точки">(0; 4)</div><div class="chip" data-at="1:все точки+0.5">(1; 3)</div><div class="chip" data-at="1:все точки+1">(4; 0)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Одно решение
+       КАДР:
+         Вторая прямая y = x − 2. Прямые пересекаются в точке (3; 1), она пульсирует. Подстановка в обе формулы.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="{ x + y = 4; y = x − 2 } ⇒ (3; 1).">Решение системы — точка, которая лежит на обеих прямых, то есть точка их пересечения.</p>
+    <p class="say">Прямые с разным наклоном пересекаются ровно в одной точке — решение одно.</p>
+    <div class="h" data-at="0+0.2">Одно решение</div>
+        <div class="row" style="margin-top: 30px; gap: 70px; align-items: center">
+      <div><div class="fig-plot" data-x="-1,6" data-y="-3,5" data-w="700" data-h="560" data-labels="1" data-fns="4-x;x-2|green" data-fns-at="0+0.8;0+1.6" data-pts="3,1,M" data-pts-at="1:пересечения"></div></div>
+      <div class="col" style="gap: 26px">
+        <div class="sys m" style="font-size:72px;" data-at="0+0.8"><span class="br">{</span><span class="rows"><span>x + y = 4</span><span>y = x − 2</span></span></div>
+        <div class="m" style="font-size: 70px" data-at="1:пересечения">3 + 1 = 4 &nbsp; 1 = 3 − 2</div>
+        <div class="chip green" style="font-size: 56px" data-at="2:решение одно">одно решение: <span class="blue">(3; 1)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Нет решений
+       КАДР:
+         Параллельные прямые y = 2x + 1 и y = 2x − 3. Подпись «пересечений нет».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="y = 2x + 1 и y = 2x − 3 — параллельны.">Если прямые параллельны, общих точек нет, и система не имеет решений. Так бывает, когда наклоны одинаковые, а сдвиги разные.</p>
+    <div class="h" data-at="0+0.2">Нет решений</div>
+        <div class="row" style="margin-top: 30px; gap: 70px; align-items: center">
+      <div><div class="fig-plot" data-x="-3,4" data-y="-5,5" data-w="700" data-h="560" data-labels="1" data-fns="2*x+1;2*x-3|green" data-fns-at="0+0.8;0+1.6" ></div></div>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 72px" data-at="0+0.8">y = 2x + <span class="blue">1</span></div>
+        <div class="m" style="font-size: 72px" data-at="0+1.6">y = 2x <span class="blue">− 3</span></div>
+        <div class="chip red" style="font-size: 56px" data-at="1:общих точек">пересечений нет</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Бесконечно много
+       КАДР:
+         y = 2x + 1 и 4x − 2y = −2 — одна прямая поверх другой (совпадают).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="4x − 2y = −2 ⇔ y = 2x + 1.">А если уравнения задают одну и ту же прямую, решений бесконечно много: подходит каждая точка прямой.</p>
+    <div class="h" data-at="0+0.2">Бесконечно много</div>
+        <div class="row" style="margin-top: 30px; gap: 70px; align-items: center">
+      <div><div class="fig-plot" data-x="-3,4" data-y="-5,5" data-w="700" data-h="560" data-labels="1" data-fns="2*x+1" data-fns-at="0+0.8" ></div></div>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 72px" data-at="0+0.8">y = 2x + 1</div>
+        <div class="m" style="font-size: 72px" data-at="1:одну и ту же">4x − 2y = −2 ⇔ <span class="blue">y = 2x + 1</span></div>
+        <div class="chip green" style="font-size: 56px" data-at="1:бесконечно">бесконечно много решений</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Итог
+       КАДР:
+         Таблица: «разные наклоны — 1 решение», «одинаковые наклоны, разные b — нет решений», «совпадают — бесконечно много».
+  -->
+  <section class="scene">
+    <p class="say">Итак, у системы двух линейных уравнений бывает одно решение, ни одного или бесконечно много. Других вариантов нет.</p>
+    <div class="h" data-at="0+0.2">Итог</div>
+        <div class="col" style="margin-top: 50px; gap: 28px">
+      <div class="card" data-at="1:одно"><div class="row" style="justify-content: space-between"><div class="m md">разные наклоны</div><div class="chip green">1 решение</div></div></div>
+      <div class="card" data-at="1:ни одного"><div class="row" style="justify-content: space-between"><div class="m md">наклоны равны, b разные</div><div class="chip red">нет решений</div></div></div>
+      <div class="card" data-at="1:бесконечно"><div class="row" style="justify-content: space-between"><div class="m md">прямые совпадают</div><div class="chip blue">бесконечно много</div></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

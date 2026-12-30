@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Дискриминант</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .va { color: var(--primary); } .vb { color: var(--green); } .vc { color: var(--dark-red); }
+  .d3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 50px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Формула
+       КАДР:
+         ax² + bx + c = 0. Карточка D = b² − 4ac. Пример 2x² − 5x − 3 = 0: a = 2, b = −5, c = −3 выписаны цветом. D = 25 + 24 = 49.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="D = b² − 4ac.">Для полного квадратного уравнения есть универсальный способ. Сначала вычисляем дискриминант: бэ в квадрате минус четыре а цэ.</p>
+    <p class="say" data-sub="a = 2, b = −5, c = −3.">Возьмём два икс в квадрате минус пять икс минус три. Здесь а равно двум, бэ — минус пяти, цэ — минус трём.</p>
+    <p class="say" data-sub="D = 25 + 24 = 49.">Дискриминант: двадцать пять плюс двадцать четыре, сорок девять.</p>
+    <div class="h" data-at="0+0.2">Дискриминант</div>
+    <div class="card glow" style="margin-top: 30px" data-at="1"><div class="m" style="font-size: 100px">D = b^{2} − 4ac</div></div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2"><span class="va">2</span>x^{2} <span class="vb">− 5</span>x <span class="vc">− 3</span> = 0</div>
+    <div class="row" style="margin-top: 20px; gap: 20px" data-at="2:Здесь~0.15">
+      <span class="chip m va" style="font-size: 38px">a = 2</span><span class="chip m vb" style="font-size: 38px">b = −5</span><span class="chip m vc" style="font-size: 38px">c = −3</span>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="3">D = (−5)^{2} − 4 · 2 · (−3) = 25 + 24 = <span class="blue">49</span></div>
+  </section>
+
+  <!-- 2. Корни
+       КАДР:
+         x = (−b ± √D)/(2a) = (5 ± 7)/4 → x₁ = 3, x₂ = −1/2.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x = (−b ± √D)/(2a).">Корни находим по формуле: минус бэ плюс-минус корень из дэ, делённое на два а.</p>
+    <p class="say" data-sub="x₁ = 3, x₂ = −1/2.">Пять плюс семь на четыре — три. Пять минус семь на четыре — минус одна вторая.</p>
+    <div class="h" data-at="0+0.2">Корни</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 100px">x = \frac{−b ± \sqrt{D}}{2a}</div></div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2">x_{1} = \frac{5 + 7}{4} = <span class="blue">3</span>, &nbsp;<span data-at="2:Пять минус">x_{2} = \frac{5 − 7}{4} = <span class="blue">−\frac{1}{2}</span></span></div>
+  </section>
+
+  <!-- 3. Знак дискриминанта
+       КАДР:
+         Три карточки: D > 0 — два корня; D = 0 — один корень x = −b/(2a); D < 0 — нет корней.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Если дискриминант положительный, корней два. Если равен нулю — один. Если отрицательный — действительных корней нет.</p>
+    <p class="say">Поэтому сначала считаем дэ — и сразу понятно, сколько будет корней.</p>
+    <div class="h" data-at="0+0.2">Знак <em>дискриминанта</em></div>
+    <div class="d3">
+      <div class="card" data-at="1"><div class="m md">D &gt; 0</div><div class="note">два корня</div><div class="m md" style="margin-top: 16px">x_{1} ≠ x_{2}</div></div>
+      <div class="card" data-at="1:равен нулю"><div class="m md">D = 0</div><div class="note">один корень <span class="m">x = −\frac{b}{2a}</span></div></div>
+      <div class="card bad" data-at="1:отрицательный"><div class="m md">D &lt; 0</div><div class="note">корней нет</div></div>
+    </div>
+    <div class="card glow" style="margin-top: 40px" data-at="2"><div class="label">пример</div><div class="m md">2x^{2} − 5x − 3 = 0: &nbsp; D = 49 &gt; 0 &nbsp; ⇒ два корня</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

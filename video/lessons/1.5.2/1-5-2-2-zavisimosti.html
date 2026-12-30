@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Прямая и обратная пропорциональность</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .tb { display: grid; grid-template-columns: 300px repeat(3, 200px); grid-auto-rows: 100px; font-family: var(--font-serif); font-size: 50px; text-align: center; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-primary); }
+  .tb > div { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); }
+  .tb .hd { background: var(--bg-secondary); color: var(--text-secondary); font-family: var(--font-sans); font-size: 30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Прямая
+       КАДР:
+         Таблица «кг яблок → стоимость»: 1 → 80, 2 → 160, 3 → 240. Стрелки «×2» и «×2» синхронно. Подпись «во сколько раз больше одна, во столько же и другая».
+  -->
+  <section class="scene">
+    <p class="say">Две величины прямо пропорциональны, если при увеличении одной в несколько раз другая увеличивается во столько же раз.</p>
+    <p class="say" data-sub="Масса × 2 ⇒ стоимость × 2.">Вдвое больше яблок — вдвое больше денег. Это прямая пропорциональность.</p>
+    <div class="h" data-at="0+0.2">Прямая <em>пропорциональность</em></div>
+    <div class="tb" style="margin-top: 50px" data-at="1~0.04">
+      <div class="hd">масса, кг</div><div>1</div><div>2</div><div>3</div>
+      <div class="hd">цена, р.</div><div>80</div><div>160</div><div>240</div>
+    </div>
+    <div class="row" style="margin-top: 40px; gap: 20px">
+      <span class="chip green" style="font-size: 40px" data-at="2">масса × 2 ⇒ стоимость × 2</span>
+    </div>
+    <div class="m" style="font-size: 130px; margin-top: 50px" data-at="2">цена = <span class="blue">80</span> · масса</div>
+  </section>
+
+  <!-- 2. Обратная
+       КАДР:
+         Таблица «скорость → время на 120 км»: 40 → 3 ч, 60 → 2 ч, 120 → 1 ч. Стрелки «×1,5» и «:1,5» в разные стороны.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Обратная пропорциональность — когда одна величина растёт во столько же раз, во сколько другая уменьшается.</p>
+    <p class="say" data-sub="Скорость × 1,5 ⇒ время : 1,5.">Едем в полтора раза быстрее — тратим в полтора раза меньше времени.</p>
+    <div class="h" data-at="0+0.2">Обратная <em>пропорциональность</em></div>
+    <div class="tb" style="margin-top: 50px" data-at="1~0.04">
+      <div class="hd">скорость, км/ч</div><div>40</div><div>60</div><div>120</div>
+      <div class="hd">время на 120 км</div><div>3 ч</div><div>2 ч</div><div>1 ч</div>
+    </div>
+    <div class="row" style="margin-top: 40px; gap: 20px">
+      <span class="chip red" style="font-size: 40px" data-at="2">скорость × 1,5 ⇒ время : 1,5</span>
+    </div>
+    <div class="m" style="font-size: 130px; margin-top: 50px" data-at="2">скорость · время = <span class="blue">120</span></div>
+  </section>
+
+  <!-- 3. Как составить пропорцию
+       КАДР:
+         Задача: «6 рабочих делают работу за 10 дней. За сколько сделают 15 рабочих?». Определяем «обратная» → 6/15 = x/10 (перевёрнутое отношение) → x = 4.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">В задаче главное — понять тип зависимости. Шесть рабочих делают работу за десять дней. За сколько дней справятся пятнадцать?</p>
+    <p class="say" data-sub="x/10 = 6/15, x = 4.">Рабочих больше — дней меньше, зависимость обратная. Поэтому одно из отношений переворачиваем: икс к десяти как шесть к пятнадцати. Икс равен четырём.</p>
+    <div class="h" data-at="0+0.2">Составляем <em>пропорцию</em></div>
+    <div class="card" style="margin-top: 40px" data-at="1"><div class="note" style="font-size: 40px; color: var(--text-primary)">6 рабочих — 10 дней. &nbsp;15 рабочих — ? дней</div></div>
+    <div class="row" style="margin-top: 30px; gap: 20px"><span class="chip red" style="font-size: 36px" data-at="2">рабочих больше — дней меньше: обратная</span></div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="2:икс к десяти">\frac{x}{10} = \frac{6}{15} &nbsp;⇒&nbsp; <span class="blue" data-at="2:Икс равен">x = 4</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

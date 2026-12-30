@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Больше или меньше</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  svg [data-at] { transform-box: fill-box; transform-origin: center; }
+  .plot { width: 520px; height: 440px; overflow: visible; }
+  .plot .grid line { stroke: #dfe1e6; stroke-width: 1.5; }
+  .plot .axis { stroke: var(--text-primary); stroke-width: 3; }
+  .plot .curve { fill: none; stroke: var(--primary); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .plot .curve.g { stroke: #007c49; }
+  .plot .guide { fill: none; stroke: var(--text-secondary); stroke-width: 3; stroke-dasharray: 10 8; }
+  .plot text { font-family: var(--font-serif); font-size: 30px; fill: var(--text-secondary); }
+  .plot .tag { font-family: var(--font-sans); font-weight: 700; font-size: 28px; fill: var(--primary); }
+  .plot .tag.g { fill: #007c49; }
+  .line { width: 1500px; height: 190px; overflow: visible; display: block; margin: 0 auto; }
+  .line .axis { stroke: var(--text-primary); stroke-width: 4; }
+  .line text { font-family: var(--font-serif); font-size: 36px; fill: var(--text-primary); text-anchor: middle; }
+  .line .tick { stroke: var(--text-primary); stroke-width: 4; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Монотонность -->
+  <section class="scene" data-tail="1.4">
+    <p class="say" data-sub="a &gt; 1: log₂ 7 &gt; log₂ 5.">Если основание больше единицы, логарифм растёт вместе с аргументом. Логарифм семи по основанию два больше логарифма пяти.</p>
+    <p class="say" data-sub="0 &lt; a &lt; 1: log₀,₅ 7 &lt; log₀,₅ 5.">Если основание от нуля до единицы, всё наоборот: больше аргумент — меньше логарифм.</p>
+    <div class="h" data-at="0+0.2">Растёт или <em>убывает</em></div>
+    <div class="row" style="margin-top: 36px; gap: 40px; align-items: stretch">
+      <div class="col" style="flex: 1; align-items: center">
+        <div class="card glow" style="width: 100%" data-at="1" data-fx="left">
+          <div class="label">a &gt; 1 — растёт</div>
+          <svg class="plot" viewBox="0 0 520 440" style="margin: 0 auto; display: block">
+            <g class="grid"><line x1="60" y1="20" x2="60" y2="420"/><line x1="170" y1="20" x2="170" y2="420"/><line x1="280" y1="20" x2="280" y2="420"/><line x1="390" y1="20" x2="390" y2="420"/><line x1="500" y1="20" x2="500" y2="420"/></g>
+            <line class="axis" x1="30" y1="220" x2="510" y2="220"/><line class="axis" x1="115" y1="10" x2="115" y2="430"/>
+            <path class="curve" pathLength="1" data-fx="draw" data-dur="1.4" data-at="1+0.3" d="M 66.9 400 L 73.75 340 L 87.5 280 L 115 220 L 142.5 185 L 170 160 L 225 125 L 280 100 L 390 65 L 500 40"/>
+            <path class="guide" data-at="1:больше логарифма" d="M 335 220 L 335 81 L 115 81"/>
+            <path class="guide" data-at="1:семи" d="M 445 220 L 445 52 L 115 52"/>
+            <circle cx="335" cy="81" r="10" fill="var(--primary)" data-fx="pop" data-at="1:пяти"/>
+            <circle cx="445" cy="52" r="10" fill="var(--primary)" data-fx="pop" data-at="1:семи"/>
+            <text x="320" y="252" data-at="1:пяти">5</text><text x="430" y="252" data-at="1:семи">7</text>
+            <text class="tag" x="130" y="40" data-at="1:больше логарифма">log₂ 7</text>
+            <text class="tag" x="130" y="112" data-at="1:пяти">log₂ 5</text>
+          </svg>
+        </div>
+        <div class="chip green" style="margin-top: 22px" data-at="1:Логарифм семи"><span class="m md">log_{2}7 <span class="op">&gt;</span> log_{2}5</span></div>
+      </div>
+      <div class="col" style="flex: 1; align-items: center">
+        <div class="card glow" style="width: 100%" data-at="2" data-fx="right">
+          <div class="label">0 &lt; a &lt; 1 — убывает</div>
+          <svg class="plot" viewBox="0 0 520 440" style="margin: 0 auto; display: block">
+            <g class="grid"><line x1="60" y1="20" x2="60" y2="420"/><line x1="170" y1="20" x2="170" y2="420"/><line x1="280" y1="20" x2="280" y2="420"/><line x1="390" y1="20" x2="390" y2="420"/><line x1="500" y1="20" x2="500" y2="420"/></g>
+            <line class="axis" x1="30" y1="220" x2="510" y2="220"/><line class="axis" x1="115" y1="10" x2="115" y2="430"/>
+            <path class="curve g" pathLength="1" data-fx="draw" data-dur="1.4" data-at="2+0.3" d="M 66.9 40 L 73.75 100 L 87.5 160 L 115 220 L 142.5 255 L 170 280 L 225 315 L 280 340 L 390 375 L 500 400"/>
+            <path class="guide" data-at="2:больше аргумент" d="M 335 220 L 335 359 L 115 359"/>
+            <path class="guide" data-at="2:меньше логарифм" d="M 445 220 L 445 388 L 115 388"/>
+            <circle cx="335" cy="359" r="10" fill="#007c49" data-fx="pop" data-at="2:больше аргумент"/>
+            <circle cx="445" cy="388" r="10" fill="#007c49" data-fx="pop" data-at="2:меньше логарифм"/>
+            <text x="320" y="200" data-at="2:больше аргумент">5</text><text x="430" y="200" data-at="2:больше аргумент">7</text>
+            <text class="tag g" x="130" y="350" data-at="2:больше аргумент">log₀,₅ 5</text>
+            <text class="tag g" x="130" y="412" data-at="2:меньше логарифм">log₀,₅ 7</text>
+          </svg>
+        </div>
+        <div class="chip red" style="margin-top: 22px" data-at="2:меньше логарифм"><span class="m md">log_{0,5}7 <span class="op">&lt;</span> log_{0,5}5</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Знак логарифма -->
+  <section class="scene" data-poster data-tail="1.6">
+    <p class="say">Знак логарифма определяется быстро. Если основание и аргумент по одну сторону от единицы — логарифм положительный. Если по разные — отрицательный.</p>
+    <p class="say">Логарифм пяти по основанию три положительный: оба больше единицы. Логарифм половины по основанию три отрицательный.</p>
+    <div class="h" data-at="0+0.2">Знак <em>логарифма</em></div>
+    <div class="row" style="margin-top: 44px; align-items: stretch">
+      <div class="card glow" style="flex: 1" data-at="1:Если основание" data-focus="1:одну" data-focus-end="1:Если по разные">
+        <div class="label"><span class="num">+</span>По одну сторону от 1</div>
+        <div class="m lg"><span class="hl b" data-hl="1:положительный">log_{3}5 &gt; 0</span></div>
+        <div class="note">оба больше 1 — или оба между 0 и 1</div>
+      </div>
+      <div class="card" style="flex: 1" data-at="1:Если по разные">
+        <div class="label"><span class="num">−</span>По разные стороны</div>
+        <div class="m lg"><span class="hl b" data-hl="1:отрицательный.">log_{3}0,5 &lt; 0</span></div>
+        <div class="note">одно больше 1, другое меньше</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 48px; justify-content: center; gap: 28px; flex-wrap: wrap">
+      <span class="chip green" data-at="2:Логарифм пяти"><span class="m lg">log_{3}5 <span class="op">&gt;</span> 0</span></span>
+      <span class="chip green" data-at="2:оба"><span class="m lg">3 &gt; 1 и 5 &gt; 1</span></span>
+      <span class="chip red" data-at="2:половины"><span class="m lg">log_{3}0,5 <span class="op">&lt;</span> 0</span></span>
+      <span class="chip red" data-at="2:отрицательный."><span class="m lg">3 &gt; 1, но 0,5 &lt; 1</span></span>
+    </div>
+    <div class="row" style="margin-top: 44px; justify-content: center" data-at="2:Логарифм пяти">
+      <span class="chip blue"><span class="m lg">log₀,₂ 0,1 <span class="op">&gt;</span> 0 — оба меньше 1</span></span>
+    </div>
+  </section>
+
+  <!-- 3. Оценка -->
+  <section class="scene" data-tail="1.4">
+    <p class="say" data-sub="3 &lt; log₂ 10 &lt; 4.">Чтобы оценить логарифм, зажмите аргумент между соседними степенями основания. Десять между восемью и шестнадцатью, значит, логарифм десяти по основанию два — между тремя и четырьмя.</p>
+    <div class="h" data-at="0+0.2">Оценка <em>логарифма</em></div>
+    <div class="card" style="margin-top: 44px" data-at="0+0.6">
+      <div class="label">Зажимаем 10 между степенями двойки</div>
+      <svg class="line" viewBox="0 0 1500 190">
+        <line class="axis" x1="40" y1="100" x2="1460" y2="100"/>
+        <line class="tick" x1="300" y1="80" x2="300" y2="120"/><line class="tick" x1="1200" y1="80" x2="1200" y2="120"/>
+        <text x="300" y="165" data-at="0:восемью">2³ = 8</text>
+        <text x="1200" y="165" data-at="0:шестнадцатью">2⁴ = 16</text>
+        <circle cx="570" cy="100" r="16" fill="var(--primary)" data-fx="pop" data-at="0:Десять"/>
+        <text x="570" y="160" style="fill: var(--primary); font-weight: 700" data-at="0:Десять">10</text>
+        <path d="M 300 60 L 300 30 L 1200 30 L 1200 60" fill="none" stroke="var(--primary)" stroke-width="4" data-at="0:между"/>
+      </svg>
+    </div>
+    <div class="row" style="margin-top: 32px; align-items: stretch">
+      <div class="card" style="flex: 1" data-at="0:Десять">
+        <div class="label">Соседние степени</div>
+        <div class="m lg">2^{3} <span class="op">=</span> 8 <span class="op">&lt;</span> <span class="hl b" data-hl="0:Десять">10</span> <span class="op">&lt;</span> 16 <span class="op">=</span> 2^{4}</div>
+      </div>
+      <div class="card glow" style="flex: 1" data-at="0:значит" data-focus="0:значит" data-focus-end="0:четырьмя.+0.8">
+        <div class="label">Значит</div>
+        <div class="m lg"><span class="hl b" data-hl="0:тремя">3</span> <span class="op">&lt;</span> log_{2}10 <span class="op">&lt;</span> <span class="hl b" data-hl="0:четырьмя">4</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Разные основания -->
+  <section class="scene" data-tail="1.6">
+    <p class="say">Логарифмы с разными основаниями часто удобно сравнить с единицей: логарифм трёх по основанию два больше единицы, а логарифм двух по основанию три — меньше.</p>
+    <div class="h" data-at="0+0.2">Сравниваем с <em>единицей</em></div>
+    <div class="card" style="margin-top: 44px" data-at="0+0.6">
+      <div class="label">Где они на числовой прямой</div>
+      <svg class="line" viewBox="0 0 1500 190">
+        <line class="axis" x1="40" y1="100" x2="1460" y2="100"/>
+        <line class="tick" x1="750" y1="75" x2="750" y2="125"/>
+        <text x="750" y="170">1</text>
+        <circle cx="400" cy="100" r="16" fill="#007c49" data-fx="pop" data-at="0:меньше."/>
+        <text x="400" y="60" style="fill: #007c49; font-weight: 700" data-at="0:меньше.">log₃ 2</text>
+        <circle cx="1100" cy="100" r="16" fill="var(--primary)" data-fx="pop" data-at="0:больше единицы"/>
+        <text x="1100" y="60" style="fill: var(--primary); font-weight: 700" data-at="0:больше единицы">log₂ 3</text>
+      </svg>
+    </div>
+    <div class="row" style="margin-top: 32px; align-items: stretch">
+      <div class="card glow" style="flex: 1" data-at="0:логарифм трёх" data-focus="0:логарифм трёх" data-focus-end="0:а логарифм">
+        <div class="label">2 &lt; 3, основание 2</div>
+        <div class="m lg">log_{2}3 <span class="op">&gt;</span> <span class="hl b" data-hl="0:больше единицы">1</span></div>
+        <div class="note">2¹ = 2 &lt; 3, значит показатель больше 1</div>
+      </div>
+      <div class="card glow" style="flex: 1" data-at="0:а логарифм" data-focus="0:а логарифм" data-focus-end="0:меньше.+0.8">
+        <div class="label">2 &lt; 3, основание 3</div>
+        <div class="m lg">log_{3}2 <span class="op">&lt;</span> <span class="hl b" data-hl="0:меньше.">1</span></div>
+        <div class="note">3¹ = 3 &gt; 2, значит показатель меньше 1</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 28px; justify-content: center">
+      <span class="chip blue" data-at="0:меньше." data-fx="pop"><span class="m md">log_{2}3 <span class="op">&gt;</span> 1 <span class="op">&gt;</span> log_{3}2</span></span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

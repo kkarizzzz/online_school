@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Произведение равно числу</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Приём
+       КАДР:
+         xy = x + y + 5 → xy − x − y + 1 = 6 → (x − 1)(y − 1) = 6.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(x − 1)(y − 1) = 6.">Уравнение икс игрек равно икс плюс игрек плюс пять. Перенесём всё влево и добавим единицу, чтобы разложить на множители: икс минус один на игрек минус один равно шести.</p>
+    <div class="h" data-at="0+0.2">Произведение равно <em>числу</em></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:20px">
+    <div class="col" style="gap: 20px">
+      <div class="m" style="font-size: 78px" data-at="1">xy = x + y + 5</div>
+      <div class="m" style="font-size: 78px" data-at="1:Перенесём">xy − x − y = 5</div>
+      <div class="m" style="font-size: 78px" data-at="1:добавим">xy − x − y + 1 = 6</div>
+      <div class="card glow" data-at="1:разложить"><div class="m" style="font-size: 96px"><span class="blue">(x − 1)</span><span class="red">(y − 1)</span> = 6</div></div>
+    </div>
+    <svg data-at="1:разложить" width="480" height="420" viewBox="0 0 480 420" style="overflow: visible"><rect x="60" y="40" width="360" height="260" rx="10" fill="var(--primary)" opacity=".15" stroke="var(--primary)" stroke-width="5"/><text x="240" y="185" text-anchor="middle" font-size="70" font-weight="700" fill="var(--primary)">S = 6</text><text x="240" y="345" text-anchor="middle" font-size="44" font-weight="700" fill="var(--primary)">x − 1</text><text x="30" y="180" text-anchor="end" font-size="44" font-weight="700" fill="var(--dark-red)" transform="rotate(-90 30 170)">y − 1</text></svg>
+    </div>
+  </section>
+
+  <!-- 2. Перебор делителей
+       КАДР:
+         Пары делителей 6: (1, 6), (2, 3), (3, 2), (6, 1) и отрицательные (−1, −6), … Таблица → решения.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Теперь перебираем пары целых чисел с произведением шесть — не забывая отрицательные. Каждая пара даёт систему и решение.</p>
+    <p class="say">В натуральных числах получаются четыре решения: два и семь, три и четыре, четыре и три, семь и два.</p>
+    <div class="h" data-at="0+0.2">Перебор <em>делителей</em></div>
+    <div class="m" style="font-size: 64px; margin-top: 10px" data-at="0+0.5">(x − 1)(y − 1) = 6</div>
+    <div class="row" style="justify-content: center; gap: 50px; margin-top: 24px">
+      <div class="card" data-at="1"><div class="label">x − 1 · y − 1 → x ; y</div>
+        <div class="m" style="font-size: 44px; line-height: 1.5">1 · 6 → <span class="hl" data-hl="2:два и семь">2 ; 7</span><br>2 · 3 → <span class="hl" data-hl="2:три и четыре">3 ; 4</span><br>3 · 2 → <span class="hl" data-hl="2:четыре и три">4 ; 3</span><br>6 · 1 → <span class="hl" data-hl="2:семь и два">7 ; 2</span></div></div>
+      <div class="card" data-at="1:отрицательные"><div class="label">отрицательные пары</div>
+        <div class="m" style="font-size: 44px; line-height: 1.5">−1 · −6 → 0 ; −5<br>−2 · −3 → −1 ; −2<br>−3 · −2 → −2 ; −1<br>−6 · −1 → −5 ; 0</div></div>
+    </div>
+    <div class="row" style="justify-content: center; gap: 24px; margin-top: 30px">
+      <div class="chip green" style="font-size: 40px" data-at="2:два и семь">(2; 7)</div><div class="chip green" style="font-size: 40px" data-at="2:три и четыре">(3; 4)</div><div class="chip green" style="font-size: 40px" data-at="2:четыре и три">(4; 3)</div><div class="chip green" style="font-size: 40px" data-at="2:семь и два">(7; 2)</div>
+    </div>
+  </section>
+
+  <!-- 3. Общий трюк
+       КАДР:
+         xy + ax + by = (x + b)(y + a) − ab.
+  -->
+  <section class="scene">
+    <p class="say">Общий трюк: икс игрек плюс а икс плюс бэ игрек — это икс плюс бэ на игрек плюс а минус а бэ.</p>
+    <div class="h" data-at="0+0.2">Общий <em>трюк</em></div>
+    <div class="col" style="margin-top: 40px; align-items: center; gap: 36px">
+      <div class="card glow" data-at="1"><div class="label">дополняем до произведения</div><div class="m" style="font-size: 84px">xy + ax + by = <span class="blue">(x + b)</span><span class="red">(y + a)</span> − ab</div></div>
+      <div class="card" data-at="1:минус а бэ"><div class="label">например</div><div class="m" style="font-size: 66px">xy + 2x + 3y = (x + 3)(y + 2) − 6</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Разность квадратов
+       КАДР:
+         x² − y² = 15 → (x − y)(x + y) = 15 → (1, 15), (3, 5) → (8; 7), (4; 1).
+  -->
+  <section class="scene">
+    <p class="say">Ещё частый случай — разность квадратов: икс минус игрек на икс плюс игрек равно пятнадцати. Перебираем делители — получаем решения восемь-семь и четыре-один.</p>
+    <div class="h" data-at="0+0.2">Разность <em>квадратов</em></div>
+    <div class="col" style="margin-top: 20px; align-items: center; gap: 22px">
+      <div class="m" style="font-size: 80px" data-at="1">x^{2} − y^{2} = 15</div>
+      <div class="m" style="font-size: 80px" data-at="1:равно пятнадцати">(x − y)(x + y) = 15</div>
+      <div class="row" style="gap: 50px" data-at="1:Перебираем">
+        <div class="card"><div class="label">15 = 1 · 15</div><div class="m" style="font-size: 50px">x − y = 1, x + y = 15</div><div class="m" style="font-size: 56px; color: var(--green)">(8; 7)</div></div>
+        <div class="card"><div class="label">15 = 3 · 5</div><div class="m" style="font-size: 50px">x − y = 3, x + y = 5</div><div class="m" style="font-size: 56px; color: var(--green)">(4; 1)</div></div>
+      </div>
+      <div class="chip" style="font-size: 36px" data-at="1:получаем">плюс знаки: (−8; −7), (−4; −1), (8; −7), (4; −1)</div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

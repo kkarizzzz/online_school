@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что можно делать с неравенствами</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Прибавление
+       КАДР:
+         Числовая прямая: 3 < 7, обе точки сдвигаются на +5 → 8 < 12. Порядок сохраняется.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a &lt; b ⇒ a + c &lt; b + c.">Если к обеим частям неравенства прибавить одно и то же число, знак не изменится. Три меньше семи, и восемь меньше двенадцати.</p>
+    <div class="h" data-at="0+0.2">Прибавляем <em>число</em></div>
+    <div style="margin-top: 150px" data-at="1~0.05">
+      <div class="fig-line" data-from="0" data-to="13" data-labels="0,3,7,8,12" data-w="1700" data-points="3,7" data-jumps="3>8,7>12" data-jumps-at="1:восемь"></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 60px" data-at="1:Три меньше">3 &lt; 7 &nbsp;⇒&nbsp; 3 + 5 &lt; 7 + 5</div>
+    <div class="m md" style="margin-top: 20px" data-at="1:восемь">a &lt; b &nbsp;⇒&nbsp; a + c &lt; b + c</div>
+  </section>
+
+  <!-- 2. Умножение на положительное
+       КАДР:
+         3 < 7, умножаем на 2 → 6 < 14.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a &lt; b, c &gt; 0 ⇒ ac &lt; bc.">При умножении обеих частей на положительное число знак тоже сохраняется.</p>
+    <div class="h" data-at="0+0.2">Умножаем <em>на положительное</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 80px" data-at="0+0.6">3 &lt; 7 &nbsp;| · 2 &nbsp;⇒&nbsp; 6 &lt; 14</div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="m md">a &lt; b, &nbsp;c &gt; 0 &nbsp;⇒&nbsp; ac &lt; bc</div></div>
+  </section>
+
+  <!-- 3. Умножение на отрицательное
+       КАДР:
+         3 < 7, умножаем на −1 → −3 и −7 — точки отражаются через ноль, и −3 > −7. Знак «<» переворачивается в «>», яркая вспышка.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a &lt; b, c &lt; 0 ⇒ ac &gt; bc.">А вот при умножении на отрицательное число знак меняется на противоположный. Три меньше семи, но минус три больше минус семи.</p>
+    <p class="say">На прямой это видно: умножение на минус один — это отражение, и порядок точек переворачивается.</p>
+    <div class="h" data-at="0+0.2">Умножаем <em>на отрицательное</em></div>
+    <div style="margin-top: 150px" data-at="1">
+      <div class="fig-line" data-from="-8" data-to="8" data-labels="-7,-3,0,3,7" data-w="1700" data-points="3,7,-3,-7" data-points-at="1:минус три" data-jumps="3>-3,7>-7" data-jumps-at="2"></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 60px" data-at="1:но минус">3 &lt; 7 &nbsp;⇒&nbsp; −3 <span class="hl b" data-hl="1:но минус">&gt;</span> −7</div>
+    <div class="m md" style="margin-top: 20px" data-at="2">a &lt; b, &nbsp;c &lt; 0 &nbsp;⇒&nbsp; ac &gt; bc</div>
+  </section>
+
+  <!-- 4. Почленные действия
+       КАДР:
+         a < b и c < d ⇒ a + c < b + d (зелёная галочка). Почленное вычитание — красный крест с контрпримером 1 < 5 и 0 < 4: 1 − 0 = 1 и 5 − 4 = 1, знак < не сохраняется.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="a &lt; b, c &lt; d ⇒ a + c &lt; b + d.">Неравенства одного знака можно складывать почленно.</p>
+    <p class="say">А вычитать почленно нельзя — знак может нарушиться. Умножать почленно можно только неравенства с положительными частями.</p>
+    <div class="h" data-at="0+0.2">Почленные <em>действия</em></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="label">складывать — можно</div><div class="m md">a &lt; b, c &lt; d ⇒ a + c &lt; b + d</div></div>
+      <div class="card bad" style="flex: 1" data-at="2"><div class="label">вычитать — нельзя</div><div class="m md">1 &lt; 5, 0 &lt; 4: &nbsp;1 − 0 = 5 − 4</div></div>
+    </div>
+    <div class="note" style="margin-top: 30px" data-at="2:Умножать">умножать почленно — только при положительных частях</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Векторы в пространстве</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Как на плоскости
+       КАДР:
+         a⃗ = (x; y; z), |a⃗| = √(x² + y² + z²), a⃗·b⃗ = x₁x₂ + y₁y₂ + z₁z₂.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a⃗ · b⃗ = x₁x₂ + y₁y₂ + z₁z₂.">В пространстве всё так же, как на плоскости, только координат три. Длина — корень из суммы трёх квадратов, скалярное произведение — сумма трёх произведений.</p>
+    <div class="h" data-at="0+0.2">Как на плоскости</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="v1"></div>
+      <script>Fig3D('#v1', {w: 760, h: 660}, f => {
+        const M = [5, 3, 2];
+        f.axes([0, 0, 0], [6.6, 5.4, 3.6], {at: '0+0.3', w: 3});
+        f.seg([0, 3, 0], [5, 3, 0], {dash: true, color: 'muted', at: '1:координат'});
+        f.seg([0, 0, 0], [5, 3, 0], {dash: true, color: 'muted', at: '1:координат'});
+        f.seg([0, 0, 0], [5, 0, 0], {color: 'green', w: 7, label: 'x', lpos: 's', at: '1:три'});
+        f.seg([5, 0, 0], [5, 3, 0], {color: 'orange', w: 7, label: 'y', lpos: 'se', at: '1:три+0.3'});
+        f.seg([5, 3, 0], M, {color: 'red', w: 7, label: 'z', lpos: 'e', at: '1:три+0.6'});
+        f.seg([0, 0, 0], M, {color: 'blue', w: 8, arrow: true, label: 'a', lpos: 'nw', at: '1:пространстве'});
+      });</script>
+      <div class="col" style="flex:1;gap:22px;">
+        <div class="card" data-at="1:пространстве"><div class="m" style="font-size:52px;margin-top:6px">a⃗ = (<i>x</i>; <i>y</i>; <i>z</i>)</div><div class="note" style="font-size:26px;margin-top:4px">на плоскости было две координаты, теперь <span class="hl" data-hl="1:три">три</span></div></div>
+        <div class="card" data-at="1:Длина"><div class="label">Длина</div><div class="m" style="font-size:50px;margin-top:6px">|a⃗| = √(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup>)</div></div>
+        <div class="card glow" data-at="1:скалярное"><div class="label">Скалярное произведение</div><div class="m" style="font-size:48px;margin-top:6px">a⃗ · b⃗ = <i>x</i>₁<i>x</i>₂ + <i>y</i>₁<i>y</i>₂ + <span class="hl" data-hl="1:трёх">z₁z₂</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Угол между прямыми
+       КАДР:
+         cos φ = |a⃗·b⃗| / (|a⃗||b⃗|) — модуль в числителе.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="cos φ = |a⃗ · b⃗| / (|a⃗| · |b⃗|).">Угол между прямыми находим через направляющие векторы. В числителе берём модуль скалярного произведения: угол между прямыми не больше девяноста градусов.</p>
+    <div class="h" data-at="0+0.2">Угол между прямыми</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="v2"></div>
+      <script>Fig3D('#v2', {w: 780, h: 640}, f => {
+        f.para([0, 0, 0], [9, 0, 0], [0, 0, 8], {fillOpacity: .07, w: 2, label: 'β', li: 1, at: '0+0.3'});
+        f.pt('O', [4, 0, 4]);
+        f.seg([0, 0, 1.5], [8, 0, 6.5], {w: 5, at: '1:прямыми'});
+        f.seg([0.36, 0, 5.54], [8.16, 0, 2.24], {w: 5, at: '1:прямыми+0.3'});
+        f.seg('O', [6.4, 0, 5.5], {color: 'blue', w: 8, arrow: true, label: 'a', lpos: 'n', lt: 1, at: '1:направляющие'});
+        f.seg('O', [6.6, 0, 2.9], {color: 'green', w: 8, arrow: true, label: 'b', lpos: 'e', lt: 1, at: '1:направляющие+0.4'});
+        f.angle('O', [6.4, 0, 5.5], [6.6, 0, 2.9], {r: 70, fill: true, label: 'φ', at: '1:угол'});
+        f.seg('O', [1.6, 0, 2.5], {color: 'blue', w: 4, dash: '10 8', at: '1:девяноста'});
+        f.angle('O', [6.6, 0, 2.9], [1.6, 0, 2.5], {r: 50, color: 'muted', label: '180° − φ', ldist: 40, at: '1:девяноста'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:направляющие"><div class="note" style="font-size:30px;color:var(--text-primary)"><span class="m">a⃗</span>, <span class="m">b⃗</span> — направляющие векторы прямых</div></div>
+        <div class="card glow" data-at="1:числителе"><div class="m" style="font-size:52px;margin-top:6px">cos φ = \frac{<span class="hl" data-hl="1:модуль">|a⃗ · b⃗|</span>}{|a⃗| · |b⃗|}</div></div>
+        <div class="card" data-at="1:девяноста"><div class="label">Почему модуль</div><div class="note" style="font-size:30px;color:var(--text-primary)">угол между прямыми 0° ≤ φ ≤ 90°, значит cos φ ≥ 0</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         Куб с ребром 1: AB₁ = (1; 0; 1), BC₁ = (0; 1; 1). Скалярное = 1, длины √2 → cos = 1/2 → 60°.
+  -->
+  <section class="scene">
+    <p class="say">Проверим известный ответ: в кубе векторы а-бэ-один и бэ-цэ-один — один, ноль, один и ноль, один, один. Скалярное произведение — единица, длины — корень из двух. Косинус — одна вторая, угол шестьдесят градусов.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="v3"></div>
+      <script>Fig3D('#v3', {w: 760, h: 680}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 1, {at: '0+0.3', lpos: {A: 'sw', B: 's', D: 'nw', C: 'se', 'B₁': 'n', 'C₁': 'ne'}});
+        f.axes('A', [1.5, 1.7, 1.5], {at: '0+0.5', w: 3});
+        f.seg('A', 'B₁', {color: 'blue', w: 8, arrow: true, at: '1:векторы а'});
+        f.seg('B', 'C₁', {color: 'green', w: 8, arrow: true, at: '1:и бэ'});
+      });</script>
+      <div class="col" style="flex:1;gap:18px;">
+        <div class="card" data-at="1:векторы а"><div class="m" style="font-size:42px;margin-top:6px"><span style="color:#1219F3">AB₁ = (1; 0; 1)</span>   <span class="hl" data-hl="1:и бэ" style="color:var(--green)">BC₁ = (0; 1; 1)</span></div></div>
+        <div class="card" data-at="1:Скалярное"><div class="m" style="font-size:42px;margin-top:6px">AB₁ · BC₁ = 0 + 0 + 1 = 1</div></div>
+        <div class="card" data-at="1:длины"><div class="m" style="font-size:42px;margin-top:6px">|AB₁| = |BC₁| = √2</div></div>
+        <div class="card glow" data-at="1:Косинус"><div class="m" style="font-size:46px;margin-top:6px">cos φ = \frac{<span style="display:inline-block;min-width:3.4em;text-align:center">1</span>}{√2 · √2} = \frac{1}{2}</div></div>
+        <div class="answer" data-at="1:шестьдесят"><span>Угол</span><span class="m">φ = 60°</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

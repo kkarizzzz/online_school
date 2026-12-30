@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Запятая под запятой</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .col-sum { font-family: var(--font-serif); font-size: 170px; line-height: 1.15; font-variant-numeric: tabular-nums; text-align: right; display: inline-block; }
+  .col-sum .line { border-top: 6px solid var(--text-primary); margin-top: 6px; }
+  .bad-col { font-family: var(--font-serif); font-size: 120px; line-height: 1.15; text-align: right; display: inline-block; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Чек: «Хлеб 45,9 ₽ + Молоко 89,45 ₽». Неправильный столбик: числа выровнены по правому краю, сумма 134,04 перечёркнута красным.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="45,9 + 89,45 = ?">Хлеб за сорок пять девяносто и молоко за восемьдесят девять сорок пять. Если записать столбиком по правому краю, выйдет ерунда.</p>
+    <div class="h" data-at="0+0.2">Хлеб <em>и молоко</em></div>
+    <div class="row" style="margin-top: 70px; align-items: center; gap: 80px">
+      <div class="card" data-at="1~0.05">
+        <div class="label">Чек</div>
+        <div class="note" style="font-size: 52px; line-height: 1.5; color: var(--text-primary)">Хлеб — 45,9 ₽<br>Молоко — 89,45 ₽</div>
+      </div>
+      <div class="card bad" data-at="1:столбиком">
+        <div class="label">По правому краю — ошибка</div>
+        <div class="bad-col"><div>45,9</div><div>+ 89,45</div><div style="border-top: 4px solid currentColor"><span class="strike" data-hl="1:ерунда">134,04</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Правило
+       КАДР:
+         Правильный столбик: 45,90 над 89,45, запятые строго друг под другом (вертикальная пунктирная линия через запятые). Дописан ноль в 45,90.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Главное правило: запятая под запятой. Тогда десятые окажутся под десятыми, а сотые — под сотыми.</p>
+    <p class="say" data-sub="45,9 → 45,90.">Чтобы не путаться, допишите нули, и знаков после запятой станет поровну.</p>
+    <div class="h" data-at="0+0.2">Запятая <em>под запятой</em></div>
+    <div class="row" style="margin-top: 50px; align-items: center; gap: 90px">
+      <div class="card glow" data-at="1~0.05">
+        <div class="col-sum">
+          <div>45<span class="hl b" data-hl="1:запятая под запятой">,</span>9<span class="blue" data-at="2:допишите">0</span></div>
+          <div>+ 89<span class="hl b" data-hl="1:запятая под запятой">,</span>45</div>
+        </div>
+      </div>
+      <div class="col" style="gap: 24px">
+        <div class="card" data-at="1:десятые"><div class="note" style="font-size: 40px">десятые — под десятыми, сотые — под сотыми</div></div>
+        <div class="card" data-at="2"><div class="note" style="font-size: 40px">допишите нули — знаков после запятой станет поровну</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Считаем
+       КАДР:
+         Сложение столбиком справа налево: 0 + 5 = 5, 9 + 4 = 13 (единица в уме), 5 + 9 + 1 = 15… Ответ 135,35. Запятая в ответе ставится под запятыми.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="45,90 + 89,45 = 135,35.">Дальше складываем как обычные числа, справа налево.</p>
+    <p class="say">А запятую в ответе ставим ровно под запятыми слагаемых. Получаем сто тридцать пять рублей тридцать пять копеек.</p>
+    <div class="h" data-at="0+0.2">Считаем</div>
+    <div class="row" style="margin-top: 50px; align-items: center; gap: 90px">
+      <div class="card glow" data-at="1~0.05">
+        <div class="col-sum">
+          <div>45,90</div>
+          <div>+ 89,45</div>
+          <div class="line" data-at="1:справа налево"><span data-at="2:запятую">135</span><span class="hl b" data-hl="2:ровно под">,</span><span data-at="1:справа налево">35</span></div>
+        </div>
+      </div>
+      <div class="m" style="font-size: 190px" data-at="2:Получаем"><span class="blue">135,35 ₽</span></div>
+    </div>
+  </section>
+
+  <!-- 4. Вычитание
+       КАДР:
+         7 − 2,38: 7 записано как 7,00, вычитание с заёмом через разряды. Ответ 4,62.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="7 − 2,38 = 7,00 − 2,38.">Вычитание — по тому же правилу. Семь минус две целых тридцать восемь сотых: пишем семь как семь целых ноль сотых.</p>
+    <p class="say" data-sub="= 4,62.">Занимаем через разряды и получаем четыре целых шестьдесят две сотых.</p>
+    <div class="h" data-at="0+0.2">Вычитание</div>
+    <div class="row" style="margin-top: 50px; align-items: center; gap: 90px">
+      <div class="card glow" data-at="1~0.05">
+        <div class="col-sum">
+          <div>7<span class="blue" data-at="1:пишем семь">,00</span></div>
+          <div>− 2,38</div>
+          <div class="line" data-at="2">4,62</div>
+        </div>
+      </div>
+      <div class="col" style="gap: 24px">
+        <div class="card" data-at="1:пишем семь"><div class="m" style="font-size: 100px">7 = 7,00</div></div>
+        <div class="card" data-at="2:Занимаем"><div class="note" style="font-size: 40px">занимаем через разряды</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

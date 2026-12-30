@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что максимизируем</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Целевая функция
+       КАДР:
+         Карточка f(x, y) = a·x + b·y → max. Стрелка от слов условия «наибольший выпуск», «наибольшая выручка».
+  -->
+  <section class="scene">
+    <p class="say">Целевая функция — то, что нужно сделать наибольшим или наименьшим: выпуск, выручку, прибыль, затраты.</p>
+    <div class="h" data-at="0+0.2">Целевая функция</div>
+    <div class="card glow" style="margin-top:40px" data-at="1"><div class="label">целевая функция</div><div class="m" style="font-size:90px">f(x, y) = ax + by → <span class="blue">max</span></div></div>
+    <div class="row" style="margin-top:36px;gap:20px;flex-wrap:wrap;justify-content:center">
+      <div class="chip" data-at="1:выпуск">наибольший выпуск</div><div class="chip" data-at="1:выручку">наибольшая выручка</div><div class="chip" data-at="1:прибыль">наибольшая прибыль</div><div class="chip" data-at="1:затраты">наименьшие затраты</div>
+    </div>
+  </section>
+
+  <!-- 2. Пример
+       КАДР:
+         «Изделие с завода 1 стоит 3 тыс., с завода 2 — 2 тыс. Найдите наибольшую выручку»: f = 3x + 2y.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Если изделия с разных заводов продаются по разной цене, целевая функция — выручка: три икс плюс два игрек.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="card" style="margin-top:40px" data-at="1"><div class="label">условие</div><div class="note" style="font-size:44px;color:var(--text-primary)">изделие с завода 1 — 3 тыс., с завода 2 — 2 тыс. Найдите <b>наибольшую выручку</b></div></div>
+    <div class="row" style="margin-top:30px;gap:30px">
+      <div class="card" style="flex:1" data-at="1:три икс"><div class="label">завод 1</div><div class="m md">3 · x</div></div>
+      <div class="card" style="flex:1" data-at="1:два игрек"><div class="label">завод 2</div><div class="m md">2 · y</div></div>
+    </div>
+    <div class="m" style="font-size:96px;margin-top:36px" data-at="1:выручка">f = <span class="blue">3x + 2y</span></div>
+  </section>
+
+  <!-- 3. Ограничения
+       КАДР:
+         Схема: «целевая функция → max» + «ограничение (бюджет, ресурс)» + «x, y ≥ 0».
+  -->
+  <section class="scene">
+    <p class="say">Полная модель — целевая функция плюс ограничения: бюджет, ресурсы и неотрицательность переменных.</p>
+    <div class="h" data-at="0+0.2">Ограничения</div>
+    <div class="row" style="margin-top:50px;gap:30px">
+      <div class="card glow" style="flex:1" data-at="1:Полная"><div class="label">цель</div><div class="m md">f → <span class="blue">max</span></div></div>
+      <div class="card" style="flex:1" data-at="1:бюджет"><div class="label">ограничения</div><div class="note" style="font-size:44px;color:var(--text-primary)">бюджет, ресурсы</div></div>
+      <div class="card" style="flex:1" data-at="1:неотрицательность"><div class="label">знак</div><div class="m md">x, y ≥ 0</div></div>
+    </div>
+    <div class="card" style="margin-top:44px" data-at="1:Полная"><div class="label">пример модели</div>
+      <div class="col" style="gap:14px;align-items:flex-start">
+        <div class="m md" data-at="1:целевая">x + y → max</div>
+        <div class="m md" data-at="1:бюджет">200x^{2} + 300y^{2} = 12 000</div>
+        <div class="m md" data-at="1:неотрицательность">x ≥ 0, y ≥ 0</div>
+      </div></div>
+  </section>
+
+  <!-- 4. Чтение условия
+       КАДР:
+         Подсветка: «наибольшее количество» → f = x + y; «наименьшие затраты» → f = затраты.
+  -->
+  <section class="scene">
+    <p class="say">Внимательно читайте вопрос задачи: от него зависит, какая функция целевая.</p>
+    <div class="h" data-at="0+0.2">Чтение условия</div>
+    <div class="row" style="margin-top:50px;gap:40px">
+      <div class="card" style="flex:1" data-at="1"><div class="label">«наибольшее количество»</div><div class="m md">f = x + y</div></div>
+      <div class="card" style="flex:1" data-at="1:зависит"><div class="label">«наименьшие затраты»</div><div class="m md">f = <span class="blue">затраты</span></div></div>
+    </div>
+    <div class="row" style="margin-top:36px;gap:40px;font-size:56px;justify-content:center">
+      <div class="m md" data-at="1:вопрос">«сколько изделий?» → <span class="blue">x + y</span></div>
+    </div>
+    <div class="row" style="margin-top:20px;gap:40px;justify-content:center">
+      <div class="m md" data-at="1:вопрос">«какая выручка?» → <span class="blue">3x + 2y</span></div>
+    </div>
+    <div class="chip" style="margin-top:40px" data-at="1:вопрос">сначала вопрос задачи</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

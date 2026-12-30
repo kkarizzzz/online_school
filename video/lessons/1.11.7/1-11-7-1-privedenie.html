@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Лошадиное правило</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Зачем
+       КАДР:
+         sin(π − α), cos(3π/2 + α), tg(π + α) — длинный список формул, который заменяется двумя вопросами.
+  -->
+  <section class="scene">
+    <p class="say">Формул приведения десятки, но учить их не нужно. Хватит двух вопросов: меняется ли название функции и какой знак поставить.</p>
+    <div class="h" data-at="0+0.2">Зачем</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:30px;margin-top:20px"><div style="display:flex;gap:70px"><div class="m" style="font-size:70px" data-at="1">sin(π − α)</div><div class="m" style="font-size:70px" data-at="1+0.4">cos(\frac{3π}{2} + α)</div><div class="m" style="font-size:70px" data-at="1+0.8">tg(π + α)</div></div><div style="display:flex;gap:40px"><div class="card glow" data-at="1:меняется"><div class="label">вопрос 1</div><div class="note" style="font-size:44px;color:var(--text-primary)">меняется ли <b>название</b> функции?</div></div><div class="card glow" data-at="1:какой"><div class="label">вопрос 2</div><div class="note" style="font-size:44px;color:var(--text-primary)">какой <b>знак</b> поставить?</div></div></div></div>
+  </section>
+
+  <!-- 2. Вопрос 1: название
+       КАДР:
+         Ось Oy (π/2, 3π/2) — голова кивает «да» сверху вниз: функция меняется (sin ↔ cos, tg ↔ ctg). Ось Ox (π, 2π) — голова мотает «нет»: не меняется.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Если в формуле пи на два или три пи на два — точки на вертикальной оси, — кивните головой вверх-вниз, как лошадь: «да», название меняется. Синус на косинус, тангенс на котангенс.</p>
+    <p class="say">Если пи или два пи — точки на горизонтальной оси, — мотните головой: «нет», название остаётся.</p>
+    <div class="h" data-at="0+0.2">Вопрос 1: название</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="680" viewBox="0 0 680 680" style="overflow: visible"><circle cx="340" cy="340" r="270" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="340" x2="670" y2="340"/><line x1="340" y1="10" x2="340" y2="670"/></g><circle cx="340" cy="340" r="270" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674.0" y="380.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="354.0" y="30.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="start">y</text><text x="306.0" y="374.0" font-size="28" font-weight="700" fill="#6c7077" text-anchor="start">O</text><line data-at="1" x1="340.0" y1="340.0" x2="340.0" y2="70.0" stroke="var(--green)" stroke-width="14" stroke-linecap="round"/><line data-at="1" x1="340.0" y1="340.0" x2="340.0" y2="610.0" stroke="var(--green)" stroke-width="14" stroke-linecap="round"/><circle data-at="1" cx="340.0" cy="70.0" r="15" fill="var(--green)"/><circle data-at="1" cx="340.0" cy="610.0" r="15" fill="var(--green)"/><text data-at="1" x="440.0" y="120.0" font-size="34" font-weight="700" fill="var(--green)" text-anchor="middle">π/2</text><text data-at="1" x="450.0" y="570.0" font-size="34" font-weight="700" fill="var(--green)" text-anchor="middle">3π/2</text><text data-at="1" x="364.0" y="205.0" font-size="40" font-weight="700" fill="var(--green)" text-anchor="start">↕ да</text><line data-at="2" x1="340.0" y1="340.0" x2="610.0" y2="340.0" stroke="var(--dark-red)" stroke-width="14" stroke-linecap="round"/><line data-at="2" x1="340.0" y1="340.0" x2="70.0" y2="340.0" stroke="var(--dark-red)" stroke-width="14" stroke-linecap="round"/><circle data-at="2" cx="610.0" cy="340.0" r="15" fill="var(--dark-red)"/><circle data-at="2" cx="70.0" cy="340.0" r="15" fill="var(--dark-red)"/><text data-at="2" x="480.0" y="320.0" font-size="34" font-weight="700" fill="var(--dark-red)" text-anchor="middle">π, 2π</text><text data-at="2" x="448.0" y="396.0" font-size="40" font-weight="700" fill="var(--dark-red)" text-anchor="start">↔ нет</text></svg><div class="col" style="gap:22px;align-items:flex-start"><div class="card glow" data-at="1"><div class="label">ось Oy: π/2, 3π/2</div><div class="note" style="font-size:40px;color:var(--text-primary)">кивок «да» — название <b>меняется</b><br>sin ↔ cos,  tg ↔ ctg</div></div><div class="card glow" data-at="2"><div class="label">ось Ox: π, 2π</div><div class="note" style="font-size:40px;color:var(--text-primary)">мотаем головой «нет» —<br>название <b>остаётся</b></div></div></div></div>
+  </section>
+
+  <!-- 3. Вопрос 2: знак
+       КАДР:
+         Пример cos(π/2 + α): α считаем маленьким острым, угол во II четверти, косинус там «−» → −sin α.
+  -->
+  <section class="scene">
+    <p class="say">Знак определяем по исходной функции. Считаем альфа маленьким острым углом и смотрим, в какую четверть попадает угол.</p>
+    <p class="say" data-sub="cos(π/2 + α) = −sin α.">Косинус пи на два плюс альфа: угол во второй четверти, косинус там отрицательный. Название меняется — получаем минус синус альфа.</p>
+    <div class="h" data-at="0+0.2">Вопрос 2: знак</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="680" viewBox="0 0 680 680" style="overflow: visible"><circle cx="340" cy="340" r="270" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="340" x2="670" y2="340"/><line x1="340" y1="10" x2="340" y2="670"/></g><circle cx="340" cy="340" r="270" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674.0" y="380.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="354.0" y="30.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="start">y</text><text x="306.0" y="374.0" font-size="28" font-weight="700" fill="#6c7077" text-anchor="start">O</text><path data-at="2:второй" d="M340,340 L340.0,70.0 A270.0,270.0 0 0 0 70.0,340.0 Z" fill="var(--dark-red)" fill-opacity="0.18"/><path data-at="1:острым" d="M340.0,259.0 A81.0,81.0 0 0 0 305.8,266.6" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round"/><text data-at="1:острым" x="311.9" y="237.4" font-size="32" font-weight="700" fill="var(--primary)" text-anchor="middle">α</text><line data-at="1:острым" x1="340.0" y1="340.0" x2="225.9" y2="95.3" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/><circle data-at="1:острым" cx="225.9" cy="95.3" r="13" fill="var(--primary)"/><line data-at="1" x1="340.0" y1="340.0" x2="340.0" y2="70.0" stroke="#9aa0aa" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/><text data-at="1:острым" x="31.7" y="217.5" font-size="32" font-weight="700" fill="var(--primary)" text-anchor="middle">π/2 + α</text><text data-at="2:второй" x="235.0" y="246.0" font-size="42" font-weight="700" fill="var(--dark-red)" text-anchor="middle">II</text></svg><div class="col" style="gap:22px;align-items:flex-start"><div class="m" style="font-size:80px" data-at="2:Косинус">cos(\frac{π}{2} + α)</div><div class="card glow" data-at="2:второй"><div class="label">вопрос 2: знак</div><div class="note" style="font-size:42px;color:var(--text-primary)">угол во <b>II</b> четверти,<br>cos там «<b style="color:var(--dark-red)">−</b>»</div></div><div class="card glow" data-at="2:Название"><div class="label">вопрос 1: название</div><div class="note" style="font-size:38px;color:var(--text-primary)">π/2 — вертикальная ось ⇒ <b>меняется</b></div></div><div class="m" style="font-size:90px" data-at="2:получаем">= <span class="hl b" data-hl="2:минус синус">−sin α</span></div></div></div>
+  </section>
+
+  <!-- 4. Ещё пример
+       КАДР:
+         sin(π − α): горизонтальная ось — название сохраняется; II четверть — синус «+» → sin α. tg(3π/2 − α) = ctg α.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="sin(π − α) = sin α.">Синус пи минус альфа: пи — горизонтальная ось, название не меняется. Вторая четверть, синус положительный. Ответ — синус альфа.</p>
+    <div class="h" data-at="0+0.2">Ещё пример</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="680" viewBox="0 0 680 680" style="overflow: visible"><circle cx="340" cy="340" r="270" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="340" x2="670" y2="340"/><line x1="340" y1="10" x2="340" y2="670"/></g><circle cx="340" cy="340" r="270" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674.0" y="380.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="354.0" y="30.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="start">y</text><text x="306.0" y="374.0" font-size="28" font-weight="700" fill="#6c7077" text-anchor="start">O</text><path data-at="1:Вторая" d="M340,340 L340.0,70.0 A270.0,270.0 0 0 0 70.0,340.0 Z" fill="var(--green)" fill-opacity="0.2"/><path data-at="1" d="M269.9,299.5 A81.0,81.0 0 0 0 259.0,340.0" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round"/><line data-at="1" x1="340.0" y1="340.0" x2="106.2" y2="205.0" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/><circle data-at="1" cx="106.2" cy="205.0" r="13" fill="var(--primary)"/><text data-at="1" x="36.4" y="193.1" font-size="34" font-weight="700" fill="var(--primary)" text-anchor="middle">π − α</text><text data-at="1:Вторая" x="254.1" y="265.1" font-size="42" font-weight="700" fill="var(--green)" text-anchor="middle">II</text></svg><div class="col" style="gap:8px;align-items:flex-start"><div class="m" style="font-size:62px" data-at="1">sin(π − α)</div><div class="card glow" data-at="1:название"><div class="label">название</div><div class="note" style="font-size:34px;color:var(--text-primary)">π — горизонтальная ось ⇒ <b>остаётся</b></div></div><div class="card glow" data-at="1:Вторая"><div class="label">знак</div><div class="note" style="font-size:34px;color:var(--text-primary)">II четверть: sin «<b style="color:var(--green)">+</b>»</div></div><div class="m" style="font-size:68px" data-at="1:Ответ">= <span class="hl b" data-hl="1:Ответ">sin α</span></div><div class="card" data-at="1~0.92"><div class="label">ещё пример</div><div class="m" style="font-size:42px">tg(\frac{3π}{2} − α) = ctg α</div></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

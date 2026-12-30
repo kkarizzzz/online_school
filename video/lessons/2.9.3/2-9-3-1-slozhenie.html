@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Синус и косинус суммы</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene">
+    <p class="say" data-sub="sin(x ± y) = sin x cos y ± cos x sin y.">Синус суммы: синус икс на косинус игрек плюс косинус икс на синус игрек. Для разности — минус. Знак в формуле такой же, как в аргументе.</p>
+    <div class="h" data-at="0+0.2">Синус суммы</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1~0.05"><div class="label">синус суммы и разности</div><div class="m" style="font-size: 86px">sin(x ± y) = <span class="hl" data-hl="1:синус икс">sin x cos y</span> <span class="hl" data-hl="1:Знак">±</span> <span class="hl" data-hl="1:плюс косинус">cos x sin y</span></div></div>
+    <div class="chip" style="margin-top: 40px; font-size: 54px" data-at="1:Знак">синус-косинус, косинус-синус, знак тот же</div>
+  </section>
+
+  <section class="scene" data-poster>
+    <p class="say" data-sub="cos(x ± y) = cos x cos y ∓ sin x sin y.">Косинус суммы: косинус на косинус минус синус на синус. Здесь знак противоположный.</p>
+    <div class="h" data-at="0+0.2">Косинус суммы</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1~0.05"><div class="label">косинус суммы и разности</div><div class="m" style="font-size: 86px">cos(x ± y) = <span class="hl" data-hl="1:косинус на косинус">cos x cos y</span> <span class="hl" data-hl="1:противоположный">∓</span> <span class="hl" data-hl="1:минус синус">sin x sin y</span></div></div>
+    <div class="chip" style="margin-top: 40px; font-size: 54px" data-at="1:Здесь">косинус-косинус, синус-синус, знак наоборот</div>
+  </section>
+
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="sin 75° = sin(45° + 30°) = (√6 + √2)/4.">Формулы позволяют найти значения новых углов. Синус семидесяти пяти — синус суммы сорока пяти и тридцати градусов.</p>
+    <div class="h" data-at="0+0.2">Вычисление</div>
+    <div class="col" style="margin-top: 40px; gap: 24px">
+      <div class="m" style="font-size: 90px" data-at="1~0.05">sin 75° = sin(<span class="hl" data-hl="1:сорока пяти">45°</span> + <span class="hl" data-hl="1:тридцати">30°</span>)</div>
+      <div class="m" style="font-size: 80px" data-at="1:суммы">= \frac{√2}{2} · \frac{√3}{2} + \frac{√2}{2} · \frac{1}{2}</div>
+      <div class="card glow" data-at="1:градусов"><div class="m" style="font-size: 100px">= <span class="blue">\frac{√6 + √2}{4}</span></div></div>
+    </div>
+  </section>
+
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="= cos 60° = 1/2.">Чаще на экзамене формулу нужно свернуть. Косинус пятидесяти на косинус десяти минус синус пятидесяти на синус десяти — это косинус шестидесяти, одна вторая.</p>
+    <div class="h" data-at="0+0.2">Свёртка</div>
+    <div class="card" style="margin-top: 50px" data-at="1:Косинус пятидесяти"><div class="label">узнаём формулу косинуса суммы</div><div class="m" style="font-size: 90px"><span class="hl" data-hl="1:на косинус десяти">cos 50° cos 10°</span> − <span class="hl" data-hl="1:на синус десяти">sin 50° sin 10°</span></div></div>
+    <div class="card glow" style="margin-top: 36px" data-at="1:это косинус"><div class="m" style="font-size: 100px">= cos(50° + 10°) = cos 60° = <span class="blue">\frac{1}{2}</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Умножение дробей</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .cross { font-family: var(--font-sans); font-weight: 700; color: var(--dark-red); font-size: 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. На натуральное число
+       КАДР:
+         Три стакана, в каждом 2/5 литра. Запись 2/5 · 3 = 6/5 = 1 1/5. Числитель подсвечен: «умножаем только его».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3 стакана по 2/5 литра.">В трёх стаканах по две пятых литра сока. Сколько всего?</p>
+    <p class="say" data-sub="2/5 · 3 = 6/5 = 1 1/5.">Две пятых умножить на три — это шесть пятых, то есть одна целая одна пятая литра.</p>
+    <p class="say">При умножении на натуральное число умножаем только числитель.</p>
+    <div class="h" data-at="0+0.2">На натуральное <em>число</em></div>
+    <div class="row" style="margin-top: 60px; align-items: center; gap: 80px">
+      <div class="col" style="gap: 24px" data-at="1~0.05">
+        <div class="label">3 стакана по 2/5 литра</div>
+        <div class="row" style="gap: 30px">
+          <div class="fig-bar" data-n="5" data-fill="2" data-fill-at="1~0.2" data-w="300" data-h="70"></div>
+          <div class="fig-bar" data-n="5" data-fill="2" data-fill-at="1~0.4" data-w="300" data-h="70"></div>
+          <div class="fig-bar" data-n="5" data-fill="2" data-fill-at="1~0.6" data-w="300" data-h="70"></div>
+        </div>
+      </div>
+    </div>
+    <div class="m" style="font-size: 120px; margin-top: 60px" data-at="2">\frac{<span class="hl b" data-hl="3:только числитель">2</span>}{5} <span class="op">·</span> 3 <span class="op">=</span> \frac{6}{5} <span class="op" data-at="2:то есть">=</span> <span class="blue" data-at="2:то есть">1\frac{1}{5}</span></div>
+    <div class="odz" data-at="3">
+      <span class="chip green">умножаем только числитель</span>
+      <span class="note">знаменатель остаётся прежним</span>
+    </div>
+  </section>
+
+  <!-- 2. Дробь на дробь
+       КАДР:
+         Квадрат 1×1. По горизонтали отмечена 1/2, по вертикали 2/3; перекрытие — заштрихованный прямоугольник 2 клетки из 6. Формула a/b · c/d = (a·c)/(b·d).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a/b · c/d = (a · c)/(b · d).">Дробь на дробь: числитель умножаем на числитель, знаменатель на знаменатель.</p>
+    <p class="say" data-sub="1/2 · 2/3 = 2/6 = 1/3.">Одна вторая на две трети — две шестых, то есть одна треть. На картинке это видно: заштрихована треть квадрата.</p>
+    <div class="h" data-at="0+0.2">Дробь <em>на дробь</em></div>
+    <div class="row" style="margin-top: 50px; align-items: center; gap: 90px">
+      <svg width="420" height="420" viewBox="0 0 420 420" data-at="2" data-fx="blur">
+        <rect x="0" y="0" width="210" height="280" fill="#C8F8E4" data-fx="fade" data-at="2:Одна вторая"/>
+        <rect x="0" y="140" width="420" height="280" fill="rgba(18,25,243,.18)" data-fx="fade" data-at="2:на две трети"/>
+        <rect x="0" y="140" width="210" height="280" fill="rgba(18,25,243,.75)" data-fx="fade" data-at="2:заштрихована"/>
+        <g stroke="#171819" stroke-width="3" fill="none">
+          <rect x="0" y="0" width="420" height="420"/>
+          <line x1="210" y1="0" x2="210" y2="420"/>
+          <line x1="0" y1="140" x2="420" y2="140"/><line x1="0" y1="280" x2="420" y2="280"/>
+        </g>
+      </svg>
+      <div class="col" style="gap: 30px">
+        <div class="card glow" data-at="1">
+          <div class="label">Правило</div>
+          <div class="m" style="font-size: 90px">\frac{a}{b} <span class="op">·</span> \frac{c}{d} <span class="op">=</span> \frac{a·c}{b·d}</div>
+        </div>
+        <div class="m" style="font-size: 90px" data-at="2">\frac{1}{2} <span class="op">·</span> \frac{2}{3} <span class="op">=</span> \frac{2}{6} <span class="op" data-at="2:то есть">=</span> <span class="blue" data-at="2:то есть">\frac{1}{3}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Сокращаем до умножения
+       КАДР:
+         15/28 · 14/45 под одной чертой: (15·14)/(28·45). Крест-накрест зачёркиваются 15 и 45 (на 15 → 1 и 3), 14 и 28 (на 14 → 1 и 2). Ответ 1/6.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(15 · 14)/(28 · 45).">Не спешите перемножать большие числа. Запишите всё под одной чертой и сократите крест-накрест.</p>
+    <p class="say" data-sub="= (1 · 1)/(2 · 3) = 1/6.">Пятнадцать с сорока пятью сокращается на пятнадцать, четырнадцать с двадцатью восемью — на четырнадцать. Остаётся одна шестая.</p>
+    <div class="h" data-at="0+0.2">Сокращаем <em>до умножения</em></div>
+    <div class="m" style="font-size: 140px; margin-top: 70px" data-at="1:под одной чертой">\frac{15}{28} <span class="op">·</span> \frac{14}{45} <span class="op">=</span> \frac{<span class="strike" data-hl="2:Пятнадцать">15</span>·<span class="strike" data-hl="2:четырнадцать">14</span>}{<span class="strike" data-hl="2:четырнадцать+0.3">28</span>·<span class="strike" data-hl="2:Пятнадцать+0.3">45</span>} <span class="op" data-at="2:Остаётся">=</span> <span class="blue" data-at="2:Остаётся"><span class="hl b" data-hl="2:одна шестая">\frac{1}{6}</span></span></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <span class="chip" data-at="2:Пятнадцать">15 и 45 — на 15 → 1 и 3</span>
+      <span class="chip" data-at="2:четырнадцать">14 и 28 — на 14 → 1 и 2</span>
+    </div>
+  </section>
+
+  <!-- 4. Смешанные числа
+       КАДР:
+         2 1/3 · 1 1/2 → 7/3 · 3/2 = 7/2 = 3 1/2. Отдельно красным: «2 · 1 и 1/3 · 1/2 — так нельзя!».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="2 1/3 · 1 1/2 = 7/3 · 3/2 = 7/2.">Смешанные числа перед умножением обязательно переводите в неправильные дроби.</p>
+    <p class="say">Умножать целые части отдельно и дробные отдельно нельзя — это ошибка.</p>
+    <div class="h" data-at="0+0.2">Смешанные <em>числа</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1">
+      <div class="m" style="font-size: 100px">2\frac{1}{3} <span class="op">·</span> 1\frac{1}{2} <span class="op">=</span> \frac{7}{3} <span class="op">·</span> \frac{3}{2} <span class="op">=</span> \frac{7}{2} <span class="op">=</span> <span class="blue">3\frac{1}{2}</span></div>
+    </div>
+    <div class="card bad" style="margin-top: 30px; display: flex; align-items: center; gap: 30px" data-at="2">
+      <span class="cross">✕</span>
+      <div class="m md">2 · 1 <span class="note">и</span> \frac{1}{3} · \frac{1}{2}</div>
+      <span class="note">по частям умножать нельзя</span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

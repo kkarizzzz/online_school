@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Свернуть в квадрат</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Узнаём квадрат
+       КАДР:
+         x² − 6x + 9: подсвечиваются x² = (x)², 9 = 3², 6x = 2 · x · 3 → (x − 3)².
+  -->
+  <section class="scene">
+    <p class="say" data-sub="x² − 6x + 9.">Формулу полезно читать и справа налево. Икс в квадрате минус шесть икс плюс девять: икс в квадрате — квадрат икса, девять — квадрат тройки.</p>
+    <p class="say" data-sub="= (x − 3)².">А шесть икс — удвоенное произведение икса на три. Значит, это квадрат разности: икс минус три в квадрате.</p>
+    <div class="h" data-at="0+0.2">Узнаём <em>квадрат</em></div>
+    <div class="row" style="margin-top: 50px; gap: 90px; align-items: center">
+      <div class="col">
+        <div class="m" style="font-size: 120px" data-at="1"><span class="hl" data-hl="1:квадрат икса">x^{2}</span> <span class="hl b" data-hl="2">− 6x</span> + <span class="hl" data-hl="1:квадрат тройки">9</span></div>
+        <div class="m" style="font-size: 120px; margin-top: 60px" data-at="2:Значит">= <span class="blue">(x − 3)^{2}</span></div>
+      </div>
+      <div class="col" style="gap: 24px; align-items: flex-start">
+        <span class="chip m" style="font-size: 58px" data-at="1:квадрат икса">x^{2} = (x)^{2}</span>
+        <span class="chip m" style="font-size: 58px" data-at="1:квадрат тройки">9 = 3^{2}</span>
+        <span class="chip m" style="font-size: 58px" data-at="2">6x = 2 · x · 3</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Быстрый счёт
+       КАДР:
+         51² = (50 + 1)² = 2500 + 100 + 1 = 2601; 99² = (100 − 1)² = 9801.
+  -->
+  <section class="scene" data-poster data-tail="1.8">
+    <p class="say" data-sub="51² = 2601.">Формулы помогают считать устно. Пятьдесят один в квадрате — это пятьдесят плюс один в квадрате: две тысячи пятьсот плюс сто плюс один.</p>
+    <p class="say" data-sub="99² = 9801.">Девяносто девять в квадрате — сто минус один в квадрате: десять тысяч минус двести плюс один.</p>
+    <div class="h" data-at="0+0.2">Быстрый <em>счёт</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 60px" data-at="1">51^{2} = (50 + 1)^{2} = 2500 + 100 + 1 = <span class="blue">2601</span></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="2">99^{2} = (100 − 1)^{2} = 10 000 − 200 + 1 = <span class="blue">9801</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

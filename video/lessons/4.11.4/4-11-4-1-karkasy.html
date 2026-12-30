@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Правильные многогранники в задачах</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Правильная треугольная призма
+       КАДР:
+         Основание — равносторонний треугольник; боковые грани — прямоугольники; высота основания a√3/2.
+  -->
+  <section class="scene" data-tail="1.5">
+    <p class="say">В правильной треугольной призме основания — равносторонние треугольники, боковые грани — прямоугольники. Высота основания — а корень из трёх пополам.</p>
+    <div class="h" data-at="0+0.2">Правильная треугольная призма</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="k1"></div>
+      <script>Fig3D('#k1', {w: 760, h: 660, view: 'ortho', az: 20, el: 22}, f => {
+        [['A', [0, 0, 0]], ['B', [5, 0, 0]], ['C', [2.5, 4.33, 0]], ['A₁', [0, 0, 6]], ['B₁', [5, 0, 6]], ['C₁', [2.5, 4.33, 6]], ['H', [2.5, 0, 6]]].forEach(([n, p]) => f.pt(n, p));
+        f.plane(['A₁', 'B₁', 'C₁'], {color: 'green', fillOpacity: .18, w: 0.01, at: '1:равносторонние'});
+        f.plane(['A', 'B', 'B₁', 'A₁'], {color: 'orange', fillOpacity: .14, w: 0.01, at: '1:прямоугольники'});
+        f.poly(['ABC', 'A₁B₁C₁', 'ABB₁A₁', 'BCC₁B₁', 'CAA₁C₁'], {at: '0+0.3', lpos: {'A₁': 'nw', 'B₁': 'ne', 'C₁': 'n', C: 'ne'}});
+        f.seg('A', 'B', {color: 'blue', w: 7, at: '1:равносторонние', label: 'a', lpos: 's'});
+        f.right('A', 'B', 'A₁', {size: 26, at: '1:прямоугольники+0.3'});
+        f.right('B', 'A', 'B₁', {size: 26, at: '1:прямоугольники+0.5'});
+        f.seg('C₁', 'H', {color: 'red', w: 6, at: '1:Высота', label: 'h', lpos: 'e', lt: 0.45});
+        f.right('H', 'B₁', 'C₁', {size: 22, at: '1:Высота+0.4'});
+        f.point('H', {r: 8, color: 'red', lpos: 's', at: '1:Высота'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:равносторонние"><div class="label">Основания</div><div class="note" style="font-size:32px;color:var(--text-primary)">равносторонние треугольники со стороной a</div></div>
+        <div class="card" data-at="1:прямоугольники"><div class="label">Боковые грани</div><div class="note" style="font-size:32px;color:var(--text-primary)">прямоугольники: боковые рёбра перпендикулярны основаниям</div></div>
+        <div class="card glow" data-at="1:Высота"><div class="label">Высота основания</div><div class="m" style="font-size:56px;margin-top:6px">h = \frac{a√3}{2}</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Правильные пирамиды
+       КАДР:
+         Четырёхугольная: высота в центр квадрата; шестиугольная: основание из 6 равносторонних треугольников, R = a.
+  -->
+  <section class="scene" data-poster data-tail="1.5">
+    <p class="say">В правильной пирамиде высота падает в центр основания. У шестиугольной пирамиды радиус описанной окружности основания равен стороне.</p>
+    <div class="h" data-at="0+0.2">Правильные пирамиды</div>
+    <div class="row" style="margin-top:10px;gap:50px;align-items:flex-start">
+      <div class="col" style="flex:1;gap:10px;align-items:center">
+        <div id="k2"></div>
+        <script>Fig3D('#k2', {w: 760, h: 520, view: 'ortho', az: 25, el: 18}, f => {
+          f.pyramid('ABCD', 'S', [[0, 0, 0], [6, 0, 0], [6, 6, 0], [0, 6, 0]], [3, 3, 6], {at: '0+0.3', lpos: {S: 'n', A: 'sw', B: 'se', C: 'ne', D: 'nw'}});
+          f.pt('O', [3, 3, 0]);
+          f.seg('A', 'C', {color: 'muted', w: 3, dash: '8 8', at: '1:центр'});
+          f.seg('B', 'D', {color: 'muted', w: 3, dash: '8 8', at: '1:центр'});
+          f.seg('S', 'O', {color: 'red', w: 6, dash: '14 9', at: '1:высота'});
+          f.right('O', 'B', 'S', {size: 24, at: '1:центр+0.3'});
+          f.point('O', {r: 9, color: 'red', lpos: 's', at: '1:центр'});
+        });</script>
+        <div class="card" data-at="1:центр" style="align-self:stretch"><div class="note" style="font-size:30px;color:var(--text-primary)">высота <span style="color:#ef2c2c">SO</span> падает в центр O — точку пересечения диагоналей квадрата</div></div>
+      </div>
+      <div class="col" style="flex:1;gap:10px;align-items:center">
+        <div id="k3"></div>
+        <script>Fig3D('#k3', {w: 760, h: 520, view: 'ortho', az: 15, el: 20}, f => {
+          const V = [[-2, -3.464, 0], [2, -3.464, 0], [4, 0, 0], [2, 3.464, 0], [-2, 3.464, 0], [-4, 0, 0]];
+          f.pyramid('ABCDEF', 'S', V, [0, 0, 6], {at: '1:шестиугольной', labels: false});
+          f.pt('O', [0, 0, 0]);
+          f.plane(['O', 'A', 'B'], {color: 'orange', fillOpacity: .25, w: 0.01, at: '1:стороне'});
+          'ABCDEF'.split('').forEach((n, i) => f.seg('O', n, {color: 'orange', w: 3, dash: '8 8', at: `1:радиус+${(i * 0.12).toFixed(2)}`}));
+          f.seg('O', 'A', {color: 'red', w: 6, dash: '12 8', at: '1:окружности', label: 'R', lpos: 'nw'});
+          f.seg('A', 'B', {color: 'blue', w: 7, at: '1:стороне', label: 'a', lpos: 's'});
+          f.seg('S', 'O', {color: 'muted', w: 4, dash: '10 8', at: '1:шестиугольной+0.4'});
+          f.point('S', {r: 8, lpos: 'n', at: '1:шестиугольной'});
+          f.point('O', {r: 9, color: 'red', lpos: 'e', at: '1:радиус'});
+        });</script>
+        <div class="card glow" data-at="1:стороне" style="align-self:stretch"><div class="note" style="font-size:30px;color:var(--text-primary)">6 равносторонних треугольников, поэтому</div><div class="m" style="font-size:46px;margin-top:4px">R = a</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Достраивание тетраэдра
+       КАДР:
+         Тетраэдр с равными противоположными рёбрами вписывается в прямоугольный параллелепипед: рёбра — диагонали граней.
+  -->
+  <section class="scene" data-tail="2">
+    <p class="say">Красивый приём: тетраэдр, у которого противоположные рёбра попарно равны, можно достроить до прямоугольного параллелепипеда. Его рёбра станут диагоналями граней.</p>
+    <p class="say">Тогда объём тетраэдра — треть объёма параллелепипеда.</p>
+    <div class="h" data-at="0+0.2">Достраивание тетраэдра</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="k4"></div>
+      <script>Fig3D('#k4', {w: 820, h: 640}, f => {
+        f.box('ABCDA₁B₁C₁D₁', [7, 6, 5], {at: '1:достроить', color: 'muted', w: 3, labels: false});
+        f.plane(['A', 'B', 'B₁'], {color: 'orange', fillOpacity: .22, w: 0.01, at: '2:Тогда'});
+        f.plane(['B', 'C', 'B₁'], {color: 'orange', fillOpacity: .22, w: 0.01, at: '2:Тогда'});
+        f.seg('A', 'C', {color: 'blue', w: 6, dash: '14 9', at: '1:тетраэдр'});
+        f.seg('B₁', 'D₁', {color: 'blue', w: 8, at: '1:тетраэдр'});
+        f.seg('A', 'B₁', {color: 'green', w: 8, at: '1:тетраэдр+0.3'});
+        f.seg('C', 'D₁', {color: 'green', w: 6, dash: '14 9', at: '1:тетраэдр+0.3'});
+        f.seg('A', 'D₁', {color: 'orange', w: 6, dash: '14 9', at: '1:тетраэдр+0.6'});
+        f.seg('C', 'B₁', {color: 'orange', w: 8, at: '1:тетраэдр+0.6'});
+        f.point('A', {r: 9, lpos: 'sw', at: '1:тетраэдр'});
+        f.point('C', {r: 9, lpos: 'e', at: '1:тетраэдр'});
+        f.point('B₁', {r: 9, lpos: 'ne', at: '1:тетраэдр'});
+        f.point('D₁', {r: 9, lpos: 'nw', at: '1:тетраэдр'});
+        f.point('B', {r: 7, color: 'muted', lpos: 'se', at: '2:Тогда'});
+      });</script>
+      <div class="col" style="flex:1;gap:22px;">
+        <div class="card" data-at="1:попарно"><div class="label">Противоположные рёбра равны</div><div class="m" style="font-size:38px;margin-top:6px"><span class="blue">AC = B₁D₁</span>,  <span style="color:var(--green)">AB₁ = CD₁</span>,  <span style="color:#e8890c">AD₁ = CB₁</span></div></div>
+        <div class="card" data-at="1:диагоналями"><div class="note" style="font-size:32px;color:var(--text-primary)">рёбра тетраэдра — диагонали шести граней параллелепипеда a × b × c</div></div>
+        <div class="card glow" data-at="2:объём"><div class="label">Отрезаем 4 угла, каждый — <span style="text-transform:none">abc/6</span></div><div class="m" style="font-size:46px;margin-top:6px">V = abc − 4 · \frac{abc}{6} = \frac{abc}{3}</div></div>
+        <div class="answer" data-at="2:треть"><span>Итог</span><span class="m">V_{тетр} = \frac{1}{3} V_{пар}</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

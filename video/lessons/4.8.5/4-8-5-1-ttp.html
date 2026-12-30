@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Три перпендикуляра</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Конструкция
+       КАДР:
+         Плоскость α, точка A над ней, перпендикуляр AH, наклонная AM, проекция HM. Прямая a в плоскости через M.
+  -->
+  <section class="scene">
+    <p class="say">Возьмём точку над плоскостью, перпендикуляр к плоскости, наклонную и её проекцию. И ещё одну прямую в плоскости, проходящую через основание наклонной.</p>
+    <div class="h" data-at="0+0.2">Конструкция</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="t1"></div>
+      <script>Fig3D('#t1', {w: 800, h: 640}, f => {
+        f.para([0, 0, 0], [11, 0, 0], [0, 13, 0], {label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.pt('A', [2.5, 6, 5.5]); f.pt('H', [2.5, 6, 0]); f.pt('M', [7.5, 6, 0]); f.pt('P', [7.5, 12, 0]);
+        f.seg([7.5, 0.8, 0], [7.5, 12, 0], {color: 'red', w: 7, at: '1:прямую', label: 'a', lpos: 'e', lt: 1});
+        f.seg('A', 'H', {color: 'orange', w: 7, at: '1:перпендикуляр'});
+        f.right('H', 'A', 'M', {size: 26, at: '1:перпендикуляр+0.5'});
+        f.seg('A', 'M', {color: 'blue', w: 7, at: '1:наклонную'});
+        f.seg('H', 'M', {color: 'green', w: 7, at: '1:проекцию'});
+        f.point('A', {r: 10, lpos: 'n', at: '1:точку'});
+        f.point('H', {r: 10, lpos: 'w', at: '1:перпендикуляр'});
+        f.point('M', {r: 11, color: 'red', lpos: [34, 22], at: '1:основание'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:перпендикуляр"><div class="note" style="font-size:38px;color:var(--text-primary)"><span style="color:#e8890c">AH ⊥ α</span> — перпендикуляр</div></div>
+        <div class="card" data-at="1:наклонную"><div class="note" style="font-size:38px;color:var(--text-primary)"><span class="blue">AM</span> — наклонная,  <span style="color:var(--green)">HM</span> — её проекция</div></div>
+        <div class="card glow" data-at="1:прямую"><div class="note" style="font-size:38px;color:var(--text-primary)"><span style="color:#ef2c2c">a ⊂ α</span> проходит через основание наклонной M</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Теорема
+       КАДР:
+         a ⊥ HM ⇒ a ⊥ AM — квадратики появляются по очереди. Обратная теорема: a ⊥ AM ⇒ a ⊥ HM.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a ⊥ HM ⇒ a ⊥ AM.">Теорема о трёх перпендикулярах: если прямая в плоскости перпендикулярна проекции наклонной, то она перпендикулярна и самой наклонной.</p>
+    <p class="say">И обратно: перпендикулярна наклонной — перпендикулярна проекции.</p>
+    <div class="h" data-at="0+0.2">Теорема</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="t2"></div>
+      <script>Fig3D('#t2', {w: 800, h: 640}, f => {
+        f.para([0, 0, 0], [11, 0, 0], [0, 13, 0], {label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.pt('A', [2.5, 6, 5.5]); f.pt('H', [2.5, 6, 0]); f.pt('M', [7.5, 6, 0]); f.pt('P', [7.5, 12, 0]);
+        f.seg([7.5, 0.8, 0], [7.5, 12, 0], {color: 'red', w: 7, at: '0+0.5', label: 'a', lpos: 'e', lt: 1});
+        f.seg('A', 'H', {color: 'orange', w: 7, at: '0+0.5'});
+        f.right('H', 'A', 'M', {size: 26, at: '0+0.5'});
+        f.seg('A', 'M', {color: 'blue', w: 7, at: '0+0.5'});
+        f.seg('H', 'M', {color: 'green', w: 7, at: '0+0.5'});
+        f.right('M', 'H', 'P', {size: 30, color: 'green', w: 5, at: '1:проекции'});
+        f.right('M', 'A', 'P', {size: 30, color: 'blue', w: 5, at: '1:самой'});
+        f.point('A', {r: 10, lpos: 'n', at: '0+0.5'});
+        f.point('H', {r: 10, lpos: 'w', at: '0+0.5'});
+        f.point('M', {r: 11, color: 'red', lpos: [34, 22], at: '0+0.5'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:Теорема"><div class="label">Теорема о трёх перпендикулярах</div><div class="m" style="font-size:50px;margin-top:6px">a ⊥ <span style="color:var(--green)">HM</span></div></div>
+        <div class="card glow" data-at="1:самой"><div class="m" style="font-size:56px;margin-top:6px">⇒ a ⊥ <span class="blue">AM</span></div></div>
+        <div class="card" data-at="2:обратно"><div class="label">Обратная</div><div class="m" style="font-size:48px;margin-top:6px">a ⊥ AM ⇒ a ⊥ HM</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Применение
+       КАДР:
+         Пирамида SABC, высота SO, к ребру AB проведён OK ⊥ AB → SK ⊥ AB, ∠SKO — линейный угол двугранного угла при ребре AB.
+  -->
+  <section class="scene">
+    <p class="say">Главное применение — найти линейный угол между гранью и основанием пирамиды. Опускаем из основания высоты перпендикуляр на ребро, а наклонная к той же точке тоже будет перпендикулярна ребру.</p>
+    <p class="say">Угол между ними — искомый линейный угол.</p>
+    <div class="h" data-at="0+0.2">Применение</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="t3"></div>
+      <script>Fig3D('#t3', {w: 800, h: 660, view: 'ortho', az: 20, el: 25}, f => {
+        const O = [3, 1.732, 0];
+        f.pyramid('ABC', 'S', [[0, 0, 0], [6, 0, 0], [3, 5.196, 0]], [3, 1.732, 4.8], {at: '0+0.3'});
+        f.pt('O', O); f.pt('K', [3, 0, 0]);
+        f.plane(['S', 'A', 'B'], {color: 'blue', fillOpacity: .1, w: 0, at: '1:гранью', under: true});
+        f.plane(['A', 'B', 'C'], {color: 'green', fillOpacity: .12, w: 0, at: '1:основанием', under: true});
+        f.seg('S', 'O', {color: 'orange', w: 5, dash: '14 9', at: '1:высоты'});
+        f.seg('O', 'K', {color: 'green', w: 6, dash: '14 9', at: '1:перпендикуляр'});
+        f.right('K', 'O', 'B', {size: 30, color: 'green', at: '1:ребро'});
+        f.seg('S', 'K', {color: 'blue', w: 8, at: '1:наклонная'});
+        f.right('K', 'S', 'A', {size: 30, color: 'blue', at: '1:тоже'});
+        f.angle('K', 'O', 'S', {r: 56, label: 'φ', fill: true, at: '2:Угол'});
+        f.point('O', {r: 9, lpos: [26, -6], at: '1:высоты'});
+        f.point('K', {r: 9, lpos: 's', at: '1:перпендикуляр'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:перпендикуляр"><div class="m" style="font-size:50px;margin-top:6px"><span style="color:var(--green)">OK ⊥ AB</span></div><div class="note" style="font-size:30px;color:var(--text-primary)">OK — проекция наклонной SK</div></div>
+        <div class="card" data-at="1:тоже"><div class="m" style="font-size:50px;margin-top:6px">⇒ <span class="blue">SK ⊥ AB</span>  (ТТП)</div></div>
+        <div class="card glow" data-at="2:Угол"><div class="m" style="font-size:46px;margin-top:6px"><span style="color:#ef2c2c">∠SKO</span> — линейный угол</div><div class="note" style="font-size:30px;color:var(--text-primary)">двугранного угла при ребре AB</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

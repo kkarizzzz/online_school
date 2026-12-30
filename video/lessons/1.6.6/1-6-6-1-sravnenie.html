@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как сравнивать степени</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .bars { display: flex; gap: 30px; align-items: flex-end; height: 330px; }
+  .bars div { width: 150px; border-radius: 14px 14px 0 0; display: flex; justify-content: center; padding-top: 10px; color: #fff; font-family: var(--font-mono); font-size: 28px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Основание больше единицы
+       КАДР:
+         График-лестница: 2¹, 2², 2³, 2⁴ растут. Подпись «a > 1: больше показатель — больше число».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a &gt; 1: 2¹⁰ &gt; 2⁷.">Если основание больше единицы, степень растёт с показателем. Два в десятой больше, чем два в седьмой.</p>
+    <div class="h" data-at="0+0.2">Основание <em>больше 1</em></div>
+    <div class="row" style="margin-top: 40px; gap: 100px; align-items: flex-end">
+      <div class="bars" data-at="1~0.15"><div style="height: 40px; background: var(--primary)">2</div><div style="height: 80px; background: var(--primary)">4</div><div style="height: 160px; background: var(--primary)">8</div><div style="height: 320px; background: var(--primary)">16</div></div>
+      <div class="col" style="gap: 30px">
+        <span class="chip green" style="font-size: 36px" data-at="1">a &gt; 1: больше показатель — больше число</span>
+        <div class="m" style="font-size: 100px" data-at="1:Два в десятой">2^{10} &gt; 2^{7}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Основание меньше единицы
+       КАДР:
+         Лестница вниз: (1/2)¹ = 0,5, (1/2)² = 0,25, (1/2)³ = 0,125. Подпись «0 < a < 1: больше показатель — меньше число».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="0 &lt; a &lt; 1: (1/2)³ &lt; (1/2)².">А если основание от нуля до единицы, всё наоборот: каждое умножение уменьшает число. Одна вторая в кубе меньше одной второй в квадрате.</p>
+    <div class="h" data-at="0+0.2">Основание <em>от 0 до 1</em></div>
+    <div class="row" style="margin-top: 40px; gap: 100px; align-items: flex-end">
+      <div class="bars" data-at="1~0.15"><div style="height: 320px; background: var(--dark-red)">0,5</div><div style="height: 160px; background: var(--dark-red)">0,25</div><div style="height: 80px; background: var(--dark-red)">0,125</div></div>
+      <div class="col" style="gap: 30px">
+        <span class="chip red" style="font-size: 36px" data-at="1">0 &lt; a &lt; 1: больше показатель — меньше число</span>
+        <div class="m" style="font-size: 100px" data-at="1:Одна вторая">(\frac{1}{2})^{3} &lt; (\frac{1}{2})^{2}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Одинаковые показатели
+       КАДР:
+         3⁵ и 5⁵: «при положительных основаниях больше то, у которого основание больше» → 3⁵ < 5⁵.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3⁵ &lt; 5⁵.">Если показатели одинаковые, а основания положительные, больше та степень, у которой больше основание.</p>
+    <div class="h" data-at="0+0.2">Одинаковые <em>показатели</em></div>
+    <div class="m" style="font-size: 150px; margin-top: 90px; text-align: center" data-at="1"><span class="hl" data-hl="1:больше основание">3</span>^{5} &lt; <span class="hl b" data-hl="1:больше основание">5</span>^{5}</div>
+    <div class="note" style="margin-top: 50px; text-align: center" data-at="1:больше основание">при положительных основаниях больше та, у которой основание больше</div>
+  </section>
+
+  <!-- 4. Приводим к общему
+       КАДР:
+         2³⁰⁰ и 3²⁰⁰: 2³⁰⁰ = (2³)¹⁰⁰ = 8¹⁰⁰; 3²⁰⁰ = (3²)¹⁰⁰ = 9¹⁰⁰ → 8¹⁰⁰ < 9¹⁰⁰.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="2³⁰⁰ и 3²⁰⁰.">А как сравнить два в трёхсотой и три в двухсотой? Сделаем показатели одинаковыми.</p>
+    <p class="say" data-sub="2³⁰⁰ = 8¹⁰⁰ &lt; 9¹⁰⁰ = 3²⁰⁰.">Два в трёхсотой — это восемь в сотой, а три в двухсотой — девять в сотой. Девять больше, значит, три в двухсотой больше.</p>
+    <div class="h" data-at="0+0.2">Приводим <em>к общему</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 50px" data-at="1">2^{300} &nbsp;и&nbsp; 3^{200}</div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="2"><div class="m md">2^{300} = (2^{3})^{100} = <span class="blue">8^{100}</span></div></div>
+      <div class="card" style="flex: 1" data-at="2:а три"><div class="m md">3^{200} = (3^{2})^{100} = <span class="blue">9^{100}</span></div></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="2:Девять больше">2^{300} &lt; 3^{200}</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

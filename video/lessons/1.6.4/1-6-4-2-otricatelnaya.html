@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Отрицательная степень</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .lad { display: flex; gap: 22px; align-items: flex-end; }
+  .lad .card { padding: 90px 24px; }
+  .lad .m { font-size: 84px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Продолжаем лестницу
+       КАДР:
+         Та же лестница вниз: 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4, 2⁻³ = 1/8.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2⁻¹ = 1/2, 2⁻² = 1/4, 2⁻³ = 1/8.">Продолжим делить на два: два в минус первой — одна вторая, в минус второй — одна четвёртая, в минус третьей — одна восьмая.</p>
+    <div class="h" data-at="0+0.2">Продолжаем <em>делить на 2</em></div>
+    <div class="lad" style="margin-top: 150px">
+      <div class="card" data-at="0+0.6"><div class="m">2^{0} = 1</div></div>
+      <div class="card" data-at="1:в минус первой"><div class="m">2^{−1} = \frac{1}{2}</div></div>
+      <div class="card" data-at="1:в минус второй"><div class="m">2^{−2} = \frac{1}{4}</div></div>
+      <div class="card" data-at="1:в минус третьей"><div class="m">2^{−3} = \frac{1}{8}</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Правило
+       КАДР:
+         Карточка: a⁻ⁿ = 1/aⁿ, a ≠ 0. Пример 10⁻³ = 1/1000 = 0,001.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a⁻ⁿ = 1/aⁿ.">Отрицательная степень — это единица, делённая на ту же положительную степень.</p>
+    <p class="say" data-sub="10⁻³ = 0,001 &gt; 0.">Десять в минус третьей — одна тысячная. Минус в показателе не делает число отрицательным!</p>
+    <div class="h" data-at="0+0.2">Отрицательная <em>степень</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 110px">a^{−n} = \frac{1}{a^{n}}, &nbsp;a ≠ 0</div></div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2">10^{−3} = \frac{1}{1000} = 0,001 <span data-at="2:не делает">&gt; 0</span></div>
+    <div class="odz" data-at="2:не делает"><span class="chip red">минус в показателе ≠ отрицательное число</span></div>
+  </section>
+
+  <!-- 3. Дробь в отрицательной степени
+       КАДР:
+         (2/3)⁻² = (3/2)² = 9/4. Дробь «переворачивается», минус у показателя исчезает.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(a/b)⁻ⁿ = (b/a)ⁿ; (2/3)⁻² = 9/4.">Дробь в отрицательной степени удобно перевернуть, и минус уйдёт. Две трети в минус второй — это три вторых в квадрате, девять четвёртых.</p>
+    <div class="h" data-at="0+0.2">Дробь <em>в отрицательной степени</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 100px">(\frac{a}{b})^{−n} = (\frac{b}{a})^{n}</div></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1:Две трети">(\frac{2}{3})^{−2} = (\frac{3}{2})^{2} = <span class="blue">\frac{9}{4}</span></div>
+  </section>
+
+  <!-- 4. Законы работают
+       КАДР:
+         5⁻² · 5⁵ = 5³ = 125; (3⁻¹)⁻² = 3² = 9.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="5⁻² · 5⁵ = 5³.">И все законы степеней остаются в силе. Пять в минус второй на пять в пятой — пять в кубе.</p>
+    <div class="h" data-at="0+0.2">Законы <em>работают</em></div>
+    <div class="m" style="font-size: 130px; margin-top: 91px" data-at="1:Пять">5^{−2} · 5^{5} = 5^{−2 + 5} = 5^{3} = <span class="blue">125</span></div>
+    <div class="m" style="font-size: 130px; margin-top: 52px" data-at="1+1">(3^{−1})^{−2} = 3^{2} = <span class="blue">9</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

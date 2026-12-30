@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Три шага моделирования</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Фото сарая с длинной стеной и рулон сетки «60 м». Вопрос: «Какой участок огородить?».
+  -->
+  <section class="scene">
+    <p class="say">У фермера шестьдесят метров сетки и длинная стена сарая. Какой прямоугольный участок у стены можно огородить с наибольшей площадью?</p>
+    <p class="say">Это и есть задание семнадцать: жизненная ситуация, которую нужно превратить в функцию.</p>
+    <div class="h" data-at="0+0.2">Крючок</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="820" height="560" viewBox="0 0 820 560" style="overflow: visible"><rect x="60" y="30" width="700" height="40" fill="#6c7077" rx="6"/><text x="410.0" y="59" font-size="26" font-weight="700" fill="#fff" text-anchor="middle" >стена сарая</text><g data-at="1:сетки"><rect x="210" y="70" width="400" height="360" fill="rgba(0,0,0,0.04)" stroke="var(--primary)" stroke-width="6" stroke-dasharray="18 12"/></g><g data-at="1"><text x="410" y="290" font-size="160" font-weight="700" fill="var(--primary)" text-anchor="middle" >?</text><text x="410" y="500" font-size="40" font-weight="700" fill="var(--dark-red)" text-anchor="middle" >сетка 60 м</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card glow" data-at="1"><div class="label">вопрос</div><div class="note" style="font-size:52px;color:var(--text-primary)">Какой участок<br>огородить?</div></div><div class="chip" data-at="2">Задание 17: ситуация → функция</div></div></div>
+  </section>
+
+  <!-- 2. Переменная
+       КАДР:
+         Прямоугольник у стены, перпендикулярные стороны подписаны x, третья — 60 − 2x.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x и 60 − 2x.">Шаг первый: выбираем переменную. Пусть стороны, перпендикулярные стене, равны икс. Тогда третья сторона — шестьдесят минус два икс.</p>
+    <div class="h" data-at="0+0.2">Переменная</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="820" height="580" viewBox="0 0 820 580" style="overflow: visible"><rect x="60" y="30" width="700" height="40" fill="#6c7077" rx="6"/><text x="410.0" y="59" font-size="26" font-weight="700" fill="#fff" text-anchor="middle" >стена сарая</text><rect x="210" y="70" width="400" height="360" fill="rgba(0,0,0,0.04)" stroke="var(--primary)" stroke-width="6"/><g data-at="1:икс"><text x="170" y="260" font-size="56" font-weight="700" fill="var(--green)" text-anchor="middle" >x</text><text x="650" y="260" font-size="56" font-weight="700" fill="var(--green)" text-anchor="middle" >x</text></g><g data-at="1:Тогда"><text x="410" y="500" font-size="52" font-weight="700" fill="var(--dark-red)" text-anchor="middle" >60 − 2x</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:80px" data-at="1">стороны: <span class="green">x</span> и <span class="red">60 − 2x</span></div><div class="card" data-at="1:Тогда"><div class="label">проверка: сетки ровно 60 м</div><div class="m" style="font-size:66px">x + x + (60 − 2x) = 60</div></div></div></div>
+  </section>
+
+  <!-- 3. Функция и ограничения
+       КАДР:
+         S(x) = x(60 − 2x), ниже 0 < x < 30. Ограничения выделены рамкой.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S(x) = x(60 − 2x).">Шаг второй: записываем величину, которую нужно сделать наибольшей, как функцию от переменной.</p>
+    <p class="say" data-sub="0 &lt; x &lt; 30.">Шаг третий: из смысла задачи находим, какие значения переменной допустимы. Длины положительны, поэтому икс от нуля до тридцати.</p>
+    <p class="say">Дальше дело техники: производная, знаки и вывод. Этим займёмся в следующих уроках.</p>
+    <div class="h" data-at="0+0.2">Функция и ограничения</div>
+    <div class="col" style="margin-top:20px;gap:30px"><div class="card" data-at="1"><div class="label">шаг 2 · функция</div><div class="m" style="font-size:100px">S(x) = x(60 − 2x)</div></div><div class="card glow" data-at="2"><div class="label">шаг 3 · ограничения</div><div class="m" style="font-size:100px">0 &lt; <span class="blue">x</span> &lt; 30</div></div><div data-at="2~0.6"><svg width="1100" height="130" viewBox="0 0 1100 130" style="overflow: visible"><line x1="0" y1="60" x2="1100" y2="60" stroke="#6c7077" stroke-width="4"/><line x1="100" y1="60" x2="1000" y2="60" stroke="var(--primary)" stroke-width="10"/><circle cx="100" cy="60" r="14" fill="#fff" stroke="var(--primary)" stroke-width="6"/><circle cx="1000" cy="60" r="14" fill="#fff" stroke="var(--primary)" stroke-width="6"/><text x="100" y="125" font-size="36" font-weight="700" fill="var(--text-primary)" text-anchor="middle" >0</text><text x="1000" y="125" font-size="36" font-weight="700" fill="var(--text-primary)" text-anchor="middle" >30</text><text x="550" y="35" font-size="32" font-weight="700" fill="var(--primary)" text-anchor="middle" >допустимые x</text></svg></div><div style="display:flex;gap:30px" data-at="3"><div class="chip">модель ✓</div><div class="chip">производная →</div><div class="chip">знаки и вывод →</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

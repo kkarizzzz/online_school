@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Где функция существует</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         D(f) — «все допустимые x». Пример f(x) = 1/(x − 3): на оси Ox точка 3 выколота, остальная ось подсвечена.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="D(f).">Область определения функции — все значения икс, при которых формула имеет смысл. Обозначают дэ от эф.</p>
+    <p class="say" data-sub="D: x ≠ 3.">Для функции один делить на икс минус три это все числа, кроме трёх.</p>
+    <div class="h" data-at="0+0.2">Область <em>определения</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-2,8" data-y="-4,4" data-w="760" data-h="560" data-fns="1/(x-3)" data-fns-at="2" data-vlines="3" data-proj="x|-inf,3o; x|3o,inf" data-proj-at="2:кроме; 2:кроме"></div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 90px" data-at="1">D(f)</div>
+        <div class="m" style="font-size: 80px" data-at="2">f(x) = \frac{1}{x − 3}</div>
+        <div class="m" style="font-size: 80px" data-at="2:кроме">D: <span class="blue">x ≠ 3</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Два запрета
+       КАДР:
+         Две карточки: «знаменатель ≠ 0», «под квадратным корнем ≥ 0».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Запомним два запрета. Знаменатель не равен нулю. Выражение под квадратным корнем неотрицательно.</p>
+    <div class="h" data-at="0+0.2">Два <em>запрета</em></div>
+    <div class="row" style="margin-top: 80px; gap: 30px">
+      <div class="card" style="flex: 1; min-width: 0" data-at="1:Знаменатель"><div class="m" style="font-size: 90px">\frac{…}{Q}: Q ≠ 0</div>
+        <div class="m md" style="margin-top: 20px">\frac{1}{x − 2}: <span class="blue">x ≠ 2</span></div>
+        <div class="fig-line" data-from="-3" data-to="7" data-labels="2" data-w="640" data-spans="-inf,2,o,o;2,inf,o,o"></div></div>
+      <div class="card" style="flex: 1; min-width: 0" data-at="1:под квадратным"><div class="m" style="font-size: 90px">\sqrt{A}: A ≥ 0</div>
+        <div class="m md" style="margin-top: 20px">\sqrt{x + 1}: <span class="blue">x ≥ −1</span></div>
+        <div class="fig-line" data-from="-5" data-to="5" data-labels="-1" data-w="640" data-spans="-1,inf,c,o"></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Пример с корнем
+       КАДР:
+         f(x) = √(6 − 2x): 6 − 2x ≥ 0 → x ≤ 3 → D = (−∞; 3].
+  -->
+  <section class="scene">
+    <p class="say" data-sub="6 − 2x ≥ 0 ⇒ D = (−∞; 3].">Функция корень из шести минус два икс: шесть минус два икс больше или равно нулю, икс меньше или равно трём.</p>
+    <div class="h" data-at="0+0.2">С <em>корнем</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">f(x) = \sqrt{6 − 2x}</div>
+    <div class="m md" style="margin-top: 30px" data-at="1:шесть минус два икс больше">6 − 2x ≥ 0 &nbsp;⇒&nbsp; x ≤ 3</div>
+    <div style="margin-top: 140px" data-at="1:икс меньше">
+      <div class="fig-line" data-from="-2" data-to="6" data-labels="0,3" data-w="1500" data-spans="-inf,3,o,c"></div>
+    </div>
+    <div class="m md" style="margin-top: 30px" data-at="1:икс меньше">D = <span class="blue">(−∞; 3]</span></div>
+  </section>
+
+  <!-- 4. Сразу оба
+       КАДР:
+         f(x) = √(x + 2)/(x − 1): система { x + 2 ≥ 0; x ≠ 1 } → [−2; 1) ∪ (1; +∞).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="D = [−2; 1) ∪ (1; +∞).">Если условий несколько, они все должны выполняться одновременно — это система.</p>
+    <div class="h" data-at="0+0.2">Сразу <em>оба</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="0+0.6">f(x) = \frac{\sqrt{x + 2}}{x − 1}</div>
+    <div class="m md" style="margin-top: 30px" data-at="1">x + 2 ≥ 0 &nbsp;и&nbsp; x ≠ 1</div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1+1.5">D = <span class="blue">[−2; 1) ∪ (1; +∞)</span></div>
+    <div style="margin-top: 60px" data-at="1+1.5">
+      <div class="fig-line" data-from="-4" data-to="5" data-labels="-2,1" data-w="1500" data-spans="-2,1,c,o;1,inf,o,o"></div>
+    </div>
+  </section>
+
+  <!-- 5. По графику
+       КАДР:
+         График, «обрезанный» с двух сторон; проекция на ось Ox — отрезок [−4; 5], тень падает вниз.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">По графику область определения — это проекция графика на ось икс: «тень», которую график отбрасывает на горизонтальную ось.</p>
+    <div class="h" data-at="0+0.2">По <em>графику</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-6,7" data-y="-3,5" data-w="900" data-h="560" data-fns="(x>=-4 && x<=5) ? 0.15*x*x - 0.4*x + 0.5 : NaN" data-proj="x|-4,5" data-proj-at="1:тень"></div>
+      <div class="m" style="font-size: 90px" data-at="1:тень">D = [−4; 5]</div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

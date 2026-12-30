@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Теорема Пифагора</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 46px; }
+  .trip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Прямоугольный треугольник 3–4–5 на клетчатой бумаге; на каждой стороне построен квадрат из клеток: 9, 16 и 25 клеток.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="9 + 16 = 25.">Постройте на сторонах прямоугольного треугольника квадраты. Квадраты на катетах — девять и шестнадцать клеток. А на гипотенузе — ровно двадцать пять.</p>
+    <div class="h" data-at="0+0.2">Квадраты <em>на сторонах</em></div>
+    <div class="row" style="margin-top: 0; gap: 40px; align-items: center">
+      <svg class="geo" width="820" height="720" viewBox="0 0 820 720" style="margin-top: 40px">
+        <!-- треугольник: C(260,420) прямой угол, A(260,240) катет 3, B(500,420) катет 4; клетка 60 -->
+        <g data-at="1">
+          <rect x="80" y="240" width="180" height="180" fill="var(--primary)" fill-opacity=".2" stroke="var(--primary)" stroke-width="3"/>
+          <text x="140" y="345" font-style="normal" fill="var(--primary)">9</text>
+        </g>
+        <g data-at="1:шестнадцать">
+          <rect x="260" y="420" width="240" height="240" fill="var(--green)" fill-opacity=".2" stroke="var(--green)" stroke-width="3"/>
+          <text x="355" y="555" font-style="normal" fill="var(--green)">16</text>
+        </g>
+        <g data-at="1:двадцать пять">
+          <polygon points="260,240 500,420 680,180 440,0" fill="#e9a23b" fill-opacity=".25" stroke="#e9a23b" stroke-width="3"/>
+          <text x="440" y="230" font-style="normal" fill="#b9781a">25</text>
+        </g>
+        <polygon points="260,240 260,420 500,420" fill="var(--bg-primary)" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round" data-at="0+0.6"/>
+      </svg>
+      <div class="m" style="font-size: 110px" data-at="1:ровно">9 + 16 = <span class="blue">25</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Теорема
+       КАДР:
+         Треугольник с катетами a, b и гипотенузой c (против прямого угла). Формула a² + b² = c².
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a² + b² = c².">Теорема Пифагора: в прямоугольном треугольнике квадрат гипотенузы равен сумме квадратов катетов.</p>
+    <p class="say">Гипотенуза — сторона против прямого угла, она всегда самая длинная. Две другие стороны — катеты.</p>
+    <div class="h" data-at="0+0.2">Теорема <em>Пифагора</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="800" height="520" viewBox="0 0 800 520" data-at="1">
+        <polygon points="120,80 120,440 700,440" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 120 405 L 155 405 L 155 440" fill="none" stroke="var(--text-primary)" stroke-width="4"/>
+        <line x1="120" y1="80" x2="700" y2="440" stroke="var(--dark-red)" stroke-width="8" data-at="2"/>
+        <text x="70" y="270">a</text><text x="400" y="500">b</text><text x="430" y="230" fill="var(--dark-red)">c</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="card glow" data-at="1"><div class="m" style="font-size: 100px">a^{2} + b^{2} = c^{2}</div></div>
+        <div class="note" data-at="2">c — гипотенуза, против прямого угла, самая длинная</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Как пользоваться
+       КАДР:
+         Два примера: катеты 6 и 8 → c = √(36 + 64) = 10. Гипотенуза 13, катет 5 → b = √(169 − 25) = 12.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="c = √(6² + 8²) = 10.">Ищем гипотенузу — складываем квадраты катетов. Катеты шесть и восемь: тридцать шесть плюс шестьдесят четыре — сто, гипотенуза десять.</p>
+    <p class="say" data-sub="b = √(13² − 5²) = 12.">Ищем катет — вычитаем. Гипотенуза тринадцать, катет пять: сто шестьдесят девять минус двадцать пять — сто сорок четыре, катет двенадцать.</p>
+    <div class="h" data-at="0+0.2">Как <em>пользоваться</em></div>
+    <div class="card" style="margin-top: 40px" data-at="1"><div class="label">ищем гипотенузу — складываем</div><div style="display:flex; justify-content: space-between; align-items: center"><div class="m md">c = \sqrt{6^{2} + 8^{2}} = \sqrt{100} = <span class="blue">10</span></div><svg class="geo" width="330" height="230" viewBox="0 0 330 230" style="flex: none">
+          <polygon points="30,20 30,170 230,170" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/>
+          <text x="-4" y="105" style="font-size: 38px">6</text><text x="120" y="215" style="font-size: 38px">8</text><text x="150" y="85" fill="var(--dark-red)" style="font-size: 38px">c</text>
+        </svg></div></div>
+    <div class="card" style="margin-top: 30px" data-at="2"><div class="label">ищем катет — вычитаем</div><div style="display:flex; justify-content: space-between; align-items: center"><div class="m md">b = \sqrt{13^{2} − 5^{2}} = \sqrt{144} = <span class="blue">12</span></div><svg class="geo" width="330" height="230" viewBox="0 0 330 230" style="flex: none">
+          <polygon points="30,70 30,170 270,170" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/>
+          <text x="-4" y="130" style="font-size: 38px">5</text><text x="140" y="215" fill="var(--dark-red)" style="font-size: 38px">b</text><text x="165" y="110" style="font-size: 38px">13</text>
+        </svg></div></div>
+  </section>
+
+  <!-- 4. Тройки
+       КАДР:
+         Карточки: 3–4–5, 5–12–13, 8–15–17, 7–24–25 и кратные: 6–8–10, 9–12–15.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Полезно помнить пифагоровы тройки: три, четыре, пять; пять, двенадцать, тринадцать; восемь, пятнадцать, семнадцать.</p>
+    <p class="say">И их кратные: шесть, восемь, десять. Увидели знакомые числа — ответ готов без вычислений.</p>
+    <div class="h" data-at="0+0.2">Пифагоровы <em>тройки</em></div>
+    <div class="trip">
+      <div class="card glow" data-at="1:три, четыре"><div class="m md">3, 4, 5</div></div>
+      <div class="card" data-at="1:пять, двенадцать"><div class="m md">5, 12, 13</div></div>
+      <div class="card" data-at="1:восемь"><div class="m md">8, 15, 17</div></div>
+      <div class="card" data-at="1:восемь+0.5"><div class="m md">7, 24, 25</div></div>
+    </div>
+    <div class="row" style="margin-top: 30px; gap: 20px" data-at="2~0.15">
+      <span class="chip" style="font-size: 36px">6, 8, 10</span><span class="chip" style="font-size: 36px">9, 12, 15</span><span class="chip" style="font-size: 36px">10, 24, 26</span>
+    </div>
+    <div class="card" style="margin-top: 40px" data-at="2:Увидели"><div class="m md">катеты 9 и 12 — это 3 · (3, 4, 5) &nbsp;⇒&nbsp; гипотенуза <span class="blue">15</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Область допустимых значений</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Дробь 6/(x − 2). Подставляем x = 2 — в знаменателе 0, вспыхивает «на ноль делить нельзя».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="6/(x − 2): при x = 2 — деление на 0.">Не каждое число можно подставить в выражение. В дробь шесть делить на икс минус два нельзя подставить двойку: получится деление на ноль.</p>
+    <div class="h" data-at="0+0.2">Не всё <em>можно подставить</em></div>
+    <div class="m" style="font-size: 140px; margin-top: 60px" data-at="1~0.05">\frac{6}{x − 2}</div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1:двойку">x = 2: &nbsp;\frac{6}{<span class="hl b" data-hl="1:деление на ноль">2 − 2</span>} = \frac{6}{0}</div>
+    <div class="row" style="margin-top: 30px"><span class="chip red" style="font-size: 38px" data-at="1:деление на ноль">на ноль делить нельзя</span></div>
+  </section>
+
+  <!-- 2. ОДЗ
+       КАДР:
+         Определение: «ОДЗ — все значения переменной, при которых выражение имеет смысл». Пример: ОДЗ 6/(x − 2): x ≠ 2. На прямой выколотая точка 2.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Область допустимых значений, или о-дэ-зэ, — это все значения переменной, при которых выражение имеет смысл.</p>
+    <p class="say" data-sub="ОДЗ: x ≠ 2.">Для нашей дроби о-дэ-зэ — все числа, кроме двойки. На прямой эту точку выкалывают.</p>
+    <div class="h" data-at="0+0.2">ОДЗ</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="note" style="font-size: 40px; color: var(--text-primary)">все значения переменной, при которых выражение имеет смысл</div></div>
+    <div style="margin-top: 160px" data-at="2">
+      <div class="fig-line" data-from="-2" data-to="6" data-labels="0,2" data-w="1500" data-holes="2" data-holes-at="2:выкалывают"></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="2:выкалывают">ОДЗ: x ≠ 2</div>
+  </section>
+
+  <!-- 3. Зачем
+       КАДР:
+         Уравнение (x² − 4)/(x − 2) = 0. Найдены «кандидаты» x = 2 и x = −2; x = 2 зачёркнут как не входящий в ОДЗ. Ответ −2.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(x² − 4)/(x − 2) = 0.">О-дэ-зэ спасает от лишних корней. Возьмём уравнение: дробь икс в квадрате минус четыре над икс минус два равна нулю.</p>
+    <p class="say" data-sub="x² − 4 = 0 при x = ±2.">Числитель равен нулю при двух и при минус двух.</p>
+    <p class="say" data-sub="x = 2 — не корень. Ответ: x = −2.">Но двойка не входит в о-дэ-зэ: знаменатель становится нулём. Поэтому корень только один — минус два.</p>
+    <p class="say">Привычка смотреть на о-дэ-зэ сразу убережёт от ошибок в уравнениях с дробями.</p>
+    <div class="h" data-at="0+0.2">Зачем <em>нужна ОДЗ</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1">\frac{x^{2} − 4}{x − 2} = 0</div>
+    <div class="m md" style="margin-top: 30px" data-at="2">x^{2} − 4 = 0 &nbsp;⇒&nbsp; x = 2 или x = −2</div>
+    <div class="row" style="margin-top: 30px; gap: 24px">
+      <div class="card bad" style="flex: 1" data-at="3"><div class="m md"><span class="strike" data-hl="3:знаменатель">x = 2</span></div><div class="note">знаменатель = 0</div></div>
+      <div class="card glow" style="flex: 1" data-at="3:Поэтому"><div class="label">Ответ</div><div class="m md"><span class="blue">x = −2</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

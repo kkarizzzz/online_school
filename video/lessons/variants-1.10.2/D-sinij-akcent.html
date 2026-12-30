@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вариант D · синий акцент</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  /* синие панели во весь экран, белые карточки, крупная типографика */
+  .wipe { background: #0b10b8; }
+  .wipe span { background: #fff; }
+  .bluebg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 80% 10%, #3a40ff, var(--primary) 55%, #0b10b8); }
+  .bluebg::after { content: ''; position: absolute; inset: 0; opacity: .25;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.35) 1.2px, transparent 0); background-size: 32px 32px; }
+  .on-blue { position: relative; color: #fff; }
+  .on-blue .eyebrow { color: rgba(255,255,255,.75); }
+  .on-blue .h em { color: rgba(255,255,255,.75); }
+  .big-q { font-family: var(--font-serif); font-size: 420px; line-height: .8; color: #fff; }
+  .ring { position: absolute; border: 3px solid rgba(255,255,255,.35); border-radius: 50%; }
+  .side { position: absolute; left: 0; top: 0; bottom: 0; width: 600px; padding: 110px 64px; background: var(--primary); color: #fff; }
+  .side .eyebrow { color: rgba(255,255,255,.7); }
+  .side .h em { color: rgba(255,255,255,.75); }
+  .right { position: absolute; left: 660px; right: 96px; top: 110px; }
+  .stat { font-family: var(--font-serif); font-size: 230px; line-height: 1; color: var(--primary); }
+  .tile { flex: 1; background: var(--bg-primary); border-radius: 32px; border: 1px solid var(--border-color); padding: 34px 40px 40px; box-shadow: 0 30px 70px -40px rgba(18,25,243,.4); }
+  .band { margin-top: 32px; background: var(--primary); color: #fff; border-radius: 32px; padding: 36px 48px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 30px 80px -30px rgba(18,25,243,.7); }
+  .band .label { color: rgba(255,255,255,.7); }
+  .band .num { background: rgba(255,255,255,.18); color: #fff; }
+  .band .hl::before { background: rgba(255,255,255,.25); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок на синем экране -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="2 в какой степени даёт 8? В третьей.">Два в какой степени дают восемь? В третьей.</p>
+    <p class="say">Вот этот показатель — тройку — и называют логарифмом. Разберёмся, что это такое.</p>
+    <div class="bluebg"></div>
+    <div class="ring" style="width: 760px; height: 760px; right: -120px; top: 160px" data-at="0+0.3" data-fx="blur"></div>
+    <div class="ring" style="width: 1040px; height: 1040px; right: -260px; top: 20px" data-at="0+0.6" data-fx="blur"></div>
+    <div class="on-blue">
+      <div class="eyebrow" data-at="0+0.2">Новая тема</div>
+      <div class="row" style="align-items: flex-end; gap: 40px; margin-top: 40px">
+        <div class="m" style="font-size: 200px; color: #fff" data-at="1~0.1" data-fx="blur">2^{?} <span class="op">=</span> 8</div>
+      </div>
+      <div class="row" style="align-items: center; gap: 30px; margin-top: 30px">
+        <span class="chip" style="font-size: 40px; padding: 18px 36px; color: var(--primary)" data-at="1:третьей"><span class="m" style="font-size: 54px">? = 3</span></span>
+        <span class="note" style="color: rgba(255,255,255,.8)" data-at="1:третьей+0.4">два в кубе — восемь</span>
+      </div>
+      <div class="h" style="font-size: 130px; margin-top: 70px" data-at="2:логарифмом">Что такое <em>логарифм</em></div>
+    </div>
+    <div class="big-q" style="position: absolute; right: 230px; top: 300px" data-at="1:третьей+0.2" data-fx="pop">3</div>
+  </section>
+
+  <!-- 2. Определение: синяя колонка слева, справа карточки -->
+  <section class="scene" data-poster style="padding: 0">
+    <p class="say" data-sub="Логарифм числа b по основанию a — это показатель степени, в которую нужно возвести a, чтобы получить b.">Логарифм числа бэ по основанию а — это показатель степени, в которую нужно возвести а, чтобы получить бэ.</p>
+    <p class="say" data-sub="Например, log₂ 8 = 3, потому что 2³ = 8.">Например, логарифм восьми по основанию два равен трём, потому что два в кубе — восемь.</p>
+    <p class="say" data-sub="Условия: основание положительно и не равно единице, число под логарифмом строго положительно.">Важно помнить условия: основание положительно и не равно единице, а число под логарифмом — строго положительно.</p>
+    <div class="side">
+      <div class="eyebrow" data-at="0">Шаг 01</div>
+      <div class="h" style="font-size: 92px" data-at="0+0.2">Что такое <em>логарифм</em></div>
+      <div class="stat" style="color: #fff; margin-top: 90px" data-at="2:трём" data-fx="pop">3</div>
+      <div class="note" style="color: rgba(255,255,255,.75); margin-top: 6px" data-at="2:трём+0.3">log₂ 8 — показатель степени</div>
+    </div>
+    <div class="right">
+      <div class="card glow" data-at="1~0.05" data-focus="1:показатель">
+        <div class="label">Логарифм числа b по основанию a</div>
+        <div class="m xl">log_{a}b <span class="op">=</span> <span class="hl b" data-hl="1:показатель">c</span> <span class="op blue">⇔</span> a^{<span class="hl b" data-hl="1:показатель+0.4">c</span>} <span class="op">=</span> b</div>
+        <div class="note" style="margin-top: 22px" data-at="1:в которую">c — показатель степени, в которую возводят a, чтобы получить b</div>
+      </div>
+      <div class="card" style="margin-top: 28px; display: flex; align-items: baseline; gap: 40px" data-at="2" data-focus="2:трём">
+        <div class="m lg">log_{2}8 <span class="op">=</span> <span class="hl" data-hl="2:трём">3</span></div>
+        <div class="m md muted" data-at="2:потому">так как 2^{3} <span class="op">=</span> 8</div>
+      </div>
+      <div style="display: flex; gap: 18px; margin-top: 36px; align-items: center">
+        <span class="note" data-at="3" style="margin-right: 8px">ОДЗ:</span>
+        <span class="chip green" data-at="3:положительно"><span class="m">a &gt; 0</span></span>
+        <span class="chip green" data-at="3:не равно"><span class="m">a &ne; 1</span></span>
+        <span class="chip green" data-at="3:строго"><span class="m">b &gt; 0</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Следствия: две плитки и синяя полоса с тождеством -->
+  <section class="scene" data-tail="1.6">
+    <p class="say">Из определения сразу следуют три факта.</p>
+    <p class="say" data-sub="log_a 1 = 0, ведь любое число в нулевой степени — единица.">Логарифм единицы по любому основанию равен нулю: любое число в нулевой степени — единица.</p>
+    <p class="say" data-sub="log_a a = 1.">Логарифм основания по этому же основанию равен единице.</p>
+    <p class="say" data-sub="Основное логарифмическое тождество: a^(log_a b) = b.">И основное логарифмическое тождество: а в степени логарифм бэ по основанию а равно бэ.</p>
+    <p class="say" data-sub="Например, 5^(log₅ 7) = 7.">Например, пять в степени логарифм семи по основанию пять — это просто семь.</p>
+    <div class="eyebrow" data-at="0">Шаг 02 · Следствия</div>
+    <div class="h" data-at="1">Три факта <em>«из коробки»</em></div>
+    <div class="row" style="margin-top: 46px">
+      <div class="tile" data-at="2" data-fx="card">
+        <div class="label"><span class="num">1</span>Логарифм единицы</div>
+        <div class="row" style="align-items: center; justify-content: space-between">
+          <div class="m lg">log_{a}1 <span class="op">=</span> <span class="hl b" data-hl="2:нулю">0</span></div>
+          <div class="stat" style="font-size: 150px; opacity: .14">0</div>
+        </div>
+      </div>
+      <div class="tile" data-at="3" data-fx="card">
+        <div class="label"><span class="num">2</span>Логарифм основания</div>
+        <div class="row" style="align-items: center; justify-content: space-between">
+          <div class="m lg">log_{a}a <span class="op">=</span> <span class="hl b" data-hl="3:единице">1</span></div>
+          <div class="stat" style="font-size: 150px; opacity: .14">1</div>
+        </div>
+      </div>
+    </div>
+    <div class="band" data-at="4" data-fx="card" data-focus="4:тождество" data-focus-end="5:просто+1.2">
+      <div>
+        <div class="label"><span class="num">3</span>Основное логарифмическое тождество</div>
+        <div class="m" style="font-size: 110px">a^{log_{a}b} <span class="op">=</span> b</div>
+      </div>
+      <div style="border-left: 1px solid rgba(255,255,255,.3); padding-left: 56px" data-at="5">
+        <div class="label" style="margin-bottom: 8px">Пример</div>
+        <div class="m md">5^{log_{5}7} <span class="op">=</span> <span class="hl" data-hl="5:просто">7</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

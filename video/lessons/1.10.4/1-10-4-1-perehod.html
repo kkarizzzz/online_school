@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Переход к новому основанию</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Формула -->
+  <section class="scene" data-tail="1.4">
+    <p class="say" data-sub="log_a b = log_c b / log_c a.">Если основания неудобные, перейдём к любому другому основанию цэ: логарифм бэ по основанию а — это логарифм бэ, делённый на логарифм а, оба по основанию цэ.</p>
+    <p class="say" data-sub="log₄ 32 = 5/2.">Логарифм тридцати двух по основанию четыре: по основанию два это пять делить на два.</p>
+    <div class="h" data-at="0+0.2">Новое <em>основание</em></div>
+    <div class="card glow" style="margin-top: 44px" data-at="1~0.05" data-focus="1:Логарифм" data-focus-end="1:оба">
+      <div class="label">Переход к основанию c</div>
+      <div class="m xl">log_{<span class="hl b" data-hl="1:а">a</span>}<span class="hl" data-hl="1:бэ,">b</span> <span class="op">=</span> \frac{log_{c}<span class="hl" data-hl="1:бэ,">b</span>}{log_{c}<span class="hl b" data-hl="1:на логарифм а">a</span>}</div>
+      <div class="note" style="margin-top: 18px" data-at="1:оба">c — любое удобное основание</div>
+    </div>
+    <div class="card" style="margin-top: 32px" data-at="2">
+      <div class="label">Пример</div>
+      <div class="row" style="gap: 28px; align-items: center">
+        <div class="m lg">log_{4}32</div>
+        <div class="step" data-at="2:по основанию два"><span class="arrow">=</span><span class="m lg">\frac{log_{2}32}{log_{2}4}</span></div>
+        <div class="step" data-at="2:это"><span class="arrow">=</span><span class="m lg">\frac{5}{2}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Переворот -->
+  <section class="scene" data-poster data-tail="1.6">
+    <p class="say" data-sub="log_a b = 1/log_b a.">Частный случай: основание и аргумент можно поменять местами, перевернув логарифм.</p>
+    <div class="h" data-at="0+0.2">Переворот</div>
+    <div class="row" style="margin-top: 52px; align-items: stretch">
+      <div class="card glow" style="flex: 1.1" data-at="0+0.6" data-focus="0:поменять" data-focus-end="0:перевернув">
+        <div class="label">Меняем местами</div>
+        <div class="m xl">log_{<span class="hl b" data-hl="0:основание">a</span>}<span class="hl" data-hl="0:аргумент">b</span> <span class="op">=</span> \frac{1}{log_{<span class="hl" data-hl="0:аргумент">b</span>}<span class="hl b" data-hl="0:основание">a</span>}</div>
+        <div class="note" data-at="0:перевернув">основание и аргумент меняются ролями</div>
+      </div>
+      <div class="card" style="flex: 1" data-at="0:логарифм.">
+        <div class="label">Пример</div>
+        <div class="m lg">log_{9}3</div>
+        <div class="steps">
+          <div class="step"><span class="arrow">=</span><span class="m lg">\frac{1}{log_{3}9}</span></div>
+          <div class="step" data-at="0:логарифм.+0.8"><span class="arrow">=</span><span class="m lg">\frac{1}{2}</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Цепочка -->
+  <section class="scene" data-tail="1.4">
+    <p class="say" data-sub="log₂ 5 · log₅ 8 = 3.">Произведение логарифмов, где аргумент первого — основание второго, сворачивается цепочкой. Логарифм пяти по основанию два на логарифм восьми по основанию пять — логарифм восьми по основанию два, три.</p>
+    <div class="h" data-at="0+0.2">Цепочка <em>логарифмов</em></div>
+    <div class="card glow" style="margin-top: 44px" data-at="0+0.6" data-focus="0:Произведение" data-focus-end="0:Логарифм пяти">
+      <div class="label">Одинаковые b «сокращаются»</div>
+      <div class="m xl">log_{a}<span class="hl b" data-hl="0:первого">b</span><span class="op">·</span>log_{<span class="hl b" data-hl="0:второго">b</span>}c <span class="op">=</span> log_{a}c</div>
+      <div class="note" style="margin-top: 18px" data-at="0:сворачивается">аргумент первого — основание второго</div>
+    </div>
+    <div class="card" style="margin-top: 32px" data-at="0:Логарифм пяти">
+      <div class="label">Пример</div>
+      <div class="row" style="gap: 28px; align-items: center">
+        <div class="m lg">log_{2}<span class="hl b" data-hl="0:пяти">5</span><span class="op">·</span>log_{<span class="hl b" data-hl="0:основанию пять">5</span>}8</div>
+        <div class="step" data-at="0:логарифм восьми по основанию два"><span class="arrow">=</span><span class="m lg">log_{2}8</span></div>
+        <div class="step" data-at="0:три."><span class="arrow">=</span><span class="m lg"><span class="hl" data-hl="0:три.">3</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Перестановка -->
+  <section class="scene" data-tail="1.6">
+    <p class="say" data-sub="a^(log_c b) = b^(log_c a).">И красивое свойство: в выражении а в степени логарифм бэ по основанию цэ можно поменять местами а и бэ.</p>
+    <p class="say" data-sub="9^(log₃ 5) = 5^(log₃ 9) = 5² = 25.">Девять в степени логарифм пяти по основанию три — это пять в степени логарифм девяти, то есть двадцать пять.</p>
+    <div class="h" data-at="0+0.2">Красивая <em>перестановка</em></div>
+    <div class="card glow" style="margin-top: 44px" data-at="1~0.05" data-focus="1:поменять" data-focus-end="1:бэ.+0.6">
+      <div class="label">Меняем местами a и b</div>
+      <div class="m xl"><span class="hl b" data-hl="1:а">a</span>^{log_{c}<span class="hl" data-hl="1:бэ">b</span>} <span class="op">=</span> <span class="hl" data-hl="1:бэ">b</span>^{log_{c}<span class="hl b" data-hl="1:а">a</span>}</div>
+    </div>
+    <div class="card" style="margin-top: 32px" data-at="2">
+      <div class="label">Пример</div>
+      <div class="row" style="gap: 24px; align-items: center">
+        <div class="m lg">9^{log_{3}5}</div>
+        <div class="step" data-at="2:это"><span class="arrow">=</span><span class="m lg">5^{log_{3}9}</span></div>
+        <div class="step" data-at="2:то есть"><span class="arrow">=</span><span class="m lg">5^{2} <span class="op">=</span> <span class="hl" data-hl="2:двадцать пять.">25</span></span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

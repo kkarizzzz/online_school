@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Точка, прямая, луч, отрезок</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+  .geo .pt { fill: var(--text-primary); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Звёздное небо: звёзды — точки, лучи прожектора — лучи, натянутая нить между двумя гвоздями — отрезок.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say">Геометрия начинается с самых простых фигур: точки, прямой, луча и отрезка. Они повсюду: звезда на небе, луч прожектора, натянутая нить.</p>
+    <div class="h" data-at="0+0.2">Простые <em>фигуры</em></div>
+    <div class="row" style="margin-top: 80px; gap: 40px">
+      <div class="card" style="flex: 1; text-align: center" data-at="1:точки"><div style="font-size: 90px">✦</div><div class="label">точка</div></div>
+      <div class="card" style="flex: 1; text-align: center" data-at="1:прямой"><div style="font-size: 90px">↔</div><div class="label">прямая</div></div>
+      <div class="card" style="flex: 1; text-align: center" data-at="1:луча"><div style="font-size: 90px">•→</div><div class="label">луч</div></div>
+      <div class="card" style="flex: 1; text-align: center" data-at="1:отрезка"><div style="font-size: 90px">•—•</div><div class="label">отрезок</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Прямая и отрезок
+       КАДР:
+         Прямая AB со стрелками в обе стороны «бесконечна»; отрезок AB — между двумя точками-концами; луч OA — начало O, уходит в бесконечность в одну сторону.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Прямая бесконечна в обе стороны. Отрезок — часть прямой между двумя точками, его концами, у него есть длина.</p>
+    <p class="say" data-sub="Луч OA.">Луч — часть прямой, у которой есть начало, но нет конца. Луч называют по началу и ещё одной точке: луч о-а.</p>
+    <div class="h" data-at="0+0.2">Прямая, отрезок, <em>луч</em></div>
+    <svg class="geo" width="1700" height="560" viewBox="0 0 1700 560" style="margin-top: 20px">
+      <g data-at="1">
+        <line x1="40" y1="90" x2="1660" y2="90" stroke="var(--text-primary)" stroke-width="5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        <circle cx="500" cy="90" r="10" class="pt"/><circle cx="1100" cy="90" r="10" class="pt"/>
+        <text x="490" y="60">A</text><text x="1090" y="60">B</text>
+        <text x="1300" y="150" font-size="34" font-style="normal" fill="var(--text-secondary)">прямая AB</text>
+      </g>
+      <g data-at="1:Отрезок">
+        <line x1="500" y1="280" x2="1100" y2="280" stroke="var(--primary)" stroke-width="7"/>
+        <circle cx="500" cy="280" r="11" fill="var(--primary)"/><circle cx="1100" cy="280" r="11" fill="var(--primary)"/>
+        <text x="490" y="250">A</text><text x="1090" y="250">B</text>
+        <text x="1300" y="290" font-size="34" font-style="normal" fill="var(--text-secondary)">отрезок AB</text>
+      </g>
+      <g data-at="2">
+        <line x1="500" y1="460" x2="1640" y2="460" stroke="var(--green)" stroke-width="6" marker-end="url(#arg)"/>
+        <circle cx="500" cy="460" r="11" fill="var(--green)"/><circle cx="900" cy="460" r="10" class="pt"/>
+        <text x="490" y="430">O</text><text x="890" y="430">A</text>
+        <text x="1300" y="520" font-size="34" font-style="normal" fill="var(--text-secondary)">луч OA</text>
+      </g>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--text-primary)"/></marker>
+        <marker id="arg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--green)"/></marker>
+      </defs>
+    </svg>
+  </section>
+
+  <!-- 3. Аксиомы
+       КАДР:
+         Две точки и единственная прямая через них (линейка). Две пересекающиеся прямые с одной общей точкой.
+  -->
+  <section class="scene">
+    <p class="say">Аксиомы — утверждения, которые принимают без доказательства. Через любые две точки проходит прямая, и притом только одна.</p>
+    <p class="say">Отсюда следует: две различные прямые имеют не больше одной общей точки.</p>
+    <div class="h" data-at="0+0.2">Аксиомы</div>
+    <div class="row" style="margin-top: 30px; gap: 60px; align-items: center">
+      <svg class="geo" width="760" height="460" viewBox="0 0 760 460" data-at="1:Через">
+        <line x1="20" y1="400" x2="740" y2="60" stroke="var(--primary)" stroke-width="5"/>
+        <circle cx="200" cy="315" r="12" class="pt"/><circle cx="560" cy="145" r="12" class="pt"/>
+        <text x="180" y="370">A</text><text x="570" y="200">B</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="card glow" data-at="1:Через"><div class="note" style="font-size: 38px; color: var(--text-primary)">через две точки — <b>ровно одна</b> прямая</div></div>
+        <div class="card" data-at="2"><div class="note" style="font-size: 38px; color: var(--text-primary)">две прямые имеют <b>не больше одной</b> общей точки</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Длина отрезка
+       КАДР:
+         Отрезок AC с точкой B внутри: AB = 3, BC = 5, AC = 8. Подпись AC = AB + BC.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="AC = AB + BC.">Если точка бэ лежит на отрезке а-цэ, то длина а-цэ равна сумме длин а-бэ и бэ-цэ. На этом строятся многие задачи.</p>
+    <div class="h" data-at="0+0.2">Длина <em>отрезка</em></div>
+    <svg class="geo" width="1600" height="220" viewBox="0 0 1600 220" style="margin-top: 60px" data-at="1">
+      <line x1="100" y1="110" x2="1500" y2="110" stroke="var(--text-primary)" stroke-width="6"/>
+      <circle cx="100" cy="110" r="12" class="pt"/><circle cx="625" cy="110" r="12" fill="var(--dark-red)"/><circle cx="1500" cy="110" r="12" class="pt"/>
+      <text x="85" y="70">A</text><text x="610" y="70">B</text><text x="1485" y="70">C</text>
+      <text x="360" y="180" font-style="normal" fill="var(--primary)">3</text><text x="1060" y="180" font-style="normal" fill="var(--green)">5</text>
+    </svg>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1:равна сумме">AC = AB + BC = 3 + 5 = <span class="blue">8</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

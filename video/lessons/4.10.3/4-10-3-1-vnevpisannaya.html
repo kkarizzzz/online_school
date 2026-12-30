@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Окружность снаружи</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 50px; }
+  .note { font-size: 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Треугольник ABC, окружность касается стороны BC и продолжений AB и AC. Центр I_a — пересечение биссектрисы угла A и внешних биссектрис B и C.
+  -->
+  <section class="scene">
+    <p class="say">Внеписанная окружность касается одной стороны треугольника и продолжений двух других. Её центр лежит на биссектрисе внутреннего угла и на биссектрисах двух внешних углов.</p>
+    <div class="h" data-at="0+0.2">Определение</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="986" height="780" viewBox="0 0 986 780">
+        <polygon points="60,474 400,263 449,587" fill="var(--primary)" fill-opacity="0.07" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="400" y1="263" x2="624" y2="125" stroke="#6c7077" stroke-width="4" stroke-linecap="round"/>
+        <line x1="449" y1="587" x2="697" y2="659" stroke="#6c7077" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="674" cy="390" r="252" fill="none" stroke="var(--primary)" stroke-width="5" data-at="1:касается"/>
+        <line x1="60" y1="474" x2="735" y2="382" stroke="#e9a23b" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10" data-at="1:внутреннего" data-fx="fade"/>
+        <line x1="318" y1="225" x2="715" y2="409" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10" data-at="1:внешних" data-fx="fade"/>
+        <line x1="381" y1="646" x2="708" y2="360" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10" data-at="1:внешних+0.3" data-fx="fade"/>
+        <text x="26" y="489" text-anchor="middle">A</text>
+        <text x="390" y="246" text-anchor="middle">B</text>
+        <text x="439" y="634" text-anchor="middle">C</text>
+        <circle cx="541" cy="176" r="8" fill="var(--primary)" data-at="1:продолжений" data-fx="pop"/>
+        <circle cx="603" cy="632" r="8" fill="var(--primary)" data-at="1:продолжений" data-fx="pop"/>
+        <circle cx="425" cy="427" r="8" fill="var(--primary)" data-at="1:продолжений" data-fx="pop"/>
+        <circle cx="674" cy="390" r="8" fill="var(--dark-red)" data-at="1:Её центр" data-fx="pop"/>
+        <text x="711" y="442" text-anchor="middle" fill="var(--dark-red)" data-at="1:Её центр">I<tspan font-size="30" dy="8">a</tspan></text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="note" data-at="1:касается">касается стороны BC<br>и продолжений AB и AC</div>
+        <div class="card" data-at="1:Её центр" style="padding: 22px 30px"><div class="note">центр I<sub>a</sub> — пересечение</div>
+        <div class="note" style="color: #e9a23b" data-at="1:внутреннего">биссектрисы угла A</div>
+        <div class="note" style="color: var(--green)" data-at="1:внешних">внешних биссектрис углов B и C</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Касательные из вершины
+       КАДР:
+         Отрезки касательных из A до точек касания на продолжениях равны p (полупериметру).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="AK = p.">Удивительное свойство: отрезок касательной из вершины а до точки касания на продолжении стороны равен полупериметру треугольника.</p>
+    <div class="h" data-at="0+0.2">Касательные из вершины</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="986" height="780" viewBox="0 0 986 780">
+        <polygon points="60,474 400,263 449,587" fill="var(--primary)" fill-opacity="0.07" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="400" y1="263" x2="624" y2="125" stroke="#6c7077" stroke-width="4" stroke-linecap="round"/>
+        <line x1="449" y1="587" x2="697" y2="659" stroke="#6c7077" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="674" cy="390" r="252" fill="none" stroke="var(--primary)" stroke-width="4"/>
+        <line x1="60" y1="474" x2="541" y2="176" stroke="#e9a23b" stroke-width="9" stroke-linecap="round" data-at="1:отрезок касательной"/>
+        <line x1="60" y1="474" x2="603" y2="632" stroke="#e9a23b" stroke-width="9" stroke-linecap="round" data-at="1:полупериметру"/>
+        <text x="26" y="489" text-anchor="middle">A</text>
+        <text x="390" y="246" text-anchor="middle">B</text>
+        <text x="439" y="634" text-anchor="middle">C</text>
+        <circle cx="674" cy="390" r="8" fill="var(--dark-red)"/>
+        <text x="708" y="405" text-anchor="middle" fill="var(--dark-red)">I<tspan font-size="30" dy="8">a</tspan></text>
+        <circle cx="541" cy="176" r="8" fill="var(--primary)"/>
+        <text x="531" y="158" text-anchor="middle">K</text>
+        <circle cx="603" cy="632" r="8" fill="var(--primary)"/>
+        <text x="594" y="680" text-anchor="middle">M</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 96px" data-at="1:равен" data-fx="write">AK = AM = p</div>
+        <div class="m" style="font-size: 64px" data-at="1:полупериметру" data-fx="write">p = \frac{a + b + c}{2}</div>
+        <div class="note" data-at="1:полупериметру+0.5">касательные из одной точки равны:<br>AK + AM = AB + BC + CA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Площадь
+       КАДР:
+         S = r_a · (p − a).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S = r_a (p − a).">Площадь треугольника выражается через радиус внеписанной окружности: эр а на пэ минус а.</p>
+    <div class="h" data-at="0+0.2">Площадь</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="986" height="780" viewBox="0 0 986 780">
+        <polygon points="60,474 400,263 449,587" fill="var(--primary)" fill-opacity="0.07" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="400" y1="263" x2="624" y2="125" stroke="#6c7077" stroke-width="4" stroke-linecap="round"/>
+        <line x1="449" y1="587" x2="697" y2="659" stroke="#6c7077" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="60,474 400,263 449,587" fill="var(--green)" fill-opacity="0.25" data-at="1:Площадь" data-fx="fade"/>
+        <circle cx="674" cy="390" r="252" fill="none" stroke="var(--primary)" stroke-width="4"/>
+        <line x1="674" y1="390" x2="425" y2="427" stroke="var(--dark-red)" stroke-width="7" stroke-linecap="round" data-at="1:радиус"/>
+        <path d="M 444 424 L 447 444 L 428 447" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <line x1="400" y1="263" x2="449" y2="587" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" data-at="1:минус а"/>
+        <text x="26" y="489" text-anchor="middle">A</text>
+        <text x="390" y="246" text-anchor="middle">B</text>
+        <text x="439" y="634" text-anchor="middle">C</text>
+        <circle cx="674" cy="390" r="8" fill="var(--dark-red)"/>
+        <text x="708" y="405" text-anchor="middle" fill="var(--dark-red)">I<tspan font-size="30" dy="8">a</tspan></text>
+        <text x="549" y="390" text-anchor="middle" fill="var(--dark-red)" data-at="1:радиус">r<tspan font-size="30" dy="8">a</tspan></text>
+        <text x="390" y="440" text-anchor="middle" fill="var(--primary)" data-at="1:минус а">a</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 104px" data-at="1:выражается" data-fx="write">S = r<sub>a</sub> (p − a)</div>
+        <div class="note" data-at="1:минус а">a — сторона, которой касается окружность</div>
+        <div class="card" data-at="1:минус а+0.6" style="padding: 22px 30px"><div class="note">сравните с вписанной: <span class="m" style="font-size: 40px">S = r · p</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Пример
+       КАДР:
+         Треугольник 3–4–5: p = 6, S = 6; r_a к гипотенузе: 6/(6 − 5) = 6.
+  -->
+  <section class="scene">
+    <p class="say">В треугольнике три, четыре, пять радиус внеписанной окружности, касающейся гипотенузы, — шесть делить на шесть минус пять, то есть шесть.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top: 20px; gap: 50px; align-items: center">
+      <svg class="geo" width="717" height="832" viewBox="0 0 717 832">
+        <polygon points="60,714 259,714 60,565" fill="var(--green)" fill-opacity="0.2" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 86 714 L 86 688 L 60 688" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <line x1="259" y1="714" x2="398" y2="714" stroke="#6c7077" stroke-width="4" stroke-linecap="round"/>
+        <line x1="60" y1="565" x2="60" y2="376" stroke="#6c7077" stroke-width="4" stroke-linecap="round"/>
+        <line x1="259" y1="714" x2="60" y2="565" stroke="var(--primary)" stroke-width="7" stroke-linecap="round" data-at="1:гипотенузы"/>
+        <circle cx="358" cy="416" r="298" fill="none" stroke="var(--primary)" stroke-width="5" data-at="1:внеписанной"/>
+        <line x1="358" y1="416" x2="358" y2="714" stroke="var(--dark-red)" stroke-width="5" stroke-linecap="round" data-at="1:радиус"/>
+        <text x="160" y="764" text-anchor="middle" font-style="normal" data-at="1:четыре">4</text>
+        <text x="26" y="655" text-anchor="middle" font-style="normal" data-at="1:три">3</text>
+        <text x="129" y="686" text-anchor="middle" fill="var(--primary)" font-style="normal" data-at="1:пять">5</text>
+        <circle cx="358" cy="416" r="8" fill="var(--dark-red)" data-at="1:внеписанной" data-fx="pop"/>
+        <text x="392" y="580" text-anchor="middle" fill="var(--dark-red)" data-at="1:радиус">r<tspan font-size="30" dy="8">a</tspan></text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="step" data-at="1:пять"><span class="m" style="font-size: 62px">p = \frac{3 + 4 + 5}{2} = 6, S = \frac{3 · 4}{2} = 6</span></div>
+        <div class="step" data-at="1:шесть делить"><span class="m" style="font-size: 62px">r<sub>a</sub> = \frac{S}{p − a} = \frac{6}{6 − 5}</span></div>
+        <div class="answer" data-at="1:то есть"><span class="m">r<sub>a</sub> = 6</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

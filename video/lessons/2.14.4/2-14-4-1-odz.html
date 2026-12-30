@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тригонометрия и ОДЗ</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Дробь
+       КАДР:
+         (2cos²x − cos x)/(sin x) = 0 → cos x = 0 или cos x = 1/2, условие sin x ≠ 0. Все найденные корни подходят.
+  -->
+  <section class="scene">
+    <p class="say">Если в уравнении есть дробь, числитель приравниваем к нулю, а знаменатель обязан быть ненулевым. Корни, обнуляющие знаменатель, вычеркиваем.</p>
+    <div class="h" data-at="0+0.2">Дробь</div>
+<div class="row" style="margin-top:20px;gap:60px;align-items:center;justify-content:center">
+<div class="col" style="gap:22px;align-items:flex-start">
+<div class="m" style="font-size:80px;" data-at="0+0.6">\frac{2cos²x − cos x}{sin x} = 0</div>
+<div class="card glow" data-at="1:приравниваем" style=""><div class="m" style="font-size:60px;">cos x(2cos x − 1) = 0</div></div>
+<div class="row" style="gap:18px"><div class="chip blue" data-at="1:приравниваем">cos x = 0</div><div class="chip blue" data-at="1:приравниваем">cos x = 1/2</div></div>
+<div class="chip red" data-at="1:знаменатель">знаменатель: sin x ≠ 0</div>
+<div class="chip green" data-at="1:вычеркиваем">корни не совпали с 0 и π — все подходят</div>
+</div><svg data-at="0+0.3" width="500" height="500" viewBox="0 0 500 500" style="overflow: visible"><circle cx="250.0" cy="250.0" r="190.0" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="8" y1="250.0" x2="492" y2="250.0"/><line x1="250.0" y1="8" x2="250.0" y2="492"/></g><circle cx="250.0" cy="250.0" r="190.0" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="492" y="280.8" font-size="22" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="238" y="26" font-size="22" font-weight="700" fill="#6c7077" text-anchor="end">y</text><g data-at="1:вычеркиваем"><circle cx="440.0" cy="250.0" r="10" fill="var(--bg,#fff)" stroke="var(--dark-red)" stroke-width="5"/><text x="482.5" y="232" font-size="25" font-weight="700" fill="var(--dark-red)" text-anchor="middle">0</text></g><g data-at="1:вычеркиваем"><circle cx="60.0" cy="250.0" r="10" fill="var(--bg,#fff)" stroke="var(--dark-red)" stroke-width="5"/><text x="17.5" y="232" font-size="25" font-weight="700" fill="var(--dark-red)" text-anchor="middle">π</text></g><g data-at="1:числитель"><line x1="250.0" y1="250.0" x2="250.0" y2="60.0" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="250.0" cy="60.0" r="10" fill="var(--green)"/><text x="264" y="34" font-size="25" font-weight="700" fill="var(--green)" text-anchor="start">π/2</text></g><g data-at="1:числитель"><line x1="250.0" y1="250.0" x2="250.0" y2="440.0" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="250.0" cy="440.0" r="10" fill="var(--green)"/><text x="264" y="486" font-size="25" font-weight="700" fill="var(--green)" text-anchor="start">3π/2</text></g><g data-at="1:числитель"><line x1="250.0" y1="250.0" x2="345.0" y2="85.5" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="345.0" cy="85.5" r="10" fill="var(--green)"/><text x="366.2" y="56.3" font-size="25" font-weight="700" fill="var(--green)" text-anchor="middle">π/3</text></g><g data-at="1:числитель"><line x1="250.0" y1="250.0" x2="345.0" y2="414.5" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="345.0" cy="414.5" r="10" fill="var(--green)"/><text x="366.2" y="459.1" font-size="25" font-weight="700" fill="var(--green)" text-anchor="middle">−π/3</text></g></svg></div>
+  </section>
+
+  <!-- 2. На окружности
+       КАДР:
+         (sin 2x)/(1 + cos x) = 0 → sin 2x = 0 → x = πk/2; но cos x ≠ −1 → точка π выкалывается на окружности.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x = πk/2, x ≠ π + 2πk.">Удобно отмечать корни и запрещённые точки на окружности. Синус двух икс делить на один плюс косинус икс: числитель ноль в четырёх точках окружности, но точка пи запрещена — там знаменатель равен нулю.</p>
+    <div class="h" data-at="0+0.2">На окружности</div>
+<div class="row" style="margin-top:10px;gap:50px;align-items:center;justify-content:center">
+<div class="col" style="gap:22px;align-items:flex-start">
+<div class="m" style="font-size:80px;" data-at="0+0.6">\frac{sin 2x}{1 + cos x} = 0</div>
+<div class="m" style="font-size:62px;" data-at="1:числитель">sin 2x = 0 ⇒ x = \frac{πk}{2}</div>
+<div class="card" data-at="1:запрещена" style=""><div class="m" style="font-size:56px;color:var(--dark-red)">cos x ≠ −1 ⇒ x ≠ π + 2πk</div></div>
+<div class="chip red" data-at="1:запрещена">точка π выколота</div>
+</div><svg data-at="0+0.3" width="600" height="600" viewBox="0 0 600 600" style="overflow: visible"><circle cx="300.0" cy="300.0" r="210" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="8" y1="300.0" x2="592" y2="300.0"/><line x1="300.0" y1="8" x2="300.0" y2="592"/></g><circle cx="300.0" cy="300.0" r="210" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="592" y="337.8" font-size="27" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="288" y="31" font-size="27" font-weight="700" fill="#6c7077" text-anchor="end">y</text><g data-at="1:числитель"><line x1="300.0" y1="300.0" x2="510.0" y2="300.0" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="510.0" cy="300.0" r="12" fill="var(--green)"/><text x="561.0" y="282" font-size="30" font-weight="700" fill="var(--green)" text-anchor="middle">0</text></g><g data-at="1:числитель"><line x1="300.0" y1="300.0" x2="300.0" y2="90.0" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="300.0" cy="90.0" r="12" fill="var(--green)"/><text x="314" y="58" font-size="30" font-weight="700" fill="var(--green)" text-anchor="start">π/2</text></g><g data-at="1:числитель"><line x1="300.0" y1="300.0" x2="300.0" y2="510.0" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="300.0" cy="510.0" r="12" fill="var(--green)"/><text x="314" y="566" font-size="30" font-weight="700" fill="var(--green)" text-anchor="start">3π/2</text></g><g data-at="1:запрещена"><circle cx="90.0" cy="300.0" r="12" fill="var(--bg,#fff)" stroke="var(--dark-red)" stroke-width="5"/><text x="39.0" y="282" font-size="30" font-weight="700" fill="var(--dark-red)" text-anchor="middle">π</text></g></svg></div>
+  </section>
+
+  <!-- 3. Корень
+       КАДР:
+         √(sin x) · (2cos x − 1) = 0: sin x ≥ 0 — верхняя полуокружность. cos x = 1/2 → π/3 подходит, −π/3 — нет.
+  -->
+  <section class="scene">
+    <p class="say">Если есть квадратный корень, выражение под ним неотрицательно. Отмечаем на окружности допустимую дугу и оставляем только корни на ней.</p>
+    <div class="h" data-at="0+0.2">Корень</div>
+<div class="row" style="margin-top:20px;gap:60px;align-items:center;justify-content:center">
+<div class="col" style="gap:24px;align-items:flex-start">
+<div class="m" style="font-size:74px;" data-at="0+0.6">\sqrt{sin x}·(2cos x − 1) = 0</div>
+<div class="card glow" data-at="1:неотрицательно" style=""><div class="m" style="font-size:76px;">sin x ≥ 0</div></div>
+<div class="chip green" data-at="1:дугу">верхняя полуокружность</div>
+<div class="m" style="font-size:66px;" data-at="1:корни">cos x = \frac{1}{2}</div>
+<div class="chip blue" data-at="1:корни">π/3 подходит, −π/3 — нет</div>
+</div><svg data-at="0+0.3" width="500" height="500" viewBox="0 0 500 500" style="overflow: visible"><circle cx="250.0" cy="250.0" r="190.0" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="8" y1="250.0" x2="492" y2="250.0"/><line x1="250.0" y1="8" x2="250.0" y2="492"/></g><circle cx="250.0" cy="250.0" r="190.0" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="492" y="280.8" font-size="22" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="238" y="26" font-size="22" font-weight="700" fill="#6c7077" text-anchor="end">y</text><g data-at="1:неотрицательно"><path d="M440.0 250.0 A190.0 190.0 0 0 0 60.0 250.0" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round"/></g><g data-at="1:корни"><line x1="250.0" y1="250.0" x2="345.0" y2="85.5" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="345.0" cy="85.5" r="10" fill="var(--green)"/><text x="366.2" y="56.3" font-size="25" font-weight="700" fill="var(--green)" text-anchor="middle">π/3 ✓</text></g><g data-at="1:корни"><line x1="250.0" y1="250.0" x2="345.0" y2="414.5" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/><circle cx="345.0" cy="414.5" r="10" fill="var(--dark-red)"/><text x="366.2" y="459.1" font-size="25" font-weight="700" fill="var(--dark-red)" text-anchor="middle">−π/3 ✗</text></g></svg></div>
+  </section>
+
+  <!-- 4. Логарифм
+       КАДР:
+         log₂(cos x) — нужно cos x > 0: правая полуокружность.
+  -->
+  <section class="scene">
+    <p class="say">С логарифмом — аргумент строго положителен. Это тоже дуга окружности, на которой должны лежать корни.</p>
+    <div class="h" data-at="0+0.2">Логарифм</div>
+<div class="row" style="margin-top:20px;gap:60px;align-items:center;justify-content:center">
+<div class="col" style="gap:24px;align-items:flex-start">
+<div class="m" style="font-size:86px;" data-at="0+0.6">log₂(cos x)</div>
+<div class="card glow" data-at="1:строго" style=""><div class="m" style="font-size:84px;">cos x &gt; 0</div></div>
+<div class="chip green" data-at="1:дуга">правая полуокружность, концы выколоты</div>
+<div class="chip blue" data-at="1:дуга">корни должны лежать на этой дуге</div>
+</div><svg data-at="0+0.3" width="500" height="500" viewBox="0 0 500 500" style="overflow: visible"><circle cx="250.0" cy="250.0" r="190.0" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="8" y1="250.0" x2="492" y2="250.0"/><line x1="250.0" y1="8" x2="250.0" y2="492"/></g><circle cx="250.0" cy="250.0" r="190.0" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="492" y="280.8" font-size="22" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="238" y="26" font-size="22" font-weight="700" fill="#6c7077" text-anchor="end">y</text><g data-at="1:строго"><path d="M250.0 440.0 A190.0 190.0 0 0 0 250.0 60.0" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round"/></g><g data-at="1:строго"><circle cx="250.0" cy="60.0" r="10" fill="var(--bg,#fff)" stroke="var(--dark-red)" stroke-width="5"/></g><g data-at="1:строго"><circle cx="250.0" cy="440.0" r="10" fill="var(--bg,#fff)" stroke="var(--dark-red)" stroke-width="5"/></g></svg></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

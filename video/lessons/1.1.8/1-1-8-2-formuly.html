@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Две формулы</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Дробь над числом
+       КАДР:
+         Формула (a/b)/c = a/(b·c). Пример (5/6)/10: «10 опускается в знаменатель» анимацией → 5/60 = 1/12.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(a/b)/c = a/(b · c).">Если дробь делится на число, это число уходит в знаменатель.</p>
+    <p class="say" data-sub="(5/6)/10 = 5/60 = 1/12.">Пять шестых, делённые на десять, — это пять шестидесятых, то есть одна двенадцатая.</p>
+    <div class="h" data-at="0+0.2">Дробь <em>над числом</em></div>
+    <div class="row" style="margin-top: 40px; align-items: center; gap: 70px">
+    <div class="card glow" style="display: inline-block; flex: none" data-at="1">
+      <div class="label">Число уходит в знаменатель</div>
+      <div class="m" style="font-size: 110px">\frac{\frac{a}{b}}{<span class="hl b" data-hl="1:знаменатель">c</span>} <span class="op">=</span> \frac{a}{b·<span class="hl b" data-hl="1:знаменатель">c</span>}</div>
+    </div>
+    <div class="m" style="font-size: 84px" data-at="2">\frac{\frac{5}{6}}{10} <span class="op">=</span> \frac{5}{6·10} <span class="op">=</span> \frac{5}{60} <span class="op" data-at="2:то есть">=</span> <span class="blue" data-at="2:то есть">\frac{1}{12}</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Число над дробью
+       КАДР:
+         Формула a/(b/c) = (a·c)/b. Пример 4/(2/7): «7 поднимается в числитель» → 28/2 = 14.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a/(b/c) = (a · c)/b.">Если число делится на дробь, знаменатель этой дроби поднимается в числитель.</p>
+    <p class="say" data-sub="4/(2/7) = 28/2 = 14.">Четыре, делённое на две седьмых, — это четыре на семь, делённое на два, то есть четырнадцать.</p>
+    <div class="h" data-at="0+0.2">Число <em>над дробью</em></div>
+    <div class="row" style="margin-top: 40px; align-items: center; gap: 70px">
+    <div class="card glow" style="display: inline-block; flex: none" data-at="1">
+      <div class="label">Знаменатель поднимается в числитель</div>
+      <div class="m" style="font-size: 110px">\frac{a}{\frac{b}{<span class="hl b" data-hl="1:поднимается">c</span>}} <span class="op">=</span> \frac{a·<span class="hl b" data-hl="1:поднимается">c</span>}{b}</div>
+    </div>
+    <div class="m" style="font-size: 84px" data-at="2">\frac{4}{\frac{2}{7}} <span class="op">=</span> \frac{4·7}{2} <span class="op" data-at="2:то есть">=</span> <span class="blue" data-at="2:то есть">14</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Дробь над дробью
+       КАДР:
+         (3/4)/(9/8) → 3/4 · 8/9 = 2/3. Подпись «крайние — в числитель, средние — в знаменатель»: 3·8 сверху, 4·9 снизу.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(a/b)/(c/d) = (a · d)/(b · c).">Дробь над дробью: умножаем крайние числа и ставим в числитель, средние — в знаменатель.</p>
+    <p class="say" data-sub="(3/4)/(9/8) = 24/36 = 2/3.">Три четвёртых над девятью восьмыми: три на восемь над четырьмя на девять. Это две трети.</p>
+    <div class="h" data-at="0+0.2">Дробь <em>над дробью</em></div>
+    <div class="row" style="margin-top: 60px; align-items: center; gap: 80px">
+      <div class="m" style="font-size: 120px" data-at="1~0.05">\frac{\frac{<span class="hl b" data-hl="1:крайние">3</span>}{<span class="hl" data-hl="1:средние">4</span>}}{\frac{<span class="hl" data-hl="1:средние">9</span>}{<span class="hl b" data-hl="1:крайние">8</span>}}</div>
+      <div class="m" style="font-size: 120px" data-at="2:три на восемь"><span class="op">=</span> \frac{3·8}{4·9} <span class="op" data-at="2:Это">=</span> <span class="blue" data-at="2:Это">\frac{2}{3}</span></div>
+    </div>
+    <div class="odz" data-at="1:крайние">
+      <span class="chip blue">крайние — в числитель</span>
+      <span class="chip green" data-at="1:средние">средние — в знаменатель</span>
+    </div>
+  </section>
+
+  <!-- 4. Совет
+       КАДР:
+         Пример (1 − 1/3)/(1 + 1/3): сначала отдельно числитель 2/3, отдельно знаменатель 4/3, потом 2/3 : 4/3 = 1/2.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(1 − 1/3)/(1 + 1/3) = (2/3)/(4/3) = 1/2.">Если этажи сами состоят из выражений, сначала посчитайте каждый этаж отдельно, а потом делите.</p>
+    <div class="h" data-at="0+0.2">Совет: <em>этажи по очереди</em></div>
+    <div class="row" style="margin-top: 60px; align-items: center; gap: 60px">
+      <div class="m" style="font-size: 110px" data-at="1~0.05">\frac{1 − \frac{1}{3}}{1 + \frac{1}{3}}</div>
+      <div class="col" style="flex: 1; gap: 16px">
+        <div class="card" style="padding: 24px 40px" data-at="1:сначала"><div class="label">Числитель</div><div class="m md">1 − \frac{1}{3} = \frac{2}{3}</div></div>
+        <div class="card" style="padding: 24px 40px" data-at="1:каждый этаж"><div class="label">Знаменатель</div><div class="m md">1 + \frac{1}{3} = \frac{4}{3}</div></div>
+        <div class="card glow" style="padding: 24px 40px" data-at="1:делите"><div class="m md">\frac{2}{3} <span class="op">:</span> \frac{4}{3} <span class="op">=</span> <span class="blue">\frac{1}{2}</span></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

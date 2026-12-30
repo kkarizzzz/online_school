@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Делимость строго</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение -->
+  <section class="scene">
+    <p class="say" data-sub="a = b · k, k ∈ Z.">В задаче девятнадцать делимость понимают строго: а делится на бэ, если найдётся целое ка, такое что а равно бэ на ка.</p>
+    <p class="say">Минус двенадцать делится на четыре, а ноль делится на любое ненулевое число.</p>
+    <div class="h" data-at="0+0.2">Определение</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 90px">a ⋮ b ⇔ ∃ k ∈ Z: <span class="blue">a = b · k</span></div></div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="2:Минус"><div class="label">Отрицательное</div><div class="m md">−12 = 4 · (<span class="blue">−3</span>)</div><div class="note">k = −3, значит −12 ⋮ 4</div></div>
+      <div class="card" style="flex: 1" data-at="2:ноль"><div class="label">Ноль</div><div class="m md">0 = 7 · <span class="blue">0</span></div><div class="note">k = 0, значит 0 ⋮ 7</div></div>
+    </div>
+    <div class="row" style="margin-top: 30px; gap: 12px; justify-content: center">
+      <span class="chip" data-at="1:найдётся">b — любое целое, не ноль</span>
+      <span class="chip green" data-at="2:любое">k — любое целое, даже 0 и отрицательное</span>
+    </div>
+  </section>
+
+  <!-- 2. Транзитивность -->
+  <section class="scene" data-poster>
+    <p class="say">Если а делится на бэ, а бэ — на цэ, то а делится на цэ.</p>
+    <div class="h" data-at="0+0.2">Транзитивность</div>
+    <div class="row" style="margin-top: 50px; gap: 24px; align-items: center">
+      <div class="card" style="flex: 1; text-align: center" data-at="1:Если"><div class="label">a ⋮ b</div><div class="m" style="font-size: 100px">36 ⋮ 12</div></div>
+      <div class="m" style="font-size: 80px" data-at="1:бэ">+</div>
+      <div class="card" style="flex: 1; text-align: center" data-at="1:бэ"><div class="label">b ⋮ c</div><div class="m" style="font-size: 100px">12 ⋮ 4</div></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 40px; text-align: center" data-at="1~0.6">⇓</div>
+    <div class="card glow" style="margin-top: 20px; text-align: center" data-at="1:то"><div class="label">a ⋮ c</div><div class="m" style="font-size: 110px">36 ⋮ <span class="blue">4</span></div><div class="note">36 = 12 · 3 = (4 · 3) · 3 = 4 · 9</div></div>
+  </section>
+
+  <!-- 3. Линейная комбинация -->
+  <section class="scene">
+    <p class="say" data-sub="(ax + by) ⋮ d.">Главное свойство: если а и бэ делятся на дэ, то и любая их комбинация а икс плюс бэ игрек делится на дэ.</p>
+    <p class="say">Отсюда приём: если и эн, и эн плюс шесть делятся на дэ, то и их разность, шесть, делится на дэ.</p>
+    <div class="h" data-at="0+0.2">Линейная <em>комбинация</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 84px">a ⋮ d, b ⋮ d ⇒ <span class="blue">(ax + by) ⋮ d</span></div></div>
+    <div class="card" style="margin-top: 36px" data-at="2">
+      <div class="label">Приём: разность</div>
+      <div class="row" style="gap: 24px; align-items: center; justify-content: center">
+        <div class="m md" data-at="2:эн,">n ⋮ d</div>
+        <div class="m md" data-at="2:эн плюс">n + 6 ⋮ d</div>
+        <div class="m md" data-at="2:разность">⇒ (n + 6) − n = <span class="blue hl" data-hl="2:шесть">6</span> ⋮ d</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 30px; gap: 12px; justify-content: center" data-at="2:шесть">
+      <span class="chip green">d ∈ {1, 2, 3, 6}</span><span class="chip">n уходит из условия</span>
+    </div>
+  </section>
+
+  <!-- 4. Лемма Евклида -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="ab ⋮ p ⇒ a ⋮ p или b ⋮ p.">Лемма Евклида: если произведение делится на простое число, то хотя бы один множитель делится на него. Для составных чисел это неверно.</p>
+    <div class="h" data-at="0+0.2">Лемма <em>Евклида</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="label">p — простое</div><div class="m" style="font-size: 84px">ab ⋮ p ⇒ <span class="blue">a ⋮ p</span> или <span class="blue">b ⋮ p</span></div><div class="note">Пример: 6 · 35 ⋮ 7, и 35 ⋮ 7</div></div>
+    <div class="card" style="margin-top: 36px" data-at="1:Для составных">
+      <div class="label">Для составного 6 — не работает</div>
+      <div class="row" style="gap: 24px; align-items: center; justify-content: center">
+        <div class="m md">4 · 9 = 36 ⋮ 6</div>
+        <div class="m md" style="color: var(--dark-red)" data-at="1:неверно">но 4 ⋮̸ 6 и 9 ⋮̸ 6</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

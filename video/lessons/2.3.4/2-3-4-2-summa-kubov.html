@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сумма и разность кубов</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Формулы
+       КАДР:
+         a³ + b³ = (a + b)(a² − ab + b²); a³ − b³ = (a − b)(a² + ab + b²). Вторая скобка подписана «неполный квадрат».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a³ + b³ = (a + b)(a² − ab + b²).">Сумма кубов раскладывается так: а плюс бэ на а в квадрате минус а бэ плюс бэ в квадрате.</p>
+    <p class="say" data-sub="a³ − b³ = (a − b)(a² + ab + b²).">Разность кубов: а минус бэ на а в квадрате плюс а бэ плюс бэ в квадрате.</p>
+    <p class="say">Вторую скобку называют неполным квадратом: там просто а бэ, а не два а бэ.</p>
+    <div class="h" data-at="0+0.2">Сумма и разность <em>кубов</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 84px">a^{3} + b^{3} = (a + b)(<span class="hl" data-hl="3">a^{2} − ab + b^{2}</span>)</div></div>
+    <div class="card glow" style="margin-top: 30px" data-at="2"><div class="m" style="font-size: 84px">a^{3} − b^{3} = (a − b)(<span class="hl" data-hl="3">a^{2} + ab + b^{2}</span>)</div></div>
+    <div class="odz" data-at="3"><span class="chip">неполный квадрат</span><span class="note">ab, а не 2ab</span></div>
+  </section>
+
+  <!-- 2. Как запомнить знаки
+       КАДР:
+         Схема знаков: в первой скобке знак тот же, что в исходном выражении; в неполном квадрате у ab — противоположный; у b² — всегда плюс.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Запомнить знаки легко: в первой скобке тот же знак, что между кубами, перед а бэ — противоположный, а в конце всегда плюс.</p>
+    <div class="h" data-at="0+0.2">Знаки</div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="1">a^{3} <span class="hl b" data-hl="1:тот же знак">±</span> b^{3} = (a <span class="hl b" data-hl="1:тот же знак">±</span> b)(a^{2} <span class="hl" data-hl="1:противоположный">∓</span> ab <span class="hl" data-hl="1:всегда плюс" style="color: var(--green)">+</span> b^{2})</div>
+    <div class="row" style="margin-top: 50px; gap: 20px">
+      <span class="chip" style="font-size: 34px" data-at="1:тот же знак">1-я скобка — тот же знак</span>
+      <span class="chip red" style="font-size: 34px" data-at="1:противоположный">перед ab — противоположный</span>
+      <span class="chip green" style="font-size: 34px" data-at="1:всегда плюс">в конце — плюс</span>
+    </div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         x³ − 8 = (x − 2)(x² + 2x + 4); 27 + y³ = (3 + y)(9 − 3y + y²).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="x³ − 8 = (x − 2)(x² + 2x + 4).">Икс в кубе минус восемь — это икс минус два на икс в квадрате плюс два икс плюс четыре.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="1">x^{3} − 8 = x^{3} − 2^{3}</div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1:это икс минус">= <span class="blue">(x − 2)(x^{2} + 2x + 4)</span></div>
+    <div class="row" style="margin-top: 50px; gap: 24px; justify-content:flex-start">
+      <span class="chip m" style="font-size: 46px" data-at="1:это икс минус">a = x, b = 2</span>
+      <span class="chip green m" style="font-size: 46px" data-at="1:плюс два икс">x^{2} + x · 2 + 2^{2} = x^{2} + 2x + 4</span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Три вида неполных уравнений</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Квадратное уравнение
+       КАДР:
+         Карточка ax² + bx + c = 0, a ≠ 0. Подписи: a — старший коэффициент, b — второй, c — свободный член. Затем b и c по очереди «исчезают» — неполные уравнения.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="ax² + bx + c = 0, a ≠ 0.">Квадратное уравнение — это а икс в квадрате плюс бэ икс плюс цэ равно нулю, где а не ноль.</p>
+    <p class="say">Если бэ или цэ равны нулю, уравнение называют неполным. Такие решаются быстрее всего.</p>
+    <div class="h" data-at="0+0.2">Квадратное <em>уравнение</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="m" style="font-size: 110px"><span class="hl" data-hl="1">a</span>x^{2} + <span class="hl b" data-hl="2">b</span>x + <span class="hl b" data-hl="2">c</span> = 0, &nbsp;a ≠ 0</div></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">b = 0 или c = 0</div><div class="note" style="font-size: 38px; color: var(--text-primary)">неполное уравнение</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Только икс в квадрате
+       КАДР:
+         5x² = 0 → x² = 0 → x = 0.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="ax² = 0 ⇒ x = 0.">Самый простой случай: а икс в квадрате равно нулю. Единственный корень — ноль.</p>
+    <div class="h" data-at="0+0.2">Только <em>x²</em></div>
+    <div class="m" style="font-size: 120px; margin-top: 90px" data-at="1">5x^{2} = 0 &nbsp;⇒&nbsp; <span class="blue">x = 0</span></div>
+    <div class="row" style="margin-top: 70px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1~0.5"><div class="label">почему</div><div class="m md">x^{2} ≥ 0, &nbsp;поэтому x = 0</div></div>
+      <div class="card" style="flex: 1" data-at="1~0.7"><div class="label">проверка</div><div class="m md">5 · 0^{2} = 0 &nbsp; ✓</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Без свободного члена
+       КАДР:
+         3x² − 12x = 0 → 3x(x − 4) = 0 → x = 0 или x = 4.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3x² − 12x = 3x(x − 4).">Если нет свободного члена, выносим икс за скобки. Три икс в квадрате минус двенадцать икс — это три икс на икс минус четыре.</p>
+    <p class="say" data-sub="x = 0 или x = 4.">Произведение равно нулю, когда один из множителей ноль. Корни — ноль и четыре. Здесь всегда два корня, и один из них ноль.</p>
+    <div class="h" data-at="0+0.2">Без свободного <em>члена</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="1">3x^{2} − 12x = 0</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1:это три">3x(x − 4) = 0</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2:Корни">x = <span class="blue">0</span> &nbsp;или&nbsp; x = <span class="blue">4</span></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="2:Корни"><div class="label">x = 0</div><div class="m md">3 · 0 − 12 · 0 = 0 &nbsp; ✓</div></div>
+      <div class="card" style="flex: 1" data-at="2:ноль и четыре"><div class="label">x = 4</div><div class="m md">3 · 16 − 12 · 4 = 0 &nbsp; ✓</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Без второго коэффициента
+       КАДР:
+         2x² − 18 = 0 → x² = 9 → x = ±3. Затем x² + 5 = 0 → x² = −5 — нет корней (красный крест).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="x² = 9 ⇒ x = ±3.">Если нет слагаемого с иксом, выражаем икс в квадрате. Два икс в квадрате минус восемнадцать: икс в квадрате равен девяти, корни — три и минус три.</p>
+    <p class="say" data-sub="x² = −5 — нет корней.">А в уравнении икс в квадрате плюс пять равно нулю корней нет: квадрат не может быть отрицательным.</p>
+    <p class="say">Не теряйте отрицательный корень: из икс в квадрате равно девяти следует не только три, но и минус три.</p>
+    <div class="h" data-at="0+0.2">Без второго <em>коэффициента</em></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="m md">2x^{2} − 18 = 0</div><div class="m md">x^{2} = 9</div><div class="m md" data-at="1:корни">x = <span class="blue">±3</span></div></div>
+      <div class="card bad" style="flex: 1" data-at="2"><div class="m md">x^{2} + 5 = 0</div><div class="m md">x^{2} = −5</div><span class="chip red" style="font-size: 32px" data-at="2:корней нет">корней нет</span></div>
+    </div>
+    <div class="odz" data-at="3"><span class="chip red">не теряйте −3!</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

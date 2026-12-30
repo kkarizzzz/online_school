@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Корень любой степени</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .ix { font-size: .5em; vertical-align: .95em; margin-right: -.12em; line-height: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 130px; }
+  .two .card { text-align: center; padding-top: 50px; padding-bottom: 50px; }
+  .big { font-size: 96px; } .mid { font-size: 76px; }
+  .mark { font-size: 90px; line-height: 1; font-weight: 700; }
+  .okc { color: var(--green); } .nok { color: var(--dark-red); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Кубик из 27 маленьких кубиков собирается в большой куб 3×3×3. Подпись ∛27 = 3.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3³ = 27, ∛27 = 3.">Из двадцати семи кубиков сложили большой куб. Какое у него ребро? Три, ведь три в кубе — двадцать семь.</p>
+    <p class="say">Число три — кубический корень из двадцати семи.</p>
+    <div class="h" data-at="0+0.2">Ребро <em>куба</em></div>
+    <div class="row" style="margin-top: 40px; align-items: center; justify-content: center; gap: 100px">
+      <div data-at="1~0.1" data-fx="pop"><svg viewBox="-10 0 510 510" width="560" height="560" style="overflow:visible">
+        <g stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round">
+          <polygon points="0,140 360,140 360,500 0,500" fill="#e3ecff"/>
+          <polygon points="0,140 120,20 480,20 360,140" fill="#c7d8ff"/>
+          <polygon points="360,140 480,20 480,380 360,500" fill="#a9c2ff"/>
+        </g>
+        <g stroke="#1d4ed8" stroke-width="2" fill="none" opacity=".8">
+          <path d="M120 140V500M240 140V500M0 260H360M0 380H360"/>
+          <path d="M40 100H400M80 60H440M120 140L240 20M240 140L360 20"/>
+          <path d="M360 260L480 140M360 380L480 260M400 100V460M440 60V420"/>
+        </g>
+      </svg></div>
+      <div class="col" style="gap: 24px; align-items: flex-start">
+        <div class="card" data-at="1:двадцати семи"><div class="label">всего кубиков</div><div class="m mid">3 · 3 · 3 = 27</div></div>
+        <div class="card" data-at="1:Три"><div class="label">ребро</div><div class="m mid">3^{3} = 27</div></div>
+        <div class="card glow" data-at="2"><div class="label">кубический корень</div><div class="m big"><span class="ix">3</span>\sqrt{27} = <span class="blue">3</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Определение
+       КАДР:
+         Карточка: «ⁿ√a — число, n-я степень которого равна a». Примеры ∜16 = 2, ⁵√32 = 2.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(ⁿ√a)ⁿ = a.">Корень энной степени из а — это число, которое в энной степени даёт а.</p>
+    <p class="say" data-sub="∜16 = 2, ⁵√32 = 2.">Корень четвёртой степени из шестнадцати — два, корень пятой степени из тридцати двух — тоже два.</p>
+    <div class="h" data-at="0+0.2">Корень <em>n</em>-й степени</div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="label">определение</div><div class="m big"><span class="ix">n</span>\sqrt{a} = b &nbsp;⇔&nbsp; <span class="hl" data-hl="1:в энной степени">b^{n}</span> = a</div></div>
+    <div class="two">
+      <div class="card" data-at="2"><div class="m big"><span class="ix">4</span>\sqrt{16} = <span class="blue">2</span></div><div class="note">потому что 2<sup>4</sup> = 16</div></div>
+      <div class="card" data-at="2:тоже два"><div class="m big"><span class="ix">5</span>\sqrt{32} = <span class="blue">2</span></div><div class="note">потому что 2<sup>5</sup> = 32</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Чётная степень
+       КАДР:
+         ∜(−16) — красный крест. ∜16 = 2, а не ±2. Подписи: «a ≥ 0, результат ≥ 0».
+  -->
+  <section class="scene">
+    <p class="say">Корень чётной степени, как и квадратный, существует только из неотрицательных чисел, и сам он неотрицателен.</p>
+    <div class="h" data-at="0+0.2">Чётная <em>степень</em></div>
+    <div class="two">
+      <div class="card bad" data-at="1"><div class="m big"><span class="strike" data-hl="1:существует только"><span class="ix">4</span>\sqrt{−16}</span></div><div class="mark nok" data-at="1+1.2" data-fx="pop">✕</div><div class="note">под корнем отрицательное число</div></div>
+      <div class="card glow" data-at="1:неотрицателен"><div class="m big"><span class="ix">4</span>\sqrt{16} = <span class="blue">2</span></div><div class="note">а не ±2: результат ≥ 0</div></div>
+    </div>
+    <div class="row" style="margin-top: 90px; justify-content: center; gap: 40px">
+      <div class="chip blue" data-at="1:неотрицательных"><span class="m">a ≥ 0</span></div>
+      <div class="chip green" data-at="1:неотрицателен"><span class="m"><span class="ix">2k</span>\sqrt{a} ≥ 0</span></div>
+    </div>
+  </section>
+
+  <!-- 4. Нечётная степень
+       КАДР:
+         ∛(−8) = −2 (зелёная галочка): (−2)³ = −8. Правило ∛(−a) = −∛a.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="∛(−8) = −2.">А корень нечётной степени можно извлекать из любого числа. Кубический корень из минус восьми — минус два, ведь минус два в кубе — минус восемь.</p>
+    <p class="say" data-sub="²ᵏ⁺¹√(−a) = −²ᵏ⁺¹√a.">Минус из-под корня нечётной степени можно просто вынести.</p>
+    <div class="h" data-at="0+0.2">Нечётная <em>степень</em></div>
+    <div class="row" style="margin-top: 50px; justify-content: center; align-items: center; gap: 40px">
+      <div class="card glow" data-at="1"><div class="m big"><span class="ix">3</span>\sqrt{−8} = <span class="blue">−2</span></div><div class="note">потому что (−2)<sup>3</sup> = −8</div></div>
+      <div class="mark okc" data-at="1:минус два" data-fx="pop">✓</div>
+    </div>
+    <div class="card" style="margin-top: 50px" data-at="2"><div class="label">минус выносится</div><div class="m mid"><span class="ix">2k+1</span>\sqrt{−a} = <span class="blue">−</span><span class="ix">2k+1</span>\sqrt{a}</div></div>
+  </section>
+
+  <!-- 5. Тождества
+       КАДР:
+         ∜(a⁴) = |a|, ∛(a³) = a. Пример ∜((−3)⁴) = 3, ∛((−3)³) = −3.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="²ᵏ√(a²ᵏ) = |a|, ²ᵏ⁺¹√(a²ᵏ⁺¹) = a.">Корень чётной степени из той же степени даёт модуль, а нечётной — само число.</p>
+    <div class="h" data-at="0+0.2">Корень из <em>степени</em></div>
+    <div class="two">
+      <div class="card glow" data-at="1"><div class="label">чётная степень</div><div class="m big"><span class="ix">4</span>\sqrt{a^{4}} = <span class="hl" data-hl="1:модуль">|a|</span></div><div class="m mid" style="margin-top: 24px" data-at="1+1.5"><span class="ix">4</span>\sqrt{(−3)^{4}} = <span class="blue">3</span></div></div>
+      <div class="card glow" data-at="1:нечётной"><div class="label">нечётная степень</div><div class="m big"><span class="ix">3</span>\sqrt{a^{3}} = <span class="hl" data-hl="1:само число">a</span></div><div class="m mid" style="margin-top: 24px" data-at="1+3"><span class="ix">3</span>\sqrt{(−3)^{3}} = <span class="blue">−3</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Основания и средняя линия</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Трапеция ABCD: BC ∥ AD — основания, AB и CD — боковые стороны. Ниже три вида: произвольная, равнобедренная, прямоугольная.
+  -->
+  <section class="scene">
+    <p class="say">Трапеция — четырёхугольник, у которого две стороны параллельны, а две другие — нет. Параллельные стороны — основания, остальные — боковые.</p>
+    <p class="say">Бывает равнобедренная трапеция, с равными боковыми сторонами, и прямоугольная — с прямым углом при основании.</p>
+    <div class="h" data-at="0+0.2">Трапеция</div>
+    <svg class="geo" width="1700" height="560" viewBox="0 0 1700 560" style="margin-top: 10px">
+      <g data-at="1">
+        <polygon points="60,300 200,80 440,80 620,300" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="200" y1="80" x2="440" y2="80" stroke="var(--primary)" stroke-width="8"/><line x1="60" y1="300" x2="620" y2="300" stroke="var(--primary)" stroke-width="8"/>
+        <text x="20" y="345">A</text><text x="180" y="60">B</text><text x="450" y="60">C</text><text x="630" y="345">D</text>
+        <text x="250" y="400" font-style="normal" font-size="32" fill="var(--text-secondary)">BC ∥ AD — основания</text>
+      </g>
+      <g data-at="2">
+        <polygon points="760,300 900,80 1100,80 1240,300" fill="var(--green)" fill-opacity=".1" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <g stroke="var(--green)" stroke-width="5"><line x1="818" y1="182" x2="842" y2="198"/><line x1="1158" y1="198" x2="1182" y2="182"/></g>
+        <text x="860" y="400" font-style="normal" font-size="32" fill="var(--text-secondary)">равнобедренная</text>
+      </g>
+      <g data-at="2:прямоугольная">
+        <polygon points="1340,300 1340,80 1520,80 1660,300" fill="#e9a23b" fill-opacity=".12" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 1340 265 L 1375 265 L 1375 300" fill="none" stroke="var(--dark-red)" stroke-width="4"/>
+        <text x="1390" y="400" font-style="normal" font-size="32" fill="var(--text-secondary)">прямоугольная</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 2. Средняя линия
+       КАДР:
+         Средняя линия MN соединяет середины боковых сторон, MN ∥ AD, MN = (a + b)/2. Пример 6 и 10 → 8.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="MN = (a + b)/2.">Средняя линия соединяет середины боковых сторон. Она параллельна основаниям и равна их полусумме.</p>
+    <div class="h" data-at="0+0.2">Средняя <em>линия</em></div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="520" viewBox="0 0 900 520" data-at="0+0.6">
+        <polygon points="80,440 280,100 580,100 820,440" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="180" y1="270" x2="700" y2="270" stroke="var(--dark-red)" stroke-width="7" data-at="1"/>
+        <circle cx="180" cy="270" r="10" fill="var(--dark-red)" data-at="1"/><circle cx="700" cy="270" r="10" fill="var(--dark-red)" data-at="1"/>
+        <text x="130" y="275">M</text><text x="715" y="275">N</text><text x="410" y="80" font-style="normal">6</text><text x="430" y="500" font-style="normal">10</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 90px" data-at="1:полусумме">MN = \frac{a + b}{2}</div>
+        <div class="m" style="font-size: 70px" data-at="1:полусумме+1">\frac{6 + 10}{2} = <span class="blue">8</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Площадь
+       КАДР:
+         Трапеция с высотой h; формула S = (a + b)/2 · h. Две копии трапеции, сложенные в параллелограмм.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="S = (a + b)/2 · h.">Площадь трапеции — полусумма оснований, умноженная на высоту. Или проще: средняя линия на высоту.</p>
+    <div class="h" data-at="0+0.2">Площадь</div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="520" viewBox="0 0 900 520" data-at="0+0.6">
+        <polygon points="80,440 280,100 580,100 820,440" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="280" y1="100" x2="280" y2="440" stroke="var(--dark-red)" stroke-width="5" stroke-dasharray="10 8"/>
+        <path d="M 280 405 L 315 405 L 315 440" fill="none" stroke="var(--dark-red)" stroke-width="4"/>
+        <text x="290" y="290" fill="var(--dark-red)">h</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="card glow" data-at="1"><div class="m" style="font-size: 90px">S = \frac{a + b}{2} · h</div></div>
+        <div class="note" data-at="1:средняя линия">средняя линия × высота</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

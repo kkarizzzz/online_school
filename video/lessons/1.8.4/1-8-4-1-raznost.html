@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Разность и частное</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Метод разности
+       КАДР:
+         Сравнить 7/9 и 0,78. A − B = 7/9 − 78/100 = (700 − 702)/900 = −2/900 < 0 → A < B.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="A − B &gt; 0 ⇒ A &gt; B.">Первый способ — составить разность. Если а минус бэ больше нуля, то а больше; если меньше — меньше.</p>
+    <p class="say" data-sub="7/9 − 0,78 = −2/900 &lt; 0.">Сравним семь девятых и ноль семьдесят восемь. Разность — минус две девятисотых, отрицательная. Значит, семь девятых меньше.</p>
+    <div class="h" data-at="0+0.2">Метод <em>разности</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 90px">A − B &gt; 0 &nbsp;⇒&nbsp; A &gt; B</div></div>
+    <div class="m" style="font-size: 84px; margin-top: 50px" data-at="2">\frac{7}{9} − \frac{78}{100} = \frac{700 − 702}{900} = <span class="blue">−\frac{2}{900}</span> &lt; 0</div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="2:Значит">\frac{7}{9} &lt; 0,78</div>
+  </section>
+
+  <!-- 2. Метод частного
+       КАДР:
+         Карточка «A, B > 0: A/B > 1 ⇒ A > B». Затем пример 15/16 : 16/17 = 255/256 < 1.
+  -->
+  <section class="scene" data-poster data-tail="1.8">
+    <p class="say">Для положительных чисел можно сравнить частное с единицей. Если а делить на бэ больше единицы, то а больше.</p>
+    <p class="say" data-sub="(15/16) : (16/17) = 255/256 &lt; 1.">Пятнадцать шестнадцатых делим на шестнадцать семнадцатых: двести пятьдесят пять двести пятьдесят шестых, меньше единицы. Значит, пятнадцать шестнадцатых меньше.</p>
+    <div class="h" data-at="0+0.2">Метод <em>частного</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 90px">A, B &gt; 0: &nbsp;\frac{A}{B} &gt; 1 &nbsp;⇒&nbsp; A &gt; B</div></div>
+    <div class="m" style="font-size: 84px; margin-top: 50px" data-at="2">\frac{15}{16} : \frac{16}{17} = \frac{255}{256} &lt; 1</div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="2:Значит">\frac{15}{16} &lt; \frac{16}{17}</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

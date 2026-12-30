@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что сокращать нельзя</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .cross { font-family: var(--font-sans); font-weight: 700; color: var(--dark-red); font-size: 220px; line-height: 1; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Ловушка
+       КАДР:
+         Дробь (3 + 5)/(3 + 7). Тройки зачёркиваются красным, получается 5/7, вспыхивает крупный красный крест.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(3 + 5)/(3 + 7): тройки зачёркивать нельзя!">Вот ошибка, которую делают постоянно: в дроби три плюс пять над три плюс семь зачёркивают тройки.</p>
+    <p class="say" data-sub="8/10 = 4/5, а не 5/7.">Проверим честно. Сверху восемь, снизу десять, это четыре пятых, а вовсе не пять седьмых.</p>
+    <div class="h" data-at="0+0.2">Частая <em>ошибка</em></div>
+    <div class="row" style="margin-top: 60px; align-items: center; gap: 70px">
+      <div class="card bad" data-at="1~0.05">
+        <div class="m" style="font-size: 130px">\frac{<span class="strike" data-hl="1:зачёркивают">3</span> + 5}{<span class="strike" data-hl="1:зачёркивают+0.2">3</span> + 7} <span class="op">≠</span> \frac{5}{7}</div>
+      </div>
+      <div class="cross" data-at="2:Проверим" data-fx="pop">✕</div>
+    </div>
+    <div class="card" style="margin-top: 40px" data-at="2:Сверху">
+      <div class="label">Честная проверка</div>
+      <div class="m md">\frac{3 + 5}{3 + 7} <span class="op">=</span> \frac{8}{10} <span class="op">=</span> <span class="hl" data-hl="2:четыре пятых">\frac{4}{5}</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Правило
+       КАДР:
+         Две колонки. Слева зелёным: (3·5)/(3·7) = 5/7 — «множители: можно». Справа красным: (3+5)/(3+7) ≠ 5/7 — «слагаемые: нельзя».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Сокращать можно только множители — то, что умножается на весь числитель и на весь знаменатель.</p>
+    <p class="say">Слагаемые сокращать нельзя никогда.</p>
+    <div class="h" data-at="0+0.2">Что <em>можно</em>, а что нет</div>
+    <div class="row" style="margin-top: 90px">
+      <div class="card glow" style="flex: 1" data-at="1">
+        <div class="label"><span class="chip green" style="padding: 6px 14px; font-size: 16px">Множители — можно</span></div>
+        <div class="m md">\frac{<span class="strike" data-hl="1:множители">3</span>·5}{<span class="strike" data-hl="1:множители+0.2">3</span>·7} <span class="op">=</span> \frac{5}{7}</div>
+      </div>
+      <div class="card bad" style="flex: 1" data-at="2">
+        <div class="label"><span class="chip red" style="padding: 6px 14px; font-size: 16px">Слагаемые — нельзя</span></div>
+        <div class="m md">\frac{3 + 5}{3 + 7} <span class="op">≠</span> \frac{5}{7}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. С буквами
+       КАДР:
+         (2a + 6)/4: сначала вынесение 2(a + 3)/4, затем сокращение двойки: (a + 3)/2.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(2a + 6)/4.">Особенно важно это с буквами. Два а плюс шесть, делённое на четыре.</p>
+    <p class="say" data-sub="2(a + 3)/4 = (a + 3)/2.">Сначала выносим двойку за скобку, теперь она общий множитель, и её можно сократить. Остаётся а плюс три, делённое на два.</p>
+    <div class="h" data-at="0+0.2">С <em>буквами</em></div>
+    <div class="steps" style="margin-top: 60px; gap: 40px">
+      <div class="step" data-at="1:Два а"><span class="arrow">→</span><span class="m lg">\frac{2a + 6}{4}</span></div>
+      <div class="step" data-at="2:выносим"><span class="arrow">=</span><span class="m lg">\frac{<span class="hl b" data-hl="2:двойку">2</span>(a + 3)}{4}</span><span class="note">выносим общий множитель</span></div>
+      <div class="step" data-at="2:Остаётся"><span class="arrow">=</span><span class="m lg"><span class="hl" data-hl="2:делённое на два">\frac{a + 3}{2}</span></span></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Наполняет и выкачивает</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+  .pool { position: relative; width: 900px; height: 360px; border: 8px solid var(--text-primary); border-top: none; border-radius: 0 0 30px 30px; overflow: hidden; margin-top: 40px; }
+  .pool .water { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: var(--primary); opacity: .55; }
+  .pw { display: flex; align-items: center; gap: 60px; }
+  .arr { font-size: 130px; line-height: 1; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок -->
+  <section class="scene">
+    <p class="say">Одна труба наливает воду в бассейн, другая в это же время сливает. Наполнится ли бассейн и когда?</p>
+    <div class="h" data-at="0+0.2">Труба <em>и слив</em></div>
+    <div class="pw" style="margin-top: 30px">
+      <div class="arr" style="color: var(--green)" data-at="1:наливает" data-fx="pop">⬇</div>
+      <div class="pool" data-at="0+0.6"><div class="water"></div></div>
+      <div class="arr" style="color: var(--dark-red)" data-at="1:сливает" data-fx="pop">⬇</div>
+    </div>
+    <div class="m" style="font-size: 80px; margin-top: 20px" data-at="1:Наполнится" data-fx="pop">когда?</div>
+  </section>
+
+  <!-- 2. Правило знаков -->
+  <section class="scene" data-poster>
+    <p class="say">Производительности наполняющих труб берём с плюсом, сливных — с минусом. Если итог положительный, бассейн наполняется.</p>
+    <div class="h" data-at="0+0.2">Правило <em>знаков</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="0+0.8" data-fx="write">p = p<sub>нал</sub> − p<sub>слив</sub></div>
+    <div class="cmp">
+      <div class="card" data-at="1:плюсом"><div class="label" style="color: var(--green)">наполняющие</div><div class="m" style="font-size: 100px"><span class="hl" data-hl="1:плюсом">+</span></div></div>
+      <div class="card" data-at="1:минусом"><div class="label" style="color: var(--dark-red)">сливные</div><div class="m" style="font-size: 100px"><span class="hl" data-hl="1:минусом">−</span></div></div>
+    </div>
+    <div class="chip" style="margin-top: 30px; font-size: 44px" data-at="1:положительный">p &gt; 0 — наполняется</div>
+  </section>
+
+  <!-- 3. Пример -->
+  <section class="scene">
+    <p class="say" data-sub="1/4 − 1/6 = 1/12.">Первая труба наполняет бассейн за четыре часа, вторая сливает за шесть. Вместе — одна четвёртая минус одна шестая, одна двенадцатая в час.</p>
+    <p class="say">Бассейн наполнится за двенадцать часов.</p>
+    <div class="h" data-at="0+0.2"><em>Пример</em></div>
+    <div class="cmp">
+      <div class="card" data-at="1:четыре"><div class="label" style="color: var(--green)">наполняет</div><div class="m" style="font-size: 80px">\frac{1}{4}</div></div>
+      <div class="card" data-at="1:шесть"><div class="label" style="color: var(--dark-red)">сливает</div><div class="m" style="font-size: 80px">\frac{1}{6}</div></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1:минус" data-fx="write">\frac{1}{4} − \frac{1}{6} = <span class="hl blue" data-hl="1:двенадцатая">\frac{1}{12}</span></div>
+    <div class="m" style="font-size: 100px; margin-top: 20px" data-at="2:двенадцать" data-fx="pop">t = <span class="blue">12 ч</span></div>
+  </section>
+
+  <!-- 4. Литры -->
+  <section class="scene" data-tail="1.5">
+    <p class="say" data-sub="60/x − 60/(x + 2) = 5.">Часто трубы сравнивают в литрах в минуту: одна пропускает на два литра больше. Тогда работа — объём, и уравнение составляют через разность времён.</p>
+    <div class="h" data-at="0+0.2"><em>Литры</em></div>
+    <div class="card" style="margin-top: 40px" data-at="1:литрах"><div class="note" style="font-size: 44px; color: var(--text-primary)">на <b>2 л/мин</b> больше · <b>60 л</b> на <b>5 мин</b> быстрее</div></div>
+    <div class="card" style="margin-top: 30px" data-at="1:объём"><div class="note" style="font-size: 40px; color: var(--text-primary); display: grid; grid-template-columns: 1fr 1fr; gap: 20px 60px"><div><b>медленная:</b> x л/мин</div><div>время <b>60 : x</b> мин</div><div><b>быстрая:</b> x + 2 л/мин</div><div>время <b>60 : (x + 2)</b> мин</div></div></div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="1:уравнение" data-fx="write">\frac{60}{x} − \frac{60}{x + 2} = <span class="hl blue" data-hl="1:разность">5</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

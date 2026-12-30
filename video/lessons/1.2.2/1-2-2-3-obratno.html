@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Из десятичной в обыкновенную</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Правило
+       КАДР:
+         0,36 → 36/100. Число знаков после запятой (два) превращается в два нуля знаменателя — связь показана дугами.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="0,36 = 36/100.">Обратный перевод ещё проще: читаем дробь вслух. Ноль целых тридцать шесть сотых — это тридцать шесть сотых.</p>
+    <p class="say">Сколько знаков после запятой, столько нулей в знаменателе.</p>
+    <div class="h" data-at="0+0.2">Читаем <em>вслух</em></div>
+    <div class="m" style="font-size: 170px; margin-top: 80px" data-at="1~0.05">0,<span class="hl b" data-hl="2:знаков">36</span> <span class="op">=</span> \frac{36}{1<span class="hl b" data-hl="2:нулей">00</span>}</div>
+    <div class="odz" data-at="2">
+      <span class="chip blue">сколько знаков после запятой —</span>
+      <span class="note">столько нулей в знаменателе</span>
+    </div>
+  </section>
+
+  <!-- 2. Сокращаем
+       КАДР:
+         36/100 → :4 → 9/25. Затем 2,125 → 2 125/1000 → 2 1/8 → 17/8.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="36/100 = 9/25.">Теперь сокращаем: тридцать шесть сотых — это девять двадцать пятых.</p>
+    <p class="say" data-sub="2,125 = 2 1/8 = 17/8.">Две целых сто двадцать пять тысячных: сто двадцать пять тысячных сокращаются до одной восьмой. Получаем две целых одну восьмую, или семнадцать восьмых.</p>
+    <div class="h" data-at="0+0.2">Сокращаем</div>
+    <div class="col" style="margin-top: 50px; gap: 30px">
+      <div class="card" data-at="1"><div class="m" style="font-size: 100px">\frac{36}{100} <span class="op">=</span> <span class="blue">\frac{9}{25}</span></div></div>
+      <div class="card glow" data-at="2"><div class="m" style="font-size: 90px">2,125 <span class="op">=</span> 2\frac{125}{1000} <span class="op" data-at="2:сокращаются">=</span> <span data-at="2:сокращаются">2\frac{1}{8}</span> <span class="op" data-at="2:семнадцать">=</span> <span class="blue" data-at="2:семнадцать">\frac{17}{8}</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Зачем это
+       КАДР:
+         Пример 0,6 · 5/12: слева вычисление в десятичных с запинкой, справа 3/5 · 5/12 = 1/4 легко.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="0,6 · 5/12 = 3/5 · 5/12 = 1/4.">Зачем всё это нужно? В смешанных примерах удобно перевести всё в одну форму. Ноль целых шесть десятых на пять двенадцатых проще посчитать как три пятых на пять двенадцатых.</p>
+    <div class="h" data-at="0+0.2">Зачем <em>это нужно</em></div>
+    <div class="row" style="margin-top: 60px; gap: 40px">
+      <div class="card" style="flex: 1" data-at="1:Ноль целых"><div class="label">Неудобно</div><div class="m md">0,6 <span class="op">·</span> \frac{5}{12} <span class="op">=</span> <span class="blue">?</span></div></div>
+      <div class="card glow" style="flex: 1.3" data-at="1:три пятых"><div class="label">Удобно</div><div class="m md">\frac{3}{5} <span class="op">·</span> \frac{5}{12} <span class="op">=</span> <span class="blue">\frac{1}{4}</span></div></div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="1:одну форму">в смешанных примерах переводим всё в одну форму</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

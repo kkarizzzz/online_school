@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Подобные слагаемые</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .pairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
+  .ux { text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 14px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Корзина: 3 яблока + 2 груши + 4 яблока → 7 яблок + 2 груши. Яблоки и груши превращаются в 3a + 2b + 4a = 7a + 2b.
+  -->
+  <section class="scene">
+    <p class="say">Три яблока, две груши и ещё четыре яблока. Сколько всего? Семь яблок и две груши. Яблоки с грушами мы не складываем.</p>
+    <p class="say" data-sub="3a + 2b + 4a = 7a + 2b.">С буквами то же самое: три а плюс два бэ плюс четыре а — это семь а плюс два бэ.</p>
+    <div class="h" data-at="0+0.2">Яблоки <em>и груши</em></div>
+    <div class="row" style="margin-top: 60px; gap: 24px; font-size: 110px" data-at="1~0.08">
+      <span>🍎🍎🍎</span><span>+</span><span>🍐🍐</span><span>+</span><span>🍎🍎🍎🍎</span>
+    </div>
+    <div class="m" style="font-size: 130px; margin-top: 40px" data-at="2">3a + 2b + 4a = <span class="blue">7a + 2b</span></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card glow" data-at="1:Семь"><div class="m md">7 🍎 + 2 🍐</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Коэффициент и буквенная часть
+       КАДР:
+         Слагаемое −5x²y: число −5 подсвечено «коэффициент», x²y — «буквенная часть». Ряд примеров: x (коэффициент 1), −a (коэффициент −1).
+  -->
+  <section class="scene" data-poster>
+    <p class="say">В каждом слагаемом есть числовой множитель — коэффициент — и буквенная часть.</p>
+    <p class="say" data-sub="x = 1 · x; −a = −1 · a.">Если число не написано, коэффициент равен единице, а перед минусом без числа — минус единице.</p>
+    <div class="h" data-at="0+0.2">Коэффициент <em>и буквенная часть</em></div>
+    <div class="m" style="font-size: 150px; margin-top: 50px" data-at="1"><span class="hl" data-hl="1:коэффициент">−5</span><span class="hl b" data-hl="1:буквенная">x^{2}y</span></div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="m md">x = <span class="blue">1</span> · x</div></div>
+      <div class="card" style="flex: 1" data-at="2:минус единице"><div class="m md">−a = <span class="blue">−1</span> · a</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Что такое подобные
+       КАДР:
+         Пары: 3x и −7x ✓; 2x² и 5x ✗ (разные степени); 4ab и −ba ✓ (порядок не важен); x²y и xy² ✗.
+  -->
+  <section class="scene">
+    <p class="say">Подобные слагаемые — это слагаемые с одинаковой буквенной частью. Три икс и минус семь икс — подобные.</p>
+    <p class="say">А два икс в квадрате и пять икс — нет: степени разные. Икс квадрат игрек и икс игрек квадрат — тоже не подобные.</p>
+    <div class="h" data-at="0+0.2">Подобные <em>слагаемые</em></div>
+    <div class="pairs">
+      <div class="card" data-at="1:Три икс"><div class="m md">3x и −7x</div><span class="chip green" style="font-size: 30px">подобные</span></div>
+      <div class="card bad" data-at="2"><div class="m md">2x^{2} и 5x</div><span class="chip red" style="font-size: 30px">степени разные</span></div>
+      <div class="card" data-at="1+0.6"><div class="m md">4ab и −ba</div><span class="chip green" style="font-size: 30px">подобные</span></div>
+      <div class="card bad" data-at="2:Икс квадрат"><div class="m md">x^{2}y и xy^{2}</div><span class="chip red" style="font-size: 30px">не подобные</span></div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="1">одинаковая буквенная часть</div>
+  </section>
+
+  <!-- 4. Приведение
+       КАДР:
+         5x − 3y + 2 − 8x + y − 6: подобные подчёркнуты одинаковым цветом, затем собираются: −3x − 2y − 4.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Привести подобные — значит сложить их коэффициенты, а буквенную часть оставить без изменений.</p>
+    <p class="say" data-sub="5x − 3y + 2 − 8x + y − 6 = −3x − 2y − 4.">Пять икс минус восемь икс — минус три икс. Минус три игрек плюс игрек — минус два игрек. Два минус шесть — минус четыре.</p>
+    <div class="h" data-at="0+0.2">Приведение <em>подобных</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="1"><span class="hl" data-hl="2">5x</span> − <span class="hl b" data-hl="2:Минус три игрек">3y</span> + 2 − <span class="hl" data-hl="2">8x</span> + <span class="hl b" data-hl="2:Минус три игрек">y</span> − 6</div>
+    <div class="note" style="margin-top: 30px" data-at="1">складываем коэффициенты, буквенная часть не меняется</div>
+    <div class="m" style="font-size: 130px; margin-top: 30px">= <span class="blue" data-at="2">−3x</span> <span class="blue" data-at="2:Минус три игрек">− 2y</span> <span class="blue" data-at="2:Два минус">− 4</span></div>
+    <div class="row" style="margin-top: 36px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2:Пять"><div class="m md">5x − 8x = <span class="blue">−3x</span></div></div>
+      <div class="card" style="flex: 1" data-at="2:Минус три игрек"><div class="m md">−3y + y = <span class="blue">−2y</span></div></div>
+      <div class="card" style="flex: 1" data-at="2:Два минус"><div class="m md">2 − 6 = <span class="blue">−4</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

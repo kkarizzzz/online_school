@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Возведение в квадрат</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Корни
+       КАДР:
+         Сравнить √3 + √5 и √2 + √6. Оба положительные → квадраты: 8 + 2√15 и 8 + 2√12. √15 > √12 → первое больше.
+  -->
+  <section class="scene">
+    <p class="say">С корнями удобен третий метод — возвести оба числа в квадрат. Для неотрицательных чисел знак неравенства сохраняется.</p>
+    <p class="say" data-sub="(√3 + √5)² = 8 + 2√15; (√2 + √6)² = 8 + 2√12.">Корень из трёх плюс корень из пяти в квадрате — восемь плюс два корня из пятнадцати. А корень из двух плюс корень из шести — восемь плюс два корня из двенадцати.</p>
+    <p class="say" data-sub="√3 + √5 &gt; √2 + √6.">Пятнадцать больше двенадцати, значит, первая сумма больше.</p>
+    <div class="h" data-at="0+0.2">Возводим <em>в квадрат</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="1">\sqrt{3} + \sqrt{5} &nbsp;∨&nbsp; \sqrt{2} + \sqrt{6}</div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="2"><div class="m md">(\sqrt{3} + \sqrt{5})^{2} = 8 + 2\sqrt{<span class="hl b" data-hl="3">15</span>}</div></div>
+      <div class="card" style="flex: 1" data-at="2:А корень"><div class="m md">(\sqrt{2} + \sqrt{6})^{2} = 8 + 2\sqrt{<span class="hl" data-hl="3">12</span>}</div></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="3">\sqrt{3} + \sqrt{5} <span class="blue">&gt;</span> \sqrt{2} + \sqrt{6}</div>
+  </section>
+
+  <!-- 2. Внесение под корень
+       КАДР:
+         3√2 и 2√3: √18 и √12 → 3√2 > 2√3.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="3√2 = √18 &gt; √12 = 2√3.">Часто достаточно внести множители под корень. Три корня из двух — корень из восемнадцати, два корня из трёх — корень из двенадцати.</p>
+    <div class="h" data-at="0+0.2">Внесение <em>под корень</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 80px" data-at="1">3\sqrt{2} = \sqrt{18} <span class="blue">&gt;</span> \sqrt{12} = 2\sqrt{3}</div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:корень из восемнадцати"><div class="m md">3\sqrt{2} = \sqrt{9 · 2} = \sqrt{18}</div></div>
+      <div class="card" style="flex: 1" data-at="1:корень из двенадцати"><div class="m md">2\sqrt{3} = \sqrt{4 · 3} = \sqrt{12}</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Осторожно со знаками
+       КАДР:
+         Сравнить −√5 и −2: квадраты 5 и 4, но числа отрицательные → неравенство переворачивается: −√5 < −2.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="−√5 &lt; −2, потому что √5 &gt; 2.">Возводить в квадрат можно только неотрицательные числа. С отрицательными сначала сравните модули, а потом переверните знак.</p>
+    <div class="h" data-at="0+0.2">Осторожно <em>со знаками</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 60px" data-at="1">−\sqrt{5} &nbsp;∨&nbsp; −2</div>
+    <div class="m md" style="margin-top: 40px" data-at="1:сравните модули">\sqrt{5} &gt; 2</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1:переверните">−\sqrt{5} <span class="blue">&lt;</span> −2</div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:сравните модули"><div class="m md">|−\sqrt{5}| = \sqrt{5}</div></div>
+      <div class="card" style="flex: 1" data-at="1:сравните модули+0.6"><div class="m md">|−2| = 2</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Основное свойство пропорции</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .ext { color: var(--primary); }
+  .mid { color: var(--green); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Две дроби с равенством: 2/3 = 8/12. Крайние члены (2 и 12) окрашены в один цвет, средние (3 и 8) — в другой. Запись a : b = c : d рядом.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2/3 = 8/12 — пропорция.">Пропорция — это равенство двух отношений. Например, два к трём равно восьми к двенадцати.</p>
+    <p class="say" data-sub="a : b = c : d; a, d — крайние, b, c — средние.">В записи а к бэ равно цэ к дэ числа а и дэ называют крайними членами, бэ и цэ — средними.</p>
+    <div class="h" data-at="0+0.2">Пропорция</div>
+    <div class="row" style="margin-top: 50px; gap: 90px; align-items: center">
+    <div class="m" style="font-size: 200px" data-at="1">\frac{2}{3} = \frac{8}{12}</div>
+    <div class="card" style="flex: 1" data-at="2"><div class="m" style="font-size: 110px"><span class="ext hl" data-hl="2:крайними">a</span> : <span class="mid hl" data-hl="2:средними">b</span> = <span class="mid hl" data-hl="2:средними">c</span> : <span class="ext hl" data-hl="2:крайними">d</span></div>
+      <div class="note" style="font-size: 36px"><b class="ext">a, d</b> — крайние, <b class="mid">b, c</b> — средние</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Свойство
+       КАДР:
+         Крестик между дробями: стрелки a↘d и b↗c. Формула a · d = b · c. Проверка 2 · 12 = 3 · 8 = 24.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a · d = b · c.">Основное свойство: произведение крайних членов равно произведению средних.</p>
+    <p class="say" data-sub="2 · 12 = 3 · 8.">Проверим: два на двенадцать — двадцать четыре, и три на восемь — двадцать четыре.</p>
+    <p class="say">Часто это называют правилом креста: перемножаем по диагоналям.</p>
+    <div class="h" data-at="0+0.2">Основное <em>свойство</em></div>
+    <div class="row" style="margin-top: 40px; gap: 120px; align-items: center">
+      <div style="position: relative" data-at="1">
+        <div class="m" style="font-size: 150px">\frac{a}{b} = \frac{c}{d}</div>
+        <svg width="420" height="300" viewBox="0 0 420 300" style="position: absolute; left: 20px; top: 10px" data-at="3">
+          <line x1="40" y1="60" x2="360" y2="240" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="40" y1="240" x2="360" y2="60" stroke="var(--green)" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="col" style="gap: 24px">
+        <div class="card glow" data-at="1"><div class="m" style="font-size: 100px"><span class="ext">a · d</span> = <span class="mid">b · c</span></div></div>
+        <div class="card" data-at="2"><div class="m" style="font-size: 100px">2 · 12 = 3 · 8 = <span class="blue">24</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Неизвестный член
+       КАДР:
+         x/15 = 4/6: крест → 6x = 60 → x = 10. Общая формула x = (b · c)/a подсвечивается.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="x/15 = 4/6.">С помощью креста находят неизвестный член. Икс к пятнадцати как четыре к шести.</p>
+    <p class="say" data-sub="6x = 15 · 4 = 60, x = 10.">Крест: шесть икс равно шестидесяти, икс равен десяти.</p>
+    <p class="say">Короче: неизвестный крайний член равен произведению средних, делённому на известный крайний.</p>
+    <div class="h" data-at="0+0.2">Неизвестный <em>член</em></div>
+    <div class="m" style="font-size: 130px; margin-top: 40px" data-at="1">\frac{x}{15} = \frac{4}{6}</div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2">6x = 15 · 4 = 60 &nbsp;⇒&nbsp; <span class="blue">x = 10</span></div>
+    <div class="note" style="margin-top: 40px" data-at="3">неизвестный крайний = произведение средних : известный крайний</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

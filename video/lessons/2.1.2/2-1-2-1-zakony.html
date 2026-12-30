@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Три закона</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Пример 25 · 17 · 4 на доске. Сначала «в лоб» (сложно), затем перестановка 25 · 4 · 17 = 100 · 17 = 1700.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="25 · 17 · 4 = 25 · 4 · 17 = 1700.">Посчитайте в уме двадцать пять на семнадцать на четыре. Сложно? А если поменять порядок: двадцать пять на четыре — сто, и на семнадцать — тысяча семьсот.</p>
+    <div class="m" style="font-size: 170px; margin-top: 90px; text-align: center" data-at="1~0.05">25 · 17 · 4</div>
+    <div class="m" style="font-size: 120px; margin-top: 50px; text-align: center" data-at="1:поменять">= <span class="hl b" data-hl="1:двадцать пять на четыре">25 · 4</span> · 17 <span data-at="1:тысяча">= 100 · 17 = <span class="blue">1700</span></span></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:двадцать пять на четыре"><div class="m md">25 · 4 = <span class="blue">100</span></div></div>
+      <div class="card glow" style="flex: 1" data-at="1:тысяча"><div class="m md">100 · 17 = <span class="blue">1700</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Переместительный
+       КАДР:
+         a + b = b + a, a · b = b · a. Две карточки меняются местами анимацией.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a + b = b + a; ab = ba.">Переместительный закон: от перестановки слагаемых сумма не меняется, от перестановки множителей — произведение.</p>
+    <div class="h" data-at="0+0.2">Переместительный <em>закон</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="m" style="font-size: 100px">a + b = b + a</div></div>
+      <div class="card glow" style="flex: 1" data-at="1:множителей"><div class="m" style="font-size: 100px">ab = ba</div></div>
+    </div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:слагаемых"><div class="m" style="font-size: 80px">2 + 5 = 5 + 2 = <span class="blue">7</span></div></div>
+      <div class="card" style="flex: 1" data-at="1:произведение"><div class="m" style="font-size: 80px">3 · 4 = 4 · 3 = <span class="blue">12</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Сочетательный
+       КАДР:
+         (a + b) + c = a + (b + c), (ab)c = a(bc). Скобки «перепрыгивают». Пример 37 + 48 + 52 = 37 + 100.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(a + b) + c = a + (b + c).">Сочетательный закон: соседние слагаемые или множители можно объединять в любом порядке.</p>
+    <p class="say" data-sub="37 + (48 + 52) = 137.">Тридцать семь плюс сорок восемь плюс пятьдесят два: сначала сорок восемь плюс пятьдесят два — сто, итого сто тридцать семь.</p>
+    <div class="h" data-at="0+0.2">Сочетательный <em>закон</em></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="m md">(a + b) + c = a + (b + c)</div></div>
+      <div class="card glow" style="flex: 1" data-at="1+0.6"><div class="m md">(ab)c = a(bc)</div></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 60px" data-at="2">37 + <span class="hl b" data-hl="2:сначала">(48 + 52)</span> = 37 + 100 = <span class="blue">137</span></div>
+  </section>
+
+  <!-- 4. Распределительный
+       КАДР:
+         a(b + c) = ab + ac. Прямоугольник a × (b + c), разрезанный на два: a × b и a × c. Пример 7 · 98 = 7 · (100 − 2) = 700 − 14 = 686.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="a(b + c) = ab + ac.">Распределительный закон связывает умножение и сложение: а умножить на сумму бэ и цэ равно а бэ плюс а цэ.</p>
+    <p class="say">На картинке это видно: площадь большого прямоугольника — сумма площадей двух частей.</p>
+    <p class="say" data-sub="7 · 98 = 700 − 14 = 686.">Семь на девяносто восемь: это семь на сто минус семь на два, то есть шестьсот восемьдесят шесть.</p>
+    <div class="h" data-at="0+0.2">Распределительный <em>закон</em></div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <svg width="620" height="300" viewBox="0 0 620 300" data-at="2">
+        <rect x="40" y="40" width="340" height="200" fill="var(--primary)" opacity=".2" stroke="var(--primary)" stroke-width="4"/>
+        <rect x="380" y="40" width="200" height="200" fill="var(--green)" opacity=".2" stroke="var(--green)" stroke-width="4"/>
+        <text x="15" y="150" font-size="40" font-family="serif" font-style="italic">a</text>
+        <text x="200" y="28" font-size="40" font-family="serif" font-style="italic">b</text>
+        <text x="470" y="28" font-size="40" font-family="serif" font-style="italic">c</text>
+        <text x="180" y="155" font-size="44" font-family="serif" font-style="italic" fill="var(--primary)">ab</text>
+        <text x="450" y="155" font-size="44" font-family="serif" font-style="italic" fill="var(--green)">ac</text>
+      </svg>
+      <div class="card glow" data-at="1"><div class="m" style="font-size: 90px">a(b + c) = ab + ac</div></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="3">7 · 98 = 7 · (100 − 2) = 700 − 14 = <span class="blue">686</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

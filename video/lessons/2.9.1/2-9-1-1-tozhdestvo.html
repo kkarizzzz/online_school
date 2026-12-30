@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тождество в работе</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene">
+    <p class="say" data-sub="1 − sin²x = cos²x.">Основное тождество позволяет заменять единицу и квадраты друг на друга. Один минус синус в квадрате — это косинус в квадрате.</p>
+    <div class="h" data-at="0+0.2">Прямо</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1~0.05"><div class="label">основное тождество</div><div class="m" style="font-size: 96px">sin^{2}x + cos^{2}x = 1</div></div>
+    <div class="cmp">
+      <div class="card" data-at="1:Один минус"><div class="label">заменяем единицу</div><div class="m" style="font-size: 84px">1 − sin^{2}x = <span class="hl blue" data-hl="1:косинус в квадрате">cos^{2}x</span></div></div>
+      <div class="card" data-at="1:это косинус"><div class="label">и в обратную сторону</div><div class="m" style="font-size: 84px">\frac{1 − cos^{2}x}{sin x} = <span class="blue">sin x</span></div></div>
+    </div>
+  </section>
+
+  <section class="scene" data-poster>
+    <p class="say" data-sub="2sin²x + 2cos²x = 2.">Если видите одинаковые коэффициенты у синуса в квадрате и косинуса в квадрате, выносите их: получится просто число.</p>
+    <div class="h" data-at="0+0.2">Единица как сумма</div>
+    <div class="col" style="margin-top: 50px; gap: 30px">
+      <div class="m" style="font-size: 96px" data-at="1~0.05">3 − 3sin^{2}x = 3(1 − sin^{2}x) = <span class="blue">3cos^{2}x</span></div>
+      <div class="m" style="font-size: 96px" data-at="1:выносите">2sin^{2}x + 2cos^{2}x = 2(<span class="hl" data-hl="1:получится">sin^{2}x + cos^{2}x</span>) = <span class="blue">2</span></div>
+    </div>
+    <div class="chip" style="margin-top: 40px" data-at="1:просто число">в скобках всегда 1</div>
+  </section>
+
+  <section class="scene" data-tail="1.5">
+    <p class="say">На экзамене часто встречаются выражения с одним и тем же углом в квадратах — тогда ответ получается сразу.</p>
+    <p class="say" data-sub="5/(sin²17° + cos²17°) = 5.">Пять делить на сумму синуса в квадрате и косинуса в квадрате семнадцати градусов — это пять.</p>
+    <p class="say" data-sub="(sin²α − 1)/cos²α = −1.">Синус в квадрате минус один, делённое на косинус в квадрате, — это минус единица.</p>
+    <div class="h" data-at="0+0.2">Задание 7</div>
+    <div class="col" style="margin-top: 50px; gap: 36px">
+      <div class="card" data-at="2"><div class="label">знаменатель равен 1</div><div class="m" style="font-size: 88px">5 / (sin^{2}17° + cos^{2}17°) = 5 / <span class="hl" data-hl="2:сумму">1</span> =<span class="blue">5</span></div></div>
+      <div class="card" data-at="3"><div class="label">числитель — это −cos²α</div><div class="m" style="font-size: 88px">\frac{sin^{2}α − 1}{cos^{2}α} = \frac{−cos^{2}α}{cos^{2}α} = <span class="blue">−1</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

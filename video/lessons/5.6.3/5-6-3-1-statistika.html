@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Четыре числа о данных</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .row7 { display: flex; gap: 20px; justify-content: center; }
+  .nm { width: 120px; height: 120px; border-radius: 26px; background: var(--primary); color: #fff; font-size: 64px; font-family: var(--font-mono); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .nm.r { background: var(--dark-red); }
+  .nm.g { background: var(--green); }
+  .nm.d { background: #9aa3b2; }
+  .lab { font-family: var(--font-mono); font-size: 34px; color: var(--text-secondary); text-align: center; margin: 24px 0 14px; }
+  .bars { display: flex; gap: 40px; justify-content: center; align-items: flex-end; height: 330px; }
+  .bars .bc { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .bars .b { width: 110px; border-radius: 14px 14px 0 0; background: var(--primary); }
+  .bars .v { font-size: 34px; font-family: var(--font-mono); }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Набор -->
+  <section class="scene">
+    <p class="say">У ученика оценки: пять, три, четыре, пять, два, пять, четыре. Опишем этот набор несколькими числами.</p>
+    <div class="h" data-at="0+0.2">Набор</div>
+    <div class="lab" style="margin-top: 80px" data-at="0+0.6">оценки ученика</div>
+    <div class="row7">
+      <div class="nm" data-at="1:пять">5</div><div class="nm" data-at="1:три">3</div><div class="nm" data-at="1:четыре">4</div><div class="nm" data-at="1:пять+0.6">5</div><div class="nm" data-at="1:два">2</div><div class="nm" data-at="1:пять+1.2">5</div><div class="nm" data-at="1:четыре+1.0">4</div>
+    </div>
+    <div class="row" style="margin-top: 80px; gap: 24px; justify-content: center" data-at="1:Опишем">
+      <div class="card"><div class="label">среднее</div><div class="m" style="font-size:44px">28 : 7 = 4</div></div><div class="card"><div class="label">медиана</div><div class="m" style="font-size:44px">2 3 4 4 5 5 5 → 4</div></div><div class="card"><div class="label">размах</div><div class="m" style="font-size:44px">5 − 2 = 3</div></div><div class="card"><div class="label">мода</div><div class="m" style="font-size:44px">5 (трижды)</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Среднее -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(5 + 3 + 4 + 5 + 2 + 5 + 4) : 7 = 4.">Среднее арифметическое — сумма, делённая на количество. Двадцать восемь на семь — четыре.</p>
+    <div class="h" data-at="0+0.2">Среднее</div>
+    <div class="row7" style="margin-top: 60px" data-at="0+0.6">
+      <div class="nm">5</div><div class="nm">3</div><div class="nm">4</div><div class="nm">5</div><div class="nm">2</div><div class="nm">5</div><div class="nm">4</div>
+    </div>
+    <div class="row" style="margin-top: 60px; gap: 30px; justify-content: center">
+      <div class="card" data-at="1:сумма"><div class="label">сумма</div><div class="m md">5+3+4+5+2+5+4 = <span class="blue">28</span></div></div>
+      <div class="card" data-at="1:количество"><div class="label">количество</div><div class="m md"><span class="blue">7</span></div></div>
+    </div>
+    <div class="card glow" style="margin-top: 40px" data-at="1:Двадцать восемь"><div class="label">среднее арифметическое</div><div class="m" style="font-size: 100px"><span class="hl" data-hl="1:четыре">28 : 7 = <span class="blue">4</span></span></div></div>
+  </section>
+
+  <!-- 3. Медиана -->
+  <section class="scene">
+    <p class="say">Медиана — число в середине упорядоченного ряда. Расставим оценки по возрастанию: посередине четвёрка.</p>
+    <p class="say">Если чисел чётное количество, медиана — среднее арифметическое двух центральных.</p>
+    <div class="h" data-at="0+0.2">Медиана</div>
+    <div class="lab" style="margin-top: 70px" data-at="1:по возрастанию">по возрастанию</div>
+    <div class="row7" data-at="1:по возрастанию">
+      <div class="nm d">2</div><div class="nm d">3</div><div class="nm d">4</div><div class="nm g" data-circle="1:четвёрка+0.8" data-circle-color="red">4</div><div class="nm d">5</div><div class="nm d">5</div><div class="nm d">5</div>
+    </div>
+    <div class="m" style="font-size: 80px; margin-top: 80px" data-at="1:посередине">медиана = <span class="blue">4</span></div>
+    <div class="card glow" style="margin-top: 50px" data-at="2~0.05"><div class="label">чётное количество: 1, 4, 7, 9</div><div class="m" style="font-size: 80px">(4 + 7) : 2 = <span class="blue">5,5</span></div></div>
+  </section>
+
+  <!-- 4. Размах и мода -->
+  <section class="scene">
+    <p class="say" data-sub="5 − 2 = 3.">Размах — разность наибольшего и наименьшего: пять минус два, три.</p>
+    <p class="say">Мода — значение, которое встречается чаще всего. Здесь это пятёрка.</p>
+    <div class="h" data-at="0+0.2">Размах и <em>мода</em></div>
+    <div class="lab" data-at="0+0.6">сколько раз встретилась каждая оценка</div>
+    <div class="bars" style="margin-top: 10px" data-at="0+0.6">
+      <div class="bc"><span class="v">1</span><div class="b" style="height: 70px"></div><span class="v">2</span></div>
+      <div class="bc"><span class="v">1</span><div class="b" style="height: 70px"></div><span class="v">3</span></div>
+      <div class="bc"><span class="v">2</span><div class="b" style="height: 140px"></div><span class="v">4</span></div>
+      <div class="bc"><span class="v">3</span><div class="b" style="height: 210px; background: var(--green)" data-at="2:пятёрка"></div><span class="v">5</span></div>
+    </div>
+    <div class="row" style="margin-top: 40px; gap: 30px; justify-content: center">
+      <div class="card" data-at="1:пять минус два"><div class="label">размах</div><div class="m" style="font-size: 80px">5 − 2 = <span class="blue">3</span></div></div>
+      <div class="card glow" data-at="2~0.05"><div class="label">мода</div><div class="m" style="font-size: 80px"><span class="blue">5</span> — 3 раза</div></div>
+    </div>
+  </section>
+
+  <!-- 5. Зачем медиана -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Медиана устойчива к выбросам. Если один человек получает в десять раз больше остальных, среднее сильно вырастет, а медиана почти не изменится.</p>
+    <div class="h" data-at="0+0.2">Зачем <em>медиана</em></div>
+    <div class="lab" style="margin-top: 40px" data-at="1~0.05">зарплаты, тыс. руб.</div>
+    <div class="row7" data-at="1~0.05">
+      <div class="nm d" style="width: 180px">30</div><div class="nm d" style="width: 180px">32</div><div class="nm d" style="width: 180px">35</div><div class="nm d" style="width: 180px">40</div><div class="nm r" style="width: 180px" data-at="1:в десять раз">500</div>
+    </div>
+    <div class="cmp">
+      <div class="card" data-at="1:среднее"><div class="label">среднее</div><div class="m" style="font-size: 90px"><span class="blue">127</span></div><div class="note" style="font-size: 34px; color: var(--text-primary)">сильно выросло</div></div>
+      <div class="card glow" data-at="1:а медиана"><div class="label">медиана</div><div class="m" style="font-size: 90px"><span class="blue">35</span></div><div class="note" style="font-size: 34px; color: var(--text-primary)">почти не изменилась</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Модуль — это расстояние</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Два человека выходят из дома (точка 0): один идёт на 4 км на восток, другой на 4 км на запад. Над каждым табличка «прошёл 4 км».
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="Координаты 4 и −4, расстояние 4.">Один пошёл на четыре километра на восток, другой — на четыре на запад. Координаты у них разные: четыре и минус четыре. А пройденное расстояние одинаковое.</p>
+    <div class="h" data-at="0+0.2">Восток <em>и запад</em></div>
+    <div style="margin-top: 200px" data-at="1~0.05">
+      <div class="fig-line" data-from="-5" data-to="5" data-labels="-4,0,4" data-w="1600" data-jumps="0>4,0>-4" data-jumps-at="1:на восток"></div>
+    </div>
+    <div class="row" style="margin-top: 60px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:на запад"><div class="label">Запад</div><div class="note">координата −4, прошёл 4 км</div></div>
+      <div class="card" style="flex: 1" data-at="1:на восток"><div class="label">Восток</div><div class="note">координата 4, прошёл 4 км</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Определение
+       КАДР:
+         Запись |a| — «модуль a». На прямой: |−4| = 4 и |4| = 4 — дуги от нуля до точек одинаковой длины. |0| = 0.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="|a| — модуль числа a.">Модуль числа — это расстояние от точки с этим числом до нуля. Обозначают вертикальными чертами.</p>
+    <p class="say" data-sub="|−4| = 4, |4| = 4, |0| = 0.">Модуль минус четырёх равен четырём, модуль четырёх — тоже четырём, модуль нуля — ноль.</p>
+    <div class="h" data-at="0+0.2">Модуль — <em>расстояние до нуля</em></div>
+    <div class="row" style="margin-top: 80px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="2"><div class="m" style="font-size: 110px">|−4| = 4</div></div>
+      <div class="card" style="flex: 1" data-at="2:модуль четырёх"><div class="m" style="font-size: 110px">|4| = 4</div></div>
+      <div class="card" style="flex: 1" data-at="2:модуль нуля"><div class="m" style="font-size: 110px">|0| = 0</div></div>
+    </div>
+    <div class="note" style="margin-top: 50px" data-at="1:вертикальными">обозначают вертикальными чертами: |a|</div>
+  </section>
+
+  <!-- 3. Расстояние между точками
+       КАДР:
+         Точки a = −2 и b = 5. Отрезок между ними подсвечен, длина 7 = |5 − (−2)| = |−2 − 5|.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="Расстояние между a и b = |a − b|.">А расстояние между любыми двумя точками а и бэ равно модулю их разности.</p>
+    <p class="say" data-sub="|5 − (−2)| = |−2 − 5| = 7.">От минус двух до пяти: модуль пять минус минус два, то есть семь. Порядок вычитания не важен.</p>
+    <div class="h" data-at="0+0.2">Расстояние <em>между точками</em></div>
+    <div style="margin-top: 200px" data-at="1~0.05">
+      <div class="fig-line" data-from="-4" data-to="7" data-labels="-2,0,5" data-w="1600" data-jumps="-2>5" data-jumps-at="2"></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 60px" data-at="2:модуль">|5 − (−2)| <span class="op">=</span> |−2 − 5| <span class="op">=</span> <span class="blue">7</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

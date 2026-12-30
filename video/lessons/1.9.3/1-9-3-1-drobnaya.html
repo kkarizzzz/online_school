@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Дробь в показателе</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .ix { font-size: .5em; vertical-align: .95em; margin-right: -.12em; line-height: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 130px; }
+  .two .card { text-align: center; padding-top: 50px; padding-bottom: 50px; }
+  .big { font-size: 96px; } .mid { font-size: 76px; }
+  .mark { font-size: 90px; line-height: 1; font-weight: 700; }
+  .okc { color: var(--green); } .nok { color: var(--dark-red); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         a^(m/n) = ⁿ√(aᵐ), a > 0. Пример 8^(2/3) = ∛(8²) = ∛64 = 4, или (∛8)² = 4.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a^(m/n) = ⁿ√(aᵐ).">Степень с дробным показателем — это корень. А в степени эм энных — корень энной степени из а в степени эм.</p>
+    <p class="say" data-sub="8^(2/3) = (∛8)² = 4.">Восемь в степени две трети: кубический корень из восьми — два, в квадрате — четыре.</p>
+    <p class="say">Удобно сначала извлекать корень, а потом возводить в степень: числа получаются меньше.</p>
+    <div class="h" data-at="0+0.2">Дробь в <em>показателе</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="label">определение, a > 0</div><div class="m big">a^{\frac{m}{n}} = <span class="ix">n</span>\sqrt{a^{m}}</div></div>
+    <div class="two" style="margin-top: 50px">
+      <div class="card" data-at="2"><div class="label">корень, потом степень</div><div class="m mid">8^{\frac{2}{3}} = (<span class="ix">3</span>\sqrt{8})^{2} = <span class="blue">4</span></div></div>
+      <div class="card" data-at="3"><div class="label">степень, потом корень</div><div class="m mid">8^{\frac{2}{3}} = <span class="ix">3</span>\sqrt{8^{2}} = <span class="ix">3</span>\sqrt{64} = 4</div><div class="note">числа больше — неудобно</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Только положительное основание
+       КАДР:
+         (−8)^(1/3) — красный знак вопроса; пояснение: 1/3 = 2/6, а (−8)^(2/6) = ⁶√64 = 2 ≠ −2.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Дробная степень определена только для положительных оснований. Иначе возникают противоречия: одна третья — это две шестых, а результаты получились бы разными.</p>
+    <p class="say">Ноль в положительной дробной степени — ноль.</p>
+    <div class="h" data-at="0+0.2">Только положительное <em>основание</em></div>
+    <div class="card bad" style="margin-top: 14px" data-at="1"><div class="m big"><span class="strike" data-hl="1:Иначе">(−8)^{\frac{1}{3}}</span> <span class="nok">?</span></div></div>
+    <div class="card" style="margin: 12px 0" data-at="1:одна третья"><div class="m mid">\frac{1}{3} = \frac{2}{6}</div><div class="m mid" style="margin-top: 8px">(−8)^{\frac{1}{3}} = −2, &nbsp; (−8)^{\frac{2}{6}} = <span class="ix">6</span>\sqrt{64} = 2</div><div class="note" style="margin-top: 10px">−2 ≠ 2: противоречие</div></div>
+    <div class="chip blue" style="margin: 0; width: fit-content" data-at="2"><span class="m">0^{\frac{m}{n}} = 0</span></div>
+  </section>
+
+  <!-- 3. Свойства те же
+       КАДР:
+         2^(1/2) · 2^(3/2) = 2² = 4; (27^(1/3))² = 9; 16^(−1/4) = 1/2.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2^(1/2) · 2^(3/2) = 2² = 4.">Все свойства степеней сохраняются. Два в степени одна вторая на два в степени три вторых — два в квадрате, четыре.</p>
+    <p class="say" data-sub="16^(−1/4) = 1/2.">А отрицательный дробный показатель — это корень в знаменателе: шестнадцать в степени минус одна четвёртая — одна вторая.</p>
+    <div class="h" data-at="0+0.2">Свойства <em>те же</em></div>
+    <div class="col" style="margin-top: 40px; gap: 26px">
+      <div class="card" data-at="1"><div class="m mid">2^{\frac{1}{2}} · 2^{\frac{3}{2}} = 2^{\frac{1}{2}+\frac{3}{2}} = 2^{2} = <span class="blue">4</span></div></div>
+      <div class="card" data-at="1+3"><div class="m mid">(27^{\frac{1}{3}})^{2} = 27^{\frac{2}{3}} = <span class="blue">9</span></div></div>
+      <div class="card glow" data-at="2"><div class="label">отрицательный показатель</div><div class="m mid">16^{−\frac{1}{4}} = \frac{1}{<span class="ix">4</span>\sqrt{16}} = <span class="blue">\frac{1}{2}</span></div></div>
+    </div>
+  </section>
+
+  <!-- 4. В задании 8
+       КАДР:
+         Пример ЕГЭ: (5^(1/3) · 5^(1/4))^12 / 5^6 = 5^7 / 5^6 = 5.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="В заданиях ЕГЭ всё сводится к работе с показателями: складываем, вычитаем и умножаем дроби.">В заданиях егэ всё сводится к работе с показателями: складываем, вычитаем и умножаем дроби.</p>
+    <div class="h" data-at="0+0.2">В задании <em>8</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="label">пример ЕГЭ</div><div class="m mid">\frac{(5^{\frac{1}{3}} · 5^{\frac{1}{4}})^{12}}{5^{6}}</div></div>
+    <div class="row" style="margin-top: 50px; align-items: center; justify-content: center; gap: 30px">
+      <div class="card" data-at="1:складываем"><div class="m mid">\frac{5^{4+3}}{5^{6}} = \frac{5^{7}}{5^{6}} = <span class="blue">5</span></div><div class="note">12 · (1/3 + 1/4) = 4 + 3 = 7</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

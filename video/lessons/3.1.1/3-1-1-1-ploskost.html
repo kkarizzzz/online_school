@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Оси и четверти</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .board { display: grid; grid-template-columns: repeat(8, 56px); grid-auto-rows: 56px; border: 3px solid var(--text-primary); }
+  .board i { display: block; }
+  .board i:nth-child(16n+1), .board i:nth-child(16n+3), .board i:nth-child(16n+5), .board i:nth-child(16n+7),
+  .board i:nth-child(16n+10), .board i:nth-child(16n+12), .board i:nth-child(16n+14), .board i:nth-child(16n+16) { background: #b8c2d6; }
+  .quads { position: relative; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Шахматная доска: фигура на клетке «e4». Буква — столбец, цифра — строка. Затем доска превращается в сетку с осями.
+  -->
+  <section class="scene">
+    <p class="say">Чтобы указать клетку на шахматной доске, хватает двух меток: буквы и цифры. Точно так же точку на плоскости задают двумя числами.</p>
+    <div class="h" data-at="0+0.2">Как на <em>шахматной доске</em></div>
+    <div class="row" style="margin-top: 40px; gap: 100px; align-items: center">
+      <div style="position: relative" data-at="1~0.05">
+        <div class="board"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div style="position: absolute; left: 224px; top: 224px; width: 56px; height: 56px; font-size: 48px; text-align: center; line-height: 56px">♞</div>
+      </div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 120px" data-at="1:буквы">e4</div>
+        <div class="note" data-at="1:двумя числами">точку на плоскости задают двумя числами</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Оси
+       КАДР:
+         Две перпендикулярные числовые прямые: горизонтальная Ox (ось абсцисс), вертикальная Oy (ось ординат), пересекаются в O(0; 0).
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Возьмём две перпендикулярные числовые прямые. Горизонтальная — ось икс, или ось абсцисс. Вертикальная — ось игрек, ось ординат.</p>
+    <p class="say">Точка их пересечения — начало координат, точка ноль.</p>
+    <div class="h" data-at="0+0.2">Оси</div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-5,5" data-y="-4,4" data-w="760" data-h="600" data-labels="1" data-at="1"></div>
+      <div class="col" style="gap: 20px">
+        <span class="chip" style="font-size: 36px" data-at="1:Горизонтальная">Ox — ось абсцисс</span>
+        <span class="chip" style="font-size: 36px" data-at="1:Вертикальная">Oy — ось ординат</span>
+        <span class="chip green" style="font-size: 36px" data-at="2">O(0; 0) — начало координат</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Координаты точки
+       КАДР:
+         Точка A(3; 2): от O пунктир 3 вправо, затем 2 вверх. Точка B(−4; −1): 4 влево, 1 вниз.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="A(3; 2).">Каждая точка задаётся парой чисел: сначала икс, потом игрек. Точка а с координатами три и два — три вправо и два вверх.</p>
+    <p class="say" data-sub="B(−4; −1).">Отрицательный икс — влево, отрицательный игрек — вниз. Бэ с координатами минус четыре и минус один.</p>
+    <div class="h" data-at="0+0.2">Координаты <em>точки</em></div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-5,5" data-y="-4,4" data-w="760" data-h="600" data-labels="1" data-pts="3,2,A; -4,-1,B" data-pts-at="1:три вправо; 2"></div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 90px" data-at="1:три вправо">A(3; 2)</div>
+        <div class="m" style="font-size: 90px" data-at="2">B(−4; −1)</div>
+        <div class="note" data-at="1">сначала x, потом y</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Четверти
+       КАДР:
+         Оси делят плоскость на четверти I, II, III, IV (нумерация против часовой стрелки от правой верхней). Знаки (+; +), (−; +), (−; −), (+; −).
+  -->
+  <section class="scene">
+    <p class="say">Оси делят плоскость на четыре четверти. Нумерация идёт против часовой стрелки, начиная с правой верхней.</p>
+    <p class="say">В первой четверти оба знака плюс, во второй икс отрицательный, в третьей оба минуса, в четвёртой отрицательный игрек.</p>
+    <div class="h" data-at="0+0.2">Четверти</div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <div class="quads" data-at="1">
+        <div class="fig-plot" data-x="-5,5" data-y="-4,4" data-w="760" data-h="600"></div>
+        <div style="position: absolute; left: 520px; top: 120px; font-size: 54px; font-family: var(--font-serif)">I</div>
+        <div style="position: absolute; left: 170px; top: 120px; font-size: 54px; font-family: var(--font-serif)">II</div>
+        <div style="position: absolute; left: 160px; top: 420px; font-size: 54px; font-family: var(--font-serif)">III</div>
+        <div style="position: absolute; left: 510px; top: 420px; font-size: 54px; font-family: var(--font-serif)">IV</div>
+        <div class="m" style="position: absolute; left: 500px; top: 190px; font-size: 40px; color: var(--green)" data-at="2">(+; +)</div>
+        <div class="m" style="position: absolute; left: 150px; top: 190px; font-size: 40px" data-at="2:во второй">(−; +)</div>
+        <div class="m" style="position: absolute; left: 150px; top: 490px; font-size: 40px; color: var(--dark-red)" data-at="2:в третьей">(−; −)</div>
+        <div class="m" style="position: absolute; left: 500px; top: 490px; font-size: 40px" data-at="2:в четвёртой">(+; −)</div>
+      </div>
+      <div class="note" style="font-size: 38px" data-at="1:против">нумерация — против часовой стрелки</div>
+    </div>
+  </section>
+
+  <!-- 5. Точки на осях
+       КАДР:
+         Точки (5; 0) и (0; −3) лежат на осях, подпись «на оси Ox y = 0, на оси Oy x = 0».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Если игрек равен нулю, точка лежит на оси икс. Если икс равен нулю — на оси игрек.</p>
+    <div class="h" data-at="0+0.2">Точки <em>на осях</em></div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-5,6" data-y="-4,4" data-w="760" data-h="600" data-labels="1" data-pts="5,0,; 0,-3," data-pts-at="1; 1+1.5"></div>
+      <div class="col" style="gap: 30px">
+        <div class="m md" data-at="1">(5; 0): на оси Ox, y = 0</div>
+        <div class="m md" data-at="1+1.5">(0; −3): на оси Oy, x = 0</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

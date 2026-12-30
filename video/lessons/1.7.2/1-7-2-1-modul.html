@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Корень из квадрата</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         √(5²) = 5 ✓. √((−5)²) = −5 — перечёркнуто красным; правильно √25 = 5.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="√((−5)²) = √25 = 5.">Корень из пяти в квадрате — пять. А корень из минус пяти в квадрате? Минус пять нельзя: корень не бывает отрицательным. Под корнем двадцать пять, и ответ — пять.</p>
+    <div class="h" data-at="0+0.2">Корень <em>из квадрата</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="1~0.05">\sqrt{5^{2}} = 5</div>
+    <div class="card bad" style="margin-top: 40px" data-at="1:А корень"><div class="m md"><span class="strike" data-hl="1:нельзя">\sqrt{(−5)^{2}} = −5</span></div></div>
+    <div class="card glow" style="margin-top: 30px" data-at="1:Под корнем"><div class="m md">\sqrt{(−5)^{2}} = \sqrt{25} = <span class="blue">5</span></div></div>
+  </section>
+
+  <!-- 2. Тождество
+       КАДР:
+         Карточка: √(a²) = |a|. Две ветки: a ≥ 0 → a; a < 0 → −a.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="√(a²) = |a|.">Поэтому корень из а в квадрате равен модулю а.</p>
+    <p class="say">Если а неотрицательно — это само а, если отрицательно — минус а.</p>
+    <div class="h" data-at="0+0.2">Тождество</div>
+    <div class="card glow" style="margin-top: 60px" data-at="1"><div class="m" style="font-size: 130px">\sqrt{a^{2}} = |a|</div></div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label" style="text-transform:none">a ≥ 0</div><div class="m md">|a| = a</div></div>
+      <div class="card" style="flex: 1" data-at="2:если отрицательно"><div class="label" style="text-transform:none">a &lt; 0</div><div class="m md">|a| = −a</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Чётные степени
+       КАДР:
+         √(a⁴) = a² (модуль не нужен, a² ≥ 0); √(a⁶) = |a³|.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="√(a⁴) = a².">То же с чётными степенями. Корень из а в четвёртой — это а в квадрате, модуль не нужен: квадрат и так неотрицателен.</p>
+    <p class="say" data-sub="√(a⁶) = |a³|.">А корень из а в шестой — модуль а в кубе: куб может быть отрицательным.</p>
+    <div class="h" data-at="0+0.2">Чётные <em>степени</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1"><div class="m" style="font-size: 100px">\sqrt{a^{4}} = a^{2}</div><div class="note" data-at="1:модуль не нужен">a² ≥ 0 — модуль не нужен</div></div>
+      <div class="card glow" style="flex: 1" data-at="2"><div class="m" style="font-size: 100px">\sqrt{a^{6}} = |a^{3}|</div><div class="note" data-at="2:куб может">куб может быть отрицательным</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Двучлены
+       КАДР:
+         √((2 − √5)²) = |2 − √5| = √5 − 2, так как √5 > 2. Числа отмечены на прямой.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="√((2 − √5)²) = |2 − √5|.">Самое частое применение — корень из квадрата двучлена. Корень из квадрата скобки два минус корень из пяти — это модуль этой скобки.</p>
+    <p class="say" data-sub="= √5 − 2.">Корень из пяти больше двух, скобка отрицательная, значит, ответ — корень из пяти минус два.</p>
+    <div class="h" data-at="0+0.2">Двучлены</div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">\sqrt{(2 − \sqrt{5})^{2}} = |2 − \sqrt{5}|</div>
+    <div style="margin-top: 120px" data-at="2">
+      <div class="fig-line" data-from="0" data-to="4" data-labels="0,2" data-w="1400" data-points="2.236" data-tags="2.236:√5"></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="2:значит">= <span class="blue">\sqrt{5} − 2</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

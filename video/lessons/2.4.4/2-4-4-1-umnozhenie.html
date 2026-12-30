@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Умножение и деление</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Умножение
+       КАДР:
+         (x² − 1)/(3x) · (6x²)/(x + 1). Разложения, общая черта, сокращение (x + 1) и 3x. Итог 2x(x − 1).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(x² − 1)/(3x) · 6x²/(x + 1).">Умножаем дроби как обычно: числитель на числитель, знаменатель на знаменатель. Но сначала раскладываем на множители и сокращаем.</p>
+    <p class="say" data-sub="= 2x(x − 1).">Икс в квадрате минус один — икс минус один на икс плюс один. Скобки икс плюс один сокращаются, шесть икс в квадрате с тремя иксами — остаётся два икс.</p>
+    <div class="h" data-at="0+0.2">Умножение</div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1">\frac{x^{2} − 1}{3x} · \frac{6x^{2}}{x + 1}</div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="2">= \frac{(x − 1)<span class="strike" data-hl="2:сокращаются">(x + 1)</span> · 6x^{2}}{3x · <span class="strike" data-hl="2:сокращаются">(x + 1)</span>}</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2:остаётся">= <span class="blue">2x(x − 1)</span></div>
+  </section>
+
+  <!-- 2. Деление
+       КАДР:
+         a/(a − 2) : a²/(a² − 4) → a/(a − 2) · (a − 2)(a + 2)/a² = (a + 2)/a.
+  -->
+  <section class="scene" data-poster data-tail="1.8">
+    <p class="say" data-sub="a/(a − 2) : a²/(a² − 4) = a/(a − 2) · (a² − 4)/a².">Делить — значит умножать на перевёрнутую дробь.</p>
+    <p class="say" data-sub="= (a + 2)/a.">После сокращения остаётся а плюс два, делённое на а.</p>
+    <div class="h" data-at="0+0.2">Деление</div>
+    <div class="m" style="font-size: 84px; margin-top: 40px" data-at="1">\frac{a}{a − 2} : \frac{a^{2}}{a^{2} − 4} = \frac{a}{a − 2} · <span class="hl b" data-hl="1:перевёрнутую">\frac{a^{2} − 4}{a^{2}}</span></div>
+    <div class="m" style="font-size: 84px; margin-top: 30px" data-at="2">= \frac{a · (a − 2)(a + 2)}{(a − 2) · a^{2}} = <span class="blue">\frac{a + 2}{a}</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

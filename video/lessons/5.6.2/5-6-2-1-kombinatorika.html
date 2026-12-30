@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Важен ли порядок</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .it { display: inline-flex; align-items: center; justify-content: center; min-width: 90px; height: 90px; padding: 0 18px; border-radius: 22px; font-size: 40px; color: #fff; font-weight: 700; }
+  .it.s { background: var(--primary); }
+  .it.r { background: var(--dark-red); }
+  .it.g { background: var(--green); }
+  .lab { font-family: var(--font-mono); font-size: 34px; color: var(--text-secondary); text-align: center; margin-bottom: 14px; }
+  .perm { display: grid; grid-template-columns: repeat(6, auto); gap: 22px 34px; justify-content: center; }
+  .perm div { display: flex; gap: 6px; }
+  .perm .it { min-width: 62px; height: 62px; font-size: 30px; border-radius: 14px; padding: 0 10px; }
+  .pw { display: flex; gap: 24px; justify-content: center; align-items: center; }
+  .box { width: 170px; height: 150px; border-radius: 24px; border: 4px solid var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 70px; font-family: var(--font-mono); }
+  .box small { font-size: 26px; color: var(--text-secondary); }
+  .podium { display: flex; gap: 30px; align-items: flex-end; justify-content: center; }
+  .podium .p { width: 200px; border-radius: 22px 22px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 14px; color: #fff; font-size: 40px; font-weight: 700; }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 50px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Перестановки -->
+  <section class="scene">
+    <p class="say" data-sub="3 · 2 · 1 = 6.">Сколькими способами три человека могут встать в очередь? Первым — любой из трёх, вторым — любой из двух оставшихся, третьим — последний. Шесть способов.</p>
+    <p class="say" data-sub="n! = 1 · 2 · … · n.">Это перестановки. Произведение всех чисел от одного до эн называют эн факториал.</p>
+    <div class="h" data-at="0+0.2">Перестановки</div>
+    <div class="perm" style="margin-top: 50px" data-at="1~0.05">
+      <div><span class="it s">A</span><span class="it r">B</span><span class="it g">C</span></div>
+      <div><span class="it s">A</span><span class="it g">C</span><span class="it r">B</span></div>
+      <div><span class="it r">B</span><span class="it s">A</span><span class="it g">C</span></div>
+      <div><span class="it r">B</span><span class="it g">C</span><span class="it s">A</span></div>
+      <div><span class="it g">C</span><span class="it s">A</span><span class="it r">B</span></div>
+      <div><span class="it g">C</span><span class="it r">B</span><span class="it s">A</span></div>
+    </div>
+    <div class="pw" style="margin-top: 60px" data-at="1:Первым">
+      <div class="box" data-at="1:Первым"><span>3</span><small>первый</small></div><span class="m" style="font-size: 70px">·</span>
+      <div class="box" data-at="1:вторым"><span>2</span><small>второй</small></div><span class="m" style="font-size: 70px">·</span>
+      <div class="box" data-at="1:третьим"><span>1</span><small>третий</small></div>
+      <span class="m" style="font-size: 90px" data-at="1:Шесть">= <span class="blue">6</span></span>
+    </div>
+    <div class="card glow" style="margin-top: 50px" data-at="2:факториал"><div class="label">эн факториал</div><div class="m" style="font-size: 80px"><span class="hl" data-hl="2:факториал">n! = 1 · 2 · … · n</span>, &nbsp;3! = <span class="blue">6</span></div></div>
+  </section>
+
+  <!-- 2. Размещения -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="5 · 4 · 3 = 60.">Из пяти бегунов выбираем золото, серебро и бронзу. Порядок важен: пять, четыре, три — шестьдесят вариантов. Это размещения.</p>
+    <div class="h" data-at="0+0.2">Размещения</div>
+    <div class="podium" style="margin-top: 70px; height: 300px" data-at="1~0.05">
+      <div class="p" style="height: 200px; background: #8a97a8" data-at="1:серебро">2<span style="font-size: 26px">серебро</span></div>
+      <div class="p" style="height: 270px; background: #d4a017" data-at="1:золото">1<span style="font-size: 26px">золото</span></div>
+      <div class="p" style="height: 150px; background: #b06a3b" data-at="1:бронзу">3<span style="font-size: 26px">бронза</span></div>
+    </div>
+    <div class="lab" style="margin-top: 30px" data-at="1~0.05">5 бегунов, важно, кто на каком месте</div>
+    <div class="pw" style="margin-top: 20px" data-at="1:Порядок">
+      <div class="box" data-at="1:пять"><span>5</span><small>золото</small></div><span class="m" style="font-size: 70px">·</span>
+      <div class="box" data-at="1:четыре"><span>4</span><small>серебро</small></div><span class="m" style="font-size: 70px">·</span>
+      <div class="box" data-at="1:три"><span>3</span><small>бронза</small></div>
+      <span class="m" style="font-size: 90px" data-at="1:шестьдесят">= <span class="blue">60</span></span>
+    </div>
+  </section>
+
+  <!-- 3. Сочетания -->
+  <section class="scene">
+    <p class="say" data-sub="60 : 3! = 10.">А если просто выбрать троих в команду, порядок не важен. Каждая тройка посчитана в размещениях шесть раз — по числу перестановок. Делим: шестьдесят на шесть — десять.</p>
+    <p class="say" data-sub="C₅³ = 10.">Это сочетания. Обозначают цэ из пяти по три.</p>
+    <div class="h" data-at="0+0.2">Сочетания</div>
+    <div class="row" style="margin-top: 50px; gap: 50px; justify-content: center; align-items: center">
+      <div class="card" data-at="1:выбрать троих"><div class="label">одна и та же команда</div><div class="perm" style="grid-template-columns: repeat(3, auto)"><div><span class="it s">A</span><span class="it r">B</span><span class="it g">C</span></div><div><span class="it s">A</span><span class="it g">C</span><span class="it r">B</span></div><div><span class="it r">B</span><span class="it s">A</span><span class="it g">C</span></div><div><span class="it r">B</span><span class="it g">C</span><span class="it s">A</span></div><div><span class="it g">C</span><span class="it s">A</span><span class="it r">B</span></div><div><span class="it g">C</span><span class="it r">B</span><span class="it s">A</span></div></div></div>
+      <div class="m" style="font-size: 70px" data-at="1:шесть раз">×6</div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="1:Делим"><span class="hl" data-hl="1:Делим">60 : 6 = <span class="blue">10</span></span></div>
+    <div class="card glow" style="margin-top: 40px" data-at="2:цэ"><div class="label">сочетания</div><div class="m" style="font-size: 90px">C_{5}^{3} = <span class="blue">10</span></div></div>
+  </section>
+
+  <!-- 4. Вопрос-ключ -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Главный вопрос: важен ли порядок? Места, роли, очерёдность — важен. Просто группа, набор — не важен, и нужно делить на число перестановок.</p>
+    <div class="h" data-at="0+0.2">Вопрос-<em>ключ</em></div>
+    <div class="card glow" style="margin-top: 50px; text-align: center" data-at="1~0.05"><div class="m" style="font-size: 90px">Порядок важен?</div></div>
+    <div class="cmp">
+      <div class="card" data-at="1:Места"><div class="label">да: места, роли, очерёдность</div><div class="m" style="font-size: 70px">перестановки,<br>размещения</div><div class="note" style="font-size: 36px; color: var(--text-primary)">5 · 4 · 3 = 60</div></div>
+      <div class="card glow" data-at="1:Просто группа"><div class="label">нет: группа, набор</div><div class="m" style="font-size: 70px">сочетания</div><div class="note" style="font-size: 36px; color: var(--text-primary)">делим на число перестановок: 60 : 6 = 10</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

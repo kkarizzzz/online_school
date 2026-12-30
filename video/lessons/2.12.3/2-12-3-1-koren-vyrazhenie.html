@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Корень равен выражению</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Ловушка -->
+  <section class="scene">
+    <p class="say" data-sub="x² − x − 2 = 0 ⇒ x = 2, x = −1.">Корень из икс плюс два равен иксу. Возведём в квадрат: икс плюс два равно икс в квадрате. Корни два и минус один.</p>
+    <p class="say">Подставим минус один: корень из единицы — единица, а справа минус один. Не сходится! Корень посторонний.</p>
+    <div class="h" data-at="0+0.2"><em>Ловушка</em></div>
+    <div class="m" style="font-size: 96px; margin-top: 30px" data-at="1">√(x + 2) = x</div>
+    <div class="m" style="font-size: 96px; margin-top: 20px" data-at="1:Возведём">x + 2 = x^{2}</div>
+    <div class="m" style="font-size: 96px; margin-top: 20px" data-at="1:Корни">x = 2 &nbsp;или&nbsp; x = −1</div>
+    <div class="row" style="margin-top: 36px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="2~0.1"><div class="m md">x = 2: √4 = 2 <span style="color: var(--green)">✓</span></div></div>
+      <div class="card bad" style="flex: 1" data-at="2:Подставим"><div class="m md">x = −1: √1 = 1 ≠ <span class="hl b" data-hl="2:минус один">−1</span> <span style="color: var(--dark-red)">✗</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Откуда посторонние -->
+  <section class="scene" data-poster>
+    <p class="say">При возведении в квадрат мы теряем знак: и единица, и минус единица дают в квадрате одно и то же. Поэтому появляются лишние корни.</p>
+    <div class="h" data-at="0+0.2">Откуда <em>посторонние</em></div>
+    <div class="row" style="margin-top: 60px; gap: 40px">
+      <div class="card" style="flex: 1" data-at="1:единица"><div class="m" style="font-size: 100px">1^{2} = <span class="blue">1</span></div></div>
+      <div class="card bad" style="flex: 1" data-at="1:минус единица"><div class="m" style="font-size: 100px">(−1)^{2} = <span class="blue">1</span></div></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1:одно и то же">(−1)^{2} = 1^{2}</div>
+    <div class="row" style="margin-top: 36px"><span class="chip red" style="font-size: 40px" data-at="1:Поэтому">квадрат «склеивает» противоположные числа</span></div>
+  </section>
+
+  <!-- 3. Система -->
+  <section class="scene">
+    <p class="say" data-sub="√f = g ⇔ f = g², g ≥ 0.">Правильный способ — сразу записать систему: эф равно жэ в квадрате, и жэ больше или равно нулю.</p>
+    <p class="say">Условие на эф отдельно не нужно: оно равно квадрату, а квадрат неотрицателен.</p>
+    <div class="h" data-at="0+0.2"><em>Система</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">√f = g &nbsp;⇔</div>
+    <div class="card glow" style="margin-top: 30px" data-at="1:сразу"><div class="sys m" style="font-size: 96px">f = g^{2}<br><span class="hl b" data-hl="1:жэ больше">g ≥ 0</span></div></div>
+    <div class="row" style="margin-top: 36px; gap: 30px">
+      <div class="card bad" style="flex: 1" data-at="1:больше"><div class="label">без условия</div><div class="m md">f = g^{2}</div><div class="note">лишние корни</div></div>
+      <div class="card" style="flex: 1" data-at="2"><div class="label">условие на f</div><div class="m md">f = g^{2} ≥ 0</div><div class="note">отдельно не нужно</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Пример -->
+  <section class="scene">
+    <p class="say" data-sub="x² − 11x + 18 = 0, x ≥ 5.">Корень из икс плюс семь равен икс минус пять. Условие: икс не меньше пяти. Квадрат: икс в квадрате минус одиннадцать икс плюс восемнадцать равно нулю.</p>
+    <p class="say">Корни девять и два. Двойка не подходит по условию — ответ девять.</p>
+    <div class="h" data-at="0+0.2"><em>Пример</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="1">√(x + 7) = x − 5</div>
+    <div class="row" style="margin-top: 30px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:Условие"><div class="label">условие</div><div class="m md"><span class="hl b" data-hl="1:не меньше пяти">x ≥ 5</span></div></div>
+      <div class="card" style="flex: 1" data-at="1:Квадрат"><div class="label">квадрат</div><div class="m md">x² − 11x + 18 = 0</div></div>
+    </div>
+    <div class="row" style="margin-top: 30px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="2:девять"><div class="m md">x = <span class="blue">9</span> <span style="color: var(--green)">✓</span></div></div>
+      <div class="card bad" style="flex: 1" data-at="2:Двойка"><div class="m md">x = 2 &lt; 5 <span style="color: var(--dark-red)">✗</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

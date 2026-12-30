@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Метод областей</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Граничные линии
+       КАДР:
+         Неравенство (a − x)(a + x − 2) ≤ 0. Граничные линии a = x и a = 2 − x на плоскости (x; a), делят её на 4 области.
+  -->
+  <section class="scene">
+    <p class="say">Неравенство с параметром можно решать прямо на плоскости икс-а. Сначала рисуем линии, где выражение обращается в ноль: а равно икс и а равно два минус икс.</p>
+    <div class="h" data-at="0+0.2">Граничные линии</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:80px;margin-top:20px"><svg width="600" height="600" viewBox="0 0 600 600" style="overflow: visible"><polygon data-at="1:два минус+1.2" points="0.0,0.0 300.0,300.0 600.0,0.0" fill="var(--primary)" fill-opacity="0.08"/><polygon data-at="1:два минус+1.4" points="0.0,600.0 300.0,300.0 600.0,600.0" fill="var(--primary)" fill-opacity="0.08"/><polygon data-at="1:два минус+1.6" points="0.0,600.0 300.0,300.0 0.0,0.0" fill="var(--dark-red)" fill-opacity="0.08"/><polygon data-at="1:два минус+1.8" points="600.0,600.0 300.0,300.0 600.0,0.0" fill="var(--dark-red)" fill-opacity="0.08"/><g data-at="1:плоскости"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="385.7" x2="600" y2="385.7"/><line x1="214.3" y1="0" x2="214.3" y2="600"/></g><text x="576" y="419.7" font-size="30" font-style="italic" fill="#6c7077">x</text><text x="228.3" y="28" font-size="30" font-style="italic" fill="#6c7077">a</text></g><line data-at="1:равно икс" x1="0.0" y1="600.0" x2="600.0" y2="0.0" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><text data-at="1:равно икс" x="470" y="40" text-anchor="end" font-size="32" font-weight="700" fill="var(--primary)">a = x</text><line data-at="1:два минус" x1="0.0" y1="0.0" x2="600.0" y2="600.0" stroke="var(--dark-red)" stroke-width="6" stroke-linecap="round"/><text data-at="1:два минус" x="500" y="560" text-anchor="end" font-size="32" font-weight="700" fill="var(--dark-red)">a = 2 − x</text></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:60px" data-at="0+0.5">(a − x)(a + x − 2) ≤ 0</div><div class="card" data-at="1:равно икс"><div class="label">граница 1</div><div class="m" style="font-size:54px">a − x = 0 ⇒ <span style="color:var(--primary)">a = x</span></div></div><div class="card" data-at="1:два минус"><div class="label">граница 2</div><div class="m" style="font-size:54px">a + x − 2 = 0 ⇒ <span style="color:var(--dark-red)">a = 2 − x</span></div></div><div class="card glow" data-at="1:два минус+1.4"><div class="note" style="font-size:42px;color:var(--text-primary)">две прямые → <b>4 области</b></div></div></div></div>
+  </section>
+
+  <!-- 2. Знаки в областях
+       КАДР:
+         Пробная точка в каждой области: (0; 3) → (3)(1) > 0 «+»; остальные знаки чередуются через линии.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Линии делят плоскость на области. В каждой берём пробную точку и определяем знак — как в методе интервалов, только на плоскости.</p>
+    <div class="h" data-at="0+0.2">Знаки в областях</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:80px;margin-top:20px"><svg width="600" height="600" viewBox="0 0 600 600" style="overflow: visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="385.7" x2="600" y2="385.7"/><line x1="214.3" y1="0" x2="214.3" y2="600"/></g><text x="576" y="419.7" font-size="30" font-style="italic" fill="#6c7077">x</text><text x="228.3" y="28" font-size="30" font-style="italic" fill="#6c7077">a</text><line data-at="0" x1="0.0" y1="600.0" x2="600.0" y2="0.0" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><text data-at="0" x="470" y="40" text-anchor="end" font-size="32" font-weight="700" fill="var(--primary)">a = x</text><line data-at="0" x1="0.0" y1="0.0" x2="600.0" y2="600.0" stroke="var(--dark-red)" stroke-width="6" stroke-linecap="round"/><text data-at="0" x="500" y="560" text-anchor="end" font-size="32" font-weight="700" fill="var(--dark-red)">a = 2 − x</text><g data-at="1:пробную"><circle cx="214.3" cy="128.6" r="15" fill="var(--primary)"/><text x="225" y="180" font-size="32" font-weight="700" fill="var(--primary)">(0; 3)</text></g><text data-at="1:знак" x="282.0" y="116.3" font-size="72" font-weight="700" fill="var(--green)">+</text><text data-at="1:знак+0.6" x="282.0" y="544.9" font-size="72" font-weight="700" fill="var(--green)">+</text><text data-at="1:знак+0.3" x="59.1" y="322.0" font-size="72" font-weight="700" fill="var(--dark-red)">−</text><text data-at="1:знак+0.9" x="504.9" y="322.0" font-size="72" font-weight="700" fill="var(--dark-red)">−</text></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card" data-at="1:пробную"><div class="label">пробная точка (0; 3)</div><div class="m" style="font-size:52px">(3 − 0)(3 + 0 − 2) = 3 &gt; 0</div></div><div class="card" data-at="1:методе"><div class="note" style="font-size:42px;color:var(--text-primary)">через линию знак <span class="hl" data-hl="1:интервалов">меняется</span></div></div><div class="card glow" data-at="1:плоскости"><div class="note" style="font-size:42px;color:var(--text-primary)">как метод интервалов,<br>только <b>на плоскости</b></div></div></div></div>
+  </section>
+
+  <!-- 3. Ответ
+       КАДР:
+         Нужные области (−) заштрихованы. Горизонталь a = a₀ пересекает штриховку по отрезку икс — это и есть ответ при данном a.
+  -->
+  <section class="scene">
+    <p class="say">Заштриховываем области с нужным знаком. Чтобы получить ответ при конкретном а, проводим горизонтальную прямую и смотрим, какие икс попали в штриховку.</p>
+    <div class="h" data-at="0+0.2">Ответ</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:80px;margin-top:20px"><svg width="600" height="600" viewBox="0 0 600 600" style="overflow: visible"><polygon data-at="1:Заштриховываем" points="0.0,600.0 300.0,300.0 0.0,0.0" fill="var(--green)" fill-opacity="0.3"/><polygon data-at="1:Заштриховываем+0.3" points="600.0,600.0 300.0,300.0 600.0,0.0" fill="var(--green)" fill-opacity="0.3"/><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="385.7" x2="600" y2="385.7"/><line x1="214.3" y1="0" x2="214.3" y2="600"/></g><text x="576" y="419.7" font-size="30" font-style="italic" fill="#6c7077">x</text><text x="228.3" y="28" font-size="30" font-style="italic" fill="#6c7077">a</text><line data-at="0" x1="0.0" y1="600.0" x2="600.0" y2="0.0" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><text data-at="0" x="470" y="40" text-anchor="end" font-size="32" font-weight="700" fill="var(--primary)">a = x</text><line data-at="0" x1="0.0" y1="0.0" x2="600.0" y2="600.0" stroke="var(--dark-red)" stroke-width="6" stroke-linecap="round"/><text data-at="0" x="500" y="560" text-anchor="end" font-size="32" font-weight="700" fill="var(--dark-red)">a = 2 − x</text><g data-at="1:горизонтальную"><line x1="0" y1="128.6" x2="600" y2="128.6" stroke="var(--dark-red)" stroke-width="5" stroke-dasharray="16 10"/><text x="594" y="114.6" text-anchor="end" font-size="32" font-weight="700" fill="var(--dark-red)">a = 3</text></g><line data-at="1:попали" x1="0.0" y1="128.6" x2="128.6" y2="128.6" stroke="var(--green)" stroke-width="14" stroke-linecap="round"/><line data-at="1:попали" x1="471.4" y1="128.6" x2="600.0" y2="128.6" stroke="var(--green)" stroke-width="14" stroke-linecap="round"/><g data-at="1:попали"><circle cx="128.6" cy="128.6" r="14" fill="var(--green)"/><text x="104.6" y="104.6" font-size="32" font-weight="700" fill="var(--green)">−1</text></g><g data-at="1:попали"><circle cx="471.4" cy="128.6" r="14" fill="var(--green)"/><text x="461.4" y="104.6" font-size="32" font-weight="700" fill="var(--green)">3</text></g></svg><div class="col" style="gap:48px;align-items:flex-start"><div class="card" data-at="1:нужным"><div class="label">≤ 0</div><div class="note" style="font-size:42px;color:var(--text-primary)">нужен знак <b>«−»</b> → штрихуем<br>левую и правую области</div></div><div class="card" data-at="1:горизонтальную"><div class="label">горизонталь</div><div class="m" style="font-size:52px">a = 3: (3 − x)(1 + x) ≤ 0</div></div><div class="card glow" data-at="1:попали" data-circle="1:попали+1"><div class="label">ответ при a = 3</div><div class="m" style="font-size:62px">x ≤ −1 или x ≥ 3</div></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

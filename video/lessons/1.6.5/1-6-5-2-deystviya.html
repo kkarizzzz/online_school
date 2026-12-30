@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Действия в стандартном виде</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Умножение
+       КАДР:
+         (3 · 10⁵) · (4 · 10⁻²) = 12 · 10³ = 1,2 · 10⁴. Мантиссы и степени десятки группируются отдельно.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(3 · 10⁵)(4 · 10⁻²) = 12 · 10³.">Чтобы умножить числа в стандартном виде, перемножаем мантиссы и отдельно степени десяти.</p>
+    <p class="say" data-sub="= 1,2 · 10⁴.">Двенадцать больше десяти, поэтому приводим к стандартному виду: одна целая две десятых на десять в четвёртой.</p>
+    <div class="h" data-at="0+0.2">Умножение</div>
+    <div class="m" style="font-size: 112px; margin-top: 78px" data-at="1">(<span class="hl" data-hl="1:мантиссы">3</span> · <span class="hl b" data-hl="1:степени десяти">10^{5}</span>)(<span class="hl" data-hl="1:мантиссы">4</span> · <span class="hl b" data-hl="1:степени десяти">10^{−2}</span>) = 12 · 10^{3}</div>
+    <div class="m" style="font-size: 112px; margin-top: 52px" data-at="2">= <span class="blue">1,2 · 10^{4}</span></div>
+  </section>
+
+  <!-- 2. Деление
+       КАДР:
+         (6 · 10⁸) : (1,5 · 10³) = 4 · 10⁵.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(6 · 10⁸) : (1,5 · 10³) = 4 · 10⁵.">При делении делим мантиссы и вычитаем порядки. Шесть на десять в восьмой разделить на полтора на десять в кубе — четыре на десять в пятой.</p>
+    <div class="h" data-at="0+0.2">Деление</div>
+    <div class="note" style="margin-top: 52px" data-at="1">делим мантиссы, вычитаем порядки</div>
+    <div class="m" style="font-size: 112px; margin-top: 65px" data-at="1:Шесть">(6 · 10^{8}) : (1,5 · 10^{3}) = <span class="blue" data-at="1:четыре на">4 · 10^{5}</span></div>
+    <div class="row" style="margin-top: 70px; gap: 30px" data-at="1:Шесть+0.8">
+      <div class="card" style="flex: 1"><div class="label">мантиссы делим</div><div class="m" style="font-size: 90px">6 : 1,5 = 4</div></div>
+      <div class="card" style="flex: 1"><div class="label">порядки вычитаем</div><div class="m" style="font-size: 90px">10^{8} : 10^{3} = 10^{5}</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Сложение
+       КАДР:
+         3 · 10⁵ + 2 · 10⁴ = 30 · 10⁴ + 2 · 10⁴ = 32 · 10⁴ = 3,2 · 10⁵.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="3 · 10⁵ + 2 · 10⁴ = 3,2 · 10⁵.">Складывать можно, только приведя к одному порядку. Три на десять в пятой — это тридцать на десять в четвёртой. Плюс два на десять в четвёртой — тридцать два на десять в четвёртой.</p>
+    <div class="h" data-at="0+0.2">Сложение</div>
+    <div class="note" style="margin-top: 40px" data-at="1">сначала — к одному порядку</div>
+    <div class="m" style="font-size: 84px; margin-top: 50px" data-at="1:Три на">3 · 10^{5} + 2 · 10^{4}</div>
+    <div class="m" style="font-size: 84px; margin-top: 30px" data-at="1:это тридцать">= 30 · 10^{4} + 2 · 10^{4} <span data-at="1:тридцать два">= 32 · 10^{4} = <span class="blue">3,2 · 10^{5}</span></span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

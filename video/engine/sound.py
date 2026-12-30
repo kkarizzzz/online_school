@@ -17,17 +17,6 @@ def _noise(n, seed):
     return [rnd.uniform(-1, 1) for _ in range(n)]
 
 
-def _pop():
-    n = int(0.16 * RATE)
-    out, ph = [], 0.0
-    for i in range(n):
-        t = i / RATE
-        f = 600 + 700 * math.exp(-t / 0.025)
-        ph += TAU * f / RATE
-        out.append(math.sin(ph) * math.exp(-t / 0.035) * min(1, t / 0.002))
-    return out, 0.20
-
-
 def _tick():
     n = int(0.06 * RATE)
     return [math.sin(TAU * 1700 * i / RATE) * math.exp(-i / RATE / 0.012) for i in range(n)], 0.07
@@ -71,7 +60,7 @@ def _pen():
 
 
 # эффект: (функция, сдвиг начала относительно события, с) — шорох шторки центрируется на смене сцены
-SFX = {"pop": (_pop, 0.0), "tick": (_tick, 0.0), "chime": (_chime, 0.0),
+SFX = {"tick": (_tick, 0.0), "chime": (_chime, 0.0),
        "whoosh": (_whoosh, -0.38), "scratch": (_scratch, 0.0), "pen": (_pen, 0.0)}
 
 # Am – F – C – G, по 4 с на аккорд
@@ -107,16 +96,62 @@ def _pad_loop():
     return [x / peak for x in out]
 
 
+ARP_BPM = 84
+# C – G – Am – F, по такту на аккорд; ноты арпеджио восьмыми
+ARP_CHORDS = [
+    (65.41, [261.63, 329.63, 392.00, 523.25]),
+    (49.00, [246.94, 293.66, 392.00, 493.88]),
+    (55.00, [261.63, 329.63, 440.00, 523.25]),
+    (43.65, [261.63, 349.23, 440.00, 523.25]),
+]
+ARP_PATTERN = [0, 2, 1, 3, 2, 1, 3, 2]
+
+
+def _arp_loop():
+    """Петля лёгкого арпеджио (C–G–Am–F): «щипковые» ноты с затуханием и мягкий бас. Бесшовная — хвосты переходят через конец"""
+    beat = 60 / ARP_BPM
+    bar = 4 * beat
+    n = int(bar * len(ARP_CHORDS) * RATE)
+    out = [0.0] * n
+    note_len = int(1.6 * RATE)
+    for c, (bass, notes) in enumerate(ARP_CHORDS):
+        bar0 = c * bar
+        for k, idx in enumerate(ARP_PATTERN):
+            f = notes[idx]
+            start = int((bar0 + k * beat / 2) * RATE)
+            amp = 0.30 if k % 2 == 0 else 0.22          # сильные доли чуть громче
+            for i in range(note_len):
+                t = i / RATE
+                env = min(1, t / 0.006) * math.exp(-t / 0.42)
+                s = (math.sin(TAU * f * t) + 0.35 * math.sin(TAU * 2 * f * t) * math.exp(-t / 0.15)
+                     + 0.12 * math.sin(TAU * 3 * f * t) * math.exp(-t / 0.08))
+                out[(start + i) % n] += s * env * amp
+        # бас: мягкая атака, держится весь такт
+        bstart, blen = int(bar0 * RATE), int((bar + 0.6) * RATE)
+        for i in range(blen):
+            t = i / RATE
+            env = min(1, t / 0.25) * min(1, (blen / RATE - t) / 0.6)
+            out[(bstart + i) % n] += 0.35 * math.sin(TAU * bass * t) * env
+    y = 0.0
+    for i in range(n):  # срезаем резкие верха
+        y += 0.35 * (out[i] - y)
+        out[i] = y
+    peak = max(abs(x) for x in out)
+    return [x / peak for x in out]
+
+
+BEDS = {"pad": _pad_loop, "arp": _arp_loop}
+
 _cache = {}
 
 
 def _get(name):
     if name not in _cache:
-        _cache[name] = _pad_loop() if name == "pad" else SFX[name][0]()
+        _cache[name] = BEDS[name]() if name in BEDS else SFX[name][0]()
     return _cache[name]
 
 
-def mix(voice_clips, events, duration, out_path, music=0.07, sfx=1.0):
+def mix(voice_clips, events, duration, out_path, music=0.07, sfx=1.0, bed="pad"):
     """voice_clips: [(старт, wav, длительность)], events: [{"t", "kind"}] из stage.js."""
     n = int(duration * RATE) + 1
     buf = [0.0] * n
@@ -146,7 +181,7 @@ def mix(voice_clips, events, duration, out_path, music=0.07, sfx=1.0):
             for i in range(max(0, a - ramp), min(n, b + ramp)):
                 k = 1.0 if a <= i <= b else (1 - (a - i) / ramp if i < a else 1 - (i - b) / ramp)
                 duck[i] = min(duck[i], 1 - 0.45 * k)
-        loop = _get("pad")
+        loop = _get(bed)
         fade_in, fade_out = 2.0 * RATE, 2.5 * RATE
         for i in range(n):
             g = music * duck[i] * min(1, i / fade_in) * min(1, (n - i) / fade_out)

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Алгоритм Евклида</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .steps .m { font-size: 64px; line-height: 1.5; }
+  .sub { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-family: var(--font-serif); font-size: 54px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Идея
+       КАДР:
+         Прямоугольник 1071 × 462 нарезается на квадраты: сначала два квадрата 462×462, остаётся 147×462; затем три 147×147, остаётся 147×21; затем семь квадратов 21×21 — без остатка. Сторона 21 подсвечена.
+  -->
+  <section class="scene">
+    <p class="say">Для больших чисел раскладывать трудно. Две тысячи лет назад Евклид придумал способ проще.</p>
+    <p class="say" data-sub="НОД(a, b) = НОД(b, a mod b).">Главная идея: эн-о-дэ двух чисел равен эн-о-дэ меньшего числа и остатка от деления большего на меньшее.</p>
+    <div class="h" data-at="0+0.2">Алгоритм <em>Евклида</em></div>
+    <div class="row" style="margin-top: 40px; gap: 50px; align-items: center">
+      <svg width="1000" height="432" viewBox="0 0 1071 462" data-at="1~0.05">
+        <rect x="0" y="0" width="462" height="462" fill="var(--primary)" opacity=".18" stroke="var(--primary)" stroke-width="4"/>
+        <rect x="462" y="0" width="462" height="462" fill="var(--primary)" opacity=".18" stroke="var(--primary)" stroke-width="4"/>
+        <rect x="924" y="0" width="147" height="147" fill="var(--green)" opacity=".25" stroke="var(--green)" stroke-width="4"/>
+        <rect x="924" y="147" width="147" height="147" fill="var(--green)" opacity=".25" stroke="var(--green)" stroke-width="4"/>
+        <rect x="924" y="294" width="147" height="147" fill="var(--green)" opacity=".25" stroke="var(--green)" stroke-width="4"/>
+        <rect x="924" y="441" width="147" height="21" fill="var(--dark-red)" opacity=".5" stroke="var(--dark-red)" stroke-width="3"/>
+      </svg>
+      <div class="note" style="font-size: 34px" data-at="1+0.8">1071 × 462 режем на квадраты — сторона последнего: <b class="blue">21</b></div>
+    </div>
+    <div class="card glow" style="margin-top: 30px" data-at="2"><div class="m" style="font-size: 80px">НОД(a, b) = НОД(b, a mod b)</div></div>
+  </section>
+
+  <!-- 2. По шагам
+       КАДР:
+         Цепочка: НОД(1071, 462) → 1071 = 462 · 2 + 147 → НОД(462, 147) → 462 = 147 · 3 + 21 → НОД(147, 21) → 147 = 21 · 7 + 0 → ответ 21.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="1071 = 462 · 2 + 147.">Тысяча семьдесят один разделить на четыреста шестьдесят два: остаток сто сорок семь. Ищем эн-о-дэ четырёхсот шестидесяти двух и ста сорока семи.</p>
+    <p class="say" data-sub="462 = 147 · 3 + 21.">Четыреста шестьдесят два на сто сорок семь: остаток двадцать один.</p>
+    <p class="say" data-sub="НОД(1071, 462) = 21.">Сто сорок семь делится на двадцать один нацело. Последний ненулевой остаток — двадцать один. Это и есть ответ.</p>
+    <div class="h" data-at="0+0.2">По <em>шагам</em></div>
+    <div class="steps col" style="margin-top: 40px; gap: 10px">
+      <div class="m" data-at="1">1071 = 462 · 2 + <span class="hl b" data-hl="1:остаток">147</span> &nbsp;→&nbsp; НОД(462, 147)</div>
+      <div class="m" data-at="2">462 = 147 · 3 + <span class="hl b" data-hl="2:остаток">21</span> &nbsp;→&nbsp; НОД(147, 21)</div>
+      <div class="m" data-at="3">147 = 21 · 7 + 0</div>
+    </div>
+    <div class="card glow" style="margin-top: 30px" data-at="3:Последний"><div class="m md">НОД(1071, 462) = <span class="blue">21</span></div></div>
+  </section>
+
+  <!-- 3. Вычитанием
+       КАДР:
+         НОД(56, 21) вычитаниями: (56, 21) → (35, 21) → (14, 21) → (14, 7) → (7, 7) → 7.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="НОД(56, 21) = 7.">Можно и без деления: вычитайте из большего числа меньшее, пока числа не станут равны. Пятьдесят шесть и двадцать один приходят к семи.</p>
+    <div class="h" data-at="0+0.2">Вычитанием</div>
+    <div class="sub" style="margin-top: 70px" data-at="1:Пятьдесят~0.25">
+      <span class="chip">(56, 21)</span><span>→</span><span class="chip">(35, 21)</span><span>→</span><span class="chip">(14, 21)</span><span>→</span><span class="chip">(14, 7)</span><span>→</span><span class="chip">(7, 7)</span>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="1">из большего вычитаем меньшее, пока числа не равны</div>
+    <div class="row" style="margin-top: 40px; gap: 20px" data-at="1:Пятьдесят~0.6">
+      <div class="card" style="flex: 1"><div class="m md">56 − 21 = 35</div></div>
+      <div class="card" style="flex: 1"><div class="m md">35 − 21 = 14</div></div>
+      <div class="card" style="flex: 1"><div class="m md">21 − 14 = 7</div></div>
+      <div class="card" style="flex: 1"><div class="m md">14 − 7 = 7</div></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1:к семи">НОД(56, 21) = <span class="blue">7</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

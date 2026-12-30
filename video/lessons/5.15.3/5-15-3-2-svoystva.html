@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Свойства дисперсии</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .dt { display: grid; gap: 14px; justify-content: center; }
+  .dt .c { min-width: 170px; padding: 16px 10px; border: 3px solid #cfd3da; border-radius: 16px; text-align: center; background: #fff; }
+  .dt .c.hd { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .dt .c.hd .m { color: #fff; }
+  .sp { display: flex; justify-content: center; align-items: center; gap: 70px; margin-top: 30px; }
+  .tag { font-size: 40px; font-weight: 700; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Сдвиг и растяжение
+       КАДР:
+         Гистограмма сдвигается вправо — ширина та же; затем растягивается вдвое — ширина вдвое больше.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="D(aX + b) = a²D(X).">Если ко всем значениям прибавить число, разброс не изменится. А при умножении на число дисперсия умножается на его квадрат.</p>
+    <div class="h" data-at="0+0.2">Сдвиг и <em>растяжение</em></div>
+    <div class="sp" style="margin-top:30px;gap:70px;align-items:flex-end"><div class="col" style="align-items:center;gap:14px" data-at="0+0.3"><svg width="480" height="360" viewBox="0 0 480 360" style="overflow:visible"><line x1="0" y1="300" x2="480" y2="300" stroke="#6c7077" stroke-width="3"/><rect x="0.0" y="246.0" width="86.4" height="54.0" rx="6" fill="var(--primary)"/><text x="43.2" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">1</text><rect x="98.4" y="138.0" width="86.4" height="162.0" rx="6" fill="var(--primary)"/><text x="141.6" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">2</text><rect x="196.8" y="30.0" width="86.4" height="270.0" rx="6" fill="var(--primary)"/><text x="240.0" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">3</text><rect x="295.2" y="138.0" width="86.4" height="162.0" rx="6" fill="var(--primary)"/><text x="338.4" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">4</text><rect x="393.6" y="246.0" width="86.4" height="54.0" rx="6" fill="var(--primary)"/><text x="436.8" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">5</text></svg><div class="tag"><div class="m" style="font-size:56px;"><i>X</i></div></div><div class="m" style="font-size:60px;color:var(--primary)"><i>D</i>(<i>X</i>)</div></div><div class="col" style="align-items:center;gap:14px" data-at="1:прибавить"><svg width="480" height="360" viewBox="0 0 480 360" style="overflow:visible"><line x1="0" y1="300" x2="480" y2="300" stroke="#6c7077" stroke-width="3"/><rect x="0.0" y="246.0" width="86.4" height="54.0" rx="6" fill="var(--green)"/><text x="43.2" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">4</text><rect x="98.4" y="138.0" width="86.4" height="162.0" rx="6" fill="var(--green)"/><text x="141.6" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">5</text><rect x="196.8" y="30.0" width="86.4" height="270.0" rx="6" fill="var(--green)"/><text x="240.0" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">6</text><rect x="295.2" y="138.0" width="86.4" height="162.0" rx="6" fill="var(--green)"/><text x="338.4" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">7</text><rect x="393.6" y="246.0" width="86.4" height="54.0" rx="6" fill="var(--green)"/><text x="436.8" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">8</text></svg><div class="tag"><div class="m" style="font-size:56px;"><i>X</i> + 3</div></div><div class="m" style="font-size:60px;color:var(--green)"><i>D</i> — та же</div></div><div class="col" style="align-items:center;gap:14px" data-at="1:умножении"><svg width="480" height="360" viewBox="0 0 480 360" style="overflow:visible"><line x1="0" y1="300" x2="480" y2="300" stroke="#6c7077" stroke-width="3"/><rect x="0.0" y="246.0" width="86.4" height="54.0" rx="6" fill="var(--dark-red)"/><text x="43.2" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">2</text><rect x="98.4" y="138.0" width="86.4" height="162.0" rx="6" fill="var(--dark-red)"/><text x="141.6" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">4</text><rect x="196.8" y="30.0" width="86.4" height="270.0" rx="6" fill="var(--dark-red)"/><text x="240.0" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">6</text><rect x="295.2" y="138.0" width="86.4" height="162.0" rx="6" fill="var(--dark-red)"/><text x="338.4" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">8</text><rect x="393.6" y="246.0" width="86.4" height="54.0" rx="6" fill="var(--dark-red)"/><text x="436.8" y="342" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">10</text></svg><div class="tag"><div class="m" style="font-size:56px;">2<i>X</i></div></div><div class="m" style="font-size:60px;color:var(--dark-red)"><i>D</i> → 4<i>D</i></div></div></div><div class="card glow" style="margin:50px auto 0;width:1100px;text-align:center" data-at="1:дисперсия"><div class="m" style="font-size:84px;"><i>D</i>(<i>aX</i> + <i>b</i>) = <i>a</i>^{2}<i>D</i>(<i>X</i>)</div></div>
+  </section>
+
+  <!-- 2. Сумма независимых
+       КАДР:
+         D(X + Y) = D(X) + D(Y) с пометкой «если X и Y независимы».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="D(X ± Y) = D(X) + D(Y).">Для независимых величин дисперсии складываются. Это верно и для разности: дисперсии тоже складываются.</p>
+    <p class="say">Почему для разности тоже плюс? Минус перед игреком — это умножение на минус один, а при умножении дисперсия умножается на квадрат числа, то есть на единицу.</p>
+    <div class="h" data-at="0+0.2">Сумма <em>и разность</em></div>
+    <div class="card glow" style="margin:40px auto 0;width:1500px;text-align:center" data-at="1"><div class="label">если X и Y независимы</div><div class="m" style="font-size:84px;"><i>D</i>(<i>X</i> ± <i>Y</i>) = <i>D</i>(<i>X</i>) + <i>D</i>(<i>Y</i>)</div></div><div class="col" style="margin-top:50px;gap:30px;align-items:center"><div class="m" style="font-size:72px" data-at="2:минус">−<i>Y</i> = (−1)·<i>Y</i></div><div class="m" style="font-size:72px" data-at="2:дисперсия"><i>D</i>(−<i>Y</i>) = (−1)^{2}<i>D</i>(<i>Y</i>) = <span class="blue hl" data-hl="2:единицу"><i>D</i>(<i>Y</i>)</span></div><div class="m" style="font-size:72px" data-at="2:единицу"><i>D</i>(<i>X</i> − <i>Y</i>) = <i>D</i>(<i>X</i>) <span class="red">+</span> <i>D</i>(<i>Y</i>)</div></div>
+  </section>
+
+  <!-- 3. Частая ловушка
+       КАДР:
+         Зачёркнутая запись D(2X) = 2D(X), рядом верная D(2X) = 4D(X); ниже σ(2X) = 2σ(X).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="D(2X) = 4D(X).">Главная ошибка — забыть квадрат множителя. Удвоили величину — дисперсия выросла в четыре раза.</p>
+    <p class="say" data-sub="σ(2X) = 2σ(X).">А стандартное отклонение, наоборот, растёт ровно во столько раз, во сколько выросла величина.</p>
+    <div class="h" data-at="0+0.2">Главная <em>ошибка</em></div>
+    <div class="sp" style="margin-top:50px;gap:60px;align-items:stretch"><div class="card bad" data-at="1" style="text-align:center;padding:40px 50px"><div class="label">неверно</div><div class="m" style="font-size:80px"><span class="hl strike" data-hl="1:забыть"><i>D</i>(2<i>X</i>) = 2<i>D</i>(<i>X</i>)</span></div></div><div class="card glow" data-at="1:выросла" style="text-align:center;padding:40px 50px"><div class="label">верно</div><div class="m" style="font-size:80px;"><i>D</i>(2<i>X</i>) = <span class="blue">4</span><i>D</i>(<i>X</i>)</div></div></div><div class="card" style="margin:50px auto 0;width:1100px;text-align:center" data-at="2"><div class="label">стандартное отклонение</div><div class="m" style="font-size:84px;">σ(2<i>X</i>) = 2σ(<i>X</i>)</div><div class="note" style="font-size:36px">растёт во столько раз, во сколько выросла величина</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

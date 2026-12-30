@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>По последним цифрам</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .big { font-family: var(--font-serif); font-size: 150px; letter-spacing: 2px; text-align: center; }
+  .checks { display: flex; gap: 26px; justify-content: center; margin-top: 50px; }
+  .checks .chip { font-size: 44px; padding: 14px 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Огромное число 7 352 918 640 на экране. Вопрос: «Делится на 2? на 5? на 4? на 8?» — ответы появляются галочками без вычислений.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say">Делится ли это огромное число на два, на пять, на восемь? Ответить можно за секунду, не деля столбиком.</p>
+    <div class="big" style="margin-top: 110px" data-at="1~0.05">7 352 918 640</div>
+    <div class="checks">
+      <span class="chip green" data-at="1:на два">: 2 ✓</span>
+      <span class="chip green" data-at="1:на пять">: 5 ✓</span>
+      <span class="chip green" data-at="1:на восемь">: 8 ✓</span>
+    </div>
+    <div class="note" style="text-align: center; margin-top: 40px" data-at="1:не деля">без деления столбиком</div>
+    <div class="row" style="margin-top: 60px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:на два"><div class="label">На 2 и 5</div><div class="m md">последняя цифра 0</div></div>
+      <div class="card" style="flex: 1" data-at="1:на восемь"><div class="label">На 8</div><div class="m md">три последние: 640</div></div>
+    </div>
+  </section>
+
+  <!-- 2. На два, пять, десять
+       КАДР:
+         Последняя цифра числа подсвечивается. Правила-чипы: «на 2 — последняя цифра чётная», «на 5 — оканчивается на 0 или 5», «на 10 — оканчивается на 0».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">На два делятся числа с чётной последней цифрой. На пять — оканчивающиеся на ноль или пять. На десять — оканчивающиеся на ноль.</p>
+    <div class="h" data-at="0+0.2">На 2, 5 <em>и 10</em></div>
+    <div class="big" style="font-size: 120px; margin-top: 40px" data-at="1~0.05">7 352 918 64<span class="hl b" data-hl="1">0</span></div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:На два"><div class="label">На 2</div><div class="note" style="font-size: 36px">последняя цифра чётная</div></div>
+      <div class="card" style="flex: 1" data-at="1:На пять"><div class="label">На 5</div><div class="note" style="font-size: 36px">оканчивается на 0 или 5</div></div>
+      <div class="card" style="flex: 1" data-at="1:На десять"><div class="label">На 10</div><div class="note" style="font-size: 36px">оканчивается на 0</div></div>
+    </div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:На два"><div class="m md">0 — чётная ✓</div></div>
+      <div class="card" style="flex: 1" data-at="1:На пять"><div class="m md">0 — подходит ✓</div></div>
+      <div class="card" style="flex: 1" data-at="1:На десять"><div class="m md">0 — подходит ✓</div></div>
+    </div>
+  </section>
+
+  <!-- 3. На четыре и восемь
+       КАДР:
+         У числа 7 352 918 640 подсвечиваются две последние цифры «40» (делится на 4 ✓), затем три «640» (640 = 8 · 80 ✓).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="На 4: две последние цифры. 40 : 4 = 10.">На четыре: число делится на четыре, если на четыре делится число из двух последних цифр. Сорок делится — значит, и всё число делится.</p>
+    <p class="say" data-sub="На 8: три последние цифры. 640 : 8 = 80.">На восемь — смотрим на три последние цифры. Шестьсот сорок делится на восемь.</p>
+    <p class="say">Почему так? Сто делится на четыре, а тысяча — на восемь, поэтому всё, что стоит левее, на ответ не влияет.</p>
+    <div class="h" data-at="0+0.2">На 4 <em>и 8</em></div>
+    <div class="big" style="font-size: 120px; margin-top: 40px" data-at="1~0.05">7 352 918 <span class="hl" data-hl="2">6</span><span class="hl b" data-hl="1">40</span></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:Сорок"><div class="label">На 4 — две последние цифры</div><div class="m md">40 : 4 = <span class="blue">10</span></div></div>
+      <div class="card" style="flex: 1" data-at="2"><div class="label">На 8 — три последние цифры</div><div class="m md">640 : 8 = <span class="blue">80</span></div></div>
+    </div>
+    <div class="odz" data-at="3"><span class="chip">100 = 4 · 25</span><span class="chip">1000 = 8 · 125</span><span class="note">остальные цифры не влияют</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

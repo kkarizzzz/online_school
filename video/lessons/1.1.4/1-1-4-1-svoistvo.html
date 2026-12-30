@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Одна и та же доля — разные записи</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Две одинаковые пиццы: левая разрезана на 2 части, закрашена 1; правая разрезана на 4, закрашено 2. Подписи 1/2 и 2/4, между ними знак «=».
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="1/2 и 2/4 пиццы — одно и то же.">Половина пиццы и две четверти пиццы — это одно и то же количество.</p>
+    <p class="say">Запись разная, а доля одна. Почему так?</p>
+    <div class="row" style="margin-top: 60px; align-items: center; justify-content: center; gap: 70px">
+      <div class="col" style="align-items: center; gap: 30px" data-at="1~0.05">
+        <div class="fig-pie" data-n="2" data-fill="1" data-fill-at="1~0.1" data-size="400"></div>
+        <div class="m lg">\frac{1}{2}</div>
+      </div>
+      <div class="m" style="font-size: 160px" data-at="1:одно и то же">=</div>
+      <div class="col" style="align-items: center; gap: 30px" data-at="1:две четверти">
+        <div class="fig-pie" data-n="4" data-fill="2" data-fill-at="1:две четверти+0.2" data-size="400"></div>
+        <div class="m lg">\frac{2}{4}</div>
+      </div>
+    </div>
+    <div class="note" style="text-align: center; margin-top: 40px; font-size: 36px" data-at="2">запись разная — доля одна. <span class="blue">Почему?</span></div>
+  </section>
+
+  <!-- 2. Свойство
+       КАДР:
+         Карточка «Основное свойство дроби»: a/b = (a·k)/(b·k) = (a:k)/(b:k), k ≠ 0. Под ней пример 1/2 = (1·2)/(2·2) = 2/4 со стрелками «·2» сверху и снизу.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a/b = (a·k)/(b·k), k ≠ 0.">Основное свойство дроби: если числитель и знаменатель умножить или разделить на одно и то же число, не равное нулю, дробь не изменится.</p>
+    <p class="say" data-sub="Частей больше, но каждая мельче — доля та же.">Мы режем каждый кусок на несколько частей: кусков становится больше, но и сами они мельче.</p>
+    <div class="h" data-at="0+0.2">Основное свойство <em>дроби</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1~0.05" data-focus="1:не изменится" data-focus-end="2">
+      <div class="label">Для любого k ≠ 0</div>
+      <div class="m" style="font-size: 110px">\frac{a}{b} <span class="op">=</span> \frac{a<span class="blue">·k</span>}{b<span class="blue">·k</span>} <span class="op">=</span> \frac{a<span class="blue">:k</span>}{b<span class="blue">:k</span>}</div>
+    </div>
+    <div class="row" style="margin-top: 36px; align-items: center; gap: 60px">
+      <div class="card" style="flex: 1" data-at="2">
+        <div class="label">Пример</div>
+        <div class="m md">\frac{1}{2} <span class="op">=</span> \frac{1·2}{2·2} <span class="op">=</span> \frac{2}{4}</div>
+      </div>
+      <div class="note" style="flex: 1" data-at="2:мельче">кусков становится больше, но каждый — мельче</div>
+    </div>
+  </section>
+
+  <!-- 3. Два применения
+       КАДР:
+         Две стрелки от свойства: влево «делим → сокращение», вправо «умножаем → новый знаменатель». Каждая подсвечивается на своей фразе.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Делим числитель и знаменатель — это сокращение дроби.</p>
+    <p class="say">Умножаем — это приведение к новому знаменателю. Разберём оба действия.</p>
+    <div class="h" data-at="0+0.2">Два <em>применения</em></div>
+    <div class="row" style="margin-top: 70px">
+      <div class="card glow" style="flex: 1" data-at="1">
+        <div class="label"><span class="num">:</span>Делим</div>
+        <div class="h" style="font-size: 64px; margin-top: 0">Сокращение</div>
+        <div class="m md" style="margin-top: 30px">\frac{6}{8} <span class="op">=</span> \frac{3}{4}</div>
+      </div>
+      <div class="card glow" style="flex: 1" data-at="2">
+        <div class="label"><span class="num">·</span>Умножаем</div>
+        <div class="h" style="font-size: 64px; margin-top: 0">Новый знаменатель</div>
+        <div class="m md" style="margin-top: 30px">\frac{3}{4} <span class="op">=</span> \frac{6}{8}</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

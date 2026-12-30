@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что даёт разложение</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .dt { display: grid; grid-template-columns: 110px repeat(3, 130px); grid-auto-rows: 86px; font-family: var(--font-serif); font-size: 46px; text-align: center; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-primary); }
+  .dt > div { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); }
+  .dt .hd { background: var(--bg-secondary); color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Делители из разложения
+       КАДР:
+         72 = 2³ · 3². Таблица: строки 2⁰, 2¹, 2², 2³, столбцы 3⁰, 3¹, 3²; в клетках произведения — все 12 делителей 72.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="72 = 2³ · 3².">Из разложения сразу видны все делители. Каждый делитель семидесяти двух — это два в степени от нуля до трёх, умноженное на три в степени от нуля до двух.</p>
+    <div class="h" data-at="0+0.2">Делители <em>из разложения</em></div>
+    <div class="row" style="margin-top: 30px; gap: 90px; align-items: center">
+      <div class="dt" data-at="1:Каждый~0.04">
+        <div class="hd">·</div><div class="hd"><span class="m">3^{0}</span></div><div class="hd"><span class="m">3^{1}</span></div><div class="hd"><span class="m">3^{2}</span></div>
+        <div class="hd"><span class="m">2^{0}</span></div><div>1</div><div>3</div><div>9</div>
+        <div class="hd"><span class="m">2^{1}</span></div><div>2</div><div>6</div><div>18</div>
+        <div class="hd"><span class="m">2^{2}</span></div><div>4</div><div>12</div><div>36</div>
+        <div class="hd"><span class="m">2^{3}</span></div><div>8</div><div>24</div><div>72</div>
+      </div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 110px" data-at="1~0.05">72 = 2^{3} · 3^{2}</div>
+        <div class="note" data-at="1:от нуля">все 12 делителей — в таблице</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Число делителей
+       КАДР:
+         Формула: если n = p^a · q^b, то число делителей (a + 1)(b + 1). Для 72: (3 + 1)(2 + 1) = 12.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="n = p^a · q^b → (a + 1)(b + 1) делителей.">Отсюда формула числа делителей: к каждому показателю прибавляем единицу и перемножаем.</p>
+    <p class="say" data-sub="72: (3 + 1)(2 + 1) = 12.">У семидесяти двух — четыре на три, двенадцать делителей.</p>
+    <div class="h" data-at="0+0.2">Число <em>делителей</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="m" style="font-size: 90px">n = p^{a} · q^{b} &nbsp;→&nbsp; (a + 1)(b + 1)</div></div>
+    <div class="m" style="font-size: 100px; margin-top: 60px" data-at="2">72: (3 + 1)(2 + 1) <span class="op">=</span> <span class="blue">12</span></div>
+  </section>
+
+  <!-- 3. Квадраты и кубы
+       КАДР:
+         144 = 2⁴ · 3² — все показатели чётные → полный квадрат (12²). 216 = 2³ · 3³ — показатели кратны 3 → куб (6³).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="144 = 2⁴ · 3² = 12².">Ещё по разложению видно, когда число — точный квадрат: все показатели чётные. Сто сорок четыре — это два в четвёртой на три в квадрате, то есть двенадцать в квадрате.</p>
+    <div class="h" data-at="0+0.2">Квадраты <em>и кубы</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="label">Все показатели чётные — точный квадрат</div><div class="m" style="font-size: 100px">144 = 2^{<span class="hl b" data-hl="1:в четвёртой">4</span>} · 3^{<span class="hl b" data-hl="1:в квадрате">2</span>} = <span class="blue" data-at="1:двенадцать">12^{2}</span></div></div>
+    <div class="card" style="margin-top: 30px" data-at="1+1.5"><div class="label">Показатели кратны 3 — точный куб</div><div class="m" style="font-size: 100px">216 = 2^{3} · 3^{3} = <span class="blue">6^{3}</span></div></div>
+    <div class="row" style="margin-top: 30px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:двенадцать"><div class="label">Проверка</div><div class="m md">12 · 12 = 144</div></div>
+      <div class="card" style="flex: 1" data-at="1+1.5"><div class="label">Проверка</div><div class="m md">6 · 6 · 6 = 216</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

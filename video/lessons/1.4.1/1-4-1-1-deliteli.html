@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Делители и кратные</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .piles { display: flex; gap: 40px; align-items: flex-end; }
+  .pile { display: grid; gap: 10px; padding: 18px; border-radius: 20px; background: var(--bg-primary); border: 1px solid var(--border-color); }
+  .pile i { width: 46px; height: 46px; border-radius: 50%; background: var(--primary); display: block; }
+  .pile i.x { background: var(--dark-red); }
+  .divs { display: flex; gap: 22px; }
+  .divs .chip { font-size: 56px; padding: 14px 34px; font-family: var(--font-serif); }
+  .tape { display: flex; gap: 22px; white-space: nowrap; font-family: var(--font-serif); font-size: 70px; }
+  .tape span { padding: 16px 30px; border-radius: 20px; background: var(--bg-primary); border: 1px solid var(--border-color); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         12 конфет раскладываются на равные кучки: 1×12, 2×6, 3×4, 4×3, 6×2, 12×1. Неудачная попытка разложить на 5 кучек — одна конфета лишняя, красная.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say">Двенадцать конфет можно поровну разложить на две, три, четыре, шесть кучек. А на пять — нельзя, одна останется лишней.</p>
+    <div class="h" data-at="0+0.2">12 <em>конфет</em></div>
+    <div class="row" style="margin-top: 50px; gap: 60px; align-items: flex-end">
+      <div class="col" style="gap: 16px" data-at="1~0.05">
+        <div class="piles">
+          <div class="pile" style="grid-template-columns: repeat(2, 46px)"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pile" style="grid-template-columns: repeat(2, 46px)"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="label">2 кучки по 6</div>
+      </div>
+      <div class="col" style="gap: 16px" data-at="1:три">
+        <div class="piles">
+          <div class="pile" style="grid-template-columns: repeat(2, 46px)"><i></i><i></i><i></i><i></i></div>
+          <div class="pile" style="grid-template-columns: repeat(2, 46px)"><i></i><i></i><i></i><i></i></div>
+          <div class="pile" style="grid-template-columns: repeat(2, 46px)"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="label">3 кучки по 4</div>
+      </div>
+      <div class="col" style="gap: 16px" data-at="1:на пять">
+        <div class="piles">
+          <div class="pile" style="grid-template-columns: 46px"><i></i><i></i></div>
+          <div class="pile" style="grid-template-columns: 46px"><i></i><i></i></div>
+          <div class="pile" style="grid-template-columns: 46px"><i></i><i></i></div>
+          <div class="pile" style="grid-template-columns: 46px"><i></i><i></i></div>
+          <div class="pile" style="grid-template-columns: 46px"><i></i><i></i></div>
+          <div class="pile" style="grid-template-columns: 46px; border-color: var(--dark-red)"><i class="x"></i></div>
+        </div>
+        <div class="label" style="color: var(--dark-red)">5 кучек — одна лишняя</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 70px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1~0.05"><div class="m md">12 : 2 = 6</div></div>
+      <div class="card" style="flex: 1" data-at="1:три"><div class="m md">12 : 3 = 4</div></div>
+      <div class="card bad" style="flex: 1" data-at="1:на пять"><div class="m md">12 : 5 — нацело не делится</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Делитель
+       КАДР:
+         Определение: «b — делитель a, если a делится на b без остатка». Делители 12: 1, 2, 3, 4, 6, 12 выстраиваются в ряд.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Делитель числа а — это натуральное число, на которое а делится без остатка.</p>
+    <p class="say" data-sub="Делители 12: 1, 2, 3, 4, 6, 12.">У двенадцати шесть делителей: один, два, три, четыре, шесть и двенадцать.</p>
+    <p class="say">Единица и само число — делители всегда.</p>
+    <div class="h" data-at="0+0.2">Делитель</div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="note" style="font-size: 40px; color: var(--text-primary)"><b>b</b> — делитель <b>a</b>, если <b>a</b> делится на <b>b</b> без остатка</div></div>
+    <div class="label" style="margin-top: 50px" data-at="2">Делители 12</div>
+    <div class="divs" style="margin-top: 20px">
+      <span class="chip" data-at="2:один"><span class="hl" data-hl="3">1</span></span>
+      <span class="chip" data-at="2:два">2</span>
+      <span class="chip" data-at="2:три">3</span>
+      <span class="chip" data-at="2:четыре">4</span>
+      <span class="chip" data-at="2:шесть и">6</span>
+      <span class="chip" data-at="2:двенадцать"><span class="hl" data-hl="3:само число">12</span></span>
+    </div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">Проверка</div><div class="m md">12 : 4 = 3 — без остатка</div></div>
+      <div class="card" style="flex: 1" data-at="3"><div class="label">Всегда делители</div><div class="m md">1 и само число</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Ищем парами
+       КАДР:
+         Делители 36 выписываются парами-дугами: 1·36, 2·18, 3·12, 4·9, 6·6. Остановка на 6 с подписью «дошли до √36 — дальше пары повторяются».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="36 = 1·36 = 2·18 = 3·12 = 4·9 = 6·6.">Чтобы не пропустить ни одного делителя, ищите их парами. Тридцать шесть — это один на тридцать шесть, два на восемнадцать, три на двенадцать, четыре на девять, шесть на шесть.</p>
+    <p class="say">Когда множители в паре встретились, можно остановиться: дальше пары повторяются.</p>
+    <div class="h" data-at="0+0.2">Ищем <em>парами</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 60px" data-at="1~0.05">36 =</div>
+    <div class="row" style="margin-top: 30px; gap: 22px">
+      <div class="card" style="flex: 1" data-at="1:один на"><div class="m md">1 · 36</div></div>
+      <div class="card" style="flex: 1" data-at="1:два на"><div class="m md">2 · 18</div></div>
+      <div class="card" style="flex: 1" data-at="1:три на"><div class="m md">3 · 12</div></div>
+      <div class="card" style="flex: 1" data-at="1:четыре на"><div class="m md">4 · 9</div></div>
+      <div class="card glow" style="flex: 1" data-at="1:шесть на"><div class="m md">6 · 6</div></div>
+    </div>
+    <div class="odz" data-at="2"><span class="chip green">множители встретились — стоп</span><span class="note">дальше пары повторяются: 9 · 4, 12 · 3, …</span></div>
+  </section>
+
+  <!-- 4. Кратные
+       КАДР:
+         Лента кратных 7: 7, 14, 21, 28, 35, … уходит за край экрана. Подпись «кратных бесконечно много, делителей — конечное число».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="Кратные 7: 7, 14, 21, 28, …">Обратное понятие — кратное. Кратное числа а — это число, которое делится на а. Кратные семи: семь, четырнадцать, двадцать один и так далее.</p>
+    <p class="say">Делителей у числа конечное количество, а кратных — бесконечно много.</p>
+    <div class="h" data-at="0+0.2">Кратные</div>
+    <div class="card" style="margin-top: 40px" data-at="1"><div class="note" style="font-size: 40px; color: var(--text-primary)">кратное числа <b>a</b> — число, которое делится на <b>a</b></div></div>
+    <div class="label" style="margin-top: 40px" data-at="1:Кратные семи">Кратные 7</div>
+    <div class="tape" style="margin-top: 20px" data-at="1:Кратные семи~0.12"><span>7</span><span>14</span><span>21</span><span>28</span><span>35</span><span>42</span><span>49</span><span>56</span><span>63</span></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">Делителей</div><div class="m md">конечно</div></div>
+      <div class="card" style="flex: 1" data-at="2:кратных"><div class="label">Кратных</div><div class="m md">∞</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

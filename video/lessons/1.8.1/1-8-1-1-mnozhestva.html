@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>От натуральных до действительных</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .sets { position: relative; width: 1100px; height: 640px; }
+  .sets .ring { position: absolute; border-radius: 50%; border: 5px solid; display: flex; align-items: flex-start; justify-content: center; padding-top: 14px; font-family: var(--font-serif); font-size: 54px; font-weight: 600; }
+  .sets .num { position: absolute; font-family: var(--font-serif); font-size: 34px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Натуральные
+       КАДР:
+         Вложенные круги-«матрёшки» появляются по очереди. Первый, самый маленький: N = {1, 2, 3, …}.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="N = {1, 2, 3, …}.">Числа, которыми мы считаем предметы, — один, два, три и так далее, — называются натуральными. Их обозначают буквой эн.</p>
+    <div class="h" data-at="0+0.2">Натуральные</div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="sets" style="width: 520px; height: 520px">
+        <div class="ring" style="left: 110px; top: 110px; width: 300px; height: 300px; border-color: var(--primary); color: var(--primary); background: rgba(21,26,240,.05)" data-at="1~0.05">N</div>
+      </div>
+      <div class="m" style="font-size: 100px" data-at="1:один">N = {1, 2, 3, …}</div>
+    </div>
+  </section>
+
+  <!-- 2. Целые
+       КАДР:
+         Круг Z охватывает N, добавляются 0, −1, −2, …
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="Z = {…, −2, −1, 0, 1, 2, …}.">Добавим ноль и отрицательные числа — получим целые числа, множество зет.</p>
+    <div class="h" data-at="0+0.2">Целые</div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <div class="sets" style="width: 600px; height: 600px">
+        <div class="ring" style="left: 80px; top: 80px; width: 440px; height: 440px; border-color: var(--green); color: var(--green)" data-at="1~0.05">Z</div>
+        <div class="ring" style="left: 170px; top: 190px; width: 260px; height: 260px; border-color: var(--primary); color: var(--primary)">N</div>
+      </div>
+      <div class="m" style="font-size: 76px" data-at="1:получим">Z = {…, −2, −1, 0, 1, 2, …}</div>
+    </div>
+  </section>
+
+  <!-- 3. Рациональные
+       КАДР:
+         Круг Q: дроби m/n, примеры 1/2, −3/4, 0,25, 0,(3). Подпись «конечные или периодические десятичные».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="Q = {m/n : m ∈ Z, n ∈ N}.">Рациональные числа — это все дроби вида эм делить на эн, где эм — целое, а эн — натуральное. Обозначают буквой ку.</p>
+    <p class="say" data-sub="0,25; 0,(3) = 1/3.">В десятичной записи рациональное число — это конечная или периодическая дробь.</p>
+    <div class="h" data-at="0+0.2">Рациональные</div>
+    <div class="row" style="margin-top: 30px; gap: 60px; align-items: center">
+      <div class="sets" style="width: 640px; height: 640px">
+        <div class="ring" style="left: 20px; top: 20px; width: 600px; height: 600px; border-color: #e9a23b; color: #e9a23b" data-at="1~0.05">Q</div>
+        <div class="ring" style="left: 110px; top: 120px; width: 420px; height: 420px; border-color: var(--green); color: var(--green)">Z</div>
+        <div class="ring" style="left: 190px; top: 220px; width: 260px; height: 260px; border-color: var(--primary); color: var(--primary)">N</div>
+      </div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 80px" data-at="1:Обозначают">Q: \frac{m}{n}, &nbsp;m ∈ Z, n ∈ N</div>
+        <div class="m" style="font-size: 70px" data-at="2">0,25; &nbsp;0,(3) = \frac{1}{3}</div>
+        <span class="chip" style="font-size: 32px" data-at="2:конечная">конечные или периодические</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Иррациональные
+       КАДР:
+         Отдельная область I: √2 = 1,41421356…, π = 3,14159…, e = 2,71828… Цифры бегут без повторения.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="√2, π, e — иррациональные.">Но есть числа, которые дробью не запишешь: корень из двух, пи. Их десятичная запись бесконечна и не повторяется. Это иррациональные числа.</p>
+    <div class="h" data-at="0+0.2">Иррациональные</div>
+    <div class="col" style="margin-top: 60px; gap: 30px">
+      <div class="m" style="font-size: 90px" data-at="1:корень из двух">\sqrt{2} = 1,41421356…</div>
+      <div class="m" style="font-size: 90px" data-at="1:корень из двух+0.8">π = 3,14159265…</div>
+      <span class="chip red" style="font-size: 36px" data-at="1:не повторяется">бесконечная и непериодическая запись</span>
+    </div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:дробью"><div class="m md">\sqrt{2} ≠ \frac{m}{n}</div></div>
+      <div class="card" style="flex: 1" data-at="1:дробью+0.8"><div class="m md">π ≠ \frac{m}{n}</div></div>
+    </div>
+  </section>
+
+  <!-- 5. Действительные
+       КАДР:
+         Большой круг R объединяет Q и I. Внизу цепочка N ⊂ Z ⊂ Q ⊂ R.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="R = Q ∪ I.">Рациональные и иррациональные вместе образуют действительные числа — эр. Это все точки числовой прямой.</p>
+    <p class="say" data-sub="N ⊂ Z ⊂ Q ⊂ R.">Каждое следующее множество содержит предыдущее: натуральные внутри целых, целые внутри рациональных, рациональные внутри действительных.</p>
+    <div class="h" data-at="0+0.2">Действительные</div>
+    <div class="row" style="margin-top: 30px; gap: 60px; align-items: center">
+      <div class="sets" style="width: 700px; height: 640px">
+        <div style="position: absolute; left: 0; top: 0; width: 700px; height: 640px; border-radius: 40px; border: 5px solid var(--dark-red); background: rgba(239,44,44,.04)" data-at="1~0.05"></div>
+        <span class="num" style="left: 24px; top: 14px; font-size: 54px; color: var(--dark-red); font-weight: 600" data-at="1~0.05">R</span>
+        <div class="ring" style="left: 60px; top: 70px; width: 500px; height: 500px; border-color: #e9a23b; color: #e9a23b">Q</div>
+        <div class="ring" style="left: 140px; top: 170px; width: 340px; height: 340px; border-color: var(--green); color: var(--green)">Z</div>
+        <div class="ring" style="left: 210px; top: 260px; width: 200px; height: 200px; border-color: var(--primary); color: var(--primary)">N</div>
+        <span class="num" style="left: 580px; top: 260px; font-size: 44px" data-at="1:иррациональные">√2</span>
+        <span class="num" style="left: 590px; top: 380px; font-size: 44px" data-at="1:иррациональные+0.3">π</span>
+      </div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 90px" data-at="1:Это все">R = Q ∪ I</div>
+        <div class="m" style="font-size: 90px" data-at="2"><span class="blue">N ⊂ Z ⊂ Q ⊂ R</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

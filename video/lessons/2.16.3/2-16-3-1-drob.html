@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Числитель и знаменатель</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Пример
+       КАДР:
+         (log₂(x + 1) − 1)/(3ˣ − 9) ≥ 0. ОДЗ: x > −1, x ≠ 2.
+  -->
+  <section class="scene">
+    <p class="say">Возьмём дробь: в числителе логарифм икс плюс один по основанию два минус один, в знаменателе три в степени икс минус девять. Сначала о-дэ-зэ: икс больше минус единицы и не равен двум.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="m" style="font-size: 110px; text-align: center; margin-top: 50px" data-at="1~0.1">\frac{log_{2}(x + 1) − 1}{3^{x} − 9} ≥ 0</div>
+    <div class="row" style="justify-content: center; gap: 50px; margin-top: 50px"><div class="card" data-at="1:Сначала"><div class="label">числитель</div><div class="m" style="font-size: 54px">x + 1 &gt; 0</div></div><div class="card" data-at="1:Сначала"><div class="label">знаменатель</div><div class="m" style="font-size: 54px">3^{x} − 9 ≠ 0 ⇒ x ≠ 2</div></div></div>
+    <div class="card glow" style="margin: 40px auto 0; width: fit-content" data-at="1:икс больше"><div class="label">ОДЗ</div><div class="m" style="font-size: 70px">x &gt; −1, <span class="red">x ≠ 2</span></div></div>
+  </section>
+
+  <!-- TODO: визуал по описанию КАДР, привязка data-at / data-hl к фразам -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(x − 1)/(x − 2) ≥ 0.">Числитель по знаку как икс минус один, знаменатель — как икс минус два. Положительные множители вроде двух можно просто отбросить.</p>
+    <div class="h" data-at="0+0.2">Замены</div>
+    <div class="row" style="justify-content: center; gap: 50px; margin-top: 20px"><div class="card" data-at="1:Числитель" style="width: 800px"><div class="label">числитель</div><div class="m" style="font-size: 46px">log_{2}(x + 1) − log_{2} 2 ⋍</div><div class="m" style="font-size: 46px">⋍ (2 − 1)(x + 1 − 2)</div><div class="m" style="font-size: 72px">= <span class="blue hl" data-hl="1:икс минус один">x − 1</span></div></div><div class="card" data-at="1:знаменатель" style="width: 800px"><div class="label">знаменатель</div><div class="m" style="font-size: 46px">3^{x} − 3^{2} ⋍</div><div class="m" style="font-size: 46px">⋍ (3 − 1)(x − 2)</div><div class="m" style="font-size: 72px">→ <span class="blue hl" data-hl="1:икс минус два">x − 2</span></div></div></div>
+    <div class="chip" style="margin: 16px auto 0; width: fit-content" data-at="1:Положительные">положительный множитель 2 отбрасываем</div>
+    <div class="card glow" style="margin: 14px auto 0; width: fit-content" data-at="1:просто"><div class="m" style="font-size: 84px">\frac{x − 1}{x − 2} ≥ 0</div></div>
+  </section>
+
+  <!-- 2. Замены
+       КАДР:
+         Числитель ⋍ (2 − 1)(x + 1 − 2) = x − 1. Знаменатель ⋍ (3 − 1)(x − 2) → x − 2.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="x ∈ (−1; 1] ∪ (2; +∞).">Дальше обычный метод интервалов: единица закрашена, двойка выколота. И пересекаем с о-дэ-зэ.</p>
+    <div class="h" data-at="0+0.2">Метод интервалов</div>
+    <div style="display:flex;justify-content:center;margin-top:30px"><svg width="1500" height="360" viewBox="0 0 1500 360" style="overflow: visible"><line x1="40" y1="150" x2="1460" y2="150" stroke="#6c7077" stroke-width="5"/><path d="M1430,136 L1460,150 L1430,164" fill="none" stroke="#6c7077" stroke-width="5"/><circle cx="366" cy="150" r="17" fill="#fff" stroke="var(--primary)" stroke-width="6"/><text x="366" y="218" font-size="40" font-weight="700" text-anchor="middle" fill="#2b2d33">−1</text><circle cx="800" cy="150" r="17" fill="var(--primary)" stroke="var(--primary)" stroke-width="6"/><text x="800" y="218" font-size="40" font-weight="700" text-anchor="middle" fill="#2b2d33">1</text><circle cx="1016" cy="150" r="17" fill="#fff" stroke="var(--primary)" stroke-width="6"/><text x="1016" y="218" font-size="40" font-weight="700" text-anchor="middle" fill="#2b2d33">2</text><text data-at="1~0.1" x="560" y="104" font-size="64" font-weight="800" text-anchor="middle" fill="var(--green)">+</text><text data-at="1~0.1" x="910" y="104" font-size="64" font-weight="800" text-anchor="middle" fill="var(--dark-red)">−</text><text data-at="1~0.1" x="1260" y="104" font-size="64" font-weight="800" text-anchor="middle" fill="var(--green)">+</text><line data-at="1:пересекаем" x1="366" y1="290" x2="1450" y2="290" stroke="#9aa0aa" stroke-width="12" stroke-linecap="round" opacity=".85"/><line data-at="1:пересекаем+0.8" x1="366" y1="320" x2="800" y2="320" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" opacity=".85"/><line data-at="1:пересекаем+0.8" x1="1016" y1="320" x2="1450" y2="320" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" opacity=".85"/></svg></div>
+    <div class="row" style="justify-content: center; gap: 30px; margin-top: 10px"><div class="chip" data-at="1:единица">1 закрашена</div><div class="chip red" data-at="1:двойка">2 выколота</div><div class="chip" data-at="1:пересекаем">ОДЗ: x &gt; −1</div></div>
+    <div style="display:flex;justify-content:center;margin-top:30px"><div class="answer" data-at="1:пересекаем+1.6"><div class="m">x ∈ (−1; 1] ∪ (2; +∞)</div></div></div>
+  </section>
+
+  <!-- TODO: визуал по описанию КАДР, привязка data-at / data-hl к фразам -->
+  <section class="scene">
+    <p class="say">Нули знаменателя остаются выколотыми и после замены: исходная дробь в них не определена.</p>
+    <div class="h" data-at="0+0.2">Важно</div>
+    <div class="card bad" style="margin: 40px auto 0; width: 1500px; text-align: center" data-at="0+0.8"><div class="note" style="font-size: 62px; color: var(--text-primary)">Знаменатель после замены <b class="hl red" data-hl="1:выколоты">всё равно выколот</b></div></div>
+    <div style="display:flex;justify-content:center;margin-top:20px"><svg width="900" height="200" viewBox="0 0 900 200" style="overflow: visible"><line x1="30" y1="100" x2="870" y2="100" stroke="#6c7077" stroke-width="5"/><circle data-at="1:выколоты" cx="450" cy="100" r="19" fill="#fff" stroke="var(--dark-red)" stroke-width="8"/><text x="450" y="180" font-size="40" font-weight="700" text-anchor="middle">2</text><text data-at="1:исходная" x="450" y="40" font-size="34" font-weight="700" text-anchor="middle" fill="var(--dark-red)">дробь не определена</text></svg></div>
+    <div class="card" style="margin: 20px auto 0; width: fit-content" data-at="1:Нули"><div class="m" style="font-size: 64px">3^{x} − 9 = 0 ⇒ x = 2 <span class="red">— выколота</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

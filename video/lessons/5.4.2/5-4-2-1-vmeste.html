@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Складываем производительности</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+  .bar { height: 70px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--font-mono); font-size: 36px; }
+  .bars { display: flex; flex-direction: column; gap: 22px; width: 1500px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок -->
+  <section class="scene">
+    <p class="say">Одна бригада копает шесть метров траншеи в день, другая — четыре. Вместе они выкопают десять метров в день.</p>
+    <div class="h" data-at="0+0.2">Две <em>бригады</em></div>
+    <div class="bars">
+      <div class="bar" style="width: 900px; background: var(--primary)" data-at="1:шесть" data-fx="left">6 м/день</div>
+      <div class="bar" style="width: 600px; background: var(--dark-red)" data-at="1:четыре" data-fx="left">4 м/день</div>
+      <div class="bar" style="width: 1500px; background: var(--green)" data-at="1:Вместе" data-fx="left">10 м/день</div>
+    </div>
+  </section>
+
+  <!-- 2. Правило -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="p = p₁ + p₂.">При совместной работе производительности складываются. Это как скорость сближения в задачах на движение.</p>
+    <div class="h" data-at="0+0.2">Правило</div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="label">совместная работа</div><div class="m" style="font-size: 120px">p<sub>совм</sub> = <span class="hl blue" data-hl="1:складываются">p₁ + p₂ + …</span></div></div>
+    <div class="chip" style="margin-top: 40px; font-size: 44px" data-at="1:скорость сближения">как скорость сближения</div>
+  </section>
+
+  <!-- 3. Пример -->
+  <section class="scene">
+    <p class="say" data-sub="120 : (6 + 4) = 12.">Сто двадцать метров вместе они выкопают за двенадцать дней.</p>
+    <div class="h" data-at="0+0.2"><em>Пример</em></div>
+    <div class="col" style="margin-top: 50px; gap: 24px">
+      <div class="m" style="font-size: 80px" data-at="0+0.8">p = 6 + 4 = 10 м/день</div>
+      <div class="m" style="font-size: 100px" data-at="1:двенадцать" data-fx="write" data-focus="1:двенадцать">t = 120 : 10 = <span class="blue">12 дней</span></div>
+    </div>
+  </section>
+
+  <!-- 4. Не складывайте время! -->
+  <section class="scene" data-tail="1.5">
+    <p class="say">Главная ошибка — складывать время. Вместе работа всегда идёт быстрее, чем у каждого по отдельности, так что время должно уменьшиться.</p>
+    <div class="h" data-at="0+0.2">Не складывайте <em>время</em>!</div>
+    <div class="card" style="margin-top: 50px" data-at="1:складывать"><div class="m" style="font-size: 90px; color: var(--dark-red)"><span class="strike hl" data-hl="1:время">6 дней + 4 дня = 10 дней</span></div></div>
+    <div class="card glow" style="margin-top: 30px" data-at="1:быстрее"><div class="note" style="font-size: 48px; color: var(--text-primary)">вместе <b>быстрее</b>, чем каждый по отдельности: меньше 4 дней</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

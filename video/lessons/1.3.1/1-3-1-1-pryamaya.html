@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Начало отсчёта, направление, единица</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .thermo { position: relative; width: 70px; height: 520px; border-radius: 40px; background: #fff; border: 4px solid var(--text-primary); }
+  .thermo .mercury { position: absolute; left: 16px; right: 16px; bottom: 16px; border-radius: 20px; background: var(--dark-red); }
+  .scale { display: flex; flex-direction: column; justify-content: space-between; height: 520px; font-family: var(--font-serif); font-size: 32px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Уличный термометр: столбик опускается от +5 до −7. Шкала поворачивается горизонтально и превращается в числовую прямую.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="От +5 до −7.">Утром на термометре было плюс пять, к вечеру стало минус семь. Шкала термометра — это и есть координатная прямая, только стоящая вертикально.</p>
+    <div class="row" style="margin-top: 30px; align-items: center; gap: 70px">
+      <div class="row" style="gap: 20px; align-items: stretch" data-at="1~0.05">
+        <div class="thermo">
+          <div class="mercury" style="height: 95px" data-at="1~0.05" data-fx="fade"></div>
+        </div>
+        <div class="scale"><span>+10</span><span>+5</span><span>0</span><span>−5</span><span>−10</span></div>
+      </div>
+      <div class="col" style="gap: 30px; flex: 1">
+        <div class="m" style="font-size: 120px" data-at="1~0.1">+5° → <span style="color: var(--dark-red)" data-at="1:минус семь">−7°</span></div>
+        <div class="note" data-at="1:Шкала">шкала термометра — это координатная прямая, только вертикальная</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Три составляющие
+       КАДР:
+         Горизонтальная прямая. По очереди появляются: точка O с подписью 0 («начало отсчёта»), стрелка вправо («положительное направление»), отрезок от 0 до 1 («единичный отрезок»).
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Чтобы прямая стала координатной, нужны три вещи. Начало отсчёта — точка ноль.</p>
+    <p class="say">Положительное направление — его показывает стрелка, обычно вправо.</p>
+    <p class="say">И единичный отрезок — масштаб, расстояние от нуля до единицы.</p>
+    <div class="h" data-at="0+0.2">Координатная <em>прямая</em></div>
+    <div style="margin-top: 150px" data-at="1~0.05">
+      <div class="fig-line" data-from="-1" data-to="4" data-labels="0,1" data-w="1600" data-unit-at="3:масштаб"></div>
+    </div>
+    <div class="row" style="margin-top: 60px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:Начало"><div class="label"><span class="num">1</span>Начало отсчёта</div><div class="note">точка O — ноль</div></div>
+      <div class="card" style="flex: 1" data-at="2"><div class="label"><span class="num">2</span>Направление</div><div class="note">стрелка вправо</div></div>
+      <div class="card" style="flex: 1" data-at="3"><div class="label"><span class="num">3</span>Единичный отрезок</div><div class="note">масштаб: от 0 до 1</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Отрицательные числа
+       КАДР:
+         От нуля влево откладываются единичные отрезки: −1, −2, −3, −4. Справа 1, 2, 3, 4. Левая половина окрашена в холодный цвет, правая — в тёплый. Точка A(−2,5) ставится посередине между −2 и −3.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Справа от нуля лежат положительные числа, слева — отрицательные. Сам ноль ни положительный, ни отрицательный.</p>
+    <p class="say" data-sub="A(−2,5).">Минус два с половиной — это два с половиной единичных отрезка влево от нуля.</p>
+    <div class="h" data-at="0+0.2">Отрицательные <em>числа</em></div>
+    <div style="margin-top: 160px" data-at="1~0.05">
+      <div class="fig-line" data-from="-4" data-to="4" data-labels="-4,-3,-2,-1,0,1,2,3,4" data-w="1600" data-points="-2.5" data-points-at="2:Минус два" data-tags="-2.5:A"></div>
+    </div>
+    <div class="row" style="margin-top: 70px; gap: 24px">
+      <div class="card" style="flex: 1; border-left: 6px solid #6aa0ff" data-at="1:слева"><div class="label">Слева от нуля</div><div class="note">отрицательные числа</div></div>
+      <div class="card" style="flex: 1" data-at="1:Сам ноль"><div class="label">Ноль</div><div class="note">ни положительный, ни отрицательный</div></div>
+      <div class="card" style="flex: 1; border-left: 6px solid #ff9f6a" data-at="1:Справа"><div class="label">Справа от нуля</div><div class="note">положительные числа</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

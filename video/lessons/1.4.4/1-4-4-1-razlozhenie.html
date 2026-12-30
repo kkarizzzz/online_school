@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Разложение на простые множители</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .atoms { display: flex; gap: 22px; justify-content: center; margin-top: 60px; }
+  .atoms .chip { font-size: 70px; width: 130px; height: 130px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); padding: 0; }
+  .col2 { display: grid; grid-template-columns: 200px 120px; font-family: var(--font-serif); font-size: 60px; line-height: 1.35; }
+  .col2 span:nth-child(odd) { text-align: right; padding-right: 30px; border-right: 4px solid var(--text-primary); }
+  .col2 span:nth-child(even) { padding-left: 30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Число 360 как «молекула», которая распадается на «атомы»: 2, 2, 2, 3, 3, 5. Подпись «простые числа — атомы арифметики».
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say">Простые числа — это атомы арифметики. Любое натуральное число больше единицы можно собрать из них умножением.</p>
+    <div class="m" style="font-size: 170px; text-align: center; margin-top: 70px" data-at="1~0.05">360</div>
+    <div class="atoms" data-at="1:атомы~0.1">
+      <span class="chip">2</span><span class="chip">2</span><span class="chip">2</span><span class="chip">3</span><span class="chip">3</span><span class="chip">5</span>
+    </div>
+    <div class="note" style="text-align: center; margin-top: 40px" data-at="1:собрать">простые числа — атомы арифметики</div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:собрать"><div class="label">Двойки</div><div class="m md">2 · 2 · 2 = 8</div></div>
+      <div class="card" style="flex: 1" data-at="1:собрать"><div class="label">Тройки</div><div class="m md">3 · 3 = 9</div></div>
+      <div class="card" style="flex: 1" data-at="1:собрать"><div class="label">Пятёрка</div><div class="m md">8 · 9 · 5 = 360</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Теорема
+       КАДР:
+         Карточка: «Каждое натуральное n > 1 раскладывается в произведение простых, и притом единственным образом (с точностью до порядка множителей)».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Основная теорема арифметики: каждое натуральное число больше единицы раскладывается в произведение простых множителей, и только одним способом.</p>
+    <p class="say">Порядок множителей может быть любым, а сам набор простых чисел всегда один и тот же.</p>
+    <div class="h" data-at="0+0.2">Основная <em>теорема</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="note" style="font-size: 42px; color: var(--text-primary); line-height: 1.5">Каждое натуральное <b>n &gt; 1</b> раскладывается в произведение простых множителей — и притом <span class="hl b" data-hl="1:только одним">единственным</span> образом</div></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="m md">2 · 3 · 5 = 5 · 2 · 3</div></div>
+      <div class="note" style="flex: 1; align-self: center" data-at="2:набор">порядок любой, набор простых — один</div>
+    </div>
+  </section>
+
+  <!-- 3. Столбиком
+       КАДР:
+         Разложение 360 столбиком: 360 | 2, 180 | 2, 90 | 2, 45 | 3, 15 | 3, 5 | 5, 1. Правый столбец подсвечивается.
+  -->
+  <section class="scene">
+    <p class="say">Раскладывать удобно столбиком: делим на самое маленькое простое, пока делится, затем переходим к следующему.</p>
+    <p class="say" data-sub="360 = 2 · 2 · 2 · 3 · 3 · 5.">Триста шестьдесят: три раза делим на два, два раза на три и один раз на пять.</p>
+    <div class="h" data-at="0+0.2">Столбиком</div>
+    <div class="row" style="margin-top: 30px; gap: 120px; align-items: center">
+      <div class="col2" data-at="1~0.15">
+        <span>360</span><span class="hl" data-hl="2">2</span>
+        <span>180</span><span class="hl" data-hl="2">2</span>
+        <span>90</span><span class="hl" data-hl="2">2</span>
+        <span>45</span><span class="hl" data-hl="2:на три">3</span>
+        <span>15</span><span class="hl" data-hl="2:на три">3</span>
+        <span>5</span><span class="hl" data-hl="2:на пять">5</span>
+        <span>1</span><span></span>
+      </div>
+      <div class="col" style="gap: 30px">
+        <div class="note" data-at="1">делим на наименьшее простое, пока делится</div>
+        <div class="m" style="font-size: 80px" data-at="2:один раз">360 = 2 · 2 · 2 · 3 · 3 · 5</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Канонический вид
+       КАДР:
+         360 = 2³ · 3² · 5. Показатели подсвечиваются как «сколько раз встречается». Общая формула n = p₁^a₁ · p₂^a₂ · … · pₖ^aₖ.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="360 = 2³ · 3² · 5.">Одинаковые множители собираем в степени: два в кубе на три в квадрате на пять. Это канонический вид.</p>
+    <p class="say">Разложение пригодится, чтобы находить делители, наибольший общий делитель и наименьшее общее кратное.</p>
+    <div class="h" data-at="0+0.2">Канонический <em>вид</em></div>
+    <div class="m" style="font-size: 140px; margin-top: 60px" data-at="1">360 = 2^{<span class="hl b" data-hl="1:в кубе">3</span>} · 3^{<span class="hl b" data-hl="1:в квадрате">2</span>} · 5</div>
+    <div class="card glow" style="margin-top: 50px" data-at="1:Одинаковые"><div class="label">Общий вид</div><div class="m" style="font-size: 84px">n = p_{1}^{a_{1}} · p_{2}^{a_{2}} · … · p_{k}^{a_{k}}</div></div>
+    <div class="row" style="margin-top: 50px; gap: 20px" data-at="2~0.1">
+      <span class="chip" style="font-size: 36px">делители</span>
+      <span class="chip" style="font-size: 36px">НОД</span>
+      <span class="chip" style="font-size: 36px">НОК</span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

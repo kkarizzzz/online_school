@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сложение с минусами</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Счёт в игре: долг 3 монеты (−3), ещё долг 5 (−5). Монетки-долги складываются в кучку −8.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="(−3) + (−5) = −8.">Вы должны другу три монеты, а потом заняли ещё пять. Сколько вы должны теперь? Восемь. То есть минус три плюс минус пять — это минус восемь.</p>
+    <div class="h" data-at="0+0.2">Долги <em>складываются</em></div>
+    <div class="row" style="margin-top: 80px; align-items: center; gap: 60px">
+      <div class="fig-icons" data-n="3" data-icon="coin" data-size="100" data-at="1:три монеты"></div>
+      <div class="m" style="font-size: 110px" data-at="1:ещё пять">+</div>
+      <div class="fig-icons" data-n="5" data-icon="coin" data-size="100" data-at="1:ещё пять"></div>
+    </div>
+    <div class="m" style="font-size: 130px; margin-top: 60px" data-at="1:То есть">−3 <span class="op">+</span> (−5) <span class="op">=</span> <span class="blue">−8</span></div>
+  </section>
+
+  <!-- 2. Одинаковые знаки
+       КАДР:
+         Прямая: из 0 стрелка на 3 влево, потом ещё на 5 влево, приходим в −8. Правило: «складываем модули, ставим общий знак».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="−a + (−b) = −(a + b).">Если оба числа отрицательные, складываем их модули, то есть числа без минуса, и ставим минус.</p>
+    <p class="say">На прямой это два шага влево подряд: сначала на три, потом ещё на пять.</p>
+    <div class="h" data-at="0+0.2">Одинаковые <em>знаки</em></div>
+    <div style="margin-top: 200px" data-at="1~0.05">
+      <div class="fig-line" data-from="-9" data-to="1" data-labels="-8,-3,0" data-w="1600" data-jumps="0>-3,-3>-8" data-jumps-at="2:сначала"></div>
+    </div>
+    <div class="odz" style="margin-top: 70px" data-at="1">
+      <span class="chip blue">складываем модули, ставим общий знак</span>
+      <span class="m md">−3 + (−5) = −8</span>
+    </div>
+  </section>
+
+  <!-- 3. Разные знаки
+       КАДР:
+         Пример −9 + 4: стрелка 9 влево, затем 4 вправо, остановка в −5. Справа правило: «из большего модуля вычитаем меньший, знак — как у большего по модулю». 9 − 4 = 5, знак «−».
+  -->
+  <section class="scene">
+    <p class="say">Если знаки разные, шаги идут в разные стороны и частично гасят друг друга.</p>
+    <p class="say" data-sub="−9 + 4 = −(9 − 4) = −5.">Минус девять плюс четыре: из девяти вычитаем четыре, получаем пять, а знак берём у числа с большим модулем, у девятки. Ответ: минус пять.</p>
+    <p class="say" data-sub="−2 + 7 = 5.">И ещё пример: минус два плюс семь — это плюс пять. Здесь больше модуль у семёрки.</p>
+    <div class="h" data-at="0+0.2">Разные <em>знаки</em></div>
+    <div style="margin-top: 200px" data-at="1~0.05">
+      <div class="fig-line" data-from="-10" data-to="6" data-labels="-9,-5,-2,0,5" data-w="1600" data-jumps="0>-9,-9>-5" data-jumps-at="2"></div>
+    </div>
+    <div class="row" style="margin-top: 60px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="m md">−9 + 4 <span class="op">=</span> <span class="blue">−5</span></div><div class="note">9 − 4 = 5, знак у большего модуля</div></div>
+      <div class="card" style="flex: 1" data-at="3"><div class="m md">−2 + 7 <span class="op">=</span> <span class="blue">5</span></div><div class="note">модуль больше у семёрки</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Сумма противоположных
+       КАДР:
+         6 + (−6) = 0: стрелки туда и обратно, возврат в ноль.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="a + (−a) = 0.">А противоположные числа в сумме дают ноль: шагнули вправо и вернулись назад.</p>
+    <div class="h" data-at="0+0.2">Сумма <em>противоположных</em></div>
+    <div style="margin-top: 200px" data-at="1~0.05">
+      <div class="fig-line" data-from="-1" data-to="7" data-labels="0,6" data-w="1600" data-jumps="0>6,6>0" data-jumps-at="1"></div>
+    </div>
+    <div class="m" style="font-size: 130px; margin-top: 60px" data-at="1:ноль">6 <span class="op">+</span> (−6) <span class="op">=</span> <span class="blue">0</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

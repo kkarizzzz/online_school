@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сдвигаем прямую</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Метод
+       КАДР:
+         Куб, прямые AB₁ и BC₁ скрещиваются. BC₁ переносится параллельно в AD₁. Получается треугольник AB₁D₁.
+  -->
+  <section class="scene" data-tail="1">
+    <p class="say">Чтобы найти угол между скрещивающимися прямыми, сдвинем одну из них параллельно, пока она не пересечёт другую.</p>
+    <p class="say">В кубе прямую бэ-цэ-один заменим на параллельную а-дэ-один. Теперь угол — в треугольнике а-бэ-один-дэ-один.</p>
+    <div class="h" data-at="0+0.2">Метод</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q1"></div>
+      <script>Fig3D('#q1', {w: 800, h: 640}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3', lpos: {D: 'se'}});
+        f.seg('A', 'B₁', {color: 'blue', w: 8, at: '0+0.8'});
+        f.seg('B', 'C₁', {color: 'red', w: 8, at: '0+1.2'});
+        f.seg(f.mid('B', 'C₁'), f.mid('A', 'D₁'), {color: 'orange', w: 4, dash: true, arrow: true, at: '1:параллельно'});
+        f.seg('A', 'D₁', {color: 'red', w: 7, dash: '16 10', at: '2:параллельную'});
+        f.plane(['A', 'B₁', 'D₁'], {color: 'green', fillOpacity: .16, w: 0.01, at: '2:треугольнике', under: true});
+        f.seg('B₁', 'D₁', {color: 'green', w: 6, at: '2:треугольнике'});
+        f.angle('A', 'B₁', 'D₁', {r: 60, label: 'φ', fill: true, at: '2:угол'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:скрещивающимися"><div class="label">Дано</div><div class="m" style="font-size:46px;margin-top:6px"><span class="blue">AB₁</span> и <span style="color:#ef2c2c">BC₁</span> скрещиваются</div></div>
+        <div class="card" data-at="1:сдвинем"><div class="label">Идея</div><div class="note" style="font-size:30px;color:var(--text-primary)">параллельный перенос не меняет угол: сдвигаем одну прямую до пересечения с другой</div></div>
+        <div class="card" data-at="2:параллельную"><div class="m" style="font-size:44px;margin-top:6px"><span style="color:#ef2c2c">BC₁ ∥ AD₁</span>  (ABC₁D₁ — прямоугольник)</div></div>
+        <div class="card glow" data-at="2:угол"><div class="m" style="font-size:50px;margin-top:6px">φ = ∠(<span class="blue">AB₁</span>, <span style="color:#ef2c2c">BC₁</span>) = ∠B₁AD₁</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Решение
+       КАДР:
+         AB₁ = B₁D₁ = AD₁ = a√2 — треугольник равносторонний → 60°.
+  -->
+  <section class="scene" data-poster data-tail="1.5">
+    <p class="say">Все три стороны этого треугольника — диагонали граней куба, они равны. Треугольник равносторонний, угол — шестьдесят градусов.</p>
+    <div class="h" data-at="0+0.2">Решение</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q2"></div>
+      <script>Fig3D('#q2', {w: 800, h: 640}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3', lpos: {D: 'se'}});
+        f.plane(['A', 'B₁', 'D₁'], {color: 'green', fillOpacity: .16, w: 0.01, at: '0+0.5', under: true});
+        f.seg('A', 'B₁', {color: 'blue', w: 8, at: '1:стороны'});
+        f.seg('B₁', 'D₁', {color: 'blue', w: 8, at: '1:стороны+0.3'});
+        f.seg('A', 'D₁', {color: 'blue', w: 7, dash: '16 10', at: '1:стороны+0.6'});
+        f.text(f.mid('A', 'B₁'), 'a√2', {color: 'blue', dx: 38, dy: 22, size: 34, at: '1:диагонали'});
+        f.text(f.mid('B₁', 'D₁'), 'a√2', {color: 'blue', dx: 0, dy: -30, size: 34, at: '1:диагонали+0.3'});
+        f.text(f.mid('A', 'D₁'), 'a√2', {color: 'blue', dx: -50, dy: 0, size: 34, at: '1:диагонали+0.6'});
+        f.angle('A', 'B₁', 'D₁', {r: 60, label: '60°', fill: true, at: '1:шестьдесят'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:диагонали"><div class="label">Диагонали граней</div><div class="m" style="font-size:46px;margin-top:6px">AB₁ = B₁D₁ = AD₁ = a√2</div></div>
+        <div class="card" data-at="1:равносторонний"><div class="m" style="font-size:48px;margin-top:6px">△AB₁D₁ — равносторонний</div><div class="note" style="font-size:28px;margin-top:6px">все его углы по 60°</div></div>
+        <div class="answer" style="align-self:flex-start" data-at="1:шестьдесят" data-circle="1:шестьдесят+0.8"><span>Ответ</span><span class="m">∠(AB₁, BC₁) = 60°</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Через косинус
+       КАДР:
+         Если треугольник не особый — теорема косинусов. Угол между прямыми берётся острым: |cos|.
+  -->
+  <section class="scene" data-tail="2">
+    <p class="say">В общем случае угол находим по теореме косинусов. Помните: угол между прямыми не бывает тупым, поэтому берём модуль косинуса.</p>
+    <div class="h" data-at="0+0.2">Через косинус</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <svg width="640" height="520" viewBox="0 0 640 520" style="flex:none;overflow:visible">
+        <path d="M60 300 L600 300" pathLength="1" fill="none" stroke="#171819" stroke-width="4" data-at="0+0.4" data-fx="draw"/>
+        <path d="M175 83.5 L400 473.2" pathLength="1" fill="none" stroke="#171819" stroke-width="4" data-at="0+0.6" data-fx="draw"/>
+        <path d="M300 300 L520 300 L200 126.8 Z" pathLength="1" fill="rgba(18,25,243,.07)" stroke="#1219F3" stroke-width="7" stroke-linejoin="round" data-at="1:теореме" data-fx="draw"/>
+        <text x="420" y="340" fill="#1219F3" text-anchor="middle" style="font-family:var(--font-serif);font-style:italic;font-size:36px" data-at="1:теореме" data-fx="fade">c</text>
+        <text x="222" y="226" fill="#1219F3" text-anchor="middle" style="font-family:var(--font-serif);font-style:italic;font-size:36px" data-at="1:теореме" data-fx="fade">b</text>
+        <text x="384" y="190" fill="#1219F3" text-anchor="middle" style="font-family:var(--font-serif);font-style:italic;font-size:36px" data-at="1:теореме" data-fx="fade">a</text>
+        <path d="M350 300 A50 50 0 0 0 275 256.7" pathLength="1" fill="none" stroke="#e8890c" stroke-width="5" data-at="1:тупым" data-fx="draw"/>
+        <text x="358" y="292" fill="#e8890c" text-anchor="start" style="font-family:var(--font-serif);font-style:italic;font-size:26px" data-at="1:тупым" data-fx="fade">γ = 120°</text>
+        <path d="M300 300 L370 300 A70 70 0 0 1 335 360.6 Z" fill="#ef2c2c" fill-opacity=".18" stroke="none" data-at="1:модуль" data-fx="fade"/>
+        <path d="M370 300 A70 70 0 0 1 335 360.6" pathLength="1" fill="none" stroke="#ef2c2c" stroke-width="5" data-at="1:модуль" data-fx="draw"/>
+        <text x="440" y="378" fill="#ef2c2c" text-anchor="middle" style="font-family:var(--font-serif);font-style:italic;font-size:34px" data-at="1:модуль" data-fx="fade">φ = 60°</text>
+      </svg>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:теореме"><div class="label">Теорема косинусов</div><div class="m" style="font-size:50px;margin-top:6px">cos γ = \frac{b^{2} + c^{2} − a^{2}}{2bc}</div></div>
+        <div class="card" data-at="1:тупым"><div class="note" style="font-size:30px;color:var(--text-primary)">γ может выйти тупым, а угол между прямыми — только от 0° до 90°</div></div>
+        <div class="card glow" data-at="1:модуль"><div class="m" style="font-size:56px;margin-top:6px">cos φ = |cos γ|</div><div class="note" style="font-size:28px;margin-top:6px">γ = 120° ⇒ φ = 180° − 120° = 60°</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

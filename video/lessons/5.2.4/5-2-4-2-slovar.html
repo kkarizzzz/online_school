@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Словарик перевода</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .dict { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; margin-top: 40px; }
+  .dict .card { display: flex; align-items: center; justify-content: space-between; padding: 24px 34px; }
+  .dict .note { font-size: 38px; color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Фразы и выражения
+       КАДР:
+         Таблица-словарик: «на 5 больше» → +5; «на 5 меньше» → −5; «в 3 раза больше» → ·3; «в 3 раза меньше» → :3; «сумма» → +; «разность» → −; «вдвое больше, чем…» → 2·.
+  -->
+  <section class="scene">
+    <p class="say">Чтобы переводить текст в уравнение, полезен словарик. «На пять больше» — прибавляем пять. «В три раза больше» — умножаем на три.</p>
+    <p class="say">«На пять меньше» — вычитаем, «в три раза меньше» — делим.</p>
+    <div class="h" data-at="0+0.2">Словарик</div>
+    <div class="dict">
+      <div class="card" data-at="1:На пять больше"><span class="note">на 5 больше</span><span class="m md blue">+ 5</span></div>
+      <div class="card" data-at="2"><span class="note">на 5 меньше</span><span class="m md blue">− 5</span></div>
+      <div class="card" data-at="1:В три раза"><span class="note">в 3 раза больше</span><span class="m md blue">· 3</span></div>
+      <div class="card" data-at="2:в три раза"><span class="note">в 3 раза меньше</span><span class="m md blue">: 3</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Ловушка
+       КАДР:
+         «a на 7 больше b». Неверно: a + 7 = b (красным). Верно: a = b + 7. Весы: больший a уравновешивается меньшим b плюс 7.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a = b + 7.">Осторожно с направлением. Фраза «а на семь больше бэ» записывается как а равно бэ плюс семь. А не наоборот!</p>
+    <p class="say">Проверка простая: чтобы уравнять большее с меньшим, к меньшему нужно добавить.</p>
+    <div class="h" data-at="0+0.2">Направление</div>
+    <div class="m md" style="margin-top: 40px" data-at="1">«a на 7 больше b»</div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card bad" style="flex: 1" data-at="1:А не наоборот"><div class="m" style="font-size: 90px"><span class="strike" data-hl="1:А не наоборот">a + 7 = b</span></div></div>
+      <div class="card glow" style="flex: 1" data-at="1:записывается"><div class="m" style="font-size: 90px">a = b + 7</div></div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="2">чтобы уравнять, к меньшему добавляем</div>
+  </section>
+
+  <!-- 3. Разница в разах
+       КАДР:
+         «a в 4 раза меньше b» → b = 4a (или a = b/4).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="b = 4a.">То же с разами. «А в четыре раза меньше бэ» — значит, бэ равно четыре а. Умножаем меньшее, чтобы получить большее.</p>
+    <div class="h" data-at="0+0.2">Разница <em>в разах</em></div>
+    <div class="m md" style="margin-top: 50px" data-at="1">«a в 4 раза меньше b»</div>
+    <div class="card glow" style="margin-top: 50px" data-at="1:значит"><div class="m" style="font-size: 110px">b = 4a</div></div>
+    <div class="note" style="margin-top: 30px" data-at="1:Умножаем">умножаем меньшее, чтобы получить большее</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

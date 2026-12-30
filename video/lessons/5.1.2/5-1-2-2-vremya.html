@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Минуты и часы</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .mins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+  .mins .card { display: flex; align-items: center; justify-content: center; min-height: 150px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Минуты в часы
+       КАДР:
+         1 мин = 1/60 ч. Карточки: 15 мин = 1/4 ч = 0,25 ч; 20 мин = 1/3 ч; 30 мин = 0,5 ч; 45 мин = 0,75 ч; 12 мин = 0,2 ч.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="1 мин = 1/60 ч.">Минута — это одна шестидесятая часа. Чтобы перевести минуты в часы, делим на шестьдесят.</p>
+    <p class="say" data-sub="15 мин = 1/4 ч, 20 мин = 1/3 ч, 12 мин = 0,2 ч.">Полезно помнить: пятнадцать минут — четверть часа, двадцать — треть, двенадцать минут — две десятых часа.</p>
+    <div class="h" data-at="0+0.2">Минуты <em>в часы</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="1">1 мин = \frac{1}{60} ч</div>
+    <div class="mins">
+      <div class="card" data-at="2:пятнадцать"><div class="m md">15 мин = \frac{1}{4} ч</div></div>
+      <div class="card" data-at="2:двадцать"><div class="m md">20 мин = \frac{1}{3} ч</div></div>
+      <div class="card" data-at="2:двенадцать"><div class="m md">12 мин = 0,2 ч</div></div>
+      <div class="card" data-at="2:двенадцать+0.4"><div class="m md">30 мин = 0,5 ч</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Ловушка
+       КАДР:
+         «2 ч 30 мин» — неверная запись «2,30 ч» перечёркнута; верно «2,5 ч».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="2 ч 30 мин = 2,5 ч, а не 2,3 ч.">Частая ошибка: два часа тридцать минут записать как два целых тридцать сотых часа. Это неверно! Тридцать минут — половина часа, значит, две с половиной.</p>
+    <div class="h" data-at="0+0.2">Ловушка</div>
+    <div class="m" style="font-size: 180px; margin-top: 70px" data-at="1">2 ч 30 мин</div>
+    <div class="row" style="margin-top: 70px; gap: 30px">
+      <div class="card bad" style="flex: 1" data-at="1:записать"><div class="m md" style="font-size: 130px; padding: 30px 0"><span class="strike" data-hl="1:Это неверно">2,3 ч</span></div></div>
+      <div class="card glow" style="flex: 1" data-at="1:половина"><div class="m md" style="font-size: 130px; padding: 30px 0"><span class="blue">2,5 ч</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Двадцать минут
+       КАДР:
+         Пример: скорость 60 км/ч, время 20 мин → 60 · 1/3 = 20 км. Подпись «дробью удобнее, чем 0,333…».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="60 · 1/3 = 20 км.">Когда минуты не делятся красиво, работайте с обыкновенными дробями. Двадцать минут со скоростью шестьдесят километров в час — это шестьдесят на одну треть, двадцать километров.</p>
+    <div class="h" data-at="0+0.2">Двадцать <em>минут</em></div>
+    <div class="row" style="margin-top: 70px; gap: 30px" data-at="1~0.1">
+      <span class="chip" style="font-size: 64px">v = 60 км/ч</span><span class="chip" style="font-size: 64px">t = 20 мин = <span class="m">\frac{1}{3}</span> ч</span>
+    </div>
+    <div class="m" style="font-size: 170px; margin-top: 70px" data-at="1:это шестьдесят">S = 60 · \frac{1}{3} = <span class="blue">20 км</span></div>
+    <div class="note" style="margin-top: 40px; font-size: 44px" data-at="1:это шестьдесят">дробью удобнее, чем 0,333…</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

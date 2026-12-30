@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как устроен аннуитет</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Сюжет
+       КАДР:
+         Банк, клиент, таймлайн по годам. Каждый год: «долг × k» (начисление), затем «− X» (выплата). Столбик долга растёт и падает пилой.
+  -->
+  <section class="scene">
+    <p class="say">Задача семнадцать о кредите. Каждый год банк начисляет проценты на остаток долга, а клиент вносит платёж. Если платежи одинаковые, схему называют аннуитетом.</p>
+    <div class="h" data-at="0+0.2">Сюжет</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:50px;margin-top:20px"><svg width="820" height="410" viewBox="0 0 1000 500" style="overflow:visible"><line x1="0" y1="430" x2="1000" y2="430" stroke="#6c7077" stroke-width="3"/><text x="166.66666666666666" y="478" font-size="30" text-anchor="middle" fill="#6c7077" data-at="1+0.8">год 1</text><g data-at="1+1"><rect x="25" y="11" width="88" height="419" rx="8" fill="var(--primary)"/><text x="69" y="-1" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">331</text></g><g data-at="1+2.5"><rect x="123" y="388" width="88" height="42" rx="8" fill="var(--dark-red)"/><text x="167" y="376" font-size="26" font-weight="700" text-anchor="middle" fill="var(--dark-red)">33,1</text></g><g data-at="1+4"><rect x="221" y="262" width="88" height="168" rx="8" fill="var(--green)"/><text x="264" y="250" font-size="26" font-weight="700" text-anchor="middle" fill="var(--green)">133,1</text></g><text x="500.0" y="478" font-size="30" text-anchor="middle" fill="#6c7077" data-at="1+5">год 2</text><g data-at="1+5.5"><rect x="358" y="138" width="88" height="292" rx="8" fill="var(--primary)"/><text x="402" y="126" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">231</text></g><g data-at="1+6.5"><rect x="456" y="401" width="88" height="29" rx="8" fill="var(--dark-red)"/><text x="500" y="389" font-size="26" font-weight="700" text-anchor="middle" fill="var(--dark-red)">23,1</text></g><g data-at="1+7.5"><rect x="554" y="262" width="88" height="168" rx="8" fill="var(--green)"/><text x="598" y="250" font-size="26" font-weight="700" text-anchor="middle" fill="var(--green)">133,1</text></g><text x="833.3333333333333" y="478" font-size="30" text-anchor="middle" fill="#6c7077" data-at="1+8.2">год 3</text><g data-at="1+8.5"><rect x="692" y="277" width="88" height="153" rx="8" fill="var(--primary)"/><text x="736" y="265" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">121</text></g><g data-at="1+9.5"><rect x="789" y="415" width="88" height="15" rx="8" fill="var(--dark-red)"/><text x="833" y="403" font-size="26" font-weight="700" text-anchor="middle" fill="var(--dark-red)">12,1</text></g><g data-at="1+10.5"><rect x="887" y="262" width="88" height="168" rx="8" fill="var(--green)"/><text x="931" y="250" font-size="26" font-weight="700" text-anchor="middle" fill="var(--green)">133,1</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card" data-at="1+2"><div class="m" style="font-size:64px" data-at="0">долг · k</div></div><div class="card" data-at="1+4"><div class="m" style="font-size:64px" data-at="0">− X</div></div><div class="m" style="font-size:40px" data-at="1+9">долг: 331 → 231 → 121 → 0</div></div></div><div style="display:flex;justify-content:center;margin-top:10px"><div class="row" style="gap:30px;justify-content:center" data-at="0+0.5"><div style="display:flex;align-items:center;gap:10px;font-size:30px"><span style="width:28px;height:28px;border-radius:7px;background:var(--primary)"></span>долг</div><div style="display:flex;align-items:center;gap:10px;font-size:30px"><span style="width:28px;height:28px;border-radius:7px;background:var(--dark-red)"></span>проценты</div><div style="display:flex;align-items:center;gap:10px;font-size:30px"><span style="width:28px;height:28px;border-radius:7px;background:var(--green)"></span>платёж X</div></div></div>
+  </section>
+
+  <!-- 2. Коэффициент
+       КАДР:
+         r% годовых → долг умножается на k = 1 + r/100. Пример: 10% → k = 1,1.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="k = 1 + r/100.">Удобно сразу перейти к коэффициенту ка: начислить эр процентов — значит умножить долг на один плюс эр сотых. Десять процентов — умножить на одну целую одну десятую.</p>
+    <div class="h" data-at="0+0.2">Коэффициент</div>
+    <div class="row" style="justify-content:center;gap:40px;margin-top:30px"><div class="card" data-at="0+0.6" style="text-align:center"><div class="m" style="font-size:60px" data-at="0">5%</div><div style="font-size:44px;color:#6c7077;margin-top:10px">k = 1,05</div></div><div class="card" data-at="0+1.4" style="text-align:center"><div class="m" style="font-size:60px" data-at="0">10%</div><div style="font-size:44px;color:#6c7077;margin-top:10px">k = 1,1</div></div><div class="card" data-at="0+2.2" style="text-align:center"><div class="m" style="font-size:60px" data-at="0">20%</div><div style="font-size:44px;color:#6c7077;margin-top:10px">k = 1,2</div></div><div class="card" data-at="0+3" style="text-align:center"><div class="m" style="font-size:60px" data-at="0">25%</div><div style="font-size:44px;color:#6c7077;margin-top:10px">k = 1,25</div></div></div><div style="display:flex;justify-content:center;gap:90px;align-items:center;margin-top:50px"><svg width="520" height="370" viewBox="0 0 520 370" style="overflow:visible"><line x1="0" y1="300" x2="520" y2="300" stroke="#6c7077" stroke-width="3"/><text x="130.0" y="348" font-size="30" text-anchor="middle" fill="#6c7077" data-at="1+0.5">было</text><g data-at="1+0.5"><rect x="75" y="69" width="110" height="231" rx="8" fill="var(--primary)"/><text x="130" y="57" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">100</text></g><text x="390.0" y="348" font-size="30" text-anchor="middle" fill="#6c7077" data-at="1:Десять">стало</text><g data-at="1:Десять"><rect x="335" y="46" width="110" height="254" rx="8" fill="var(--primary)"/><text x="390" y="34" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">110</text></g></svg><div class="col" style="gap:20px"><div class="card glow" data-at="0+0.3"><div class="m" style="font-size:90px" data-at="0">k = 1 + \frac{r}{100}</div></div><div class="m" style="font-size:64px" data-at="1+0.5">10% → <span class="hl" data-hl="1:одну">k = 1,1</span></div><div class="m" style="font-size:56px" data-at="1+1.5">долг · 1,1</div></div></div>
+  </section>
+
+  <!-- 3. Цепочка
+       КАДР:
+         Год 1: Sk − X. Год 2: (Sk − X)k − X. Год n: … − X = 0 (долг погашен).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(Sk − X)k − X.">После первого года долг — эс ка минус икс. После второго — это выражение снова умножаем на ка и вычитаем икс.</p>
+    <p class="say">Кредит погашен, когда после последнего платежа долг равен нулю. Это и есть уравнение.</p>
+    <div class="h" data-at="0+0.2">Цепочка</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="760" height="430" viewBox="0 0 760 430" style="overflow:visible"><line x1="0" y1="360" x2="760" y2="360" stroke="#6c7077" stroke-width="3"/><text x="95.0" y="408" font-size="30" text-anchor="middle" fill="#6c7077" data-at="1+0.5">начало</text><g data-at="1+0.5"><rect x="40" y="29" width="110" height="331" rx="8" fill="var(--primary)"/><text x="95" y="17" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">S</text></g><text x="285.0" y="408" font-size="30" text-anchor="middle" fill="#6c7077" data-at="1+3">год 1</text><g data-at="1+3"><rect x="230" y="129" width="110" height="231" rx="8" fill="var(--primary)"/><text x="285" y="117" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">Sk − X</text></g><text x="475.0" y="408" font-size="30" text-anchor="middle" fill="#6c7077" data-at="1+5">год 2</text><g data-at="1+5"><rect x="420" y="239" width="110" height="121" rx="8" fill="var(--primary)"/><text x="475" y="227" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">…</text></g><text x="665.0" y="408" font-size="30" text-anchor="middle" fill="#6c7077" data-at="2+0.5">конец</text><g data-at="2+1"><rect x="610" y="357" width="110" height="3" rx="8" fill="var(--green)"/><text x="665" y="345" font-size="26" font-weight="700" text-anchor="middle" fill="var(--green)">0</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="step" data-at="0+1">Год 1: <span class="m" style="font-size:60px">Sk − X</span></div><div class="step" data-at="1+2">Год 2: <span class="m" style="font-size:60px">(Sk − X)k − X</span></div><div class="step" data-at="1+5">Год n: <span class="m" style="font-size:60px">… − X</span></div><div class="card glow" data-at="2"><div class="m" style="font-size:80px" data-at="0">(…)k − X = 0</div><div style="font-size:36px;color:var(--green)">долг погашен</div></div></div></div>
+  </section>
+
+  <!-- 4. Пример
+       КАДР:
+         S = 2,1 млн, r = 10%, n = 2: (2,1 · 1,1 − X) · 1,1 − X = 0 → 2,541 = 2,1X → X = 1,21 млн.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2,1 · 1,21 = 2,1X ⇒ X = 1,21 млн.">Два миллиона сто тысяч на два года под десять процентов. Уравнение: две целых сто сорок одна тысячная минус две целых одна десятая икс равно нулю. Икс — один миллион двести десять тысяч.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="700" height="400" viewBox="0 0 700 400" style="overflow:visible"><line x1="0" y1="330" x2="700" y2="330" stroke="#6c7077" stroke-width="3"/><text x="116.66666666666667" y="378" font-size="30" text-anchor="middle" fill="#6c7077" data-at="0+1">начало</text><g data-at="0+1"><rect x="62" y="41" width="110" height="289" rx="8" fill="var(--primary)"/><text x="117" y="29" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">2,1</text></g><text x="350.0" y="378" font-size="30" text-anchor="middle" fill="#6c7077" data-at="0+4">год 1</text><g data-at="0+4"><rect x="295" y="179" width="110" height="151" rx="8" fill="var(--primary)"/><text x="350" y="167" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">1,1</text></g><text x="583.3333333333334" y="378" font-size="30" text-anchor="middle" fill="#6c7077" data-at="0+7">год 2</text><g data-at="0+7"><rect x="528" y="327" width="110" height="3" rx="8" fill="var(--green)"/><text x="583" y="315" font-size="26" font-weight="700" text-anchor="middle" fill="var(--green)">0</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:58px" data-at="0+1">(2,1 · 1,1 − X) · 1,1 − X = 0</div><div class="m" style="font-size:62px" data-at="0+4">2,541 = 2,1X</div><div class="card glow" data-at="0+8"><div class="m" style="font-size:100px" data-at="0">X = <span class="hl" data-hl="1:двести">1,21</span> млн</div></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

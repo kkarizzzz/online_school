@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сухое вещество не меняется</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .bk { position: relative; width: 220px; height: 280px; border: 6px solid var(--text-primary); border-top: none; border-radius: 0 0 36px 36px; overflow: hidden; background: #fff; margin: 0 auto; }
+  .bk .liq { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(18,25,243,.22); }
+  .bk .sdots { position: absolute; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle, var(--primary) 6px, transparent 7px); background-size: 34px 34px; }
+  .row { display: flex; align-items: flex-end; justify-content: center; gap: 50px; }
+  .cap { text-align: center; font-family: var(--font-mono); font-size: 34px; margin-bottom: 14px; }
+  .op { font-size: 90px; font-weight: 700; padding-bottom: 120px; }
+  .sub { text-align: center; font-family: var(--font-mono); font-size: 32px; color: var(--primary); margin-top: 14px; }
+  .bar { display: flex; width: 1100px; height: 90px; border-radius: 14px; overflow: hidden; font-family: var(--font-mono); font-size: 34px; color: #fff; }
+  .bar span { display: flex; align-items: center; justify-content: center; }
+  .w { background: #6aa8ff; } .d { background: #8a8f98; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Гора винограда 10 кг → сушилка → маленькая горка изюма. Капли воды улетают, «сухое вещество» в обоих — одинаковый серый кубик.
+  -->
+  <section class="scene">
+    <p class="say">Из винограда делают изюм. Вода испаряется, а то, что не вода, — сухое вещество — остаётся тем же самым.</p>
+    <div class="h" data-at="0+0.2">Крючок</div>
+    <div class="row" style="margin-top: 70px; gap: 70px">
+      <div data-at="1~0.1"><div class="cap">виноград 10 кг</div>
+        <div class="bar" style="width: 560px; height: 260px; flex-direction: column"><span class="w" style="height: 90%">вода 9 кг</span><span class="d" style="height: 10%"></span></div></div>
+      <div class="op" data-at="1:Вода" style="padding-bottom: 100px">→</div>
+      <div data-at="1:остаётся"><div class="cap">изюм</div>
+        <div class="bar" style="width: 180px; height: 260px; flex-direction: column"><span class="w" style="height: 5%"></span><span class="d" style="height: 95%">1 кг</span></div></div>
+    </div>
+
+  </section>
+
+  <!-- 2. Ключевая идея
+       КАДР:
+         Две полоски: виноград (90% вода, 10% сухое), изюм (5% вода, 95% сухое). Серые части равны по массе.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Поэтому решаем через сухое вещество. Его масса до и после сушки одинакова.</p>
+    <div class="h" data-at="0+0.2">Ключевая идея</div>
+    <div class="col" style="margin-top: 50px; gap: 40px">
+      <div data-at="1~0.1"><div class="cap">виноград</div><div class="bar"><span class="d" style="width: 10%">10%</span><span class="w" style="width: 90%">90% вода</span></div></div>
+      <div data-at="1:до и после"><div class="cap">изюм</div><div class="bar"><span class="d" style="width: 95%">95% сухое</span><span class="w" style="width: 5%">5</span></div></div>
+      <div class="chip" data-at="1:Его масса" style="font-size: 52px">серые части равны по массе</div></div>
+
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         10 кг винограда, воды 90% → сухого 1 кг. В изюме воды 5% → сухого 95%. 1 : 0,95 ≈ 1,05 кг.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="10 · 0,1 = 1 кг.">Виноград содержит девяносто процентов воды, значит, в десяти килограммах сухого вещества — один килограмм.</p>
+    <p class="say" data-sub="1 : 0,95 ≈ 1,05 кг.">В изюме воды пять процентов, сухое — девяносто пять. Значит, один килограмм — это девяносто пять процентов изюма. Изюма примерно один килограмм пятьдесят граммов.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="col" style="margin-top: 20px; gap: 24px">
+      <div class="m" style="font-size: 80px" data-at="1">10 · 0,1 = <span class="blue hl b" data-hl="1:один килограмм">1 кг</span> сухого</div>
+      <div class="bar" data-at="1~0.4" style="height: 60px"><span class="d" style="width: 10%">1</span><span class="w" style="width: 90%">9 — вода</span></div>
+      <div class="m" style="font-size: 80px" data-at="2:девяносто пять">1 кг = 95% изюма</div>
+      <div class="m" style="font-size: 90px" data-at="2:Изюма примерно">1 : 0,95 ≈ <span class="blue hl b" data-hl="2:пятьдесят граммов">1,05 кг</span></div></div>
+
+  </section>
+
+  <!-- 4. Парадокс арбуза
+       КАДР:
+         Арбуз 100 кг, воды 99% → 98%. Сухого 1 кг = 2% → арбуз 50 кг.
+  -->
+  <section class="scene">
+    <p class="say">Знаменитая задача: арбуз в сто килограммов содержал девяносто девять процентов воды. Подсох до девяноста восьми. Сколько он весит?</p>
+    <p class="say" data-sub="1 : 0,02 = 50 кг.">Сухого — один килограмм, а теперь это два процента. Значит, арбуз весит пятьдесят килограммов!</p>
+    <div class="h" data-at="0+0.2">Парадокс арбуза</div>
+    <div class="row" style="margin-top: 50px; gap: 60px">
+      <div data-at="1~0.1"><div class="cap">100 кг, вода 99%</div><div class="bar" style="width: 600px"><span class="d" style="width: 1%"></span><span class="w" style="width: 99%">99% воды</span></div></div>
+      <div class="op" style="padding-bottom: 20px; font-size: 70px" data-at="1:Подсох">→</div>
+      <div data-at="1:Подсох"><div class="cap">вода 98%</div><div class="bar" style="width: 600px"><span class="d" style="width: 2%"></span><span class="w" style="width: 98%">98% воды</span></div></div>
+    </div>
+    <div class="card glow" style="margin-top: 60px; padding: 40px 70px" data-at="2">
+      <div class="m" style="font-size: 90px">1 : 0,02 = <span class="blue hl b" data-hl="2:пятьдесят килограммов">50 кг</span></div></div>
+
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

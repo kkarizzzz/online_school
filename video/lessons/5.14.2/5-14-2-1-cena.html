@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Какую цену назначить</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Спрос
+       КАДР:
+         График N(p) = A − Bp: чем выше цена, тем меньше покупателей. Пример N = 100 − 2p.
+  -->
+  <section class="scene">
+    <p class="say">Чем дороже товар, тем меньше его покупают. Часто спрос задают линейной формулой: эн равно сто минус два пэ.</p>
+    <div class="h" data-at="0+0.2">Спрос</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:30px"><svg width="860" height="590" viewBox="0 0 860 590" style="overflow: visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="540" x2="860" y2="540"/><line x1="0" y1="0" x2="0" y2="560"/></g><text x="836" y="574" font-size="28" fill="#6c7077">p</text><path data-at="1+0.4" d="M0.0,60.0 L11.9,68.0 L23.9,76.0 L35.8,84.0 L47.8,92.0 L59.7,100.0 L71.7,108.0 L83.6,116.0 L95.6,124.0 L107.5,132.0 L119.4,140.0 L131.4,148.0 L143.3,156.0 L155.3,164.0 L167.2,172.0 L179.2,180.0 L191.1,188.0 L203.1,196.0 L215.0,204.0 L226.9,212.0 L238.9,220.0 L250.8,228.0 L262.8,236.0 L274.7,244.0 L286.7,252.0 L298.6,260.0 L310.6,268.0 L322.5,276.0 L334.4,284.0 L346.4,292.0 L358.3,300.0 L370.3,308.0 L382.2,316.0 L394.2,324.0 L406.1,332.0 L418.1,340.0 L430.0,348.0 L441.9,356.0 L453.9,364.0 L465.8,372.0 L477.8,380.0 L489.7,388.0 L501.7,396.0 L513.6,404.0 L525.6,412.0 L537.5,420.0 L549.4,428.0 L561.4,436.0 L573.3,444.0 L585.3,452.0 L597.2,460.0 L609.2,468.0 L621.1,476.0 L633.1,484.0 L645.0,492.0 L656.9,500.0 L668.9,508.0 L680.8,516.0 L692.8,524.0 L704.7,532.0 L716.7,540.0" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><text x="12" y="50" font-size="30" fill="#6c7077">N</text><text x="727" y="530" font-size="30" fill="#6c7077">50</text></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card glow" data-at="1+0.5"><div class="label">спрос</div><div class="m" style="font-size:84px">N = A − Bp</div></div><div class="m" style="font-size:80px" data-at="1:эн равно">N = <span class="blue hl" data-hl="1:эн равно">100 − 2p</span></div><div class="note" style="font-size:34px" data-at="1:Чем дороже">цена ↑ → покупателей ↓</div></div></div>
+  </section>
+
+  <!-- 2. Прибыль
+       КАДР:
+         Себестоимость 10. Profit = (100 − 2p)(p − 10). Парабола ветвями вниз, корни 10 и 50.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="П = (100 − 2p)(p − 10).">Прибыль — количество проданных товаров, умноженное на прибыль с одного товара: цена минус себестоимость.</p>
+    <div class="h" data-at="0+0.2">Прибыль</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:30px"><svg width="860" height="590" viewBox="0 0 860 590" style="overflow: visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="540" x2="860" y2="540"/><line x1="0" y1="0" x2="0" y2="560"/></g><text x="836" y="574" font-size="28" fill="#6c7077">p</text><path data-at="1+0.4" d="M71.7,810.0 L83.6,760.8 L95.6,713.3 L107.5,667.5 L119.4,623.3 L131.4,580.8 L143.3,540.0 L155.3,500.8 L167.2,463.3 L179.2,427.5 L191.1,393.3 L203.1,360.8 L215.0,330.0 L226.9,300.8 L238.9,273.3 L250.8,247.5 L262.8,223.3 L274.7,200.8 L286.7,180.0 L298.6,160.8 L310.6,143.3 L322.5,127.5 L334.4,113.3 L346.4,100.8 L358.3,90.0 L370.3,80.8 L382.2,73.3 L394.2,67.5 L406.1,63.3 L418.1,60.8 L430.0,60.0 L441.9,60.8 L453.9,63.3 L465.8,67.5 L477.8,73.3 L489.7,80.8 L501.7,90.0 L513.6,100.8 L525.6,113.3 L537.5,127.5 L549.4,143.3 L561.4,160.8 L573.3,180.0 L585.3,200.8 L597.2,223.3 L609.2,247.5 L621.1,273.3 L633.1,300.8 L645.0,330.0 L656.9,360.8 L668.9,393.3 L680.8,427.5 L692.8,463.3 L704.7,500.8 L716.7,540.0 L728.6,580.8 L740.6,623.3 L752.5,667.5 L764.4,713.3 L776.4,760.8 L788.3,810.0" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><g data-at="1+1.5"><circle cx="143" cy="540" r="14" fill="var(--dark-red)"/><text x="88" y="584" font-size="30" font-weight="700" fill="var(--dark-red)">10</text></g><g data-at="1+1.5"><circle cx="717" cy="540" r="14" fill="var(--dark-red)"/><text x="738" y="584" font-size="30" font-weight="700" fill="var(--dark-red)">50</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card" data-at="1:количество"><div class="label">количество × прибыль с одного</div><div class="m" style="font-size:64px">(100 − 2p)(p − 10)</div></div><div class="note" style="font-size:36px" data-at="1+1.5">ветви вниз, корни 10 и 50</div></div></div>
+  </section>
+
+  <!-- 3. Вершина
+       КАДР:
+         Вершина посередине между корнями: p = (10 + 50)/2 = 30. Прибыль 40 · 20 = 800.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="p = 30, П = 40 · 20 = 800.">Это парабола ветвями вниз с корнями десять и пятьдесят. Максимум — посередине, при цене тридцать. Прибыль — восемьсот.</p>
+    <div class="h" data-at="0+0.2">Вершина</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:30px"><svg width="860" height="590" viewBox="0 0 860 590" style="overflow: visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="540" x2="860" y2="540"/><line x1="0" y1="0" x2="0" y2="560"/></g><text x="836" y="574" font-size="28" fill="#6c7077">p</text><path data-at="0+0.3" d="M71.7,810.0 L83.6,760.8 L95.6,713.3 L107.5,667.5 L119.4,623.3 L131.4,580.8 L143.3,540.0 L155.3,500.8 L167.2,463.3 L179.2,427.5 L191.1,393.3 L203.1,360.8 L215.0,330.0 L226.9,300.8 L238.9,273.3 L250.8,247.5 L262.8,223.3 L274.7,200.8 L286.7,180.0 L298.6,160.8 L310.6,143.3 L322.5,127.5 L334.4,113.3 L346.4,100.8 L358.3,90.0 L370.3,80.8 L382.2,73.3 L394.2,67.5 L406.1,63.3 L418.1,60.8 L430.0,60.0 L441.9,60.8 L453.9,63.3 L465.8,67.5 L477.8,73.3 L489.7,80.8 L501.7,90.0 L513.6,100.8 L525.6,113.3 L537.5,127.5 L549.4,143.3 L561.4,160.8 L573.3,180.0 L585.3,200.8 L597.2,223.3 L609.2,247.5 L621.1,273.3 L633.1,300.8 L645.0,330.0 L656.9,360.8 L668.9,393.3 L680.8,427.5 L692.8,463.3 L704.7,500.8 L716.7,540.0 L728.6,580.8 L740.6,623.3 L752.5,667.5 L764.4,713.3 L776.4,760.8 L788.3,810.0" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><line data-at="1:Максимум" x1="430.0" y1="0" x2="430.0" y2="540" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="14 10"/><g data-at="1:Максимум"><circle cx="430" cy="60" r="15" fill="var(--green)"/><text x="454" y="68" font-size="34" font-weight="700" fill="var(--green)">800</text></g><circle cx="143" cy="540" r="12" fill="var(--dark-red)"/><text x="88" y="584" font-size="28" fill="var(--dark-red)">10</text><circle cx="717" cy="540" r="12" fill="var(--dark-red)"/><text x="738" y="584" font-size="28" fill="var(--dark-red)">50</text></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:72px" data-at="1:Максимум">p = \frac{10 + 50}{2} = <span class="blue hl" data-hl="1:тридцать">30</span></div><div class="card glow" data-at="1:Прибыль"><div class="label">наибольшая прибыль</div><div class="m" style="font-size:80px">40 · 20 = <span class="blue hl" data-hl="1:восемьсот">800</span></div></div></div></div>
+  </section>
+
+  <!-- 4. Выручка и прибыль
+       КАДР:
+         Выручка p·N(p) и прибыль — разные функции, разные оптимумы.
+  -->
+  <section class="scene">
+    <p class="say">Не путайте выручку и прибыль: выручка не учитывает себестоимость, и максимум у неё в другой точке.</p>
+    <div class="h" data-at="0+0.2">Выручка и прибыль</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:30px"><svg width="860" height="590" viewBox="0 0 860 590" style="overflow: visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="540" x2="860" y2="540"/><line x1="0" y1="0" x2="0" y2="560"/></g><text x="836" y="574" font-size="28" fill="#6c7077">p</text><path data-at="1+0.3" d="M0.0,540.0 L11.9,508.5 L23.9,478.1 L35.8,448.8 L47.8,420.5 L59.7,393.3 L71.7,367.2 L83.6,342.1 L95.6,318.1 L107.5,295.2 L119.4,273.3 L131.4,252.5 L143.3,232.8 L155.3,214.1 L167.2,196.5 L179.2,180.0 L191.1,164.5 L203.1,150.1 L215.0,136.8 L226.9,124.5 L238.9,113.3 L250.8,103.2 L262.8,94.1 L274.7,86.1 L286.7,79.2 L298.6,73.3 L310.6,68.5 L322.5,64.8 L334.4,62.1 L346.4,60.5 L358.3,60.0 L370.3,60.5 L382.2,62.1 L394.2,64.8 L406.1,68.5 L418.1,73.3 L430.0,79.2 L441.9,86.1 L453.9,94.1 L465.8,103.2 L477.8,113.3 L489.7,124.5 L501.7,136.8 L513.6,150.1 L525.6,164.5 L537.5,180.0 L549.4,196.5 L561.4,214.1 L573.3,232.8 L585.3,252.5 L597.2,273.3 L609.2,295.2 L621.1,318.1 L633.1,342.1 L645.0,367.2 L656.9,393.3 L668.9,420.5 L680.8,448.8 L692.8,478.1 L704.7,508.5 L716.7,540.0" fill="none" stroke="var(--dark-red)" stroke-width="6" stroke-linecap="round"/><path data-at="1+1.5" d="M143.3,540.0 L152.9,519.9 L162.4,500.4 L172.0,481.6 L181.6,463.5 L191.1,446.1 L200.7,429.4 L210.2,413.4 L219.8,398.0 L229.3,383.3 L238.9,369.3 L248.4,356.0 L258.0,343.4 L267.6,331.4 L277.1,320.2 L286.7,309.6 L296.2,299.7 L305.8,290.5 L315.3,282.0 L324.9,274.1 L334.4,266.9 L344.0,260.4 L353.6,254.6 L363.1,249.5 L372.7,245.1 L382.2,241.3 L391.8,238.3 L401.3,235.9 L410.9,234.2 L420.4,233.1 L430.0,232.8 L439.6,233.1 L449.1,234.2 L458.7,235.9 L468.2,238.3 L477.8,241.3 L487.3,245.1 L496.9,249.5 L506.4,254.6 L516.0,260.4 L525.6,266.9 L535.1,274.1 L544.7,282.0 L554.2,290.5 L563.8,299.7 L573.3,309.6 L582.9,320.2 L592.4,331.4 L602.0,343.4 L611.6,356.0 L621.1,369.3 L630.7,383.3 L640.2,398.0 L649.8,413.4 L659.3,429.4 L668.9,446.1 L678.4,463.5 L688.0,481.6 L697.6,500.4 L707.1,519.9 L716.7,540.0" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><circle data-at="1+1" cx="358" cy="60" r="14" fill="var(--dark-red)"/><circle data-at="1+2" cx="430" cy="233" r="14" fill="var(--primary)"/></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card" data-at="1+0.3"><div class="label" style="color:var(--dark-red)">выручка</div><div class="m" style="font-size:60px">p · N(p)</div><div class="note" style="font-size:32px">максимум при p = 25</div></div><div class="card glow" data-at="1+1.5"><div class="label">прибыль</div><div class="m" style="font-size:60px">N(p)(p − 10)</div><div class="note" style="font-size:32px">максимум при p = 30</div></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

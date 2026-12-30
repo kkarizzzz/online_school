@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>По определению</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .flow { display: flex; flex-direction: column; gap: 26px; align-items: flex-start; margin-top: 44px; }
+  .flow .m { font-size: 84px; }
+  .bad { background: #ffe6e1; border-radius: 22px; padding: 26px 34px; }
+  .bad .m { color: var(--dark-red); }
+  .num3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; margin-top: 44px; }
+  .num3 .card { padding: 30px 32px; }
+  .num3 .m { font-size: 56px; white-space: normal; }
+  .lens { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 44px; }
+  .lens .m { font-size: 72px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; margin-top: 30px; }
+  .two .flow { margin-top: 0; }
+  .two .flow .m { font-size: 76px; }
+  .side { display: flex; flex-direction: column; gap: 28px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene">
+    <p class="say" data-sub="log₂(x + 3) = 4 ⇒ x + 3 = 2⁴ ⇒ x = 13.">Логарифм икс плюс три по основанию два равен четырём. По определению: икс плюс три — это два в четвёртой, шестнадцать. Икс равен тринадцати.</p>
+    <div class="h" data-at="0+0.2">Идея</div>
+    <div class="two">
+    <div class="flow">
+      <div class="m" data-at="1">log_{2}(x + 3) = 4</div>
+      <div class="m" data-at="1:По определению">x + 3 = <span class="hl b" data-hl="1:два в четвёртой">2^{4}</span> = 16</div>
+      <div class="m" data-at="1:Икс равен тринадцати">x = <span class="blue">13</span></div>
+    </div>
+    <div class="side">
+      <div class="card" data-at="1:По определению"><div class="label">по определению логарифма</div><div class="m" style="font-size: 64px">log_{a}b = c ⇔ a^{c} = b</div></div>
+      <div class="card glow" data-at="1:два в четвёртой"><div class="label">здесь</div><div class="note" style="font-size: 36px; color: var(--text-primary)">основание <b>a = 2</b><br>значение <b>c = 4</b><br>аргумент <b>b = x + 3</b></div></div>
+    </div>
+    </div>
+  </section>
+
+  <section class="scene" data-poster>
+    <p class="say" data-sub="log_a f(x) = b ⇒ f(x) = a^b.">В общем виде: логарифм эф по основанию а равен бэ — значит, эф равно а в степени бэ.</p>
+    <p class="say">Проверять о-дэ-зэ здесь не нужно: а в степени бэ всегда положительно, значит, и эф положительно.</p>
+    <div class="h" data-at="0+0.2">Правило</div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="label">логарифмическое уравнение</div><div class="m" style="font-size: 100px">log_{a} f(x) = b ⇒ <span class="hl b" data-hl="1:равно а в степени">f(x) = a^{b}</span></div></div>
+    <div class="row" style="margin-top: 40px; gap: 36px">
+      <div class="card" data-at="1+1"><div class="label">основание</div><div class="m" style="font-size: 56px">a &gt; 0, a ≠ 1</div></div>
+      <div class="card" data-at="2"><div class="label">степень</div><div class="m" style="font-size: 56px">a^{b} &gt; 0 ⇒ f(x) &gt; 0</div></div>
+      <div class="chip green" data-at="2:не нужно">ОДЗ проверять не нужно</div>
+    </div>
+  </section>
+
+  <section class="scene">
+    <p class="say" data-sub="2x − 1 = 5⁻¹ = 1/5, x = 0,6.">Логарифм два икс минус один по основанию пять равен минус единице. Два икс минус один — одна пятая, икс — три пятых.</p>
+    <div class="h" data-at="0+0.2">Пример с <em>дробью</em></div>
+    <div class="two">
+    <div class="flow">
+      <div class="m" data-at="1">log_{5}(2x − 1) = −1</div>
+      <div class="m" data-at="1:Два икс минус один —">2x − 1 = <span class="hl b" data-hl="1:одна пятая">5^{−1} = \frac{1}{5}</span></div>
+      <div class="m" data-at="1:икс — три пятых">2x = \frac{6}{5} ⇒ x = <span class="blue">\frac{3}{5}</span></div>
+    </div>
+    <div class="side"><div class="card" data-at="1:одна пятая"><div class="label">отрицательная степень</div><div class="m" style="font-size: 60px">a^{−n} = \frac{1}{a^{n}}</div></div></div>
+    </div>
+  </section>
+
+  <section class="scene">
+    <p class="say">Если неизвестное в основании, условие уже нужно: основание положительно и не равно единице. Логарифм шестнадцати по основанию икс равен двум — икс равен четырём, а минус четыре не подходит.</p>
+    <div class="h" data-at="0+0.2">Неизвестное <em>в основании</em></div>
+    <div class="two">
+    <div class="flow">
+      <div class="m" data-at="1">log_{x} 16 = 2</div>
+      <div class="m" data-at="1:Логарифм шестнадцати">x^{2} = 16</div>
+      <div class="m" data-at="1:икс равен четырём">x = <span class="blue">4</span> &nbsp; <span class="strike" data-hl="1:минус четыре">x = −4</span></div>
+    </div>
+    <div class="side">
+      <div class="card" data-at="1:основание положительно"><div class="label">условия на основание</div><div class="row" style="gap: 20px"><div class="chip red"><span class="m">x &gt; 0</span></div><div class="chip red" data-at="1:не равно единице"><span class="m">x ≠ 1</span></div></div></div>
+      <div class="card glow" data-at="1:не подходит"><div class="label">проверка</div><div class="note" style="font-size: 36px; color: var(--text-primary)"><b>x = 4</b> — подходит<br><b>x = −4</b> — основание &lt; 0</div></div>
+    </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

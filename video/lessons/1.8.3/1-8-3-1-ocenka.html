@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Зажимаем корень</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .sqs { display: flex; gap: 24px; align-items: center; font-family: var(--font-serif); font-size: 70px; }
+  .sqs .chip { font-size: 60px; padding: 14px 32px; font-family: var(--font-serif); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         √40 на экране. Вопрос «между какими целыми?». Ряд квадратов: 25, 36, 49 — 40 вставляется между 36 и 49.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="36 &lt; 40 &lt; 49.">Корень из сорока — сколько это примерно? Найдём два соседних полных квадрата: тридцать шесть и сорок девять.</p>
+    <p class="say" data-sub="6 &lt; √40 &lt; 7.">Значит, корень из сорока между шестью и семью.</p>
+    <div class="h" data-at="0+0.2">Где <em>√40?</em></div>
+    <div class="sqs" style="margin-top: 70px" data-at="1~0.1">
+      <span class="chip">25</span><span class="chip">36</span><span class="chip red" data-at="1:тридцать шесть">40</span><span class="chip">49</span><span class="chip">64</span>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="1:тридцать шесть">36 &lt; 40 &lt; 49</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2">6 &lt; <span class="blue">\sqrt{40}</span> &lt; 7</div>
+  </section>
+
+  <!-- 2. Правило
+       КАДР:
+         Общая запись: n² < a < (n + 1)² ⇒ n < √a < n + 1.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="n² &lt; a &lt; (n+1)² ⇒ n &lt; √a &lt; n + 1.">Правило: если число лежит между квадратами двух соседних целых, его корень лежит между этими целыми.</p>
+    <div class="h" data-at="0+0.2">Правило</div>
+    <div class="card glow" style="margin-top: 80px" data-at="1"><div class="m" style="font-size: 84px">n^{2} &lt; a &lt; (n + 1)^{2} &nbsp;⇒&nbsp; n &lt; \sqrt{a} &lt; n + 1</div></div>
+    <div class="card" style="margin-top: 50px" data-at="1:его корень"><div class="m md">6^{2} &lt; 40 &lt; 7^{2} &nbsp;⇒&nbsp; 6 &lt; \sqrt{40} &lt; 7</div></div>
+  </section>
+
+  <!-- 3. До десятых
+       КАДР:
+         Уточняем √40: 6,3² = 39,69 < 40; 6,4² = 40,96 > 40. Значит 6,3 < √40 < 6,4.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="6,3² = 39,69; 6,4² = 40,96.">Можно точнее. Шесть и три в квадрате — тридцать девять и шестьдесят девять сотых, меньше сорока. Шесть и четыре в квадрате — сорок и девяносто шесть сотых, уже больше.</p>
+    <p class="say" data-sub="6,3 &lt; √40 &lt; 6,4.">Значит, корень из сорока между шестью и тремя десятыми и шестью и четырьмя десятыми.</p>
+    <div class="h" data-at="0+0.2">До <em>десятых</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1"><div class="m md">6,3^{2} = 39,69 &lt; 40</div></div>
+      <div class="card" style="flex: 1" data-at="1:Шесть и четыре"><div class="m md">6,4^{2} = 40,96 &gt; 40</div></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="2">6,3 &lt; <span class="blue">\sqrt{40}</span> &lt; 6,4</div>
+    <div style="margin-top: 60px" data-at="2+0.5">
+      <div class="fig-line" data-from="6" data-to="7" data-labels="6,6.3,6.4,7" data-w="1700" data-points="6.32" data-points-at="2+0.5" data-tags="6.32:√40"></div>
+    </div>
+  </section>
+
+  <!-- 4. На прямой
+       КАДР:
+         Числовая прямая с отметками 6 и 7; точка √40 ставится чуть левее 6,5. Рядом √2 ≈ 1,41 и π ≈ 3,14.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="√2 ≈ 1,41; √3 ≈ 1,73.">Так любое иррациональное число можно отметить на прямой с нужной точностью. Полезно помнить: корень из двух примерно одна целая сорок одна сотая, корень из трёх — одна целая семьдесят три сотых.</p>
+    <div class="h" data-at="0+0.2">На <em>прямой</em></div>
+    <div style="margin-top: 170px" data-at="0+0.5">
+      <div class="fig-line" data-from="0" data-to="7" data-labels="0,1,2,3,4,5,6,7" data-w="1700" data-points="1.41,1.73,3.14,6.32" data-points-at="1" data-tags="1.41:√2;1.73:√3;3.14:π;6.32:√40"></div>
+    </div>
+    <div class="row" style="margin-top: 70px; gap: 24px">
+      <span class="chip m" style="font-size: 40px" data-at="1:корень из двух">\sqrt{2} ≈ 1,41</span><span class="chip m" style="font-size: 40px" data-at="1:корень из трёх">\sqrt{3} ≈ 1,73</span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

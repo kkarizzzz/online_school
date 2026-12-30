@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Параллельность в сечениях</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Теорема 1
+       КАДР:
+         Прямая a ∥ плоскости α; плоскость β через a пересекает α по прямой b → b ∥ a.
+  -->
+  <section class="scene" data-tail="1">
+    <p class="say">Если плоскость проходит через прямую, параллельную другой плоскости, то линия их пересечения параллельна этой прямой.</p>
+    <div class="h" data-at="0+0.2">Теорема 1</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="p1"></div>
+      <script>Fig3D('#p1', {w: 800, h: 660}, f => {
+        f.para([0, 0, 0], [10, 0, 0], [0, 12, 0], {label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.plane([[1.5, 7, 0], [8.5, 10, 0], [8.5, 4.72, 6.6], [1.5, 1.72, 6.6]], {color: 'orange', fillOpacity: .12, w: 2, label: 'β', li: 3, at: '1:плоскость'});
+        f.seg([1.5, 3, 5], [8.5, 6, 5], {color: 'red', w: 8, at: '0+0.8', label: 'a', lpos: 'w', lt: 0});
+        f.seg([1.5, 7, 0], [8.5, 10, 0], {color: 'green', w: 8, at: '1:пересечения', label: 'b', lpos: 'w', lt: 0});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:параллельную"><div class="m" style="font-size:50px;margin-top:6px"><span style="color:#ef2c2c">a</span> ∥ α</div></div>
+        <div class="card" data-at="1:пересечения"><div class="m" style="font-size:46px;margin-top:6px">a ⊂ β,  β ∩ α = <span style="color:var(--green)">b</span></div></div>
+        <div class="card glow" data-at="1:параллельна"><div class="m" style="font-size:56px;margin-top:6px">⇒ <span style="color:var(--green)">b</span> ∥ <span style="color:#ef2c2c">a</span></div></div>
+        <div class="card" data-at="1:прямой"><div class="note" style="font-size:30px;color:var(--text-primary)">a и b лежат в одной плоскости β и не пересекаются: a не встречает α</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Теорема 2
+       КАДР:
+         Две параллельные плоскости пересечены третьей — линии пересечения параллельны (полки шкафа и разрез).
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Если две параллельные плоскости пересечь третьей, линии пересечения будут параллельны. Именно поэтому сечение оставляет параллельные отрезки на противоположных гранях.</p>
+    <div class="h" data-at="0+0.2">Теорема 2</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="p2"></div>
+      <script>Fig3D('#p2', {w: 800, h: 680}, f => {
+        f.para([0, 0, 0], [10, 0, 0], [0, 12, 0], {label: 'α', li: 1, fillOpacity: .12, at: '1:две'});
+        f.para([0, 0, 6], [10, 0, 0], [0, 12, 0], {label: 'β', li: 1, fillOpacity: .12, at: '1:две+0.3'});
+        f.plane([[0, 3, 0], [10, 6, 0], [10, 10, 6], [0, 7, 6]], {color: 'orange', fillOpacity: .16, w: 2, label: 'γ', li: 0, at: '1:третьей'});
+        f.seg([0, 3, 0], [10, 6, 0], {color: 'green', w: 8, at: '1:линии', label: 'a', lpos: 'w', lt: 0});
+        f.seg([0, 7, 6], [10, 10, 6], {color: 'red', w: 8, at: '1:линии+0.4', label: 'b', lpos: 'w', lt: 0});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:две"><div class="label">Полки шкафа</div><div class="m" style="font-size:46px;margin-top:6px">α ∥ β,  γ — разрез</div></div>
+        <div class="card" data-at="1:линии"><div class="m" style="font-size:44px;margin-top:6px">γ ∩ α = <span style="color:var(--green)">a</span>,  γ ∩ β = <span style="color:#ef2c2c">b</span></div></div>
+        <div class="card glow" data-at="1:будут"><div class="m" style="font-size:56px;margin-top:6px">⇒ <span style="color:var(--green)">a</span> ∥ <span style="color:#ef2c2c">b</span></div></div>
+        <div class="card" data-at="1:Именно"><div class="label">В сечениях</div><div class="note" style="font-size:30px;color:var(--text-primary)">противоположные грани куба и призмы параллельны — стороны сечения на них параллельны</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         Пирамида SABCD с основанием-параллелограммом. Плоскость через AB и середину SC: так как AB ∥ CD, сечение пересекает SCD по прямой ∥ CD → трапеция.
+  -->
+  <section class="scene" data-tail="1.5">
+    <p class="say">В пирамиде с основанием-параллелограммом проведём плоскость через ребро а-бэ и середину ребра эс-цэ. Ребро а-бэ параллельно грани эс-цэ-дэ, значит, сечение пересечёт эту грань по прямой, параллельной цэ-дэ. Получится трапеция.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="p3"></div>
+      <script>Fig3D('#p3', {w: 800, h: 660}, f => {
+        f.pyramid('ABCD', 'S', [[0, 0, 0], [6, 0, 0], [8, 6, 0], [2, 6, 0]], [4, 3, 7], {at: '0+0.3', lpos: {S: 'n', A: 'sw', B: 'se', C: 'e', D: 'nw'}});
+        f.pt('M', [6, 4.5, 3.5]); f.pt('N', [3, 4.5, 3.5]);
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .12, w: 0.01, at: '1:пирамиде+0.6', under: true});
+        f.plane(['S', 'C', 'D'], {color: 'orange', fillOpacity: .14, w: 0.01, at: '1:грани'});
+        f.plane(['A', 'B', 'M', 'N'], {color: 'blue', fillOpacity: .22, w: 0.01, at: '1:Получится'});
+        f.seg('A', 'B', {color: 'blue', w: 9, at: '1:через'});
+        f.seg('C', 'D', {color: 'green', w: 7, dash: '14 9', at: '1:параллельно'});
+        f.seg('B', 'M', {color: 'blue', w: 7, at: '1:середину+0.6'});
+        f.seg('M', 'N', {color: 'red', w: 7, dash: '14 9', at: '1:прямой'});
+        f.seg('N', 'A', {color: 'blue', w: 6, dash: '14 9', at: '1:прямой+0.6'});
+        f.point('M', {r: 10, lpos: 'e', at: '1:середину'});
+        f.point('N', {r: 10, lpos: 'w', at: '1:прямой'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:середину"><div class="note" style="font-size:32px;color:var(--text-primary)">ABCD — параллелограмм, M — середина SC, сечение через AB и M</div></div>
+        <div class="card" data-at="1:параллельно"><div class="m" style="font-size:44px;margin-top:6px">AB ∥ CD ⇒ AB ∥ (SCD)</div></div>
+        <div class="card glow" data-at="1:прямой"><div class="m" style="font-size:44px;margin-top:6px">(ABM) ∩ (SCD) = <span style="color:#ef2c2c">MN ∥ CD</span></div><div class="note" style="font-size:28px;margin-top:6px">N — середина SD (теорема 1)</div></div>
+        <div class="answer" data-at="1:трапеция"><span>Сечение</span><span class="m">ABMN — трапеция</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

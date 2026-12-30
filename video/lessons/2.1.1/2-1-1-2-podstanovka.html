@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Подставляем без ошибок</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .va { color: var(--primary); }
+  .vb { color: var(--green); }
+  .vc { color: var(--dark-red); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Скобки
+       КАДР:
+         Выражение x² − 2x при x = −3. Неверно: −3² − 2 · −3 (красным). Верно: (−3)² − 2 · (−3) = 9 + 6 = 15.
+  -->
+  <section class="scene">
+    <p class="say">Главное правило подстановки: отрицательные числа и дроби подставляйте в скобках.</p>
+    <p class="say" data-sub="(−3)² − 2 · (−3) = 9 + 6 = 15.">Икс в квадрате минус два икс при икс, равном минус трём: минус три в скобках в квадрате — девять, минус два на минус три — плюс шесть. Итого пятнадцать.</p>
+    <div class="h" data-at="0+0.2">Скобки <em>при подстановке</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="1">x^{2} − 2x, &nbsp;x = −3</div>
+    <div class="card bad" style="margin-top: 40px" data-at="1+0.6"><div class="m md"><span class="strike" data-hl="2">−3^{2} − 2 · −3</span></div></div>
+    <div class="card glow" style="margin-top: 30px" data-at="2"><div class="m md">(−3)^{2} − 2 · (−3) <span data-at="2:девять">= 9 + 6</span> <span data-at="2:Итого">= <span class="blue">15</span></span></div></div>
+    <div class="row" style="margin-top: 36px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2:девять"><div class="m md">(−3)^{2} = <span class="blue">9</span></div></div>
+      <div class="card" style="flex: 1" data-at="2:плюс"><div class="m md">−2 · (−3) = <span class="blue">+6</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Несколько переменных
+       КАДР:
+         Выражение 2a − b/c при a = 1,5, b = 6, c = −4: 2 · 1,5 − 6/(−4) = 3 + 1,5 = 4,5. Каждая буква подсвечивается своим цветом, и её число того же цвета.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Если переменных несколько, подставляйте каждую на своё место. Удобно выделять их разными цветами.</p>
+    <p class="say" data-sub="3 − 6/(−4) = 3 + 1,5 = 4,5.">Два а минус бэ, делённое на цэ, при а, равном полутора, бэ — шести, цэ — минус четырём. Получаем три плюс полтора — четыре с половиной.</p>
+    <div class="h" data-at="0+0.2">Несколько <em>переменных</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="1">2<span class="va">a</span> − \frac{<span class="vb">b</span>}{<span class="vc">c</span>}</div>
+    <div class="row" style="margin-top: 30px; gap: 20px" data-at="2~0.1">
+      <span class="chip m" style="font-size: 40px"><span class="va">a = 1,5</span></span><span class="chip m" style="font-size: 40px"><span class="vb">b = 6</span></span><span class="chip m" style="font-size: 40px"><span class="vc">c = −4</span></span>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2:Получаем">2 · <span class="va">1,5</span> − \frac{<span class="vb">6</span>}{<span class="vc">(−4)</span>} = 3 + 1,5 = <span class="blue">4,5</span></div>
+  </section>
+
+  <!-- 3. Сначала упростить
+       КАДР:
+         Выражение (a² − 9)/(a − 3) при a = 2,99… — показано, что проще сначала упростить до a + 3.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Иногда выгоднее сначала упростить выражение, а потом подставлять. Этому научимся в следующих уроках.</p>
+    <div class="h" data-at="0+0.2">Сначала <em>упростить</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="1">\frac{a^{2} − 9}{a − 3} = <span class="blue" data-at="1:выгоднее">a + 3</span></div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card bad" style="flex: 1" data-at="1:выгоднее"><div class="m md">\frac{2,99^{2} − 9}{2,99 − 3}</div><span class="chip red" style="font-size: 30px">подставлять сразу тяжело</span></div>
+      <div class="card glow" style="flex: 1" data-at="1:потом"><div class="m md">a + 3 = 2,99 + 3 = <span class="blue">5,99</span></div><span class="chip green" style="font-size: 30px">сначала упростили</span></div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="1:научимся">подставлять в короткое выражение проще</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

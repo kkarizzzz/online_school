@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Долг уменьшается ровными ступеньками</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .bars { display: flex; align-items: flex-end; gap: 34px; justify-content: center; border-bottom: 4px solid var(--text-primary); padding: 0 30px; }
+  .bar { position: relative; width: 170px; border-radius: 14px 14px 0 0; background: var(--primary); display: flex; flex-direction: column; justify-content: flex-end; }
+  .bar .bv { position: absolute; left: -20px; right: -20px; bottom: 100%; margin-bottom: 10px; text-align: center; font-family: var(--font-serif); font-size: 38px; white-space: nowrap; color: var(--text-primary); }
+  .bar .sg { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 30px; color: #fff; }
+  .bar .sg.top { border-radius: 14px 14px 0 0; }
+  .cap { text-align: center; font-family: var(--font-mono); font-size: 28px; color: var(--text-secondary); margin-top: 12px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 30px; }
+  .tbl { display: grid; gap: 10px; margin-top: 26px; }
+  .tbl > div { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 18px; padding: 16px 12px; text-align: center; font-family: var(--font-serif); font-size: 38px; white-space: nowrap; }
+  .tbl > div.th { background: transparent; border: none; font-family: var(--font-mono); font-size: 26px; color: var(--text-secondary); padding: 6px; }
+  .quote { font-size: 50px; line-height: 1.3; font-family: var(--font-serif); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Схема
+       КАДР:
+         Столбики долга: S, S·(n−1)/n, …, S/n, 0 — ровная лестница вниз. Подпись «тело кредита гасится равными частями».
+  -->
+  <section class="scene">
+    <p class="say">Вторая схема кредита — дифференцированная. Здесь долг каждый год уменьшается на одну и ту же величину: эс делить на эн.</p>
+    <p class="say" data-sub="S, 3S/4, S/2, S/4, 0.">Если кредит на четыре года, долг после выплат: три четверти, половина, четверть и ноль.</p>
+    <div class="h" data-at="0+0.2">Схема</div>
+    <div class="row" style="margin-top:70px; gap:60px; align-items:flex-end">
+      <div class="bars" style="height:400px;"><div class="bar" style="height:400px;background:var(--primary)" data-at="1~0.1" data-fx="rise"><span class="bv">S</span></div><div class="bar" style="height:300px;background:var(--primary)" data-at="2:три четверти" data-fx="rise"><span class="bv">3S/4</span></div><div class="bar" style="height:200px;background:var(--primary)" data-at="2:половина" data-fx="rise"><span class="bv">S/2</span></div><div class="bar" style="height:100px;background:var(--primary)" data-at="2:четверть" data-fx="rise"><span class="bv">S/4</span></div><div class="bar" style="height:6px;background:var(--green)" data-at="2:ноль" data-fx="rise"><span class="bv">0</span></div></div>
+      <div class="card glow" style="width:520px; margin-bottom:10px" data-at="1:одну и ту же"><div class="label">каждый год</div><div class="m" style="font-size:80px">−<span class="blue">\frac{S}{n}</span></div><div class="note">тело кредита гасится равными частями</div></div>
+    </div>
+    <div class="cap" style="text-align:left; margin-left:30px" data-at="2~0.1">кредит на 4 года: долг после каждой выплаты</div>
+  </section>
+
+  <!-- 2. Ключевая разница
+       КАДР:
+         Сравнение двух графиков: аннуитет — равные платежи, долг «пила»; дифференцированный — долг ровной лестницей, платежи убывают.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">В отличие от аннуитета, здесь одинаковой является не выплата, а уменьшение долга. Поэтому платежи получаются разными — сначала большие, потом меньше.</p>
+    <div class="h" data-at="0+0.2">Ключевая разница</div>
+    <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="card" data-at="1"><div class="label">аннуитет</div>
+        <div class="bars" style="height:330px;gap:24px;padding:0 10px"><div class="bar" style="width:140px;height:330px;background:var(--text-secondary)" data-at="1~0.3" data-fx="rise"><span class="bv"></span></div><div class="bar" style="width:140px;height:255px;background:var(--text-secondary)" data-at="1~0.4" data-fx="rise"><span class="bv"></span></div><div class="bar" style="width:140px;height:165px;background:var(--text-secondary)" data-at="1~0.5" data-fx="rise"><span class="bv"></span></div><div class="bar" style="width:140px;height:60px;background:var(--text-secondary)" data-at="1~0.6" data-fx="rise"><span class="bv"></span></div></div>
+        <div class="row" style="margin-top:20px; gap:14px; justify-content:center"><span class="chip" data-at="1:одинаковой">X</span><span class="chip" data-at="1:одинаковой">X</span><span class="chip" data-at="1:одинаковой">X</span><span class="chip" data-at="1:одинаковой">X</span></div><div class="cap">платежи равные, долг убывает «пилой»</div></div>
+      <div class="card glow" data-at="1:не выплата"><div class="label">дифференцированная</div>
+        <div class="bars" style="height:330px;gap:24px;padding:0 10px"><div class="bar" style="width:140px;height:330px;background:var(--primary)" data-at="1:уменьшение" data-fx="rise"><span class="bv"></span></div><div class="bar" style="width:140px;height:248px;background:var(--primary)" data-at="1:уменьшение" data-fx="rise"><span class="bv"></span></div><div class="bar" style="width:140px;height:165px;background:var(--primary)" data-at="1:уменьшение" data-fx="rise"><span class="bv"></span></div><div class="bar" style="width:140px;height:82px;background:var(--primary)" data-at="1:уменьшение" data-fx="rise"><span class="bv"></span></div></div>
+        <div class="row" style="margin-top:20px; gap:14px; justify-content:center"><span class="chip" data-at="1:сначала" style="font-size:44px">420</span><span class="chip" data-at="1:сначала" style="font-size:40px">390</span><span class="chip" data-at="1:потом" style="font-size:36px">360</span><span class="chip" data-at="1:потом" style="font-size:32px">330</span></div><div class="cap">долг ровной лестницей, платежи убывают</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Как читать условие
+       КАДР:
+         Фразы-маркеры: «долг уменьшается на одну и ту же величину», «долг на 15-е число каждого месяца должен быть на одну и ту же сумму меньше».
+  -->
+  <section class="scene">
+    <p class="say">В условии такая схема узнаётся по словам «долг должен быть на одну и ту же сумму меньше долга на предыдущий месяц».</p>
+    <div class="h" data-at="0+0.2">Как читать условие</div>
+    <div class="col" style="margin-top:50px; gap:34px">
+      <div class="card" data-at="1"><div class="label">признак в условии</div><div class="quote">«долг уменьшается <span class="hl" data-hl="1:на одну и ту же сумму">на одну и ту же сумму</span> меньше долга на предыдущий месяц»</div></div>
+      <div class="card" data-at="1~0.3"><div class="label">так пишут в задаче</div><div class="quote">«долг на 15-е число каждого месяца должен быть на <span class="blue">одну и ту же сумму</span> меньше»</div></div>
+      <div class="m" style="font-size:70px" data-at="1~0.6">D_{k} = D_{k−1} − <span class="blue">\frac{S}{n}</span> <span class="muted" style="font-size:44px">· дифференцированная схема</span></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

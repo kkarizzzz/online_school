@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>НОД через разложение</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .dlist { display: flex; gap: 14px; flex-wrap: wrap; }
+  .dlist .chip { font-size: 48px; font-family: var(--font-serif); padding: 10px 26px; }
+  .dlist .c { background: var(--green-light); color: var(--green); }
+  .fruit { display: flex; flex-wrap: wrap; gap: 12px; flex: 1; align-content: flex-start; }
+  .fruit i { width: 38px; height: 38px; border-radius: 50%; background: var(--green); display: block; }
+  .fruit.p i { background: var(--dark-red); opacity: .8; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         24 яблока и 36 груш раскладывают в одинаковые подарочные наборы без остатка. Вопрос «Сколько наборов максимум?». Ответ 12 появляется позже.
+  -->
+  <section class="scene">
+    <p class="say">У вас двадцать четыре яблока и тридцать шесть груш. Нужно собрать как можно больше одинаковых подарков, чтобы ничего не осталось. Сколько подарков?</p>
+    <p class="say">Число подарков должно делить и двадцать четыре, и тридцать шесть, причём быть наибольшим. Это наибольший общий делитель.</p>
+    <div class="h" data-at="0+0.2">Подарочные <em>наборы</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1~0.05"><div class="label">Яблоки</div><div class="m" style="font-size: 120px">24</div></div>
+      <div class="card" style="flex: 1" data-at="1:тридцать шесть"><div class="label">Груши</div><div class="m" style="font-size: 120px">36</div></div>
+      <div class="card glow" style="flex: 1" data-at="1:Сколько"><div class="label">Наборов максимум</div><div class="m" style="font-size: 120px">?</div></div>
+    </div>
+    <div class="row" style="margin-top: 40px; gap: 60px; align-items: flex-start">
+      <div class="fruit" data-at="1~0.05"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="fruit p" data-at="1:тридцать шесть"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="2">число наборов делит и 24, и 36 — и оно наибольшее</div>
+  </section>
+
+  <!-- 2. Определение
+       КАДР:
+         Обозначение НОД(a, b). Списки делителей 24 и 36, общие подсвечены: 1, 2, 3, 4, 6, 12; наибольший — 12.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="НОД(24, 36) = 12.">Наибольший общий делитель, или эн-о-дэ, — это самое большое число, на которое делятся оба числа.</p>
+    <p class="say">Выписывать все делители долго. Есть способ быстрее.</p>
+    <div class="h" data-at="0+0.2">Наибольший <em>общий делитель</em></div>
+    <div class="col" style="margin-top: 50px; gap: 30px" data-at="1">
+      <div class="row" style="gap: 30px; align-items: center"><div class="m" style="font-size: 70px; width: 140px">24:</div><div class="dlist"><span class="chip c">1</span><span class="chip c">2</span><span class="chip c">3</span><span class="chip c">4</span><span class="chip c">6</span><span class="chip">8</span><span class="chip c">12</span><span class="chip">24</span></div></div>
+      <div class="row" style="gap: 30px; align-items: center"><div class="m" style="font-size: 70px; width: 140px">36:</div><div class="dlist"><span class="chip c">1</span><span class="chip c">2</span><span class="chip c">3</span><span class="chip c">4</span><span class="chip c">6</span><span class="chip">9</span><span class="chip c">12</span><span class="chip">18</span><span class="chip">36</span></div></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="1:самое большое">НОД(24, 36) = <span class="blue">12</span></div>
+  </section>
+
+  <!-- 3. Через разложение
+       КАДР:
+         24 = 2³ · 3, 36 = 2² · 3². Общие простые подчёркнуты; для каждого берётся меньшая степень: 2², 3¹. НОД = 4 · 3 = 12.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="24 = 2³ · 3, 36 = 2² · 3².">Разложим оба числа на простые множители. Двадцать четыре — два в кубе на три. Тридцать шесть — два в квадрате на три в квадрате.</p>
+    <p class="say" data-sub="НОД = 2² · 3 = 12.">Берём общие простые множители в наименьших степенях: два в квадрате и три в первой. Получаем двенадцать.</p>
+    <p class="say">Итак, подарков двенадцать: в каждом по два яблока и по три груши.</p>
+    <div class="h" data-at="0+0.2">Через <em>разложение</em></div>
+    <div class="col" style="margin-top: 40px; gap: 16px" data-at="1">
+      <div class="m" style="font-size: 90px">24 = 2^{3} · <span class="hl b" data-hl="2:три в первой">3</span></div>
+      <div class="m" style="font-size: 90px">36 = <span class="hl b" data-hl="2:два в квадрате">2^{2}</span> · 3^{2}</div>
+    </div>
+    <div class="card glow" style="margin-top: 40px" data-at="2"><div class="label">общие множители, наименьшие степени</div><div class="m" style="font-size: 90px">НОД = 2^{2} · 3 = <span class="blue">12</span></div></div>
+    <div class="row" style="margin-top: 30px; gap: 24px" data-at="3">
+      <div class="card" style="flex: 1"><div class="label">Яблоки</div><div class="m md">24 : 12 = 2 в каждом</div></div>
+      <div class="card" style="flex: 1"><div class="label">Груши</div><div class="m md">36 : 12 = 3 в каждом</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

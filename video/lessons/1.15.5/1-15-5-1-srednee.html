@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Среднее и крайние элементы</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Границы среднего
+       КАДР:
+         Набор 3, 7, 8, 12: min = 3 ≤ среднее 7,5 ≤ max = 12.
+  -->
+  <section class="scene">
+    <p class="say">Среднее арифметическое всегда лежит между наименьшим и наибольшим числом набора.</p>
+    <div class="h" data-at="0+0.2">Границы среднего</div>
+    <div class="row" style="margin-top:50px;gap:40px;justify-content:center"><div class="chip blue" style="font-size:70px;padding:20px 40px">3</div><div class="chip blue" style="font-size:70px;padding:20px 40px">7</div><div class="chip blue" style="font-size:70px;padding:20px 40px">8</div><div class="chip blue" style="font-size:70px;padding:20px 40px">12</div></div>
+    <div class="card glow" style="margin-top:50px" data-at="1:лежит"><div class="m" style="font-size:96px"><span class="hl b" data-hl="1:наименьшим">3</span> ≤ <span class="blue">7,5</span> ≤ <span class="hl b" data-hl="1:наибольшим">12</span></div><div class="note" style="font-size:40px;text-align:center;margin-top:10px">min ≤ среднее ≤ max</div></div>
+  </section>
+
+  <!-- 2. Добавление элемента
+       КАДР:
+         Среднее 10 у пяти чисел; добавили 16 → среднее (50 + 16)/6 = 11. Стрелка вверх.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(50 + 16)/6 = 11.">Если добавить число больше среднего, среднее увеличится, меньше — уменьшится. Пять чисел со средним десять плюс шестнадцать — новое среднее одиннадцать.</p>
+    <div class="h" data-at="0+0.2">Добавление элемента</div>
+    <div class="card" style="margin-top:10px" data-at="1:Пять"><div class="label">пять чисел, среднее 10</div><div class="m" style="font-size:72px">сумма = 50</div></div>
+    <div class="row" style="margin-top:30px;gap:40px;align-items:center;justify-content:center">
+      <div class="chip" style="font-size:64px" data-at="1:плюс шестнадцать">+ 16</div>
+      <div class="m" style="font-size:90px;color:var(--green)" data-at="1:увеличится">↑</div>
+    </div>
+    <div class="card glow" style="margin-top:30px" data-at="1:новое"><div class="m" style="font-size:88px">\frac{50 + 16}{6} = <span class="hl b" data-hl="1:одиннадцать">11</span></div></div>
+    <div class="note" style="font-size:38px;margin-top:20px;text-align:center" data-at="1:увеличится">больше среднего — среднее растёт; меньше — убывает</div>
+  </section>
+
+  <!-- 3. Принцип крайнего
+       КАДР:
+         Упорядоченный набор x₁ < x₂ < … < xₖ; рассматриваем наименьший или наибольший элемент.
+  -->
+  <section class="scene">
+    <p class="say">Принцип крайнего: в рассуждении берём наименьший или наибольший элемент. Часто именно он даёт нужную оценку.</p>
+    <div class="h" data-at="0+0.2">Принцип крайнего</div>
+    <div class="row" style="margin-top:80px;gap:24px;align-items:center;justify-content:center"><div class="chip green" style="font-size:70px;padding:20px 36px">x₁</div><div class="chip " style="font-size:70px;padding:20px 36px"><</div><div class="chip " style="font-size:70px;padding:20px 36px">x₂</div><div class="chip " style="font-size:70px;padding:20px 36px"><</div><div class="chip " style="font-size:70px;padding:20px 36px">…</div><div class="chip " style="font-size:70px;padding:20px 36px"><</div><div class="chip red" style="font-size:70px;padding:20px 36px">xₖ</div></div>
+    <div class="row" style="margin-top:50px;gap:50px">
+      <div class="card" style="flex:1" data-at="1:наименьший"><div class="label">наименьший</div><div class="m" style="font-size:72px">x₁ — оценка снизу</div></div>
+      <div class="card" style="flex:1" data-at="1:наибольший"><div class="label">наибольший</div><div class="m" style="font-size:72px">xₖ — оценка сверху</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Соседние элементы
+       КАДР:
+         Различные натуральные x₁ < x₂ < … → xᵢ ≥ x₁ + (i − 1).
+  -->
+  <section class="scene">
+    <p class="say">Для различных целых чисел, упорядоченных по возрастанию, каждое следующее хотя бы на единицу больше предыдущего. Отсюда оценки на сумму и на наибольший элемент.</p>
+    <div class="h" data-at="0+0.2">Соседние элементы</div>
+    <div class="card glow" style="margin-top:20px" data-at="1"><div class="label">различные натуральные, по возрастанию</div><div class="m" style="font-size:84px">xᵢ ≥ x₁ + (i − 1)</div></div>
+    <div class="row" style="margin-top:40px;gap:16px;justify-content:center;align-items:center" data-at="1:каждое"><div class="chip blue" style="font-size:52px">x₁</div><div class="m" style="font-size:44px;color:var(--text-secondary)">+1</div><div class="chip blue" style="font-size:52px">x₂</div><div class="m" style="font-size:44px;color:var(--text-secondary)">+1</div><div class="chip blue" style="font-size:52px">x₃</div><div class="m" style="font-size:44px;color:var(--text-secondary)">+1</div><div class="chip blue" style="font-size:52px">…</div></div>
+    <div class="chip green" style="font-size:44px;margin-top:40px" data-at="1:Отсюда">отсюда оценки на сумму и на наибольший</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

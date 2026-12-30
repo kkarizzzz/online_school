@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Таблица «было / стало»</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .tb { display: inline-grid; grid-template-columns: 300px 340px 400px; grid-auto-rows: 110px; font-family: var(--font-serif); font-size: 54px; text-align: center; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-primary); }
+  .tb > div { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); }
+  .tb .hd { background: var(--bg-secondary); color: var(--text-secondary); font-family: var(--font-sans); font-size: 32px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Две корзины: в первой в 3 раза больше яблок, чем во второй. Из первой переложили 10 яблок во вторую — стало поровну. Анимация перекладывания.
+  -->
+  <section class="scene">
+    <p class="say">В первой корзине яблок в три раза больше, чем во второй. Когда из первой переложили во вторую десять яблок, их стало поровну. Сколько яблок было в каждой?</p>
+    <div class="h" data-at="0+0.2">Две <em>корзины</em></div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="card" data-at="1~0.05"><div class="label">первая</div><div style="font-size: 70px">🍎🍎🍎</div></div>
+      <div class="card" data-at="1~0.15"><div class="label">вторая</div><div style="font-size: 70px">🍎</div></div>
+    </div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <span class="chip" style="font-size: 38px" data-at="1:в три раза">в 3 раза больше</span>
+      <span class="chip red" style="font-size: 38px" data-at="1:переложили">переложили 10 →</span>
+      <span class="chip green" style="font-size: 38px" data-at="1:поровну">стало поровну</span>
+    </div>
+    <div class="card" style="margin-top: 40px" data-at="1:поровну"><div class="label">в первой</div><div class="m md">3x яблок, во второй x яблок</div></div>
+  </section>
+
+  <!-- 2. Таблица
+       КАДР:
+         Таблица 2×2: строки «1-я корзина», «2-я корзина»; столбцы «было», «стало». Заполняется: было 3x и x; стало 3x − 10 и x + 10.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Такие задачи удобно решать таблицей: что было и что стало.</p>
+    <p class="say" data-sub="Было 3x и x; стало 3x − 10 и x + 10.">Было: во второй икс яблок, в первой — три икс. Стало: в первой три икс минус десять, во второй икс плюс десять.</p>
+    <div class="h" data-at="0+0.2">Таблица <em>«было / стало»</em></div>
+    <div class="tb" style="margin-top: 50px" data-at="1~0.05">
+      <div class="hd"></div><div class="hd">было</div><div class="hd">стало</div>
+      <div class="hd">1-я корзина</div><div data-at="2:в первой — три"><span class="m">3x</span></div><div data-at="2:Стало"><span class="m">3x − 10</span></div>
+      <div class="hd">2-я корзина</div><div data-at="2:во второй икс"><span class="m">x</span></div><div data-at="2:во второй икс плюс"><span class="m">x + 10</span></div>
+    </div>
+    <div class="card" style="margin-top: 40px" data-at="2:Стало"><div class="label">поровну</div><div class="m md">3x − 10 = x + 10</div></div>
+  </section>
+
+  <!-- 3. Уравнение
+       КАДР:
+         Условие «стало поровну» превращается в 3x − 10 = x + 10 → 2x = 20 → x = 10. Ответ: 30 и 10.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3x − 10 = x + 10.">Стало поровну, значит, приравниваем: три икс минус десять равно икс плюс десять.</p>
+    <p class="say" data-sub="x = 10: было 30 и 10.">Отсюда икс равен десяти. Было тридцать яблок и десять. Проверка: двадцать и двадцать.</p>
+    <div class="h" data-at="0+0.2">Уравнение</div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="1">3x − 10 = x + 10</div>
+    <div class="m" style="font-size: 110px; margin-top: 30px" data-at="2">2x = 20 &nbsp;⇒&nbsp; x = <span class="blue">10</span></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2:Было"><div class="label">было</div><div class="m md">30 и 10</div></div>
+      <div class="card" style="flex: 1" data-at="2:Проверка"><div class="label">стало</div><div class="m md">20 и 20 ✓</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Важно
+       КАДР:
+         Предупреждение: «перекладывание не меняет общую сумму, а продажа — меняет». Сумма 40 = 40 подсвечена.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Заметьте: при перекладывании общее количество не меняется. Это хорошая проверка.</p>
+    <div class="h" data-at="0+0.2">Хорошая <em>проверка</em></div>
+    <div class="m" style="font-size: 120px; margin-top: 80px" data-at="1">30 + 10 = <span class="hl b" data-hl="1:не меняется">40</span> = 20 + 20</div>
+    <div class="note" style="margin-top: 40px" data-at="1:не меняется">при перекладывании общее количество не меняется</div>
+    <div class="row" style="margin-top: 40px; gap: 24px" data-at="1:не меняется">
+      <div class="card" style="flex: 1"><div class="label">было</div><div class="m md">30 + 10 = 40</div></div>
+      <div class="card" style="flex: 1"><div class="label">стало</div><div class="m md">20 + 20 = 40</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

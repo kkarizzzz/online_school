@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Раскрываем скобки</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Перед плюсом
+       КАДР:
+         12 + (5 − 3): скобки «растворяются», знаки внутри остаются: 12 + 5 − 3. Подпись «+ ( ) → знаки не меняются».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a + (b − c) = a + b − c.">Если перед скобкой стоит плюс, скобки просто убираем, а знаки внутри не трогаем.</p>
+    <div class="h" data-at="0+0.2">Плюс <em>перед скобкой</em></div>
+    <div class="m" style="font-size: 130px; margin-top: 90px" data-at="1~0.05">12 + (5 − 3) <span class="op">=</span> <span class="blue">12 + 5 − 3</span></div>
+    <div class="odz" style="margin-top: 70px" data-at="1:не трогаем"><span class="chip green">+ ( ) → знаки не меняются</span></div>
+  </section>
+
+  <!-- 2. Перед минусом
+       КАДР:
+         12 − (5 − 3): каждый знак внутри скобки по очереди переворачивается (анимация флипа): 12 − 5 + 3. Подпись «− ( ) → все знаки меняются».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a − (b − c) = a − b + c.">Если перед скобкой минус, при раскрытии меняем знак у каждого слагаемого внутри.</p>
+    <p class="say" data-sub="12 − (5 − 3) = 12 − 5 + 3 = 10.">Проверим: двенадцать минус скобка пять минус три — это двенадцать минус два, десять. И двенадцать минус пять плюс три — тоже десять.</p>
+    <div class="h" data-at="0+0.2">Минус <em>перед скобкой</em></div>
+    <div class="m" style="font-size: 130px; margin-top: 70px" data-at="1~0.05">12 − (5 − 3) <span class="op">=</span> 12 <span class="hl b" data-hl="1:меняем знак">−</span> 5 <span class="hl b" data-hl="1:каждого">+</span> 3</div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="m md">12 − 2 = 10</div></div>
+      <div class="card" style="flex: 1" data-at="2:И двенадцать"><div class="m md">12 − 5 + 3 = 10</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Типичная ошибка
+       КАДР:
+         Красным: 10 − (x + 4) = 10 − x + 4 — перечёркнуто. Зелёным: 10 − x − 4 = 6 − x. Знак у последнего слагаемого обведён.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="10 − (x + 4) = 10 − x − 4 = 6 − x.">Самая частая ошибка — поменять знак только у первого слагаемого. Минус относится ко всей скобке, до самого конца.</p>
+    <div class="h" data-at="0+0.2">Типичная <em>ошибка</em></div>
+    <div class="card bad" style="margin-top: 50px" data-at="1~0.05"><div class="m md">10 − (x + 4) = <span class="strike" data-hl="1:только у первого">10 − x + 4</span></div></div>
+    <div class="card glow" style="margin-top: 30px" data-at="1:до самого"><div class="m md">10 − (x + 4) = 10 − x <span class="hl b" data-hl="1:до самого конца">−</span> 4 = <span class="blue">6 − x</span></div></div>
+  </section>
+
+  <!-- 4. Зачем
+       КАДР:
+         37 − (17 + 9,8) → 37 − 17 − 9,8 = 20 − 9,8 = 10,2.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="37 − (17 + 9,8) = 20 − 9,8 = 10,2.">Раскрытие скобок ещё и помогает считать устно. Тридцать семь минус скобка семнадцать плюс девять и восемь — это двадцать минус девять и восемь, то есть десять и две десятых.</p>
+    <div class="h" data-at="0+0.2">Помогает <em>считать устно</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 60px" data-at="1~0.05">37 − (17 + 9,8) <span class="op">=</span> <span class="hl b" data-hl="1:двадцать минус">37 − 17</span> − 9,8</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1:двадцать минус"><span class="op">=</span> 20 − 9,8 <span class="op">=</span> <span class="blue">10,2</span></div>
+    <div class="card" style="margin-top: 50px; max-width: 900px" data-at="1:Тридцать"><div class="label">удобно</div><div class="note">сначала вычитаем круглое: 37 − 17 = 20</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

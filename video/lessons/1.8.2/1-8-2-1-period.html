@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Перевод периодической дроби</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         1/3 = 0,3333… → запись 0,(3). 7/11 = 0,636363… → 0,(63). Скобки «обнимают» повторяющийся блок.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="1/3 = 0,(3).">Одна третья — это ноль целых и бесконечно много троек. Повторяющийся блок называют периодом и пишут в скобках: ноль целых три в периоде.</p>
+    <div class="h" data-at="0+0.2">Период</div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="1~0.05">\frac{1}{3} = 0,3333…</div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="1:пишут">= 0,<span class="hl b" data-hl="1:пишут">(3)</span></div>
+    <div class="card" style="margin-top: 50px" data-at="1:в скобках"><div class="m md">\frac{7}{11} = 0,636363… = 0,(63)</div></div>
+  </section>
+
+  <!-- 2. Чистый период
+       КАДР:
+         x = 0,(27). 100x = 27,(27). 100x − x = 27 → 99x = 27 → x = 27/99 = 3/11.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x = 0,(27), 100x = 27,(27).">Как перевести дробь обратно? Пусть икс — ноль целых двадцать семь в периоде. В периоде две цифры, поэтому умножим на сто.</p>
+    <p class="say" data-sub="99x = 27, x = 27/99 = 3/11.">Вычтем: хвосты сокращаются, и девяносто девять икс равно двадцати семи. Икс — двадцать семь девяносто девятых, то есть три одиннадцатых.</p>
+    <p class="say" data-sub="0,(a) = a/9, 0,(ab) = ab/99.">Отсюда правило: период делим на столько девяток, сколько в нём цифр.</p>
+    <div class="h" data-at="0+0.2">Чистый <em>период</em></div>
+    <div class="col" style="margin-top: 40px; gap: 18px">
+      <div class="m" style="font-size: 84px" data-at="1">x = 0,(27)</div>
+      <div class="m" style="font-size: 84px" data-at="1:умножим">100x = 27,(27)</div>
+      <div class="m" style="font-size: 84px" data-at="2">99x = 27 &nbsp;⇒&nbsp; x = \frac{27}{99} = <span class="blue">\frac{3}{11}</span></div>
+    </div>
+    <div class="odz" data-at="3"><span class="chip green">период : столько девяток, сколько в нём цифр</span><span class="m md">0,(ab) = \frac{ab}{99}</span></div>
+  </section>
+
+  <!-- 3. Смешанная периодическая
+       КАДР:
+         x = 0,1(6). 10x = 1,(6); 100x = 16,(6). 100x − 10x = 15 → 90x = 15 → x = 1/6.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="x = 0,1(6): 10x = 1,(6), 100x = 16,(6).">Если период начинается не сразу, как в ноль целых одна и шесть в периоде, сдвигаем запятую дважды: к началу периода и к его концу.</p>
+    <p class="say" data-sub="90x = 15, x = 1/6.">Вычитаем: девяносто икс равно пятнадцати, икс — одна шестая.</p>
+    <div class="h" data-at="0+0.2">Смешанная <em>периодическая</em></div>
+    <div class="col" style="margin-top: 40px; gap: 18px">
+      <div class="m" style="font-size: 84px" data-at="1">x = 0,1(6)</div>
+      <div class="m" style="font-size: 84px" data-at="1:к началу">10x = 1,(6)</div>
+      <div class="m" style="font-size: 84px" data-at="1:к его концу">100x = 16,(6)</div>
+      <div class="m" style="font-size: 84px" data-at="2">90x = 15 &nbsp;⇒&nbsp; x = <span class="blue">\frac{1}{6}</span></div>
+    </div>
+  </section>
+
+  <!-- 4. Ноль и девять в периоде
+       КАДР:
+         x = 0,(9). 10x = 9,(9). 9x = 9 → x = 1. Две точки на прямой совпадают.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="0,(9) = 1.">И знаменитый парадокс: ноль целых девять в периоде. Десять икс минус икс — девять, значит, икс равен единице.</p>
+    <p class="say">Это не приближение: ноль целых девять в периоде и единица — одно и то же число, просто две записи.</p>
+    <div class="h" data-at="0+0.2">Ноль и девять <em>в периоде</em></div>
+    <div class="col" style="margin-top: 50px; gap: 18px">
+      <div class="m" style="font-size: 90px" data-at="1">x = 0,(9), &nbsp;10x = 9,(9)</div>
+      <div class="m" style="font-size: 90px" data-at="1:Десять икс">9x = 9 &nbsp;⇒&nbsp; x = 1</div>
+    </div>
+    <div class="m" style="font-size: 140px; margin-top: 40px" data-at="1:значит"><span class="blue">0,(9) = 1</span></div>
+    <div class="note" style="margin-top: 20px" data-at="2">одно и то же число — две записи</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

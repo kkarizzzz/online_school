@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>По сумме цифр</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .tbl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. На три и девять
+       КАДР:
+         Число 5 742: цифры отлетают и складываются: 5 + 7 + 4 + 2 = 18. 18 делится и на 3, и на 9 — две галочки.
+  -->
+  <section class="scene">
+    <p class="say">На три делится число, сумма цифр которого делится на три. На девять — сумма цифр делится на девять.</p>
+    <p class="say" data-sub="5742: 5 + 7 + 4 + 2 = 18.">Пять тысяч семьсот сорок два: сумма цифр — восемнадцать, делится и на три, и на девять.</p>
+    <div class="h" data-at="0+0.2">На 3 <em>и 9</em></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1"><div class="label">На 3</div><div class="note" style="font-size: 36px">сумма цифр делится на 3</div></div>
+      <div class="card" style="flex: 1" data-at="1:На девять"><div class="label">На 9</div><div class="note" style="font-size: 36px">сумма цифр делится на 9</div></div>
+    </div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="2">5742: <span data-at="2:сумма цифр">5 + 7 + 4 + 2 = <span class="hl b" data-hl="2:восемнадцать">18</span></span></div>
+    <div class="row" style="margin-top: 30px; gap: 20px">
+      <span class="chip green" style="font-size: 40px" data-at="2:и на три">: 3 ✓</span>
+      <span class="chip green" style="font-size: 40px" data-at="2:и на девять">: 9 ✓</span>
+    </div>
+  </section>
+
+  <!-- 2. На одиннадцать
+       КАДР:
+         Число 9 152: цифры с чередующимися знаками: 9 − 1 + 5 − 2 = 11 → делится на 11 ✓.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="Знакочередующаяся сумма цифр.">Для одиннадцати есть признак со знакочередующейся суммой: первую цифру берём с плюсом, вторую с минусом, и так далее.</p>
+    <p class="say" data-sub="9152: 9 − 1 + 5 − 2 = 11.">Девять тысяч сто пятьдесят два: девять минус один плюс пять минус два — одиннадцать. Делится на одиннадцать.</p>
+    <div class="h" data-at="0+0.2">На <em>одиннадцать</em></div>
+    <div class="note" style="margin-top: 30px; font-size: 38px" data-at="1">знакочередующаяся сумма цифр: <b style="color: var(--green)">+</b> <b style="color: var(--dark-red)">−</b> <b style="color: var(--green)">+</b> <b style="color: var(--dark-red)">−</b> …</div>
+    <div class="m" style="font-size: 120px; margin-top: 60px" data-at="2">9152:</div>
+    <div class="m" style="font-size: 120px; margin-top: 20px" data-at="2:девять минус"><span style="color: var(--green)">9</span> − <span style="color: var(--dark-red)">1</span> + <span style="color: var(--green)">5</span> − <span style="color: var(--dark-red)">2</span> <span class="op">=</span> <span class="blue" data-at="2:одиннадцать">11</span> <span class="chip green" style="font-size: 40px; vertical-align: middle" data-at="2:Делится">: 11 ✓</span></div>
+  </section>
+
+  <!-- 3. Составные признаки
+       КАДР:
+         Таблица: 6 = 2·3, 12 = 3·4, 15 = 3·5, 18 = 2·9. Красная пометка: «12 ≠ 2·6 — множители должны быть взаимно простыми!».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="6 = 2·3, 12 = 3·4.">Делимость на шесть — это делимость на два и на три одновременно. На двенадцать — на три и на четыре.</p>
+    <p class="say" data-sub="15 = 3·5, 18 = 2·9.">На пятнадцать — на три и на пять. На восемнадцать — на два и на девять.</p>
+    <p class="say">Важно: множители берутся без общих делителей. Проверка на два и на шесть не гарантирует делимость на двенадцать. Например, восемнадцать.</p>
+    <div class="h" data-at="0+0.2">Составные <em>признаки</em></div>
+    <div class="tbl">
+      <div class="card" data-at="1"><div class="m md">6 = 2 · 3</div></div>
+      <div class="card" data-at="1:двенадцать"><div class="m md">12 = 3 · 4</div></div>
+      <div class="card" data-at="2"><div class="m md">15 = 3 · 5</div></div>
+      <div class="card" data-at="2:восемнадцать"><div class="m md">18 = 2 · 9</div></div>
+    </div>
+    <div class="card bad" style="margin-top: 30px" data-at="3"><div class="label">Множители — без общих делителей</div><div class="m md"><span class="strike" data-hl="3:не гарантирует">12 = 2 · 6</span> &nbsp;<span class="note">18 делится на 2 и на 6, но не на 12</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

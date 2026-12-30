@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Делители из разложения</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Число делителей
+       КАДР:
+         360 = 2³ · 3² · 5. τ = (3 + 1)(2 + 1)(1 + 1) = 24.
+  -->
+  <section class="scene">
+    <p class="say">Любое число раскладывается на простые множители. Каждый делитель — произведение тех же простых в степенях не больше исходных.</p>
+    <p class="say" data-sub="τ(360) = 4 · 3 · 2 = 24.">Поэтому число делителей — произведение показателей, увеличенных на один. У трёхсот шестидесяти — четыре на три на два, двадцать четыре делителя.</p>
+    <div class="h" data-at="0+0.2">Число делителей</div>
+    <div class="col" style="margin-top:50px;gap:26px">
+      <div class="m" style="font-size:110px" data-at="1">360 = <span class="hl" data-hl="1:простые">2^{3}</span> · 3^{2} · 5</div>
+      <div style="display:flex;justify-content:center;gap:30px;align-items:center;" data-at="1:степенях">
+        <div class="chip">степени: 3, 2, 1</div><div class="chip">+1 к каждой</div>
+      </div>
+      <div class="card glow" data-at="2:Поэтому">
+        <div class="label">число делителей</div>
+        <div class="m" style="font-size:90px">τ(360) = (<span class="hl b" data-hl="2:четыре">3+1</span>)(<span class="hl b" data-hl="2:на три">2+1</span>)(<span class="hl b" data-hl="2:на два">1+1</span>) = <span class="blue">24</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Полный квадрат
+       КАДР:
+         Число делителей нечётно ⇔ все показатели чётны ⇔ число — полный квадрат. Делители 36 в парах: 1·36, 2·18, 3·12, 4·9, 6·6 — шестёрка без пары.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Делители разбиваются на пары, произведение в паре — само число. Без пары остаётся только корень. Поэтому нечётное число делителей бывает только у полных квадратов.</p>
+    <div class="h" data-at="0+0.2">Полный квадрат</div>
+    <div class="col" style="margin-top:30px;gap:24px">
+      <div style="display:flex;justify-content:center;gap:30px;align-items:center;flex-wrap:wrap" data-at="0+0.8">
+        <div class="card" style="padding:18px 30px"><div class="m" style="font-size:64px">1 · 36</div></div>
+        <div class="card" style="padding:18px 30px"><div class="m" style="font-size:64px">2 · 18</div></div>
+        <div class="card" style="padding:18px 30px"><div class="m" style="font-size:64px">3 · 12</div></div>
+        <div class="card" style="padding:18px 30px"><div class="m" style="font-size:64px">4 · 9</div></div>
+        <div class="card glow" style="padding:18px 30px" data-at="1:Без пары" data-circle="1:Без пары" data-circle-color="red"><div class="m" style="font-size:64px"><span class="blue">6 · 6</span></div></div>
+      </div>
+      <div class="note" style="font-size:40px;color:var(--text-primary)" data-at="1:произведение">делители 36: в паре произведение = <b>36</b>; пары нет только у корня <b>6</b></div>
+      <div class="card glow" data-at="1:Поэтому"><div class="m" style="font-size:54px">нечётно ⇔ все показатели чётны ⇔ <span class="blue">полный квадрат</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Сумма делителей
+       КАДР:
+         σ(n) = Π (p^(a+1) − 1)/(p − 1). σ(12) = (2³ − 1)/1 · (3² − 1)/2 = 7 · 4 = 28.
+  -->
+  <section class="scene">
+    <p class="say">Сумма делителей тоже считается по разложению: для каждого простого — сумма геометрической прогрессии из его степеней, затем всё перемножаем. У двенадцати — двадцать восемь.</p>
+    <div class="h" data-at="0+0.2">Сумма делителей</div>
+    <div class="col" style="margin-top:40px;gap:26px">
+      <div class="card" data-at="1"><div class="label">для каждого простого — сумма геометрической прогрессии</div>
+        <div class="m" style="font-size:80px">σ(n) = Π <span class="hl" data-hl="1:геометрической">\frac{p^{a+1} − 1}{p − 1}</span></div></div>
+      <div class="m" style="font-size:80px" data-at="1:У двенадцати">12 = 2^{2} · 3</div>
+      <div class="card glow" data-at="1:двадцать восемь"><div class="m" style="font-size:80px">σ(12) = \frac{2^{3} − 1}{1} · \frac{3^{2} − 1}{2} = 7 · 4 = <span class="blue">28</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

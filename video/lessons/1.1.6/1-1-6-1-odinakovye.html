@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Одинаковые знаменатели</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .cross { font-family: var(--font-sans); font-weight: 700; color: var(--dark-red); font-size: 180px; line-height: 1; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Пицца на 8 кусков: сначала закрашиваются 3 куска одним цветом, потом ещё 2 другим. Подпись 3/8 + 2/8 = 5/8.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="3/8 + 2/8 = ?">Вы съели три восьмых пиццы, а потом ещё две восьмых. Сколько всего?</p>
+    <p class="say" data-sub="3/8 + 2/8 = 5/8.">Пять восьмых. Куски одинаковые, мы просто посчитали, сколько их.</p>
+    <div class="row" style="margin-top: 70px; align-items: center; justify-content: center; gap: 120px">
+      <div class="fig-pie" data-n="8" data-fill="3" data-fill-at="1:три восьмых" data-fill2="2" data-fill2-at="1:ещё две" data-size="520" data-at="0" data-fx="blur"></div>
+      <div class="m" style="font-size: 130px" data-at="1:три восьмых"><span class="blue">\frac{3}{8}</span> <span class="op" data-at="1:ещё">+</span> <span style="color: var(--green)" data-at="1:ещё две">\frac{2}{8}</span> <span class="op" data-at="2">=</span> <span data-at="2" class="hl b" data-hl="2:Пять">\frac{5}{8}</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Правило
+       КАДР:
+         Карточка: a/c + b/c = (a + b)/c, a/c − b/c = (a − b)/c. Знаменатель подсвечен серым с подписью «не меняется».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a/c ± b/c = (a ± b)/c.">При одинаковых знаменателях складываем или вычитаем числители, а знаменатель оставляем тем же.</p>
+    <div class="h" data-at="0+0.2">Одинаковые <em>знаменатели</em></div>
+    <div class="card glow" style="margin-top: 60px" data-at="1~0.05">
+      <div class="label">Правило</div>
+      <div class="m" style="font-size: 100px">\frac{a}{<span class="hl" data-hl="1:тем же">c</span>} <span class="op">±</span> \frac{b}{<span class="hl" data-hl="1:тем же">c</span>} <span class="op">=</span> \frac{<span class="hl b" data-hl="1:числители">a ± b</span>}{<span class="hl" data-hl="1:тем же">c</span>}</div>
+    </div>
+    <div class="odz" data-at="1:оставляем">
+      <span class="chip green">знаменатель не меняется</span>
+      <span class="note">работаем только с числителями</span>
+    </div>
+  </section>
+
+  <!-- 3. Частая ошибка
+       КАДР:
+         Красным: 3/8 + 2/8 = 5/16 — крест. Пояснение: «16 — это уже шестнадцатые доли, куски стали мельче».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3/8 + 2/8 ≠ 5/16.">Самая частая ошибка — сложить и знаменатели. Получится пять шестнадцатых, но это меньше, чем было. Так быть не может.</p>
+    <p class="say">Знаменатель — это размер куска, а размер куска от сложения не меняется.</p>
+    <div class="h" data-at="0+0.2">Частая <em>ошибка</em></div>
+    <div class="row" style="margin-top: 60px; align-items: center; gap: 70px">
+      <div class="card bad" data-at="1~0.05">
+        <div class="m" style="font-size: 120px">\frac{3}{8} <span class="op">+</span> \frac{2}{8} <span class="op">=</span> <span class="strike" data-hl="1:Так быть">\frac{5}{16}</span></div>
+      </div>
+      <div class="cross" data-at="1:Так быть" data-fx="pop">✕</div>
+    </div>
+    <div class="odz" data-at="2">
+      <span class="chip red">знаменатели не складываем</span>
+      <span class="note">знаменатель — это размер куска, от сложения он не меняется</span>
+    </div>
+  </section>
+
+  <!-- 4. Сократить в конце
+       КАДР:
+         7/12 − 1/12 = 6/12 = 1/2: последний шаг — сокращение, стрелка «:6».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="7/12 − 1/12 = 6/12 = 1/2.">И не забывайте сокращать ответ. Семь двенадцатых минус одна двенадцатая — это шесть двенадцатых, то есть одна вторая.</p>
+    <div class="h" data-at="0+0.2">Сократить <em>в конце</em></div>
+    <div class="m" style="font-size: 140px; margin-top: 90px" data-at="1:Семь двенадцатых">\frac{7}{12} <span class="op">−</span> \frac{1}{12} <span class="op">=</span> <span data-at="1:шесть двенадцатых">\frac{6}{12}</span> <span class="op" data-at="1:то есть">=</span> <span class="blue" data-at="1:то есть"><span class="hl b" data-hl="1:одна вторая">\frac{1}{2}</span></span></div>
+    <div class="note" style="margin-top: 50px" data-at="1:сокращать">не забывайте сокращать ответ</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Нет общих делителей</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .dlist { display: flex; gap: 16px; }
+  .dlist .chip { font-size: 72px; font-family: var(--font-serif); padding: 12px 30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Два столбика делителей: 8 → 1, 2, 4, 8 и 15 → 1, 3, 5, 15. Общий только 1 (подсвечен). Подпись «каждое составное, но вместе — взаимно простые».
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say">Восемь и пятнадцать — оба составные. Но общий делитель у них только один — единица.</p>
+    <div class="h" data-at="0+0.2">8 <em>и</em> 15</div>
+    <div class="col" style="margin-top: 50px; gap: 40px">
+      <div class="row" style="gap: 40px; align-items: center" data-at="1~0.05"><div class="m" style="font-size: 110px; width: 230px">8:</div><div class="dlist"><span class="chip"><span class="hl b" data-hl="1:только один">1</span></span><span class="chip">2</span><span class="chip">4</span><span class="chip">8</span></div></div>
+      <div class="row" style="gap: 40px; align-items: center" data-at="1~0.1"><div class="m" style="font-size: 110px; width: 230px">15:</div><div class="dlist"><span class="chip"><span class="hl b" data-hl="1:только один">1</span></span><span class="chip">3</span><span class="chip">5</span><span class="chip">15</span></div></div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="1:единица">оба составные, но общий делитель — только 1</div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card glow" style="flex: 1" data-at="1:единица"><div class="label">Общие делители</div><div class="m md">только 1</div></div>
+      <div class="card" style="flex: 1" data-at="1:единица"><div class="label">Вывод</div><div class="m md">НОД(8, 15) = 1</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Определение
+       КАДР:
+         Карточка: «a и b взаимно простые ⇔ НОД(a, b) = 1». Пары-примеры: (8, 15) ✓, (9, 12) ✗ — общий делитель 3, (7, 21) ✗.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="НОД(a, b) = 1.">Числа называют взаимно простыми, если их наибольший общий делитель равен единице, то есть у них нет общих делителей, кроме единицы.</p>
+    <p class="say">Девять и двенадцать не взаимно простые: оба делятся на три.</p>
+    <div class="h" data-at="0+0.2">Взаимно <em>простые</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 90px">НОД(a, b) = 1</div></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1+0.5"><div class="m md">(8, 15)</div><span class="chip green" style="font-size: 34px">взаимно простые</span></div>
+      <div class="card bad" style="flex: 1" data-at="2"><div class="m md">(9, 12)</div><span class="chip red" style="font-size: 34px" data-at="2:на три">общий делитель 3</span></div>
+      <div class="card bad" style="flex: 1" data-at="2+1.2"><div class="m md">(7, 21)</div><span class="chip red" style="font-size: 34px">общий делитель 7</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Как проверить
+       КАДР:
+         Разложения 35 = 5 · 7 и 66 = 2 · 3 · 11 — общих простых нет → взаимно простые. Рядом две полезные пары: «соседние числа n и n + 1 всегда взаимно просты», «различные простые числа взаимно просты».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="35 = 5 · 7, 66 = 2 · 3 · 11.">Удобно проверять по разложениям: если общих простых множителей нет, числа взаимно простые.</p>
+    <p class="say">Полезно помнить: соседние натуральные числа всегда взаимно просты, и два разных простых числа — тоже.</p>
+    <div class="h" data-at="0+0.2">Как <em>проверить</em></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1"><div class="m md">35 = 5 · 7</div><div class="m md">66 = 2 · 3 · 11</div><span class="chip green" style="font-size: 34px; margin-top: 12px" data-at="1:нет">общих простых нет</span></div>
+    </div>
+    <div class="row" style="margin-top: 30px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">Соседние числа</div><div class="m md">n и n + 1</div></div>
+      <div class="card" style="flex: 1" data-at="2:два разных"><div class="label">Разные простые</div><div class="m md">7 и 13</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Где пригодится
+       КАДР:
+         Отсылка к прошлому уроку: «делится на 12 ⇔ делится на 3 и на 4» (3 и 4 взаимно просты). И несократимая дробь 8/15.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Именно поэтому признак делимости на двенадцать проверяют через три и четыре: они взаимно просты.</p>
+    <p class="say">А дробь со взаимно простыми числителем и знаменателем — несократимая.</p>
+    <div class="h" data-at="0+0.2">Где <em>пригодится</em></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1"><div class="label">Признак делимости</div><div class="m md">: 12 ⇔ : 3 и : 4</div><div class="note">3 и 4 взаимно просты</div></div>
+      <div class="card glow" style="flex: 1" data-at="2"><div class="label">Несократимая дробь</div><div class="m" style="font-size: 110px">\frac{8}{15}</div></div>
+    </div>
+      <div class="row" style="margin-top: 30px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:три"><div class="m md">НОД(3, 4) = 1</div></div>
+      <div class="card" style="flex: 1" data-at="2:несократимая"><div class="m md">НОД(8, 15) = 1</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

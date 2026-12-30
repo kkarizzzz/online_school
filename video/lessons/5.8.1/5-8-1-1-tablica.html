@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Таблица решает задачу</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Задача
+       КАДР:
+         Текст: «Велосипедист проехал 60 км из A в B. Обратно он ехал со скоростью на 10 км/ч больше и потратил на 3 часа меньше. Найдите скорость из A в B».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="Задание десять ЕГЭ: велосипедист проехал шестьдесят километров туда, а обратно ехал на десять километров в час быстрее и потратил на три часа меньше. Какой была его скорость туда?">Задание десять егэ: велосипедист проехал шестьдесят километров туда, а обратно ехал на десять километров в час быстрее и потратил на три часа меньше. Какой была его скорость туда?</p>
+    <div class="h" data-at="0+0.2">Задача</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column">
+    <div class="card" style="max-width:1500px;line-height:1.35" data-at="0+0.8"><div class="note" style="font-size:52px;color:var(--text-primary)">Велосипедист проехал <b>60 км</b> из A в B. Обратно он ехал со скоростью на <b>10 км/ч</b> больше и потратил на <b>3 часа</b> меньше. Найдите скорость из A в B.</div></div>
+    <div data-at="1+1"><svg width="1400" height="330" viewBox="0 0 1400 330" style="overflow: visible"><circle cx="60" cy="130" r="44" fill="var(--primary)"/><text x="60" y="147" font-size="46" font-weight="700" fill="#fff" text-anchor="middle">A</text><circle cx="1340" cy="130" r="44" fill="var(--green)"/><text x="1340" y="147" font-size="46" font-weight="700" fill="#fff" text-anchor="middle">B</text><line x1="150" y1="80" x2="1250" y2="80" stroke="var(--primary)" stroke-width="8" stroke-linecap="round"/><path d="M1250,80 l-26,-18 M1250,80 l-26,18" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" fill="none"/><text x="700.0" y="58" font-size="40" font-weight="700" fill="var(--primary)" text-anchor="middle">туда: 60 км, v = ?</text><line x1="1250" y1="210" x2="150" y2="210" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round"/><path d="M150,210 l26,-18 M150,210 l26,18" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round" fill="none"/><text x="700.0" y="280" font-size="38" font-weight="700" fill="var(--dark-red)" text-anchor="middle">обратно: v + 10 км/ч, на 3 ч меньше</text></svg></div>
+  </div>
+  </section>
+
+  <!-- 2. Таблица
+       КАДР:
+         Таблица: строки «туда», «обратно»; столбцы S, v, t. Заполнение: 60 | x | 60/x; 60 | x + 10 | 60/(x + 10).
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Рисуем таблицу: строки — участки, столбцы — путь, скорость и время. Обозначаем скорость туда за икс.</p>
+    <p class="say">Туда: шестьдесят, икс, время — шестьдесят на икс. Обратно: шестьдесят, икс плюс десять, время — шестьдесят на икс плюс десять.</p>
+    <div class="h" data-at="0+0.2">Таблица</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column;gap:40px">
+    <div data-at="1"><svg width="1400" height="360" viewBox="0 0 1400 360" style="overflow: visible"><rect x="0" y="0" width="1400" height="120" rx="18" fill="var(--primary)" opacity=".15"/><text x="150.0" y="81.60000000000001" font-size="56" font-weight="700" fill="var(--primary)" text-anchor="middle"></text><text x="430.0" y="81.60000000000001" font-size="56" font-weight="700" fill="var(--primary)" text-anchor="middle">S, км</text><text x="750.0" y="81.60000000000001" font-size="56" font-weight="700" fill="var(--primary)" text-anchor="middle">v, км/ч</text><text x="1170.0" y="81.60000000000001" font-size="56" font-weight="700" fill="var(--primary)" text-anchor="middle">t, ч</text><g data-at="2:Туда"><line x1="0" y1="120" x2="1400" y2="120" stroke="#c9ced6" stroke-width="3"/><text x="150.0" y="201.60000000000002" font-size="56" font-weight="700" fill="var(--text-primary)" text-anchor="middle">туда</text><text x="430.0" y="201.60000000000002" font-size="56" font-weight="500" fill="var(--text-primary)" text-anchor="middle">60</text><text x="750.0" y="201.60000000000002" font-size="56" font-weight="500" fill="var(--text-primary)" text-anchor="middle">x</text><text x="1170.0" y="201.60000000000002" font-size="56" font-weight="500" fill="var(--primary)" text-anchor="middle">60/x</text></g><g data-at="2:Обратно"><line x1="0" y1="240" x2="1400" y2="240" stroke="#c9ced6" stroke-width="3"/><text x="150.0" y="321.6" font-size="56" font-weight="700" fill="var(--text-primary)" text-anchor="middle">обратно</text><text x="430.0" y="321.6" font-size="56" font-weight="500" fill="var(--text-primary)" text-anchor="middle">60</text><text x="750.0" y="321.6" font-size="56" font-weight="500" fill="var(--text-primary)" text-anchor="middle">x + 10</text><text x="1170.0" y="321.6" font-size="56" font-weight="500" fill="var(--primary)" text-anchor="middle">60/(x + 10)</text></g></svg></div>
+    <div class="row" style="gap:30px"><div class="chip" data-at="1+1">t = S / v</div><div class="chip" data-at="1:Обозначаем">пусть v туда = x</div></div>
+  </div>
+  </section>
+
+  <!-- 3. Уравнение
+       КАДР:
+         Связь «на 3 часа меньше»: 60/x − 60/(x + 10) = 3. Решение x = 10.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="60/x − 60/(x + 10) = 3.">Осталась одна связь из условия: время обратно на три часа меньше. Значит, разность времён равна трём.</p>
+    <p class="say">Решаем — икс равен десяти. Проверка: шесть часов туда, три обратно. Всё сходится.</p>
+    <div class="h" data-at="0+0.2">Уравнение</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:0px;flex-direction:column;gap:16px">
+    <div class="card" data-at="0+0.6"><div class="label">последняя связь из условия</div><div class="note" style="font-size:38px;color:var(--text-primary)">t туда − t обратно = 3 ч</div></div>
+    <div class="card glow" data-at="1"><div class="m" style="font-size:72px;">\frac{60}{x} − \frac{60}{x + 10} = 3</div></div>
+    <div class="row" style="gap:30px">
+      <div class="card" style="" data-at="2"><div class="m" style="font-size:64px;">x = <span class="blue hl" data-hl="2:десяти">10</span></div></div>
+      <div class="card" style="" data-at="2+3"><div class="m" style="font-size:52px;">\frac{60}{10} = 6,  \frac{60}{20} = 3</div><div class="label">6 − 3 = 3 ✓</div></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- 4. Правило
+       КАДР:
+         «Две величины из условия → в таблицу, третью → через формулу, последнее условие → уравнение».
+  -->
+  <section class="scene">
+    <p class="say">Секрет таблицы: две величины в каждой строке берём из условия, третью вычисляем по формуле, а оставшееся условие превращаем в уравнение.</p>
+    <div class="h" data-at="0+0.2">Правило</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column;gap:36px">
+    <div class="row" style="gap:36px;align-items:stretch">
+      <div class="card" style="" data-at="1+0.3"><div class="label">шаг 1</div><div class="note" style="font-size:46px;color:var(--text-primary)">две величины из условия — в таблицу</div></div>
+      <div class="card" style="" data-at="1+4"><div class="label">шаг 2</div><div class="note" style="font-size:46px;color:var(--text-primary)">третья — по формуле</div><div class="m" style="font-size:70px;">t = \frac{S}{v}</div></div>
+      <div class="card" style="" data-at="1+8"><div class="label">шаг 3</div><div class="note" style="font-size:46px;color:var(--text-primary)">последнее условие — в уравнение</div></div>
+    </div>
+    <div class="m" style="font-size:80px" data-at="1+10">таблица → <span class="blue">уравнение</span></div>
+  </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

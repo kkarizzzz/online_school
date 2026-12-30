@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Геометрия в пространстве</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Плоскость
+       КАДР:
+         Комната в 3D: пол и стены — плоскости, рёбра — прямые, углы — точки. Плоскость изображается параллелограммом.
+  -->
+  <section class="scene">
+    <p class="say">Стереометрия — геометрия в пространстве. К точкам и прямым добавляется новое понятие — плоскость. Её рисуют параллелограммом, но она бесконечна.</p>
+    <div class="h" data-at="0+0.2">Плоскость</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="room"></div>
+      <script>Fig3D('#room', {w: 800, h: 640}, f => {
+        f.para([0, 0, 0], [7, 0, 0], [0, 6, 0], {color: 'green', fillOpacity: .14, at: '1:Стереометрия'});
+        f.para([0, 6, 0], [7, 0, 0], [0, 0, 4.2], {color: 'blue', fillOpacity: .1, at: '1:пространстве'});
+        f.para([0, 0, 0], [0, 6, 0], [0, 0, 4.2], {color: 'orange', fillOpacity: .12, at: '1:пространстве+0.4'});
+        f.seg([0, 6, 0], [0, 6, 4.2], {color: 'red', w: 9, at: '1:прямым', label: 'прямая', lside: -1, size: 34});
+        f.seg([0, 6, 0], [7, 6, 0], {color: 'red', w: 9, at: '1:прямым'});
+        f.seg([0, 0, 0], [0, 6, 0], {color: 'red', w: 9, at: '1:прямым'});
+        f.point([0, 6, 0], {r: 13, color: 'red', label: 'точка', lpos: [-20, 40], size: 34, at: '1:точкам'});
+        f.text([3.5, 3, 0], 'плоскость', {color: 'green', size: 40, at: '1:понятие'});
+        f.text([3.5, 6, 2.6], 'плоскость', {color: 'blue', size: 36, at: '1:понятие+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:Стереометрия"><div class="label">Стереометрия</div><div class="note" style="font-size:38px;color:var(--text-primary)">геометрия в пространстве: пол и стены — плоскости, рёбра — прямые, углы — точки</div></div>
+        <div class="card glow" data-at="1:параллелограммом">
+          <div class="row" style="gap:28px;align-items:center">
+            <div id="alpha"></div>
+            <script>Fig3D('#alpha', {w: 300, h: 190, pad: 34}, f => {
+              f.para([0, 0, 0], [4, 0, 0], [0, 7, 0], {label: 'α', li: 1, fillOpacity: .14, at: '1:параллелограммом'});
+              [[0, 0, 0, -1, 0], [4, 0, 0, 1, 0], [0, 7, 0, -1, 0], [4, 7, 0, 1, 0]].forEach(([x, y, z, d]) =>
+                f.seg([x, y, z], [x + d * 1.2, y, z], {color: 'blue', dash: '6 8', w: 3, at: '1:бесконечна'}));
+            });</script>
+            <div class="m" style="font-size:44px;">плоскость <span class="blue">α</span><div class="note" style="font-size:32px;margin-top:8px" data-at="1:бесконечна">бесконечна во все стороны</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Три точки
+       КАДР:
+         Три точки не на одной прямой и единственная плоскость через них. Стол на трёх ножках не качается, на четырёх — может.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Через любые три точки, не лежащие на одной прямой, проходит плоскость, и притом только одна. Поэтому табурет на трёх ножках никогда не качается.</p>
+    <div class="h" data-at="0+0.2">Три точки</div>
+    <div class="row" style="margin-top:24px;gap:40px;align-items:center">
+      <div id="tri"></div>
+      <script>Fig3D('#tri', {w: 560, h: 520}, f => {
+        f.para([0, 0, 0], [8, 0, 0], [0, 12, 0], {label: 'α', li: 3, fillOpacity: .12, at: '1:проходит'});
+        f.pt('A', [1.4, 2.4, 0]); f.pt('B', [6.2, 3.6, 0]); f.pt('C', [3.2, 9.4, 0]);
+        f.seg('A', 'B', {color: 'muted', dash: '8 8', at: '1:лежащие'});
+        f.seg('B', 'C', {color: 'muted', dash: '8 8', at: '1:лежащие'});
+        f.seg('C', 'A', {color: 'muted', dash: '8 8', at: '1:лежащие'});
+        f.point('A', {r: 12, at: '1:три', lpos: 'sw'});
+        f.point('B', {r: 12, at: '1:три+0.3', lpos: 'se'});
+        f.point('C', {r: 12, at: '1:три+0.6', lpos: 'n'});
+      });</script>
+      <div id="stool"></div>
+      <script>Fig3D('#stool', {w: 400, h: 480, pad: 40}, f => {
+        const r = 2.2, R = 2.9, h = 3.6, p = (a, rr, z) => [rr * Math.cos(a * Math.PI / 180), rr * Math.sin(a * Math.PI / 180), z];
+        const as = [210, 330, 90];
+        f.plane(as.map(a => p(a, R, 0)), {color: 'green', fillOpacity: .18, at: '1:табурет+0.6'});
+        as.forEach((a, i) => f.seg(p(a, r * .8, h), p(a, R, 0), {w: 9, color: 'ink', at: `1:табурет+${0.15 * i}`}));
+        f.plane(as.map(a => p(a, r, h)), {color: 'orange', fill: '#f8d3a0', fillOpacity: 1, w: 5, at: '1:табурет'});
+        as.forEach((a, i) => f.point(p(a, R, 0), {r: 11, color: 'green', label: '', at: '1:ножках'}));
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card glow" data-at="1:проходит"><div class="m" style="font-size:44px;">A, B, C ∉ одной прямой</div><div class="m" style="font-size:44px;margin-top:8px">⇒ <span class="blue">ровно одна</span> плоскость</div></div>
+        <div class="card" data-at="1:табурет"><div class="label">Табурет</div><div class="note" style="font-size:34px;color:var(--text-primary)">3 ножки — 3 точки опоры всегда в одной плоскости. У 4 ножек четвёртая может не попасть в пол — качается</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Прямая в плоскости
+       КАДР:
+         Две точки прямой лежат в плоскости — вся прямая «ложится» в неё.
+  -->
+  <section class="scene">
+    <p class="say">Если две точки прямой лежат в плоскости, то и вся прямая лежит в этой плоскости.</p>
+    <div class="h" data-at="0+0.2">Прямая в плоскости</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="line"></div>
+      <script>Fig3D('#line', {w: 800, h: 600}, f => {
+        f.para([0, 0, 0], [9, 0, 0], [0, 12, 0], {label: 'α', li: 1, fillOpacity: .12, at: '0+0.4'});
+        f.pt('A', [2.6, 3.6, 0]); f.pt('B', [6, 7.2, 0]);
+        f.seg('A', 'B', {color: 'blue', w: 8, ext: [1.3, 0.75], at: '1:вся', label: 'a', lt: -0.9, lpos: [0, -36]});
+        f.point('A', {r: 13, color: 'red', at: '1:две', lpos: 'nw'});
+        f.point('B', {r: 13, color: 'red', at: '1:две+0.3', lpos: 'nw'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:две"><div class="m" style="font-size:52px;">A ∈ α,  B ∈ α</div></div>
+        <div class="card glow" data-at="1:вся"><div class="m" style="font-size:56px;">⇒ <span class="blue">AB ⊂ α</span></div><div class="note" style="font-size:32px;margin-top:10px">прямая целиком лежит в плоскости</div></div>
+        <div class="card" data-at="1:этой"><div class="note" style="font-size:32px;color:var(--text-primary)">значит, у прямой и плоскости либо 0 общих точек, либо 1, либо вся прямая</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Пересечение плоскостей
+       КАДР:
+         Две плоскости пересекаются по прямой (как страницы книги по корешку).
+  -->
+  <section class="scene">
+    <p class="say">Если две плоскости имеют общую точку, они пересекаются по прямой — как две страницы открытой книги по корешку.</p>
+    <div class="h" data-at="0+0.2">Пересечение плоскостей</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="book"></div>
+      <script>Fig3D('#book', {w: 820, h: 620}, f => {
+        // корешок вдоль оси y, страницы под углами 25° и 140° к горизонту
+        const L = 5, d = 7, page = a => [Math.cos(a * Math.PI / 180) * L, 0, Math.sin(a * Math.PI / 180) * L];
+        const p1 = page(25), p2 = page(140);
+        f.plane([[0, 0, 0], p1, f.add(p1, [0, d, 0]), [0, d, 0]], {color: 'blue', label: 'α', li: 1, at: '1:две'});
+        f.plane([[0, 0, 0], p2, f.add(p2, [0, d, 0]), [0, d, 0]], {color: 'green', label: 'β', li: 1, at: '1:две+0.4'});
+        f.seg([0, 0, 0], [0, d, 0], {color: 'red', w: 9, ext: [0.15, 0.15], at: '1:прямой', label: 'a', lpos: [0, 34], lt: -0.1});
+        f.point([0, d * 0.45, 0], {r: 13, color: 'red', label: 'M', lpos: [-34, -26], at: '1:общую'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:общую"><div class="m" style="font-size:50px;">M ∈ α,  M ∈ β</div></div>
+        <div class="card glow" data-at="1:прямой"><div class="m" style="font-size:56px;">⇒ <span style="color:#ef2c2c">α ∩ β = a</span>,  M ∈ a</div></div>
+        <div class="card" data-at="1:книги"><div class="label">Книга</div><div class="note" style="font-size:34px;color:var(--text-primary)">страницы — плоскости, корешок — их общая прямая</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Следствия
+       КАДР:
+         Плоскость задаётся: прямой и точкой вне её; двумя пересекающимися прямыми; двумя параллельными прямыми.
+  -->
+  <section class="scene">
+    <p class="say">Плоскость можно задать ещё прямой и точкой вне неё или двумя пересекающимися прямыми.</p>
+    <div class="h" data-at="0+0.2">Следствия</div>
+    <div class="row" style="margin-top:40px;gap:40px;justify-content:center">
+      <div class="col" style="gap:14px;align-items:center" data-at="1:прямой">
+        <div id="c1"></div>
+        <script>Fig3D('#c1', {w: 520, h: 360, pad: 40}, f => {
+          f.para([0, 0, 0], [7, 0, 0], [0, 10, 0], {label: 'α', li: 1, fillOpacity: .12, at: '1:прямой'});
+          f.seg([1, 2.4, 0], [6, 4, 0], {color: 'blue', w: 7, label: 'a', at: '1:прямой'});
+          f.point([3.4, 7.6, 0], {r: 12, color: 'red', label: 'M', lpos: 'n', at: '1:точкой'});
+        });</script>
+        <div class="note" style="font-size:34px;color:var(--text-primary)">прямая и точка вне её</div>
+      </div>
+      <div class="col" style="gap:14px;align-items:center" data-at="1:пересекающимися">
+        <div id="c2"></div>
+        <script>Fig3D('#c2', {w: 520, h: 360, pad: 40}, f => {
+          f.para([0, 0, 0], [7, 0, 0], [0, 10, 0], {fillOpacity: .12, at: '1:пересекающимися'});
+          f.seg([1, 2, 0], [6, 8.4, 0], {color: 'blue', w: 7, label: 'a', lpos: 'w', lt: 0, at: '1:пересекающимися'});
+          f.seg([1.2, 8, 0], [5.2, 2.6, 0], {color: 'green', w: 7, label: 'b', lpos: 'w', lt: 0, at: '1:пересекающимися+0.3'});
+        });</script>
+        <div class="note" style="font-size:34px;color:var(--text-primary)">две пересекающиеся прямые</div>
+      </div>
+      <div class="col" style="gap:14px;align-items:center" data-at="1:прямыми+0.4">
+        <div id="c3"></div>
+        <script>Fig3D('#c3', {w: 520, h: 360, pad: 40}, f => {
+          f.para([0, 0, 0], [7, 0, 0], [0, 10, 0], {fillOpacity: .12, at: '1:прямыми+0.4'});
+          f.seg([1, 3, 0], [5, 3, 0], {color: 'blue', w: 7, label: 'a', lpos: 'w', lt: 0, at: '1:прямыми+0.4'});
+          f.seg([1, 7.2, 0], [6, 7.2, 0], {color: 'green', w: 7, label: 'b', lpos: 'w', lt: 0, at: '1:прямыми+0.7'});
+        });</script>
+        <div class="note" style="font-size:34px;color:var(--text-primary)">две параллельные прямые</div>
+      </div>
+    </div>
+    <div class="card glow" style="margin-top:36px;align-self:center" data-at="1:прямыми+1"><div class="m" style="font-size:44px;">в каждом случае есть 3 точки не на одной прямой ⇒ плоскость <span class="blue">одна</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

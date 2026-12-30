@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Изменения подряд</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .chain { display: flex; gap: 30px; align-items: center; font-family: var(--font-serif); font-size: 150px; }
+  .chain .chip { font-size: 56px; }
+  .cols { display: flex; gap: 40px; align-items: flex-end; height: 380px; }
+  .cols div { width: 200px; background: var(--primary); border-radius: 16px 16px 0 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 14px; color: #fff; font-family: var(--font-mono); font-size: 30px; }
+  .cols span { display: block; text-align: center; font-family: var(--font-mono); font-size: 26px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Цена 1000 р.: «+10%» → 1100 р., затем «−10%» → 990 р. Большой вопросительный знак: «куда делись 10 рублей?».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="1000 → 1100 → 990.">Цену в тысячу рублей подняли на десять процентов, а потом снизили на десять процентов. Вернулись к тысяче? Нет — получилось девятьсот девяносто.</p>
+    <div class="h" data-at="0+0.2">Туда <em>и обратно</em></div>
+    <div class="chain" style="margin-top: 90px">
+      <span data-at="1~0.05">1000</span>
+      <span class="chip green" data-at="1:подняли">+10%</span><span data-at="1:подняли+0.3">1100</span>
+      <span class="chip red" data-at="1:снизили">−10%</span><span class="blue" data-at="1:девятьсот">990</span>
+    </div>
+    <div class="note" style="margin-top: 80px; font-size: 56px" data-at="1:Вернулись">куда делись 10 рублей?</div>
+  </section>
+
+  <!-- 2. Почему
+       КАДР:
+         Два шага: 10% от 1000 = 100 (рост), 10% от 1100 = 110 (снижение). Разные «базы» подсвечены разными цветами.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="+10% от 1000 = 100; −10% от 1100 = 110.">Дело в том, что второй раз проценты считаются уже от новой цены. Прибавили десять процентов от тысячи, а отняли десять процентов от тысячи ста.</p>
+    <div class="h" data-at="0+0.2">Разные <em>базы</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:Прибавили"><div class="label">рост</div><div class="m" style="font-size: 84px">10% от <span class="hl" data-hl="1:Прибавили">1000</span> = <span style="color: var(--green)">+100</span></div></div>
+      <div class="card" style="flex: 1" data-at="1:а отняли"><div class="label">снижение</div><div class="m" style="font-size: 84px">10% от <span class="hl b" data-hl="1:тысячи ста">1100</span> = <span style="color: var(--dark-red)">−110</span></div></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 60px" data-at="1:тысячи ста">1000 + 100 = 1100, &nbsp;1100 − 110 = <span class="blue">990</span></div>
+  </section>
+
+  <!-- 3. Множители перемножаются
+       КАДР:
+         Формула: итог = S · (1 + p₁/100) · (1 − p₂/100). Для примера: 1000 · 1,1 · 0,9 = 1000 · 0,99 = 990.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S · (1 ± p₁/100) · (1 ± p₂/100).">Удобнее всего — множителями. Каждое изменение — своё умножение, а множители перемножаются.</p>
+    <p class="say" data-sub="1,1 · 0,9 = 0,99.">Один и одна десятая на ноль девять — ноль девяносто девять. Итог: минус один процент.</p>
+    <div class="h" data-at="0+0.2">Множители <em>перемножаются</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="m" style="font-size: 80px">S · (1 ± \frac{p_{1}}{100}) · (1 ± \frac{p_{2}}{100})</div></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="2">1000 · 1,1 · 0,9 = 1000 · 0,99 = <span class="blue">990</span></div>
+    <div class="row" style="margin-top: 30px"><span class="chip red" style="font-size: 36px" data-at="2:Итог">итог: −1%</span></div>
+  </section>
+
+  <!-- 4. Сложные проценты
+       КАДР:
+         Вклад 10 000 р. под 10% на 3 года: 10 000 · 1,1³ = 13 310. Столбики по годам растут всё быстрее.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="10 000 · 1,1³ = 13 310.">Если одно и то же изменение повторяется, множитель возводится в степень. Вклад десять тысяч под десять процентов на три года: десять тысяч на одну целую одну десятую в кубе.</p>
+    <p class="say">Каждый год проценты начисляются на уже выросшую сумму. Это и есть сложные проценты.</p>
+    <div class="h" data-at="0+0.2">Сложные <em>проценты</em></div>
+    <div class="row" style="margin-top: 40px; gap: 100px; align-items: flex-end">
+      <div class="col" style="gap: 10px" data-at="1~0.2">
+        <div class="cols">
+          <div style="height: 250px">10 000</div><div style="height: 275px">11 000</div><div style="height: 302px">12 100</div><div style="height: 333px; background: var(--green)">13 310</div>
+        </div>
+      </div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 80px" data-at="1:десять тысяч на">10 000 · 1,1^{3} = <span class="blue">13 310</span></div>
+        <div class="note" data-at="2">проценты начисляются на выросшую сумму</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

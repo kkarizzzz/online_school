@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Формула Бернулли</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Задача
+       КАДР:
+         Баскетболист бросает 3 раза, p = 0,7. «Ровно 2 попадания» — пути ППН, ПНП, НПП.
+  -->
+  <section class="scene">
+    <p class="say">Баскетболист попадает с вероятностью ноль семь. Какова вероятность ровно двух попаданий из трёх бросков?</p>
+    <div class="h" data-at="0+0.2">Задача</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:80px;margin-top:50px"><svg data-at="1~0.4" width="480" height="400" viewBox="0 0 480 400" style="overflow: visible"><g><g><circle cx="80" cy="70" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="80" y="86.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g><g><circle cx="210" cy="70" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="210" y="86.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g><g><circle cx="340" cy="70" r="48" fill="var(--dark-red)" stroke="none" stroke-width="4"/><text x="340" y="86.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">Н</text></g></g><g><g><circle cx="80" cy="200" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="80" y="216.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g><g><circle cx="210" cy="200" r="48" fill="var(--dark-red)" stroke="none" stroke-width="4"/><text x="210" y="216.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">Н</text></g><g><circle cx="340" cy="200" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="340" y="216.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g></g><g><g><circle cx="80" cy="330" r="48" fill="var(--dark-red)" stroke="none" stroke-width="4"/><text x="80" y="346.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">Н</text></g><g><circle cx="210" cy="330" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="210" y="346.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g><g><circle cx="340" cy="330" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="340" y="346.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g></g></svg><div class="col" style="gap:28px;align-items:flex-start"><div class="card" data-at="1" style=""><div class="label">бросков 3, p = 0,7</div><div class="note" style="font-size:38px;color:var(--text-primary);"><b style='color:var(--green)'>П</b> — попал, <b style='color:var(--dark-red)'>Н</b> — промах</div></div><div class="card glow" data-at="1:Какова" style=""><div class="label">ровно 2 попадания</div><div class="note" style="font-size:44px;color:var(--text-primary);">три разных пути</div></div></div></div>
+  </section>
+
+  <!-- 2. Пути
+       КАДР:
+         Каждый путь — 0,7² · 0,3 = 0,147. Таких путей 3 = C₃². Итог 0,441.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="3 · 0,7² · 0,3 = 0,441.">Каждый путь с двумя попаданиями имеет вероятность ноль семь в квадрате на ноль три. Таких путей три — по числу способов выбрать, какие два броска удачные.</p>
+    <div class="h" data-at="0+0.2">Пути</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:50px;margin-top:40px"><svg data-at="1" width="900" height="400" viewBox="0 0 900 400" style="overflow: visible"><g><g><circle cx="80" cy="70" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="80" y="86.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g><g><circle cx="210" cy="70" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="210" y="86.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g><g><circle cx="340" cy="70" r="48" fill="var(--dark-red)" stroke="none" stroke-width="4"/><text x="340" y="86.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">Н</text></g><text x="460" y="84" font-size="38" font-weight="700" fill="var(--text-primary)" text-anchor="start" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,7 · 0,7 · 0,3 = 0,147</text></g><g><g><circle cx="80" cy="200" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="80" y="216.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g><g><circle cx="210" cy="200" r="48" fill="var(--dark-red)" stroke="none" stroke-width="4"/><text x="210" y="216.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">Н</text></g><g><circle cx="340" cy="200" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="340" y="216.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g><text x="460" y="214" font-size="38" font-weight="700" fill="var(--text-primary)" text-anchor="start" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,7 · 0,7 · 0,3 = 0,147</text></g><g><g><circle cx="80" cy="330" r="48" fill="var(--dark-red)" stroke="none" stroke-width="4"/><text x="80" y="346.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">Н</text></g><g><circle cx="210" cy="330" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="210" y="346.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g><g><circle cx="340" cy="330" r="48" fill="var(--green)" stroke="none" stroke-width="4"/><text x="340" y="346.8" font-size="52.800000000000004" font-weight="700" fill="#fff" text-anchor="middle">П</text></g><text x="460" y="344" font-size="38" font-weight="700" fill="var(--text-primary)" text-anchor="start" stroke="#F5F6F8" stroke-width="7" paint-order="stroke">0,7 · 0,7 · 0,3 = 0,147</text></g></svg><div class="card" data-at="1:Таких путей" style=""><div class="label">таких путей</div><div class="m" style="font-size:76px;">C_{3}^{2} = <span class="blue">3</span></div></div></div><div style="display:flex;align-items:center;justify-content:center;gap:0px;margin-top:30px"><div class="card glow" data-at="1:Таких путей" style=""><div class="label">итого</div><div class="m" style="font-size:84px;">3 · 0,7^{2} · 0,3 = <span class="blue">0,441</span></div></div></div>
+  </section>
+
+  <!-- 3. Формула
+       КАДР:
+         Pₙ(k) = Cₙᵏ pᵏ qⁿ⁻ᵏ, q = 1 − p. Части подписаны: «сколько путей», «успехи», «неудачи».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="Pₙ(k) = Cₙᵏ · pᵏ · qⁿ⁻ᵏ.">Общая формула Бернулли: число сочетаний из эн по ка, умноженное на пэ в степени ка и ку в степени эн минус ка.</p>
+    <div class="h" data-at="0+0.2">Формула</div>
+    <div class="m" data-at="0+0.3" style="font-size:96px;text-align:center;margin-top:40px">P_{n}(k) = C_{n}^{k} · p^{k} · q^{n−k}</div><div style="display:flex;align-items:center;justify-content:center;gap:40px;margin-top:50px"><div class="col" style="gap:18px;align-items:center"><div class="card glow" data-at="1:сочетаний" style=""><div class="label">число путей</div><div class="m" style="font-size:120px;">C_{n}^{k}</div></div><div class="note" data-at="1:сочетаний" style="font-size:34px;color:var(--text-primary);">сколько способов выбрать<br>удачные испытания</div></div><div class="col" style="gap:18px;align-items:center"><div class="card glow" data-at="1:пэ" style=""><div class="label">успехи</div><div class="m" style="font-size:120px;color:var(--green)">p^{k}</div></div><div class="note" data-at="1:пэ" style="font-size:34px;color:var(--text-primary);"><b>k</b> раз повезло</div></div><div class="col" style="gap:18px;align-items:center"><div class="card glow" data-at="1:ку" style=""><div class="label">неудачи</div><div class="m" style="font-size:120px;color:var(--dark-red)">q^{n−k}</div></div><div class="note" data-at="1:ку" style="font-size:34px;color:var(--text-primary);">остальные <b>n − k</b> раз нет</div></div></div><div class="m" data-at="1:ку" style="font-size:56px;text-align:center;margin-top:36px;color:var(--text-secondary)">q = 1 − p</div>
+  </section>
+
+  <!-- 4. Хотя бы
+       КАДР:
+         «Хотя бы одно попадание из 4» = 1 − q⁴.
+  -->
+  <section class="scene">
+    <p class="say">А для «хотя бы одного» по-прежнему проще через противоположное: единица минус вероятность, что не было ни одного успеха.</p>
+    <div class="h" data-at="0+0.2">Хотя бы</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:170px"><div class="card" data-at="1:проще" style=""><div class="label">хотя бы одно из 4</div><svg width="760" height="150" viewBox="0 0 760 150" style="overflow: visible"><g><circle cx="90" cy="75" r="56" fill="#fff" stroke="#9aa0aa" stroke-width="4"/><text x="90" y="94.6" font-size="61.60000000000001" font-weight="700" fill="var(--dark-red)" text-anchor="middle">Н</text></g><g><circle cx="260" cy="75" r="56" fill="#fff" stroke="#9aa0aa" stroke-width="4"/><text x="260" y="94.6" font-size="61.60000000000001" font-weight="700" fill="var(--dark-red)" text-anchor="middle">Н</text></g><g><circle cx="430" cy="75" r="56" fill="#fff" stroke="#9aa0aa" stroke-width="4"/><text x="430" y="94.6" font-size="61.60000000000001" font-weight="700" fill="var(--dark-red)" text-anchor="middle">Н</text></g><g><circle cx="600" cy="75" r="56" fill="#fff" stroke="#9aa0aa" stroke-width="4"/><text x="600" y="94.6" font-size="61.60000000000001" font-weight="700" fill="var(--dark-red)" text-anchor="middle">Н</text></g></svg><div class="note" style="font-size:36px;color:var(--text-primary);">противоположное событие — <b>все 4 промаха</b></div></div><div class="col" style="gap:30px;align-items:flex-start"><div class="card glow" data-at="1:единица" style=""><div class="label">через противоположное</div><div class="m" style="font-size:100px;">P = 1 − q^{4}</div></div><div class="m" data-at="1:противоположное" style="font-size:60px;color:var(--text-secondary)">P(A) + P(Ā) = 1</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

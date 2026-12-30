@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Углы через нормали</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Угол между плоскостями
+       КАДР:
+         Две плоскости и их нормали; угол между плоскостями равен углу между нормалями. cos φ = |n₁·n₂| / (|n₁||n₂|).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="cos φ = |n⃗₁ · n⃗₂| / (|n⃗₁| · |n⃗₂|).">Угол между плоскостями равен углу между их нормальными векторами. Косинус — модуль скалярного произведения, делённый на произведение длин.</p>
+    <div class="h" data-at="0+0.2">Угол между плоскостями</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="n1"></div>
+      <script>Fig3D('#n1', {w: 800, h: 640}, f => {
+        f.para([0, -1.5, 0], [9, 0, 0], [0, 8.5, 0], {fillOpacity: .1, w: 2, label: 'α', li: 0, at: '0+0.3'});
+        f.plane([[0, 3, 0], [9, 3, 0], [9, 5.5, 4.33], [0, 5.5, 4.33]], {color: 'orange', fillOpacity: .14, w: 2, label: 'β', li: 3, at: '0+0.6'});
+        f.seg([0, 3, 0], [9, 3, 0], {w: 6, at: '0+0.6'});
+        f.angle([7.5, 3, 0], [7.5, 6, 0], [7.5, 4.5, 2.6], {r: 95, fill: true, color: 'orange', label: 'φ', at: '1:плоскостями'});
+        f.seg([2, 3, 0], [2, 3, 4.2], {color: 'blue', w: 8, arrow: true, label: 'n₁', lpos: 'e', lt: 0.9, at: '1:нормальными'});
+        f.seg([2, 3, 0], [2, -0.64, 2.1], {color: 'green', w: 8, arrow: true, label: 'n₂', lpos: 'n', lt: 0.9, at: '1:нормальными+0.4'});
+        f.angle([2, 3, 0], [2, 3, 4.2], [2, -0.64, 2.1], {r: 95, fill: true, label: 'φ', at: '1:векторами'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:нормальными"><div class="label">Нормали</div><div class="note" style="font-size:30px;color:var(--text-primary)"><span style="color:#1219F3"><span class="m">n⃗₁</span> ⊥ α</span>,  <span style="color:var(--green)"><span class="m">n⃗₂</span> ⊥ β</span>: угол между ними тот же φ</div></div>
+        <div class="card glow" data-at="1:Косинус"><div class="m" style="font-size:52px;margin-top:6px">cos φ = \frac{<span class="hl" data-hl="1:модуль">|n⃗₁ · n⃗₂|</span>}{<span class="hl" data-hl="1:длин">|n⃗₁| · |n⃗₂|</span>}</div></div>
+        <div class="card" data-at="1:длин"><div class="note" style="font-size:28px;color:var(--text-primary)">та же формула, что для угла между прямыми — только векторы нормальные</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Прямая и плоскость
+       КАДР:
+         Направляющий вектор прямой p⃗ и нормаль n⃗: sin φ = |p·n| / (|p||n|). Синус, а не косинус!
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="sin φ = |p⃗ · n⃗| / (|p⃗| · |n⃗|).">Для угла между прямой и плоскостью формула та же, но слева синус: нормаль перпендикулярна плоскости, и углы дополняют друг друга до девяноста.</p>
+    <div class="h" data-at="0+0.2">Прямая и плоскость</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="n2"></div>
+      <script>Fig3D('#n2', {w: 800, h: 660}, f => {
+        f.para([0, 0, 0], [10, 0, 0], [0, 10, 0], {fillOpacity: .1, label: 'α', li: 1, at: '0+0.3'});
+        f.pt('O', [3.5, 5, 0]);
+        f.seg([0.8, 5, -2.34], 'O', {w: 4, dash: true, at: '1:прямой'});
+        f.seg('O', [9.2, 5, 4.94], {w: 5, at: '1:прямой'});
+        f.seg('O', [6.5, 5, 0], {color: 'muted', w: 4, dash: '10 8', at: '1:прямой+0.4'});
+        f.seg('O', [7.1, 5, 3.12], {color: 'blue', w: 8, arrow: true, label: 'p', lpos: 'nw', lt: 1, at: '1:формула'});
+        f.seg('O', [3.5, 5, 5.2], {color: 'red', w: 8, arrow: true, label: 'n', lpos: 'w', lt: 1, at: '1:нормаль'});
+        f.right('O', [6.5, 5, 0], [3.5, 5, 5.2], {color: 'red', at: '1:перпендикулярна'});
+        f.angle('O', [6.5, 5, 0], [7.1, 5, 3.12], {r: 90, fill: true, label: 'φ', at: '1:прямой+0.6'});
+        f.angle('O', [7.1, 5, 3.12], [3.5, 5, 5.2], {r: 64, color: 'orange', label: '90° − φ', ldist: 100, size: 28, at: '1:дополняют'});
+        f.point('O', {r: 9, label: '', at: '1:прямой'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:прямой"><div class="note" style="font-size:30px;color:var(--text-primary)"><span style="color:#1219F3"><span class="m">p⃗</span></span> — направляющий вектор прямой, <span style="color:#ef2c2c"><span class="m">n⃗</span></span> — нормаль плоскости</div></div>
+        <div class="card glow" data-at="1:синус"><div class="m" style="font-size:52px;margin-top:6px"><span class="hl" data-hl="1:синус">sin φ</span> = \frac{|p⃗ · n⃗|}{|p⃗| · |n⃗|}</div></div>
+        <div class="card" data-at="1:дополняют"><div class="label">Синус, а не косинус!</div><div class="m" style="font-size:40px;margin-top:6px">∠(p⃗, n⃗) = 90° − φ  ⇒  cos(90° − φ) = sin φ</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         Куб с ребром 1: плоскость A₁BD (n = (1; 1; 1)) и основание (n = (0; 0; 1)): cos = 1/√3.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="cos φ = 1/√3.">Плоскость а-один-бэ-дэ и основание куба: нормали — один, один, один и ноль, ноль, один. Косинус угла — единица на корень из трёх.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top:24px;gap:50px;align-items:center">
+      <div id="n3"></div>
+      <script>Fig3D('#n3', {w: 760, h: 680}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 1, {at: '0+0.3', lpos: {A: 'sw', B: 's', D: 'nw', C: 'se', 'A₁': 'w'}});
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .14, w: 0.01, at: '1:основание', under: true});
+        f.plane(['A₁', 'B', 'D'], {color: 'blue', fillOpacity: .22, w: 0.01, at: '0+0.5'});
+        f.seg('A₁', 'B', {color: 'blue', w: 7, at: '0+0.5'});
+        f.seg('B', 'D', {color: 'blue', w: 5, dash: true, at: '0+0.5'});
+        f.seg('D', 'A₁', {color: 'blue', w: 5, dash: true, at: '0+0.5'});
+        const G = [1 / 3, 1 / 3, 1 / 3];
+        f.seg(G, [0.68, 0.68, 0.68], {color: 'blue', w: 7, arrow: true, label: 'n₁', lpos: 'nw', lt: 1, at: '1:нормали'});
+        f.seg([0.75, 0.3, 0], [0.75, 0.3, 0.55], {color: 'green', w: 7, arrow: true, label: 'n₂', lpos: 'e', lt: 1, at: '1:ноль'});
+      });</script>
+      <div class="col" style="flex:1;gap:18px;">
+        <div class="card" data-at="1:нормали"><div class="label">Плоскость A₁BD: <i>x</i> + <i>y</i> + <i>z</i> − 1 = 0</div><div class="m" style="font-size:44px;margin-top:6px;color:#1219F3">n⃗₁ = (1; 1; 1)</div></div>
+        <div class="card" data-at="1:ноль"><div class="label">Основание ABCD: <i>z</i> = 0</div><div class="m" style="font-size:44px;margin-top:6px;color:var(--green)">n⃗₂ = (0; 0; 1)</div></div>
+        <div class="card" data-at="1:Косинус"><div class="m" style="font-size:44px;margin-top:6px">cos φ = \frac{|0 + 0 + 1|}{√3 · 1}</div></div>
+        <div class="answer" data-at="1:трёх"><span>Ответ</span><span class="m">cos φ = \frac{1}{√3}</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

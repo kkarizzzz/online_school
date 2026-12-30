@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Весь путь на всё время</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .tb { display: inline-grid; grid-template-columns: 260px repeat(3, 240px); grid-auto-rows: 100px; font-family: var(--font-serif); font-size: 46px; text-align: center; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-primary); }
+  .tb > div { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); }
+  .tb .hd { background: var(--bg-secondary); color: var(--text-secondary); font-family: var(--font-sans); font-size: 30px; }
+  .tline { display: flex; width: 1500px; height: 90px; border-radius: 14px; overflow: hidden; font-family: var(--font-mono); font-size: 30px; color: #fff; }
+  .tline span { display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Дорога из A в B (60 км) со скоростью 60 км/ч и обратно со скоростью 30 км/ч. Вопрос «Средняя скорость = 45?» — 45 перечёркнуто.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="Туда 60 км/ч, обратно 30 км/ч. Средняя ≠ 45.">Шестьдесят километров туда едем со скоростью шестьдесят, обратно — со скоростью тридцать. Средняя скорость сорок пять? Кажется очевидным, но это неправильно.</p>
+    <div class="h" data-at="0+0.2">Туда <em>и обратно</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1~0.05"><div class="label">туда, 60 км</div><div class="m md">60 км/ч</div></div>
+      <div class="card" style="flex: 1" data-at="1:обратно"><div class="label">обратно, 60 км</div><div class="m md">30 км/ч</div></div>
+    </div>
+    <div class="card bad" style="margin-top: 40px" data-at="1:Средняя"><div class="m md">v<sub>ср</sub> = <span class="strike" data-hl="1:неправильно">45</span> ?</div></div>
+  </section>
+
+  <!-- 2. Определение
+       КАДР:
+         Формула: v_ср = S_весь / t_всё. Подпись «не среднее арифметическое скоростей!».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="v_ср = весь путь / всё время.">Средняя скорость — это весь путь, делённый на всё время движения.</p>
+    <div class="h" data-at="0+0.2">Средняя <em>скорость</em></div>
+    <div class="card glow" style="margin-top: 60px" data-at="1"><div class="m" style="font-size: 110px">v<sub>ср</sub> = \frac{весь путь}{всё время}</div></div>
+    <div class="row" style="margin-top: 40px"><span class="chip red" style="font-size: 38px" data-at="1+1">не среднее арифметическое скоростей!</span></div>
+  </section>
+
+  <!-- 3. Считаем
+       КАДР:
+         Таблица: туда 60 км за 1 ч, обратно 60 км за 2 ч. Итог: 120 км за 3 ч → 40 км/ч.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="120 км за 3 ч.">Туда шестьдесят километров заняли один час, обратно — два часа. Всего сто двадцать километров за три часа.</p>
+    <p class="say" data-sub="v_ср = 120 : 3 = 40 км/ч.">Средняя скорость — сорок километров в час, а не сорок пять.</p>
+    <div class="h" data-at="0+0.2">Считаем</div>
+    <div class="tb" style="margin-top: 40px">
+      <div class="hd"></div><div class="hd">туда</div><div class="hd">обратно</div><div class="hd">всего</div>
+      <div class="hd">путь</div><div data-at="1">60 км</div><div data-at="1:обратно">60 км</div><div data-at="1:Всего">120 км</div>
+      <div class="hd">время</div><div data-at="1:один час">1 ч</div><div data-at="1:два часа">2 ч</div><div data-at="1:за три">3 ч</div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="2">v<sub>ср</sub> = 120 : 3 = <span class="blue">40 км/ч</span></div>
+  </section>
+
+  <!-- 4. Почему так
+       КАДР:
+         Шкала времени: на медленный участок уходит 2/3 всего времени, на быстрый — 1/3. Подпись «медленный участок «весит» больше».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">На медленной половине пути мы провели больше времени, поэтому она сильнее тянет среднюю скорость вниз.</p>
+    <p class="say">Среднее арифметическое скоростей подходит, только если на каждой скорости ехали одинаковое время.</p>
+    <div class="h" data-at="0+0.2">Почему <em>так</em></div>
+    <div class="tline" style="margin-top: 70px" data-at="1"><span style="width: 500px; background: var(--green)">60 км/ч · 1 ч</span><span style="width: 1000px; background: var(--dark-red)">30 км/ч · 2 ч</span></div>
+    <div class="note" style="margin-top: 30px" data-at="1:больше времени">на медленный участок ушло 2/3 всего времени</div>
+    <div class="card" style="margin-top: 40px" data-at="2"><div class="note" style="font-size: 38px; color: var(--text-primary)">среднее арифметическое — только если на каждой скорости ехали <b>одинаковое время</b></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

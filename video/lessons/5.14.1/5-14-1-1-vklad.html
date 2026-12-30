@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вклад растёт</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Капитализация
+       КАДР:
+         Вклад 100 тыс. под 10%: 100 → 110 → 121 → 133,1. Проценты на проценты.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S · kⁿ.">Капитализация — когда проценты добавляются к вкладу и в следующем году тоже приносят проценты. Каждый год сумма умножается на ка.</p>
+    <div class="h" data-at="0+0.2">Капитализация</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:30px">
+      <div style="display:flex;align-items:flex-end;gap:50px;height:560px;border-bottom:4px solid var(--text-primary);padding:0 30px">
+        <div class="col" style="gap:8px;align-items:center;justify-content:flex-end" data-at="1+0.3"><div class="m" style="font-size:46px">100</div><div style="width:150px;height:300px;background:var(--primary);border-radius:14px 14px 0 0"></div><div class="note" style="font-size:30px">старт</div></div>
+        <div class="chip" data-at="1+0.8">×1,1</div>
+        <div class="col" style="gap:8px;align-items:center;justify-content:flex-end" data-at="1+0.8"><div class="m" style="font-size:46px">110</div><div style="width:150px;height:330px;background:var(--primary);border-radius:14px 14px 0 0"></div><div class="note" style="font-size:30px">1 год</div></div>
+        <div class="chip" data-at="1:проценты">×1,1</div>
+        <div class="col" style="gap:8px;align-items:center;justify-content:flex-end" data-at="1:проценты"><div class="m" style="font-size:46px">121</div><div style="width:150px;height:363px;background:var(--primary);border-radius:14px 14px 0 0"></div><div class="note" style="font-size:30px">2 года</div></div>
+        <div class="chip" data-at="1:в следующем">×1,1</div>
+        <div class="col" style="gap:8px;align-items:center;justify-content:flex-end" data-at="1:в следующем"><div class="m" style="font-size:46px">133,1</div><div style="width:150px;height:399px;background:var(--green);border-radius:14px 14px 0 0"></div><div class="note" style="font-size:30px">3 года</div></div>
+      </div>
+      <div class="col" style="gap:26px;align-items:flex-start">
+        <div class="note" style="font-size:36px" data-at="1:добавляются">проценты — к вкладу, дальше<br>они сами приносят проценты</div>
+        <div class="card glow" data-at="1:Каждый год"><div class="label">через n лет</div><div class="m" style="font-size:96px">S · k^{n}</div><div class="note" style="font-size:32px"><span class="hl" data-hl="1:на ка">k = 1,1</span> при 10%</div></div>
+      </div></div>
+  </section>
+
+  <!-- 2. Пополнение
+       КАДР:
+         Таблица: год | начало | ×k | +пополнение. 100 → 110 + 20 = 130 → 143 + 20 = 163.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Если клиент в конце каждого года докладывает деньги, считаем по шагам: умножили на ка, добавили пополнение.</p>
+    <div class="h" data-at="0+0.2">Пополнение</div>
+    <div class="col" style="margin-top:40px;gap:26px;align-items:center">
+      <div style="display:grid;grid-template-columns:200px 280px 220px 260px 300px;gap:0;font-size:44px;text-align:center;font-family:var(--font-serif)">
+        <div class="label" style="font-size:30px">год</div><div class="label" style="font-size:30px">начало</div><div class="label" style="font-size:30px">× k</div><div class="label" style="font-size:26px;white-space:nowrap">+ пополнение</div><div class="label" style="font-size:30px">конец года</div>
+      </div>
+      <div class="card" data-at="1+0.3" style="padding:20px 0"><div style="display:grid;grid-template-columns:200px 280px 220px 260px 300px;text-align:center;font-size:56px;font-family:var(--font-serif)"><div>1</div><div>100</div><div>110</div><div class="blue">+ 20</div><div class="hl" data-hl="1:ка">130</div></div></div>
+      <div class="card" data-at="1:добавили" style="padding:20px 0"><div style="display:grid;grid-template-columns:200px 280px 220px 260px 300px;text-align:center;font-size:56px;font-family:var(--font-serif)"><div>2</div><div>130</div><div>143</div><div class="blue">+ 20</div><div class="blue hl" data-hl="1:добавили">163</div></div></div>
+      <div class="m" style="font-size:70px" data-at="1:умножили">S → S · k + a</div>
+    </div>
+  </section>
+
+  <!-- 3. Выбор года
+       КАДР:
+         Задача: вклад растёт на 10% в год, но каждый год банк берёт фиксированную комиссию. Таблица сумм по годам: рост, затем падение — максимум подсвечен.
+  -->
+  <section class="scene">
+    <p class="say">Классический сюжет — выбрать год, когда выгоднее всего забрать деньги. Строим таблицу по годам и находим, когда сумма максимальна.</p>
+    <div class="h" data-at="0+0.2">Выбор года</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:30px">
+      <div style="display:flex;align-items:flex-end;gap:36px;height:560px;border-bottom:4px solid var(--text-primary);padding:0 30px"><div class="col" style="gap:8px;align-items:center;justify-content:flex-end" data-at="1+0.40"><div class="m" style="font-size:46px">130</div><div style="width:150px;height:299px;background:var(--primary);border-radius:14px 14px 0 0"></div><div class="note" style="font-size:30px">1 г.</div></div><div class="col" style="gap:8px;align-items:center;justify-content:flex-end" data-at="1+0.75"><div class="m" style="font-size:46px">152</div><div style="width:150px;height:349px;background:var(--primary);border-radius:14px 14px 0 0"></div><div class="note" style="font-size:30px">2 г.</div></div><div class="col" style="gap:8px;align-items:center;justify-content:flex-end" data-at="1+1.10"><div class="m" style="font-size:46px">168</div><div style="width:150px;height:386px;background:var(--primary);border-radius:14px 14px 0 0"></div><div class="note" style="font-size:30px">3 г.</div></div><div class="col" style="gap:8px;align-items:center;justify-content:flex-end" data-at="1+1.45"><div class="m" style="font-size:46px">176</div><div style="width:150px;height:404px;background:var(--green);border-radius:14px 14px 0 0"></div><div class="note" style="font-size:30px">4 г.</div></div><div class="col" style="gap:8px;align-items:center;justify-content:flex-end" data-at="1+1.80"><div class="m" style="font-size:46px">172</div><div style="width:150px;height:395px;background:var(--primary);border-radius:14px 14px 0 0"></div><div class="note" style="font-size:30px">5 г.</div></div><div class="col" style="gap:8px;align-items:center;justify-content:flex-end" data-at="1+2.15"><div class="m" style="font-size:46px">150</div><div style="width:150px;height:345px;background:var(--primary);border-radius:14px 14px 0 0"></div><div class="note" style="font-size:30px">6 г.</div></div></div>
+      <div class="col" style="gap:26px;align-items:flex-start">
+        <div class="card" data-at="1"><div class="label">условие</div><div class="note" style="font-size:36px;color:var(--text-primary)">+10% в год,<br>комиссия банка фиксирована</div></div>
+        <div class="card glow" data-at="1:максимальна"><div class="label">забираем в</div><div class="m" style="font-size:90px">4-й год</div><div class="note">S = <b class="blue hl" data-hl="1:максимальна">176</b> — наибольшая</div></div>
+      </div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

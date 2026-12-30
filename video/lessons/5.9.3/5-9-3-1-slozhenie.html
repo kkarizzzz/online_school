@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>«Или» — складываем</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .ball { display:inline-block; width:var(--s,96px); height:var(--s,96px); border-radius:50%; background:var(--primary); box-shadow: inset -8px -10px 0 rgba(0,0,0,.18); }
+  .ball.r { background: var(--dark-red); }
+  .bx { display:grid; gap:14px; padding:34px; border-radius:28px; background:var(--bg-secondary); border:3px solid var(--text-primary); justify-self:start; }
+  .big { font-size: 96px; }
+  .two { display:grid; grid-template-columns: auto 1fr; gap:56px; align-items:center; margin-top:44px; }
+  .bar { display:flex; height:90px; border-radius:20px; overflow:hidden; border:3px solid var(--text-primary); }
+  .bar > span { display:flex; align-items:center; justify-content:center; font-weight:700; font-size:34px; color:#fff; }
+  .cell { width:var(--c,84px); height:var(--c,84px); display:flex; align-items:center; justify-content:center; border-radius:14px; background:var(--bg-secondary); font-family:var(--font-mono); font-size:28px; color:var(--text-secondary); }
+  .cell.on { background: var(--primary); color:#fff; font-weight:700; }
+  .cell.hd { background:none; font-weight:700; color:var(--text-primary); }
+  .tag { font-family:var(--font-mono); font-size:34px; font-weight:700; }
+  .vn { position:relative; width:var(--w,900px); height:var(--h,520px); }
+  .vn .c { position:absolute; border-radius:50%; width:var(--d,420px); height:var(--d,420px); top:50px; mix-blend-mode:multiply; display:flex; align-items:center; font-family:var(--font-serif); font-size:70px; }
+  .vn .a { left:var(--ax,60px); background:rgba(18,25,243,.28); border:4px solid var(--primary); justify-content:flex-start; padding-left:70px; }
+  .vn .b { left:var(--bx,420px); background:rgba(239,44,44,.25); border:4px solid var(--dark-red); justify-content:flex-end; padding-right:90px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Несовместные
+       КАДР:
+         Два непересекающихся круга A и B на поле. P(A или B) = P(A) + P(B). Пример: на экзамене вопрос по теме «Вписанная окружность» с P = 0,2 или «Тригонометрия» с P = 0,15 → 0,35.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="P(A + B) = P(A) + P(B).">Если события не могут произойти одновременно, они несовместные. Вероятность того, что произойдёт одно или другое, — сумма вероятностей.</p>
+    <p class="say">Вероятность вопроса по геометрии — ноль два, по тригонометрии — ноль пятнадцать. Вопрос сразу по двум темам не бывает. Значит, вероятность одной из тем — ноль тридцать пять.</p>
+    <div class="h" data-at="0+0.2">«Или» — <em>складываем</em></div>
+    <div class="row" style="margin-top:34px; gap:50px; align-items:center">
+      <div class="vn" style="--w:780px; --h:460px; --d:340px; --ax:20px; --bx:420px" data-at="0+0.6"><div class="c a"><i>A</i></div><div class="c b"><i>B</i></div></div>
+      <div class="col" style="gap:26px">
+        <div class="card glow" data-at="1:сумма"><div class="m" style="font-size:70px">P(A + B) = P(A) + P(B)</div></div>
+        <div class="card" data-at="2:геометрии"><div class="label">вопрос на экзамене</div>
+          <div class="row" style="gap:18px; align-items:center"><div class="chip blue" style="font-size:30px">геометрия 0,2</div><span class="tag">+</span><div class="chip red" style="font-size:30px">тригонометрия 0,15</div><span class="tag">=</span><div class="answer" style="margin:0; padding:8px 22px" data-at="2:тридцать"><div class="m">0,35</div></div></div></div>
+        <div class="note" data-at="2:сразу">сразу по двум темам не бывает — события несовместные</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Совместные
+       КАДР:
+         Два пересекающихся круга. Пересечение посчитано дважды — вычитаем. P(A ∪ B) = P(A) + P(B) − P(A ∩ B).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="P(A + B) = P(A) + P(B) − P(AB).">Если события могут произойти вместе, при сложении их общая часть посчитается дважды. Её нужно вычесть один раз.</p>
+    <div class="h" data-at="0+0.2">Общая часть <em>считается дважды</em></div>
+    <div class="row" style="margin-top:30px; gap:50px; align-items:center">
+      <div class="vn" style="--w:800px; --h:460px; --d:380px; --ax:10px; --bx:290px" data-at="0+0.6"><div class="c a"><i>A</i></div><div class="c b"><i>B</i></div>
+        <div class="chip hl b" data-hl="1:общая" style="position:absolute; left:250px; top:215px; font-size:30px; background:#fff"><span class="m" style="font-size:36px">A ∩ B</span></div></div>
+      <div class="col" style="gap:26px">
+        <div class="card glow" data-at="1:вычесть"><div class="m" style="font-size:60px">P(A + B) = P(A) + P(B) <span class="hl b" data-hl="1:вычесть">− P(AB)</span></div></div>
+        <div class="note" data-at="1:дважды">пересечение попало в сумму два раза — вычитаем один</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Пример ЕГЭ
+       КАДР:
+         Два автомата с кофе: каждый пуст с вероятностью 0,3, оба — 0,12. Хотя бы один пуст: 0,3 + 0,3 − 0,12 = 0,48.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="0,3 + 0,3 − 0,12 = 0,48.">Классика: в торговом центре два автомата, каждый пустеет с вероятностью ноль три, оба — ноль двенадцать. Хотя бы один пуст: ноль три плюс ноль три минус ноль двенадцать, ноль сорок восемь.</p>
+    <div class="h" data-at="0+0.2">Два автомата <em>с кофе</em></div>
+    <div class="col" style="margin-top:40px; gap:34px">
+      <div class="card" data-at="0+0.6"><div class="label">автомат пуст</div><div class="row" style="gap:20px"><div class="chip blue" style="font-size:36px">первый 0,3</div><div class="chip red" style="font-size:36px">второй 0,3</div><div class="chip" style="font-size:36px">оба 0,12</div></div></div>
+      <div class="note" data-at="1:Хотя" style="font-size:32px">хотя бы один пуст — это «или», пересечение вычитаем</div>
+      <div class="m" style="font-size:96px" data-at="1:Хотя">P = 0,3 + 0,3 − <span class="hl b" data-hl="1:ноль двенадцать">0,12</span></div>
+      <div class="answer" style="margin-top:0; align-self:flex-start" data-at="1:ноль сорок"><span>ответ</span><div class="m">0,48</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

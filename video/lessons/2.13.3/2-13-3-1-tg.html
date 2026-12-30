@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тангенс равен числу</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. На линии тангенсов
+       КАДР:
+         Линия тангенсов x = 1, на ней точка (1; √3). Луч из O через неё пересекает окружность в π/3 и в противоположной точке 4π/3.
+  -->
+  <section class="scene">
+    <p class="say">Отметим на линии тангенсов число а и проведём прямую через центр. Она пересечёт окружность в двух диаметрально противоположных точках.</p>
+    <p class="say" data-sub="tg x = √3 ⇒ x = π/3 + πk.">Поэтому решения тангенса повторяются каждые пи. Тангенс икс равен корню из трёх: икс равен пи на три плюс пи ка.</p>
+    <div class="h" data-at="0+0.2">На линии тангенсов</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="760" viewBox="0 0 680 760" style="overflow: visible"><circle cx="330" cy="420" r="200" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="420" x2="670" y2="420"/><line x1="330" y1="10" x2="330" y2="750"/></g><circle cx="330" cy="420" r="200" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674" y="460" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="344" y="30" font-size="30" font-weight="700" fill="#6c7077">y</text><text x="516" y="454" font-size="28" font-weight="700" fill="#6c7077" text-anchor="middle">1</text><text x="144" y="454" font-size="28" font-weight="700" fill="#6c7077" text-anchor="middle">−1</text><text x="344" y="250" font-size="28" font-weight="700" fill="#6c7077">1</text><text x="344" y="610" font-size="28" font-weight="700" fill="#6c7077">−1</text><g data-at="1"><line x1="530.0" y1="90.0" x2="530.0" y2="750.0" stroke="var(--green)" stroke-width="5" stroke-linecap="round"/></g><g data-at="1"><text x="570.0" y="130.0" font-size="28" font-weight="700" fill="var(--green)" text-anchor="start">линия тангенсов</text></g><g data-at="1:диаметрально"><line x1="130.0" y1="766.4" x2="530.0" y2="73.6" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/></g><g data-at="1"><circle cx="530.0" cy="73.6" r="13" fill="var(--green)"/></g><g data-at="1"><text x="550.0" y="59.6" font-size="32" font-weight="700" fill="var(--green)" text-anchor="start">(1; √3)</text></g><g data-at="1:диаметрально"><circle cx="430.0" cy="246.8" r="13" fill="var(--primary)"/></g><g data-at="1:диаметрально"><text x="468.0" y="225.0" font-size="34" font-weight="700" fill="#111" text-anchor="start">π/3</text></g><g data-at="1:диаметрально"><circle cx="230.0" cy="593.2" r="13" fill="var(--primary)"/></g><g data-at="1:диаметрально"><text x="250.0" y="645.0" font-size="34" font-weight="700" fill="#111" text-anchor="start">4π/3</text></g></svg><div class="col" style="gap:26px;align-items:flex-start"><div class="m" style="font-size:84px" data-at="1">tg x = √3</div><div class="card glow" data-at="2:Поэтому"><div class="m" style="font-size:64px">x = \frac{π}{3} + πk</div></div><div class="chip green" data-at="2:повторяются">две точки через π → период π</div></div></div>
+  </section>
+
+  <!-- 2. Формулы
+       КАДР:
+         tg x = a ⇒ x = arctg a + πk; ctg x = a ⇒ x = arcctg a + πk. arctg ∈ (−π/2; π/2), arcctg ∈ (0; π).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x = arctg a + πk; x = arcctg a + πk.">Общие формулы: икс равен арктангенсу а плюс пи ка, и для котангенса — арккотангенсу а плюс пи ка.</p>
+    <p class="say">Решения есть при любом а — тангенс принимает все значения.</p>
+    <div class="h" data-at="0+0.2">Формулы</div>
+    <div class="col" style="align-items:center;gap:34px;margin-top:30px"><div style="display:flex;gap:60px"><div class="card glow" data-at="1:арктангенсу" style="padding:30px 44px"><div class="label">тангенс</div><div class="m" style="font-size:62px">tg x = a ⇒ x = arctg a + πk</div><div class="m" style="font-size:50px;color:var(--primary)">arctg a ∈ (−\frac{π}{2}; \frac{π}{2})</div></div><div class="card glow" data-at="1:котангенса" style="padding:30px 44px"><div class="label">котангенс</div><div class="m" style="font-size:62px">ctg x = a ⇒ x = arcctg a + πk</div><div class="m" style="font-size:50px;color:var(--primary)">arcctg a ∈ (0; π)</div></div></div><div class="card" data-at="2:Решения" style="display:flex;flex-direction:column;gap:18px;align-items:flex-start;padding:30px 44px"><div class="note" style="font-size:38px;color:var(--text-primary)">при любом <b>a</b> решения есть: тангенс принимает все значения</div><svg width="900" height="90" viewBox="0 0 900 90"><line x1="20" y1="45" x2="880" y2="45" stroke="#6c7077" stroke-width="3"/><line x1="130" y1="45" x2="770" y2="45" stroke="var(--primary)" stroke-width="12" stroke-linecap="round"/><text x="130" y="86" font-size="30" font-weight="700" fill="var(--primary)" text-anchor="middle">−π/2</text><text x="450" y="30" font-size="30" font-weight="700" fill="var(--primary)" text-anchor="middle">0</text><text x="770" y="86" font-size="30" font-weight="700" fill="var(--primary)" text-anchor="middle">π/2</text></svg></div></div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         tg x = −1 → x = −π/4 + πk.
+  -->
+  <section class="scene">
+    <p class="say">Тангенс икс равен минус единице: икс равен минус пи на четыре плюс пи ка.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="760" viewBox="0 0 680 760" style="overflow: visible"><circle cx="330" cy="420" r="200" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="420" x2="670" y2="420"/><line x1="330" y1="10" x2="330" y2="750"/></g><circle cx="330" cy="420" r="200" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674" y="460" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="344" y="30" font-size="30" font-weight="700" fill="#6c7077">y</text><text x="516" y="454" font-size="28" font-weight="700" fill="#6c7077" text-anchor="middle">1</text><text x="144" y="454" font-size="28" font-weight="700" fill="#6c7077" text-anchor="middle">−1</text><text x="344" y="250" font-size="28" font-weight="700" fill="#6c7077">1</text><text x="344" y="610" font-size="28" font-weight="700" fill="#6c7077">−1</text><g data-at="1"><line x1="530.0" y1="90.0" x2="530.0" y2="750.0" stroke="var(--green)" stroke-width="5" stroke-linecap="round"/></g><g data-at="1"><text x="570.0" y="130.0" font-size="28" font-weight="700" fill="var(--green)" text-anchor="start">линия тангенсов</text></g><g data-at="1"><line x1="130.0" y1="220.0" x2="530.0" y2="620.0" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/></g><g data-at="1"><circle cx="530.0" cy="620.0" r="13" fill="var(--green)"/></g><g data-at="1"><text x="575.0" y="640.0" font-size="32" font-weight="700" fill="var(--green)" text-anchor="start">(1; −1)</text></g><g data-at="1"><circle cx="471.4" cy="561.4" r="13" fill="var(--primary)"/></g><g data-at="1"><text x="470.0" y="645.0" font-size="34" font-weight="700" fill="#111" text-anchor="end">−π/4</text></g><g data-at="1"><circle cx="188.6" cy="278.6" r="13" fill="var(--primary)"/></g><g data-at="1"><text x="160.0" y="300.0" font-size="34" font-weight="700" fill="#111" text-anchor="end">3π/4</text></g></svg><div class="col" style="gap:26px;align-items:flex-start"><div class="m" style="font-size:84px" data-at="1">tg x = −1</div><div class="card glow" data-at="1:икс"><div class="m" style="font-size:64px">x = −\frac{π}{4} + πk</div></div><div class="chip green" data-at="1:минус">arctg(−1) = −π/4</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

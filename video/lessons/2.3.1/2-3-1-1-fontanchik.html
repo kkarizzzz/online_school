@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Каждый на каждого</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Прямоугольник со сторонами (a + b) и (c + d), разрезанный на 4 части: ac, ad, bc, bd. Их сумма — площадь.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(a + b)(c + d) = ac + ad + bc + bd.">Площадь прямоугольника со сторонами а плюс бэ и цэ плюс дэ складывается из четырёх кусков: а цэ, а дэ, бэ цэ и бэ дэ.</p>
+    <div class="h" data-at="0+0.2">Площадь <em>из четырёх кусков</em></div>
+    <div class="row" style="margin-top: 30px; gap: 80px; align-items: center">
+      <svg width="640" height="460" viewBox="0 0 640 460" data-at="1~0.05">
+        <rect x="60" y="60" width="340" height="230" fill="var(--primary)" opacity=".18" stroke="var(--primary)" stroke-width="4"/>
+        <rect x="400" y="60" width="200" height="230" fill="var(--green)" opacity=".18" stroke="var(--green)" stroke-width="4"/>
+        <rect x="60" y="290" width="340" height="140" fill="#e9a23b" opacity=".2" stroke="#e9a23b" stroke-width="4"/>
+        <rect x="400" y="290" width="200" height="140" fill="var(--dark-red)" opacity=".15" stroke="var(--dark-red)" stroke-width="4"/>
+        <g font-family="serif" font-style="italic" font-size="40">
+          <text x="230" y="45" text-anchor="middle">c</text><text x="500" y="45" text-anchor="middle">d</text>
+          <text x="35" y="185" text-anchor="middle">a</text><text x="35" y="370" text-anchor="middle">b</text>
+          <text x="230" y="190" text-anchor="middle" font-size="50">ac</text><text x="500" y="190" text-anchor="middle" font-size="50">ad</text>
+          <text x="230" y="375" text-anchor="middle" font-size="50">bc</text><text x="500" y="375" text-anchor="middle" font-size="50">bd</text>
+        </g>
+      </svg>
+      <div class="m" style="font-size: 76px" data-at="1:складывается">(a + b)(c + d) =<br>ac + ad + bc + bd</div>
+    </div>
+  </section>
+
+  <!-- 2. Фонтанчик
+       КАДР:
+         (x + 3)(x − 5): дуги-«фонтанчики» от x к x и к −5, затем от 3 к x и к −5. Каждая дуга оставляет произведение: x², −5x, 3x, −15.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Правило: каждое слагаемое первой скобки умножаем на каждое слагаемое второй. Стрелки рисуют фонтанчиком, чтобы ничего не пропустить.</p>
+    <p class="say" data-sub="x² − 5x + 3x − 15.">Икс плюс три на икс минус пять: икс в квадрате, минус пять икс, плюс три икс, минус пятнадцать.</p>
+    <p class="say" data-sub="= x² − 2x − 15.">Приводим подобные: икс в квадрате минус два икс минус пятнадцать.</p>
+    <div class="h" data-at="0+0.2">Фонтанчик</div>
+    <div class="note" style="margin-top: 30px; font-size: 38px" data-at="1">каждое слагаемое первой скобки — на каждое слагаемое второй</div>
+    <div class="row" style="margin-top: 30px; gap: 70px; align-items: flex-start">
+      <div class="col">
+        <div class="m" style="font-size: 110px" data-at="2">(x + 3)(x − 5)</div>
+        <div class="m" style="font-size: 90px; margin-top: 30px">= <span data-at="2:икс в квадрате">x^{2}</span> <span data-at="2:минус пять">− 5x</span> <span data-at="2:плюс три">+ 3x</span> <span data-at="2:минус пятнадцать">− 15</span></div>
+        <div class="m" style="font-size: 90px; margin-top: 30px" data-at="3">= <span class="blue">x^{2} − 2x − 15</span></div>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px">
+        <div class="card" style="padding:18px 26px" data-at="2:икс в квадрате"><div class="m" style="font-size:44px">x · x = x^{2}</div></div><div class="card" style="padding:18px 26px" data-at="2:минус пять"><div class="m" style="font-size:44px">x · (−5) = −5x</div></div><div class="card" style="padding:18px 26px" data-at="2:плюс три"><div class="m" style="font-size:44px">3 · x = 3x</div></div><div class="card" style="padding:18px 26px" data-at="2:минус пятнадцать"><div class="m" style="font-size:44px">3 · (−5) = −15</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Больше слагаемых
+       КАДР:
+         (2x − 1)(x² + 3x − 4): шесть дуг, шесть произведений: 2x³ + 6x² − 8x − x² − 3x + 4 = 2x³ + 5x² − 11x + 4.
+  -->
+  <section class="scene">
+    <p class="say">Если слагаемых больше, произведений тоже больше: два на три — шесть штук.</p>
+    <p class="say" data-sub="2x³ + 6x² − 8x − x² − 3x + 4.">Получаем шесть слагаемых. Подобные здесь — икс в квадрате и просто иксы.</p>
+    <p class="say" data-sub="= 2x³ + 5x² − 11x + 4.">После упрощения: два икс в кубе плюс пять икс в квадрате минус одиннадцать икс плюс четыре.</p>
+    <div class="h" data-at="0+0.2">Больше <em>слагаемых</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1">(2x − 1)(x^{2} + 3x − 4)</div>
+    <div class="row" style="margin-top: 20px"><span class="chip" style="font-size: 36px" data-at="1:два на три">2 · 3 = 6 произведений</span></div>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 40px">
+      <div class="card" style="padding:18px 26px" data-at="2"><div class="m" style="font-size:40px">2x · x^{2} = 2x^{3}</div></div><div class="card" style="padding:18px 26px" data-at="2"><div class="m" style="font-size:40px">2x · 3x = 6x^{2}</div></div><div class="card" style="padding:18px 26px" data-at="2"><div class="m" style="font-size:40px">2x · (−4) = −8x</div></div>
+      <div class="card" style="padding:18px 26px" data-at="2"><div class="m" style="font-size:40px">−1 · x^{2} = −x^{2}</div></div><div class="card" style="padding:18px 26px" data-at="2"><div class="m" style="font-size:40px">−1 · 3x = −3x</div></div><div class="card" style="padding:18px 26px" data-at="2"><div class="m" style="font-size:40px">−1 · (−4) = 4</div></div>
+    </div>
+    <div class="m" style="font-size: 76px; margin-top: 40px" data-at="2">= 2x^{3} + <span class="hl" data-hl="2:Подобные">6x^{2}</span> <span class="hl b" data-hl="2:просто иксы">− 8x</span> <span class="hl" data-hl="2:Подобные">− x^{2}</span> <span class="hl b" data-hl="2:просто иксы">− 3x</span> + 4</div>
+    <div class="m" style="font-size: 76px; margin-top: 30px" data-at="3">= <span class="blue">2x^{3} + 5x^{2} − 11x + 4</span></div>
+  </section>
+
+  <!-- 4. Проверка
+       КАДР:
+         Подставим x = 1 в обе части: (2 − 1)(1 + 3 − 4) = 0 и 2 + 5 − 11 + 4 = 0 ✓.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Быстрая проверка: подставьте икс, равный единице, в исходное выражение и в ответ. Значения должны совпасть.</p>
+    <div class="h" data-at="0+0.2">Проверка: <em>x = 1</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:в исходное"><div class="label">исходное</div><div class="m md">(2 − 1)(1 + 3 − 4) = <span class="blue">0</span></div></div>
+      <div class="card" style="flex: 1" data-at="1:и в ответ"><div class="label">ответ</div><div class="m md">2 + 5 − 11 + 4 = <span class="blue">0</span></div></div>
+    </div>
+    <div class="row" style="margin-top: 30px"><span class="chip green" style="font-size: 38px" data-at="1:совпасть">совпало ✓</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

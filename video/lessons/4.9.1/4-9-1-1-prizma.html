@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Призма</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+<script>
+  // призма: нижнее основание bot по точкам base, верхнее top = base + s
+  function prism(f, bot, top, base, s, op) {
+    bot.forEach((n, i) => { f.pt(n, base[i]); f.pt(top[i], f.add(base[i], s)); });
+    const k = bot.length;
+    return f.poly([bot, top, ...bot.map((n, i) => [n, bot[(i + 1) % k], top[(i + 1) % k], top[i]])], Object.assign({labels: false}, op));
+  }
+  const hex = r => [0, 1, 2, 3, 4, 5].map(i => [r * Math.cos(i * Math.PI / 3), r * Math.sin(i * Math.PI / 3), 0]);
+</script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Что такое призма
+       КАДР:
+         Многоугольник «вытягивается» вверх — получается призма: два равных основания, боковые грани — параллелограммы. Прямая (рёбра вертикальны), наклонная, правильная (основание — правильный многоугольник).
+  -->
+  <section class="scene">
+    <p class="say">Призма — это многогранник с двумя равными параллельными основаниями. Если боковые рёбра перпендикулярны основанию, призма прямая. Если ещё и основание — правильный многоугольник, призма правильная.</p>
+    <div class="h" data-at="0+0.2">Что такое призма</div>
+    <div class="row" style="margin-top:20px;gap:40px;align-items:flex-start;justify-content:center">
+      <div class="col" style="align-items:center;gap:14px;width:540px">
+        <div id="p1"></div>
+        <script>Fig3D('#p1', {w: 520, h: 470, view: 'ortho', az: 20, el: 22}, f => {
+          const b = [[0, 0, 0], [4, 0, 0], [3.2, 3.2, 0], [0.4, 2.6, 0]];
+          prism(f, ['A', 'B', 'C', 'D'], ['A₁', 'B₁', 'C₁', 'D₁'], b, [2, 1, 4.5], {at: '1:многогранник'});
+          f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .2, w: 0, under: true, at: '1:основаниями'});
+          f.plane(['A₁', 'B₁', 'C₁', 'D₁'], {color: 'green', fillOpacity: .2, w: 0, under: true, at: '1:основаниями'});
+          f.plane(['A', 'B', 'B₁', 'A₁'], {color: 'blue', fillOpacity: .12, w: 0, under: true, at: '1:параллельными+0.4'});
+        });</script>
+        <div class="card" data-at="1:основаниями"><div class="note" style="font-size:32px;color:var(--text-primary)"><span style="color:var(--green)">2 равных основания</span>, боковые грани — <span class="blue">параллелограммы</span></div></div>
+      </div>
+      <div class="col" style="align-items:center;gap:14px;width:540px">
+        <div id="p2"></div>
+        <script>Fig3D('#p2', {w: 520, h: 470, view: 'ortho', az: 20, el: 22}, f => {
+          const b = [[0, 0, 0], [4, 0, 0], [3.2, 3.2, 0], [0.4, 2.6, 0]];
+          prism(f, ['A', 'B', 'C', 'D'], ['A₁', 'B₁', 'C₁', 'D₁'], b, [0, 0, 4.5], {at: '1:прямая'});
+          f.right('B', 'B₁', 'A', {size: 24, color: 'red', at: '1:перпендикулярны'});
+          f.seg('B', 'B₁', {color: 'red', w: 7, at: '1:перпендикулярны'});
+        });</script>
+        <div class="card" data-at="1:прямая"><div class="note" style="font-size:32px;color:var(--text-primary)"><b>Прямая:</b> боковые рёбра <span style="color:#ef2c2c">⊥ основанию</span></div></div>
+      </div>
+      <div class="col" style="align-items:center;gap:14px;width:540px">
+        <div id="p3"></div>
+        <script>Fig3D('#p3', {w: 520, h: 470, view: 'ortho', az: 20, el: 22}, f => {
+          prism(f, ['A', 'B', 'C', 'D', 'E', 'F'], ['A₁', 'B₁', 'C₁', 'D₁', 'E₁', 'F₁'], hex(2.4), [0, 0, 4.5], {at: '1:ещё'});
+          f.plane(['A', 'B', 'C', 'D', 'E', 'F'], {color: 'orange', fillOpacity: .25, w: 0, under: true, at: '1:многоугольник'});
+        });</script>
+        <div class="card glow" data-at="1:правильный"><div class="note" style="font-size:32px;color:var(--text-primary)"><b>Правильная:</b> прямая, в основании <span style="color:#e8890c">правильный многоугольник</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Объём
+       КАДР:
+         V = S_осн · h. Стопка одинаковых листов-оснований высотой h.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="V = S_осн · h.">Объём любой призмы — площадь основания, умноженная на высоту. Представьте стопку одинаковых листов.</p>
+    <div class="h" data-at="0+0.2">Объём</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="p4"></div>
+      <script>Fig3D('#p4', {w: 800, h: 660, view: 'ortho', az: 20, el: 22}, f => {
+        const b = [[0, 0, 0], [5, 0, 0], [6, 4, 0], [1.5, 5, 0]];
+        prism(f, ['A', 'B', 'C', 'D'], ['A₁', 'B₁', 'C₁', 'D₁'], b, [0, 0, 6], {at: '0+0.3'});
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .3, w: 0, under: true, at: '1:площадь'});
+        [1, 2, 3, 4, 5].forEach(z => f.plane(b.map(p => [p[0], p[1], z]), {color: 'green', fillOpacity: .14, w: 2.5, at: `1:стопку+${(z * 0.25).toFixed(2)}`}));
+        f.seg('B', 'B₁', {color: 'orange', w: 8, label: 'h', lpos: 'e', at: '1:высоту'});
+        f.text([3.1, 2.2, 0], 'S', {color: 'green', size: 48, at: '1:площадь'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card glow" data-at="1:площадь"><div class="label">Любая призма</div><div class="m" style="font-size:64px;margin-top:6px">V = <span class="hl" data-hl="1:основания">S<sub>осн</sub></span> · <span class="hl" data-hl="1:высоту">h</span></div></div>
+        <div class="card" data-at="1:листов"><div class="note" style="font-size:34px;color:var(--text-primary)"><span style="color:var(--green)">Каждый лист</span> — копия основания площади S<sub>осн</sub>.<br>Стопка высотой <span style="color:#e8890c">h</span> — это и есть призма.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Боковая поверхность
+       КАДР:
+         Развёртка прямой призмы — прямоугольник P_осн × h.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S_бок = P_осн · h.">Боковую поверхность прямой призмы можно развернуть в прямоугольник: периметр основания на высоту.</p>
+    <div class="h" data-at="0+0.2">Боковая поверхность</div>
+    <div class="row" style="margin-top:24px;gap:50px;align-items:center">
+      <div id="p5"></div>
+      <script>Fig3D('#p5', {w: 640, h: 620, view: 'ortho', az: 20, el: 22}, f => {
+        prism(f, ['A', 'B', 'C'], ['A₁', 'B₁', 'C₁'], [[0, 0, 0], [5, 0, 0], [1.5, 3.5, 0]], [0, 0, 6], {at: '0+0.3'});
+        f.plane(['A', 'B', 'B₁', 'A₁'], {color: 'blue', fillOpacity: .14, w: 0, under: true, at: '1:Боковую'});
+        f.plane(['B', 'C', 'C₁', 'B₁'], {color: 'blue', fillOpacity: .14, w: 0, under: true, at: '1:Боковую'});
+        f.seg('A', 'B', {color: 'red', w: 7, label: 'a', lpos: 's', at: '1:периметр'});
+        f.seg('B', 'C', {color: 'green', w: 7, label: 'b', lpos: 'e', at: '1:периметр+0.3'});
+        f.seg('C', 'A', {color: 'blue', w: 5, dash: '14 9', label: 'c', lpos: 'w', at: '1:периметр+0.6'});
+        f.seg('A', 'A₁', {color: 'orange', w: 7, label: 'h', lpos: 'w', at: '1:высоту'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:развернуть">
+          <div class="label">Развёртка — прямоугольник</div>
+          <svg width="860" height="300" viewBox="0 0 860 300" style="margin-top:10px">
+            <rect x="20" y="20" width="300" height="200" fill="#ef2c2c" fill-opacity=".1" stroke="#171819" stroke-width="4"/>
+            <rect x="320" y="20" width="297" height="200" fill="#007c49" fill-opacity=".1" stroke="#171819" stroke-width="4"/>
+            <rect x="617" y="20" width="228" height="200" fill="#1219F3" fill-opacity=".1" stroke="#171819" stroke-width="4"/>
+            <g data-at="1:периметр" data-fx="fade" style="font-family:var(--font-serif);font-style:italic;font-size:40px" text-anchor="middle">
+              <line x1="20" y1="222" x2="320" y2="222" stroke="#ef2c2c" stroke-width="8"/><text x="170" y="270" fill="#ef2c2c">a</text>
+              <line x1="320" y1="222" x2="617" y2="222" stroke="#007c49" stroke-width="8"/><text x="468" y="270" fill="#007c49">b</text>
+              <line x1="617" y1="222" x2="845" y2="222" stroke="#1219F3" stroke-width="8"/><text x="731" y="270" fill="#1219F3">c</text>
+            </g>
+          </svg>
+          <div class="note" style="font-size:32px;color:var(--text-primary)" data-at="1:высоту">ширина: P<sub>осн</sub> = a + b + c,  высота: <span style="color:#e8890c">h</span></div>
+        </div>
+        <div class="card glow" data-at="1:высоту+0.3"><div class="m" style="font-size:60px">S<sub>бок</sub> = P<sub>осн</sub> · h</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Параллелепипед
+       КАДР:
+         Прямоугольный параллелепипед a × b × c, диагональ d: d² = a² + b² + c².
+  -->
+  <section class="scene">
+    <p class="say" data-sub="V = abc, d² = a² + b² + c².">У прямоугольного параллелепипеда объём — произведение трёх измерений, а квадрат диагонали — сумма их квадратов.</p>
+    <div class="h" data-at="0+0.2">Параллелепипед</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="p6"></div>
+      <script>Fig3D('#p6', {w: 800, h: 640}, f => {
+        f.box('ABCDA₁B₁C₁D₁', [6, 6, 4], {at: '0+0.3'});
+        f.seg('A', 'B', {color: 'red', w: 7, label: 'a', lpos: 's', at: '1:измерений'});
+        f.seg('B', 'C', {color: 'green', w: 7, label: 'b', lpos: 'se', at: '1:измерений+0.3'});
+        f.seg('A', 'A₁', {color: 'orange', w: 7, label: 'c', lpos: 'w', at: '1:измерений+0.6'});
+        f.seg('A', 'C', {color: 'muted', w: 4, dash: '10 8', at: '1:квадрат'});
+        f.seg('A', 'C₁', {color: 'blue', w: 6, dash: '16 9', label: 'd', lpos: [-24, -30], lt: 0.5, at: '1:диагонали'});
+        f.right('C', 'A', 'C₁', {size: 24, color: 'blue', at: '1:диагонали+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:объём"><div class="label">Объём</div><div class="m" style="font-size:62px;margin-top:6px">V = <span style="color:#ef2c2c">a</span>·<span style="color:var(--green)">b</span>·<span style="color:#e8890c">c</span></div></div>
+        <div class="card" data-at="1:квадрат"><div class="label">Пифагор дважды</div><div class="m" style="font-size:44px;margin-top:6px">AC² = a² + b²,  d² = AC² + c²</div></div>
+        <div class="card glow" data-at="1:сумма"><div class="label">Диагональ</div><div class="m" style="font-size:62px;margin-top:6px"><span class="blue">d²</span> = a² + b² + c²</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

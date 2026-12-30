@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Площадь параллелограмма</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Основание на высоту
+       КАДР:
+         Параллелограмм; треугольник отрезается слева и переносится вправо — получается прямоугольник a × h.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S = a · h.">Отрежем от параллелограмма треугольник и приложим с другой стороны — получится прямоугольник. Поэтому площадь равна основанию, умноженному на высоту.</p>
+    <div class="h" data-at="0+0.2">Основание <em>на высоту</em></div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="1100" height="500" viewBox="0 0 1100 500">
+        <polygon points="120,420 320,100 960,100 760,420" fill="var(--primary)" fill-opacity=".1" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="120,420 320,100 320,420" fill="var(--dark-red)" fill-opacity=".25" data-at="1"/>
+        <polygon points="760,420 960,100 960,420" fill="var(--dark-red)" fill-opacity=".25" stroke="var(--dark-red)" stroke-width="3" stroke-dasharray="10 8" data-at="1:приложим"/>
+        <line x1="320" y1="100" x2="320" y2="420" stroke="var(--dark-red)" stroke-width="5" data-at="1"/>
+        <text x="330" y="270" fill="var(--dark-red)">h</text><text x="430" y="470">a</text>
+      </svg>
+      <div class="m" style="font-size: 110px" data-at="1:Поэтому">S = a · h</div>
+    </div>
+  </section>
+
+  <!-- 2. Через угол
+       КАДР:
+         Стороны a, b, угол α; высота h = b · sin α. S = a · b · sin α.
+  -->
+  <section class="scene" data-poster data-tail="1.8">
+    <p class="say" data-sub="S = a · b · sin α.">Высоту можно выразить через боковую сторону и угол: бэ на синус альфа. Отсюда вторая формула: произведение сторон на синус угла между ними.</p>
+    <p class="say" data-sub="S = 6 · 10 · ½ = 30.">Например, стороны шесть и десять, угол тридцать градусов: шестьдесят на одну вторую — тридцать.</p>
+    <div class="h" data-at="0+0.2">Через <em>угол</em></div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="1000" height="500" viewBox="0 0 1000 500" data-at="0+0.6">
+        <polygon points="120,420 320,100 960,100 760,420" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 120 420 L 210 420 A 90 90 0 0 0 168 344 Z" fill="#e9a23b" fill-opacity=".5"/>
+        <line x1="320" y1="100" x2="320" y2="420" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="10 8" data-at="1"/>
+        <text x="225" y="400" font-size="36">α</text><text x="170" y="250" fill="var(--green)">b</text><text x="430" y="470">a</text><text x="330" y="270" fill="var(--dark-red)" data-at="1">h</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 70px" data-at="1">h = b · sin α</div>
+        <div class="card glow" data-at="1:Отсюда"><div class="m" style="font-size: 84px">S = ab · sin α</div></div>
+        <div class="m" style="font-size: 64px" data-at="2">6 · 10 · \frac{1}{2} = <span class="blue">30</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

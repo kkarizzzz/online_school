@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Оценки</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Идея
+       КАДР:
+         Уравнение cos x = 1 + x². Слева ≤ 1, справа ≥ 1 — две полосы на графике касаются только в точке (0; 1).
+  -->
+  <section class="scene">
+    <p class="say">Косинус икс равен один плюс икс квадрат. Решать «в лоб» бесполезно. Но косинус не больше единицы, а правая часть не меньше единицы.</p>
+    <p class="say" data-sub="cos x = 1 и 1 + x² = 1 ⇒ x = 0.">Равенство возможно только тогда, когда обе части равны единице одновременно: икс равен нулю.</p>
+    <div class="h" data-at="0+0.2">Идея</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:10px"><svg width="760" height="560" viewBox="0 0 760 560" style="overflow: visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="300" x2="760" y2="300"/><line x1="380" y1="0" x2="380" y2="560"/></g><text x="734" y="334" font-size="28" fill="#6c7077">x</text><text x="392" y="26" font-size="28" fill="#6c7077">y</text><line x1="0" y1="230.0" x2="760" y2="230.0" stroke="#9aa0aa" stroke-width="4" stroke-dasharray="14 10"/><text x="740.0" y="216.0" font-size="30" font-weight="700" fill="#9aa0aa" text-anchor="end">y = 1</text><path data-at="0+0.5" d="M19.0,322.6 L28.0,319.5 L37.1,316.2 L46.1,313.0 L55.1,309.7 L64.1,306.4 L73.1,303.1 L82.2,299.8 L91.2,296.4 L100.2,293.1 L109.3,289.8 L118.3,286.6 L127.3,283.3 L136.3,280.1 L145.4,276.9 L154.4,273.8 L163.4,270.8 L172.4,267.8 L181.5,264.9 L190.5,262.0 L199.5,259.3 L208.5,256.6 L217.6,254.1 L226.6,251.6 L235.6,249.3 L244.6,247.0 L253.6,244.9 L262.7,242.9 L271.7,241.1 L280.7,239.3 L289.8,237.7 L298.8,236.3 L307.8,235.0 L316.8,233.8 L325.8,232.8 L334.9,232.0 L343.9,231.3 L352.9,230.7 L362.0,230.3 L371.0,230.1 L380.0,230.0 L389.0,230.1 L398.1,230.3 L407.1,230.7 L416.1,231.3 L425.1,232.0 L434.1,232.8 L443.2,233.8 L452.2,235.0 L461.2,236.3 L470.2,237.7 L479.3,239.3 L488.3,241.1 L497.3,242.9 L506.4,244.9 L515.4,247.0 L524.4,249.3 L533.4,251.6 L542.5,254.1 L551.5,256.6 L560.5,259.3 L569.5,262.0 L578.5,264.9 L587.6,267.8 L596.6,270.8 L605.6,273.8 L614.6,276.9 L623.7,280.1 L632.7,283.3 L641.7,286.6 L650.8,289.8 L659.8,293.1 L668.8,296.4 L677.8,299.8 L686.8,303.1 L695.9,306.4 L704.9,309.7 L713.9,313.0 L722.9,316.2 L732.0,319.5 L741.0,322.6" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round"/><path data-at="1" d="M19.0,-22.7 L28.0,-10.2 L37.1,1.9 L46.1,13.8 L55.1,25.3 L64.1,36.5 L73.1,47.4 L82.2,58.0 L91.2,68.3 L100.2,78.2 L109.3,87.9 L118.3,97.2 L127.3,106.2 L136.3,114.9 L145.4,123.2 L154.4,131.3 L163.4,139.0 L172.4,146.5 L181.5,153.6 L190.5,160.3 L199.5,166.8 L208.5,173.0 L217.6,178.8 L226.6,184.4 L235.6,189.6 L244.6,194.5 L253.6,199.0 L262.7,203.3 L271.7,207.3 L280.7,210.9 L289.8,214.2 L298.8,217.2 L307.8,219.9 L316.8,222.3 L325.8,224.3 L334.9,226.1 L343.9,227.5 L352.9,228.6 L362.0,229.4 L371.0,229.8 L380.0,230.0 L389.0,229.8 L398.1,229.4 L407.1,228.6 L416.1,227.5 L425.1,226.1 L434.1,224.3 L443.2,222.3 L452.2,219.9 L461.2,217.2 L470.2,214.2 L479.3,210.9 L488.3,207.3 L497.3,203.3 L506.4,199.0 L515.4,194.5 L524.4,189.6 L533.4,184.4 L542.5,178.8 L551.5,173.0 L560.5,166.8 L569.5,160.3 L578.5,153.6 L587.6,146.5 L596.6,139.0 L605.6,131.3 L614.6,123.2 L623.7,114.9 L632.7,106.2 L641.7,97.2 L650.8,87.9 L659.8,78.2 L668.8,68.3 L677.8,58.0 L686.8,47.4 L695.9,36.5 L704.9,25.3 L713.9,13.8 L722.9,1.9 L732.0,-10.2 L741.0,-22.7" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><g data-at="2:икс равен нулю"><circle cx="380.0" cy="230.0" r="16" fill="var(--dark-red)"/><text x="380.0" y="200.0" font-size="34" font-weight="700" fill="var(--dark-red)" text-anchor="middle">(0; 1)</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card" data-at="1:не больше"><div class="label">слева</div><div class="m" style="font-size:80px">cos x ≤ 1</div></div><div class="card" data-at="1:не меньше"><div class="label">справа</div><div class="m" style="font-size:80px">1 + x^{2} ≥ 1</div></div><div class="card glow" data-at="2:икс равен нулю"><div class="label">равенство только при</div><div class="m" style="font-size:90px">x = <span class="blue">0</span></div></div></div></div>
+  </section>
+
+  <!-- 2. Схема
+       КАДР:
+         L(x) ≤ M, R(x) ≥ M ⇒ L = R ⇔ { L = M; R = M }.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Общая схема: если левая часть не больше эм, а правая не меньше эм, уравнение равносильно системе: обе части равны эм.</p>
+    <div class="h" data-at="0+0.2">Схема</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:40px"><svg width="780" height="440" viewBox="0 0 780 440" style="overflow: visible"><rect data-at="1" x="40" y="260" width="700" height="150" rx="14" fill="var(--green)" opacity=".25"/><rect data-at="1" x="40" y="60" width="700" height="150" rx="14" fill="var(--primary)" opacity=".25"/><text data-at="1:не больше" x="390.0" y="345.0" font-size="48" font-weight="700" fill="var(--green)" text-anchor="middle">L(x) ≤ M</text><text data-at="1:не меньше" x="390.0" y="145.0" font-size="48" font-weight="700" fill="var(--primary)" text-anchor="middle">R(x) ≥ M</text><line data-at="1" x1="20" y1="235" x2="760" y2="235" stroke="var(--dark-red)" stroke-width="6"/><text data-at="1" x="60.0" y="226.0" font-size="44" font-weight="700" fill="var(--dark-red)" text-anchor="start">M</text><g data-at="1:обе части"><circle cx="390" cy="235" r="18" fill="var(--dark-red)"/></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card" data-at="1"><div class="m" style="font-size:64px">L(x) ≤ M, &nbsp; R(x) ≥ M</div></div><div class="card glow" data-at="1:уравнение"><div class="label">тогда</div><div class="m" style="font-size:64px">L = R ⇔ L = M и R = M</div></div></div></div>
+  </section>
+
+  <!-- 3. Где искать оценки
+       КАДР:
+         Карточки-подсказки: |sin| ≤ 1, x² ≥ 0, √ ≥ 0, a + 1/a ≥ 2 при a > 0, (x − 1)² + 3 ≥ 3.
+  -->
+  <section class="scene">
+    <p class="say">Оценки дают квадраты, корни, модули, синус и косинус, а также неравенство а плюс один на а не меньше двух.</p>
+    <div class="h" data-at="0+0.2">Где искать оценки</div>
+    <div class="row" style="margin-top:50px;gap:30px;flex-wrap:wrap;justify-content:center;max-width:1700px;margin-left:auto;margin-right:auto"><div class="card" data-at="1:квадраты"><div class="label">квадраты</div><div class="m" style="font-size:64px">x^{2} ≥ 0</div></div><div class="card" data-at="1:корни"><div class="label">корни</div><div class="m" style="font-size:64px">√x ≥ 0</div></div><div class="card" data-at="1:модули"><div class="label">модули</div><div class="m" style="font-size:64px">|x| ≥ 0</div></div><div class="card" data-at="1:синус"><div class="label">синус и косинус</div><div class="m" style="font-size:64px">|sin x| ≤ 1</div></div><div class="card" data-at="1:неравенство"><div class="label">сумма взаимно обратных</div><div class="m" style="font-size:64px">a + \frac{1}{a} ≥ 2 &nbsp;(a &gt; 0)</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

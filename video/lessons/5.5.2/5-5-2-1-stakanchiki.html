@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Стаканчики</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .bk { position: relative; width: 220px; height: 280px; border: 6px solid var(--text-primary); border-top: none; border-radius: 0 0 36px 36px; overflow: hidden; background: #fff; margin: 0 auto; }
+  .bk .liq { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(18,25,243,.22); }
+  .bk .sdots { position: absolute; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle, var(--primary) 6px, transparent 7px); background-size: 34px 34px; }
+  .row { display: flex; align-items: flex-end; justify-content: center; gap: 50px; }
+  .cap { text-align: center; font-family: var(--font-mono); font-size: 34px; margin-bottom: 14px; }
+  .op { font-size: 90px; font-weight: 700; padding-bottom: 120px; }
+  .sub { text-align: center; font-family: var(--font-mono); font-size: 32px; color: var(--primary); margin-top: 14px; }
+  .bar { display: flex; width: 1100px; height: 90px; border-radius: 14px; overflow: hidden; font-family: var(--font-mono); font-size: 34px; color: #fff; }
+  .bar span { display: flex; align-items: center; justify-content: center; }
+  .w { background: #6aa8ff; } .d { background: #8a8f98; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Схема
+       КАДР:
+         Три стаканчика: «m₁, c₁» + «m₂, c₂» = «m₁ + m₂, c₃». Под каждым — масса чистого вещества m·c.
+  -->
+  <section class="scene">
+    <p class="say">Нарисуем три стаканчика: первый раствор, второй и смесь. Над каждым пишем массу и концентрацию.</p>
+    <p class="say">Под каждым — массу чистого вещества: массу, умноженную на концентрацию.</p>
+    <div class="h" data-at="0+0.2">Схема</div>
+    <div class="row" style="margin-top: 50px">
+      <div data-at="1~0.1"><div class="cap">m₁, c₁</div><div class="bk"><div class="liq" style="height:180px"></div><div class="sdots" style="height:180px"></div></div><div class="sub" data-at="2">m₁c₁</div></div>
+      <div class="op" data-at="1~0.3">+</div>
+      <div data-at="1~0.5"><div class="cap">m₂, c₂</div><div class="bk"><div class="liq" style="height:130px"></div><div class="sdots" style="height:130px"></div></div><div class="sub" data-at="2">m₂c₂</div></div>
+      <div class="op" data-at="1~0.8">=</div>
+      <div data-at="1~0.9"><div class="cap">m₁ + m₂, c₃</div><div class="bk"><div class="liq" style="height:230px"></div><div class="sdots" style="height:230px"></div></div><div class="sub" data-at="2">(m₁ + m₂)c₃</div></div>
+    </div>
+
+  </section>
+
+  <!-- 2. Уравнение
+       КАДР:
+         m₁c₁ + m₂c₂ = (m₁ + m₂)c₃ — подсвечено.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="m₁c₁ + m₂c₂ = (m₁ + m₂)c₃.">Вещество из первых двух стаканов переходит в третий. Значит, массы вещества складываются. Это уравнение баланса.</p>
+    <div class="h" data-at="0+0.2">Уравнение</div>
+    <div class="card glow" style="margin-top: 120px; padding: 60px 80px" data-at="1:баланса">
+      <div class="label">баланс вещества</div>
+      <div class="m" style="font-size: 100px"><span class="hl" data-hl="1:складываются">m₁c₁ + m₂c₂</span> = <span class="hl blue" data-hl="1:переходит">(m₁ + m₂)c₃</span></div></div>
+
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         3 кг 20%-го + 2 кг 45%-го → 5 кг x%. 0,6 + 0,9 = 5x → x = 0,3 = 30%.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="0,2 · 3 + 0,45 · 2 = 1,5.">Смешали три килограмма двадцатипроцентного и два килограмма сорокапятипроцентного раствора. Вещества: ноль шесть и ноль девять, вместе полтора килограмма.</p>
+    <p class="say" data-sub="1,5 : 5 = 0,3.">В пяти килограммах смеси полтора килограмма вещества — это тридцать процентов.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top: 20px; gap: 36px">
+      <div data-at="1~0.1"><div class="cap">3 кг, 20%</div><div class="bk"><div class="liq" style="height:150px"></div><div class="sdots" style="height:150px"></div></div><div class="sub">0,6</div></div>
+      <div class="op" data-at="1~0.3">+</div>
+      <div data-at="1~0.5"><div class="cap">2 кг, 45%</div><div class="bk"><div class="liq" style="height:110px"></div><div class="sdots" style="height:110px"></div></div><div class="sub">0,9</div></div>
+      <div class="op" data-at="1:вместе">=</div>
+      <div data-at="1:вместе"><div class="cap">5 кг, x%</div><div class="bk"><div class="liq" style="height:190px"></div><div class="sdots" style="height:190px"></div></div><div class="sub">1,5</div></div>
+    </div>
+    <div class="m" style="font-size: 80px; margin-top: 40px" data-at="2">0,6 + 0,9 = 5x → x = 0,3 = <span class="blue hl b" data-hl="2:тридцать процентов">30%</span></div>
+
+  </section>
+
+  <!-- 4. Вода и чистое вещество
+       КАДР:
+         Вода — стаканчик с c = 0%; чистое вещество — c = 100%.
+  -->
+  <section class="scene">
+    <p class="say">Вода — это раствор с концентрацией ноль, а чистое вещество — с концентрацией сто процентов. Так любая задача сводится к стаканчикам.</p>
+    <div class="h" data-at="0+0.2">Вода и чистое вещество</div>
+    <div class="row" style="margin-top: 70px; gap: 120px">
+      <div data-at="1~0.1"><div class="cap">вода: c = 0%</div><div class="bk"><div class="liq" style="height:200px"></div></div><div class="sub">вещества нет</div></div>
+      <div data-at="1:чистое вещество"><div class="cap">вещество: c = 100%</div><div class="bk"><div class="liq" style="height:200px"></div><div class="sdots" style="height:200px"></div></div><div class="sub">всё — вещество</div></div>
+    </div>
+    <div class="chip" style="margin-top: 50px; font-size: 52px" data-at="1:Так">любая задача — это стаканчики</div>
+
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

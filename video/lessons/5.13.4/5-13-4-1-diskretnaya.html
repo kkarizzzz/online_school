@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Целые ответы</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Проблема
+       КАДР:
+         f(x) = x(30 − 2x), вершина x = 7,5 — но рабочих нельзя взять 7,5. Подпись «x — целое».
+  -->
+  <section class="scene">
+    <p class="say">Часто переменные — количество рабочих или станков, и они целые. А математический максимум попадает между целыми точками.</p>
+    <div class="h" data-at="0+0.2">Проблема</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:50px;margin-top:20px"><svg width="760" height="540" viewBox="0 0 760 540" style="overflow:visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="470" x2="760" y2="470"/><line x1="40" y1="0" x2="40" y2="540"/></g><text x="736" y="504" font-size="28" fill="#6c7077">x</text><text x="52" y="26" font-size="28" fill="#6c7077">y</text><path data-at="0+0.5" d="M90.0,369.2 L100.8,349.3 L111.7,330.0 L122.5,311.4 L133.3,293.5 L144.2,276.2 L155.0,259.7 L165.8,243.8 L176.7,228.6 L187.5,214.1 L198.3,200.2 L209.2,187.0 L220.0,174.5 L230.8,162.7 L241.7,151.5 L252.5,141.1 L263.3,131.2 L274.2,122.1 L285.0,113.7 L295.8,105.9 L306.7,98.8 L317.5,92.4 L328.3,86.6 L339.2,81.6 L350.0,77.2 L360.8,73.4 L371.7,70.4 L382.5,68.0 L393.3,66.4 L404.2,65.3 L415.0,65.0 L425.8,65.3 L436.7,66.4 L447.5,68.0 L458.3,70.4 L469.2,73.4 L480.0,77.2 L490.8,81.6 L501.7,86.6 L512.5,92.4 L523.3,98.8 L534.2,105.9 L545.0,113.7 L555.8,122.1 L566.7,131.2 L577.5,141.1 L588.3,151.5 L599.2,162.7 L610.0,174.5 L620.8,187.0 L631.7,200.2 L642.5,214.1 L653.3,228.6 L664.2,243.8 L675.0,259.7 L685.8,276.2 L696.7,293.5 L707.5,311.4 L718.3,330.0 L729.2,349.3 L740.0,369.2" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><g data-at="1:целые"><circle cx="140" cy="282.79999999999995" r="8" fill="var(--primary)"/><circle cx="190" cy="210.8" r="8" fill="var(--primary)"/><circle cx="240" cy="153.2" r="8" fill="var(--primary)"/><circle cx="290" cy="110.0" r="8" fill="var(--primary)"/><circle cx="340" cy="81.19999999999999" r="8" fill="var(--primary)"/><circle cx="390" cy="66.80000000000001" r="8" fill="var(--primary)"/><circle cx="440" cy="66.80000000000001" r="8" fill="var(--primary)"/><circle cx="490" cy="81.19999999999999" r="8" fill="var(--primary)"/><circle cx="540" cy="110.0" r="8" fill="var(--primary)"/><circle cx="590" cy="153.2" r="8" fill="var(--primary)"/><circle cx="640" cy="210.8" r="8" fill="var(--primary)"/><circle cx="690" cy="282.79999999999995" r="8" fill="var(--primary)"/></g><g data-at="1:между"><circle cx="415.0" cy="65.0" r="14" fill="var(--dark-red)"/><text x="365.0" y="41.0" font-size="34" font-weight="700" fill="var(--dark-red)">7,5</text></g></svg>
+    <div class="col" style="gap:24px;align-items:flex-start">
+      <div class="m" style="font-size:76px" data-at="0+1">f(x) = x(30 − 2x)</div>
+      <div class="chip" data-at="1:целые">x — целое</div>
+      <div class="card" data-at="1:между"><div class="label">вершина</div><div class="m md"><span class="red">x = 7,5</span> — не целое</div></div>
+    </div></div>
+  </section>
+
+  <!-- 2. Решение
+       КАДР:
+         Таблица: x = 7 → 112, x = 8 → 112, x = 6 → 108. Максимум 112.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="f(7) = f(8) = 112.">Тогда проверяем соседние целые значения около оптимума. В семи и восьми функция равна ста двенадцати, это и есть ответ.</p>
+    <div class="h" data-at="0+0.2">Решение</div>
+    <div class="card" style="margin-top:50px" data-at="1"><div class="label">значения около оптимума</div>
+      <div class="row" style="gap:30px;margin-top:16px">
+        <div class="card" style="flex:1" data-at="1:Тогда"><div class="label">x = 6</div><div class="m md">108</div></div>
+        <div class="card glow" style="flex:1" data-at="1:семи"><div class="label">x = 7</div><div class="m md"><span class="blue">112</span></div></div>
+        <div class="card glow" style="flex:1" data-at="1:семи"><div class="label">x = 8</div><div class="m md"><span class="blue">112</span></div></div>
+        <div class="card" style="flex:1" data-at="1:Тогда"><div class="label">x = 9</div><div class="m md">108</div></div>
+      </div></div>
+    <div class="m" style="font-size:90px;margin-top:40px" data-at="1:ответ">f(7) = f(8) = <span class="blue">112</span></div>
+  </section>
+
+  <!-- 3. Почему достаточно соседей
+       КАДР:
+         Парабола ветвями вниз: значения уменьшаются по обе стороны от вершины.
+  -->
+  <section class="scene">
+    <p class="say">Для параболы ветвями вниз этого достаточно: чем дальше от вершины, тем меньше значения.</p>
+    <div class="h" data-at="0+0.2">Почему достаточно соседей</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:50px;margin-top:20px"><svg width="760" height="540" viewBox="0 0 760 540" style="overflow:visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="470" x2="760" y2="470"/><line x1="40" y1="0" x2="40" y2="540"/></g><text x="736" y="504" font-size="28" fill="#6c7077">x</text><text x="52" y="26" font-size="28" fill="#6c7077">y</text><path d="M90.0,369.2 L100.8,349.3 L111.7,330.0 L122.5,311.4 L133.3,293.5 L144.2,276.2 L155.0,259.7 L165.8,243.8 L176.7,228.6 L187.5,214.1 L198.3,200.2 L209.2,187.0 L220.0,174.5 L230.8,162.7 L241.7,151.5 L252.5,141.1 L263.3,131.2 L274.2,122.1 L285.0,113.7 L295.8,105.9 L306.7,98.8 L317.5,92.4 L328.3,86.6 L339.2,81.6 L350.0,77.2 L360.8,73.4 L371.7,70.4 L382.5,68.0 L393.3,66.4 L404.2,65.3 L415.0,65.0 L425.8,65.3 L436.7,66.4 L447.5,68.0 L458.3,70.4 L469.2,73.4 L480.0,77.2 L490.8,81.6 L501.7,86.6 L512.5,92.4 L523.3,98.8 L534.2,105.9 L545.0,113.7 L555.8,122.1 L566.7,131.2 L577.5,141.1 L588.3,151.5 L599.2,162.7 L610.0,174.5 L620.8,187.0 L631.7,200.2 L642.5,214.1 L653.3,228.6 L664.2,243.8 L675.0,259.7 L685.8,276.2 L696.7,293.5 L707.5,311.4 L718.3,330.0 L729.2,349.3 L740.0,369.2" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><g data-at="1:ветвями"><circle cx="140" cy="282.79999999999995" r="8" fill="var(--primary)"/><circle cx="190" cy="210.8" r="8" fill="var(--primary)"/><circle cx="240" cy="153.2" r="8" fill="var(--primary)"/><circle cx="290" cy="110.0" r="8" fill="var(--primary)"/><circle cx="340" cy="81.19999999999999" r="8" fill="var(--primary)"/><circle cx="390" cy="66.80000000000001" r="8" fill="var(--primary)"/><circle cx="440" cy="66.80000000000001" r="8" fill="var(--primary)"/><circle cx="490" cy="81.19999999999999" r="8" fill="var(--primary)"/><circle cx="540" cy="110.0" r="8" fill="var(--primary)"/><circle cx="590" cy="153.2" r="8" fill="var(--primary)"/><circle cx="640" cy="210.8" r="8" fill="var(--primary)"/><circle cx="690" cy="282.79999999999995" r="8" fill="var(--primary)"/></g><line data-at="1" x1="415.0" y1="65.0" x2="415.0" y2="470" stroke="#9aa0aa" stroke-width="4" stroke-dasharray="14 10"/><text data-at="1:дальше" x="615.0" y="123.19999999999999" font-size="34" font-weight="700" fill="var(--dark-red)">меньше</text><text data-at="1:дальше" x="62" y="160" font-size="34" font-weight="700" fill="var(--dark-red)">меньше</text></svg>
+    <div class="col" style="gap:24px;align-items:flex-start">
+      <div class="chip" data-at="1:ветвями">ветви вниз</div>
+      <div class="card glow" data-at="1:чем"><div class="label">чем дальше от вершины</div><div class="note" style="font-size:48px;color:var(--text-primary)">тем <b>меньше</b> значения</div></div>
+    </div></div>
+  </section>
+
+  <!-- 4. На экзамене
+       КАДР:
+         «Обоснование: f возрастает до 7,5 и убывает после → max среди целых в 7 или 8».
+  -->
+  <section class="scene">
+    <p class="say">На экзамене обязательно напишите обоснование: функция возрастает до вершины и убывает после, поэтому максимум среди целых — в ближайших к вершине точках.</p>
+    <div class="h" data-at="0+0.2">На экзамене</div>
+    <div class="card glow" style="margin-top:50px" data-at="1"><div class="label">обоснование</div>
+      <div class="col" style="gap:16px;align-items:flex-start">
+        <div class="m md" data-at="1:возрастает">f возрастает при x &lt; 7,5</div>
+        <div class="m md" data-at="1:убывает">f убывает при x &gt; 7,5</div>
+        <div class="m md" data-at="1:поэтому">⇒ max среди целых — при <span class="blue">x = 7</span> или <span class="blue">x = 8</span></div>
+      </div></div>
+    <div class="chip" style="margin-top:36px" data-at="1:обязательно">на экзамене — пишите обоснование</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

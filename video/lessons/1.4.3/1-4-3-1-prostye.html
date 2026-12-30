@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Простые и составные</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .tiles { display: grid; gap: 8px; }
+  .tiles i { width: 84px; height: 84px; border-radius: 14px; background: var(--primary); opacity: .85; display: block; }
+  .tiles.r i { background: var(--dark-red); }
+  .primes { display: flex; gap: 18px; flex-wrap: wrap; }
+  .primes .chip { font-size: 52px; padding: 12px 30px; font-family: var(--font-serif); }
+  .box { flex: 1; min-height: 440px; }
+  .box .row { gap: 16px; margin-top: 20px; }
+  .box .chip { font-size: 64px; font-family: var(--font-serif); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Набор квадратных плиток: 12 плиток укладываются в прямоугольники 2×6 и 3×4; 7 плиток — только в линию 1×7.
+  -->
+  <section class="scene">
+    <p class="say">Из двенадцати плиток можно сложить прямоугольник два на шесть или три на четыре. А семь плиток выкладываются только в одну линию.</p>
+    <p class="say">У семёрки нет «интересных» делителей. Такие числа называют простыми.</p>
+    <div class="h" data-at="0+0.2">Плитки</div>
+    <div class="row" style="margin-top: 50px; gap: 56px; align-items: flex-start">
+      <div class="col" style="gap: 20px" data-at="1~0.05">
+        <div class="tiles" style="grid-template-columns: repeat(6, 84px)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="label">12 = 2 × 6</div>
+      </div>
+      <div class="col" style="gap: 20px" data-at="1:три на четыре">
+        <div class="tiles" style="grid-template-columns: repeat(4, 84px)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="label">12 = 3 × 4</div>
+      </div>
+      <div class="col" style="gap: 20px" data-at="1:семь плиток">
+        <div class="tiles r" style="grid-template-columns: repeat(7, 84px)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="label">7 = 1 × 7 — только линия</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 60px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:три на четыре"><div class="label">Делители 12</div><div class="m md">1, 2, 3, 4, 6, 12</div></div>
+      <div class="card bad" style="flex: 1" data-at="1:семь плиток"><div class="label">Делители 7</div><div class="m md">только 1 и 7</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Простые
+       КАДР:
+         Определение: «Простое — ровно два делителя: 1 и само число». Ряд простых до 30: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. Двойка подсвечена: «единственное чётное простое».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Простое число — это натуральное число, у которого ровно два делителя: единица и оно само.</p>
+    <p class="say" data-sub="2, 3, 5, 7, 11, 13, 17, 19, 23, 29.">Первые простые числа: два, три, пять, семь, одиннадцать, тринадцать. Обратите внимание: два — единственное чётное простое число.</p>
+    <div class="h" data-at="0+0.2">Простые <em>числа</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="note" style="font-size: 40px; color: var(--text-primary)">ровно <b>два</b> делителя: <b>1</b> и само число</div></div>
+    <div class="primes" style="margin-top: 50px" data-at="2~0.12">
+      <span class="chip"><span class="hl b" data-hl="2:единственное">2</span></span><span class="chip">3</span><span class="chip">5</span><span class="chip">7</span><span class="chip">11</span><span class="chip">13</span><span class="chip">17</span><span class="chip">19</span><span class="chip">23</span><span class="chip">29</span>
+    </div>
+    <div class="note" style="margin-top: 30px" data-at="2:единственное">2 — единственное чётное простое</div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="label">7 — простое</div><div class="m md">делители: 1 и 7</div></div>
+      <div class="card" style="flex: 1" data-at="2:Обратите"><div class="label">12 — не простое</div><div class="m md">1, 2, 3, 4, 6, 12</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Составные и единица
+       КАДР:
+         Три коробки: «1 — ни простое, ни составное», «простые — 2 делителя», «составные — больше 2 делителей». Числа 1, 4, 9, 15, 17 разлетаются по коробкам.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="4, 9, 15 — составные.">Если делителей больше двух, число составное: четыре, девять, пятнадцать.</p>
+    <p class="say">А единица — особый случай: у неё всего один делитель. Она ни простая, ни составная.</p>
+    <div class="h" data-at="0+0.2">Составные <em>и единица</em></div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card box" data-at="2"><div class="label">Ни то ни другое</div><div class="note">1 делитель</div><div class="row"><span class="chip" data-at="2:единица">1</span></div></div>
+      <div class="card box" data-at="1"><div class="label">Простые</div><div class="note">2 делителя</div><div class="row"><span class="chip">2</span><span class="chip">7</span><span class="chip">17</span></div></div>
+      <div class="card box" data-at="1"><div class="label">Составные</div><div class="note">больше 2 делителей</div><div class="row"><span class="chip" data-at="1:четыре">4</span><span class="chip" data-at="1:девять">9</span><span class="chip" data-at="1:пятнадцать">15</span></div></div>
+    </div>
+    <div class="row" style="margin-top: 30px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2:единица"><div class="label">Число 1</div><div class="m md">1 делитель</div></div>
+      <div class="card" style="flex: 1" data-at="1"><div class="label">Число 17</div><div class="m md">2 делителя</div></div>
+      <div class="card" style="flex: 1" data-at="1:пятнадцать"><div class="label">Число 15</div><div class="m md">4 делителя</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Как проверить
+       КАДР:
+         Проверка 91: делим на простые 2, 3, 5, 7 — на 7 делится (91 = 7 · 13) → составное. Затем 97: проверяем 2, 3, 5, 7 — не делится, а 11² = 121 > 97 → простое.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="91 = 7 · 13.">Чтобы проверить число, делим его на простые числа по порядку. Девяносто один делится на семь — составное.</p>
+    <p class="say" data-sub="97 — простое: 11² &gt; 97.">Девяносто семь не делится ни на два, ни на три, ни на пять, ни на семь, а одиннадцать в квадрате уже больше девяноста семи. Значит, девяносто семь простое.</p>
+    <div class="h" data-at="0+0.2">Как <em>проверить</em></div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1">
+        <div class="label">91</div>
+        <div class="m md">91 : 2, 3, 5 — нет</div>
+        <div class="m md" data-at="1:на семь">91 = <span class="hl b" data-hl="1:на семь">7</span> · 13</div>
+        <span class="chip red" style="margin-top: 16px; font-size: 34px" data-at="1:составное">составное</span>
+      </div>
+      <div class="card glow" style="flex: 1" data-at="2">
+        <div class="label">97</div>
+        <div class="m md">97 : 2, 3, 5, 7 — нет</div>
+        <div class="m md" data-at="2:одиннадцать">11^{2} = 121 &gt; 97</div>
+        <span class="chip green" style="margin-top: 16px; font-size: 34px" data-at="2:Значит">простое</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

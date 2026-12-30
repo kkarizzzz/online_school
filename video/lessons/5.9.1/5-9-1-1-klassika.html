@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>P = m / n</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .ball { display:inline-block; width:var(--s,96px); height:var(--s,96px); border-radius:50%; background:var(--primary); box-shadow: inset -8px -10px 0 rgba(0,0,0,.18); }
+  .ball.r { background: var(--dark-red); }
+  .bx { display:grid; gap:14px; padding:34px; border-radius:28px; background:var(--bg-secondary); border:3px solid var(--text-primary); justify-self:start; }
+  .big { font-size: 96px; }
+  .two { display:grid; grid-template-columns: auto 1fr; gap:56px; align-items:center; margin-top:44px; }
+  .bar { display:flex; height:90px; border-radius:20px; overflow:hidden; border:3px solid var(--text-primary); }
+  .bar > span { display:flex; align-items:center; justify-content:center; font-weight:700; font-size:34px; color:#fff; }
+  .cell { width:var(--c,84px); height:var(--c,84px); display:flex; align-items:center; justify-content:center; border-radius:14px; background:var(--bg-secondary); font-family:var(--font-mono); font-size:28px; color:var(--text-secondary); }
+  .cell.on { background: var(--primary); color:#fff; font-weight:700; }
+  .cell.hd { background:none; font-weight:700; color:var(--text-primary); }
+  .tag { font-family:var(--font-mono); font-size:34px; font-weight:700; }
+  .vn { position:relative; width:var(--w,900px); height:var(--h,520px); }
+  .vn .c { position:absolute; border-radius:50%; width:var(--d,420px); height:var(--d,420px); top:50px; mix-blend-mode:multiply; display:flex; align-items:center; font-family:var(--font-serif); font-size:70px; }
+  .vn .a { left:var(--ax,60px); background:rgba(18,25,243,.28); border:4px solid var(--primary); justify-content:flex-start; padding-left:90px; }
+  .vn .b { left:var(--bx,420px); background:rgba(239,44,44,.25); border:4px solid var(--dark-red); justify-content:flex-end; padding-right:90px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Коробка с 20 шарами: 5 красных, 15 синих. Рука достаёт один шар наугад.
+  -->
+  <section class="scene">
+    <p class="say">В коробке двадцать шаров: пять красных и пятнадцать синих. Достаём один наугад. Насколько вероятно, что он красный?</p>
+    <div class="h" data-at="0+0.2">Один шар <em>наугад</em></div>
+    <div class="two">
+      <div data-at="0+0.6" data-fx="rise"><div class="bx" style="grid-template-columns:repeat(5,auto)"><span class="hl b" data-hl="1:красных" style="line-height:0"><span class="ball r" style="--s:96px"></span></span><span class="hl b" data-hl="1:красных" style="line-height:0"><span class="ball r" style="--s:96px"></span></span><span class="hl b" data-hl="1:красных" style="line-height:0"><span class="ball r" style="--s:96px"></span></span><span class="hl b" data-hl="1:красных" style="line-height:0"><span class="ball r" style="--s:96px"></span></span><span class="hl b" data-hl="1:красных" style="line-height:0"><span class="ball r" style="--s:96px"></span></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span><span class="ball" style="--s:96px"></span></div></div>
+      <div class="col" style="gap:30px">
+        <div class="chip red" style="font-size:40px" data-at="1:красных">5 красных</div>
+        <div class="chip blue" style="font-size:40px" data-at="1:синих">15 синих</div>
+        <div class="m" style="font-size:100px" data-at="1:Насколько">P(красный) = <span class="blue">?</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Формула
+       КАДР:
+         P(A) = m/n: m — благоприятные исходы (5 красных подсвечены), n — все исходы (20). P = 5/20 = 0,25.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="P = m/n = 5/20 = 0,25.">Вероятность — отношение числа благоприятных исходов к числу всех равновозможных исходов. Пять из двадцати — ноль двадцать пять.</p>
+    <div class="h" data-at="0+0.2">Формула</div>
+    <div class="two" style="margin-top:30px">
+      <div data-at="0+0.4"><div class="bx" style="grid-template-columns:repeat(5,auto)"><span class="hl b" data-hl="1:благоприятных" style="line-height:0"><span class="ball r" style="--s:84px"></span></span><span class="hl b" data-hl="1:благоприятных" style="line-height:0"><span class="ball r" style="--s:84px"></span></span><span class="hl b" data-hl="1:благоприятных" style="line-height:0"><span class="ball r" style="--s:84px"></span></span><span class="hl b" data-hl="1:благоприятных" style="line-height:0"><span class="ball r" style="--s:84px"></span></span><span class="hl b" data-hl="1:благоприятных" style="line-height:0"><span class="ball r" style="--s:84px"></span></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span><span class="ball" style="--s:84px"></span></div></div>
+      <div class="col" style="gap:24px">
+        <div class="card glow" data-at="1:Вероятность"><div class="label">классическое определение</div><div class="m big">P(A) = \frac{<span class="hl b" data-hl="1:благоприятных">m</span>}{<span class="hl b" data-hl="1:всех">n</span>}</div></div>
+        <div class="row" style="gap:20px"><div class="chip red" style="font-size:32px" data-at="1:благоприятных">m — благоприятные: 5</div><div class="chip" style="font-size:32px" data-at="1:всех">n — все исходы: 20</div></div>
+        <div class="answer" data-at="1:Пять"><div class="m">P = \frac{5}{20} = 0,25</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Свойства
+       КАДР:
+         Шкала от 0 до 1: «невозможное — 0», «достоверное — 1».
+  -->
+  <section class="scene">
+    <p class="say">Вероятность всегда от нуля до единицы. Ноль — событие невозможно, единица — обязательно произойдёт.</p>
+    <div class="h" data-at="0+0.2">От нуля <em>до единицы</em></div>
+    <div style="position:relative; width:1500px; height:380px; margin:90px auto 0">
+      <div data-at="0+0.6" style="position:absolute; left:0; right:0; top:150px; height:12px; border-radius:6px; background:linear-gradient(90deg,var(--dark-red),var(--primary))"></div>
+      <div data-at="1:Ноль" style="position:absolute; left:-40px; top:0; width:240px; text-align:center"><div class="m" style="font-size:110px">0</div></div>
+      <div data-at="1:Ноль" style="position:absolute; left:-70px; top:230px; width:300px; text-align:center"><div class="chip red" style="font-size:34px">невозможное</div></div>
+      <div data-at="1:единица" style="position:absolute; right:-40px; top:0; width:240px; text-align:center"><div class="m" style="font-size:110px">1</div></div>
+      <div data-at="1:единица" style="position:absolute; right:-70px; top:230px; width:300px; text-align:center"><div class="chip green" style="font-size:34px">достоверное</div></div>
+      <div data-at="1~0.3" style="position:absolute; left:50%; margin-left:-200px; top:20px; width:400px; text-align:center"><div class="m" style="font-size:64px; color:var(--text-secondary)">0 ≤ P ≤ 1</div></div>
+      <div data-at="1~0.3" style="position:absolute; left:50%; margin-left:-250px; top:230px; width:500px; text-align:center"><div class="note">между ними — всё остальное</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Пример ЕГЭ
+       КАДР:
+         «В чемпионате 20 спортсменок: 8 из России, 7 из США, остальные из Китая. Найдите вероятность, что первой выступает спортсменка из Китая». 5/20 = 0,25.
+  -->
+  <section class="scene">
+    <p class="say">Задание четыре: двадцать спортсменок, восемь из России, семь из США, остальные из Китая. Вероятность, что первой выступит китаянка: из Китая пять, всего двадцать. Ответ — ноль двадцать пять.</p>
+    <div class="h" data-at="0+0.2">Первой выступает <em>китаянка</em></div>
+    <div class="col" style="margin-top:40px; gap:34px">
+      <div class="card" data-at="0+0.6"><div class="label">задание 4 · 20 спортсменок</div>
+        <div class="bar" style="height:110px">
+          <span data-at="1:восемь" style="flex:8; background:var(--primary)">Россия · 8</span>
+          <span data-at="1:семь" style="flex:7; background:#5a5f6b">США · 7</span>
+          <span class="hl b" data-hl="1:Китая" style="flex:5; background:var(--dark-red)">Китай · 5</span>
+        </div></div>
+      <div class="row" style="gap:30px; align-items:center">
+        <div class="chip" style="font-size:34px" data-at="1:остальные">20 − 8 − 7 = 5 из Китая</div>
+        <div class="m" style="font-size:96px" data-at="1:всего">P = \frac{5}{20}</div>
+        <div class="answer" style="margin-top:0" data-at="1:Ответ"><span>ответ</span><div class="m">0,25</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Обратное событие
+       КАДР:
+         «Из 1000 насосов 5 подтекают. Вероятность, что случайный не подтекает» → 995/1000 = 0,995.
+  -->
+  <section class="scene">
+    <p class="say">Если проще посчитать «плохие» исходы — вычтите их вероятность из единицы.</p>
+    <div class="h" data-at="0+0.2">Обратное <em>событие</em></div>
+    <div class="col" style="margin-top:40px; gap:34px">
+      <div class="card" data-at="0+0.6"><div class="label">из 1000 насосов 5 подтекают</div>
+        <div class="bar" style="height:110px"><span style="flex:995; background:var(--green)">995 исправны</span><span style="flex:5; background:var(--dark-red)"></span></div>
+        <div class="note" style="margin-top:14px; text-align:right; color:var(--dark-red)">5 подтекают ↑</div></div>
+      <div class="row" style="gap:36px; align-items:center">
+        <div class="m" style="font-size:84px" data-at="1:вычтите">P(не A) = 1 − P(A)</div>
+        <div class="m" style="font-size:84px" data-at="1:единицы">1 − 0,005 = <span class="blue">0,995</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

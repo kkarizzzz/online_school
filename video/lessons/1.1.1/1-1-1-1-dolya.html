@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Доля, числитель и знаменатель</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .tag { font-family: var(--font-mono); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); }
+  .callout { display: flex; align-items: center; gap: 22px; font-size: 32px; font-weight: 600; }
+  .callout .arrow { font-family: var(--font-mono); color: var(--primary); font-size: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок: пицца на 8 кусков, один выезжает, справа 1/8 -->
+  <section class="scene" data-tail="0.6">
+    <p class="say">Пиццу разрезали на восемь равных кусков, и вы взяли один.</p>
+    <p class="say">Какая это часть пиццы? Одна восьмая. Вот это и есть дробь.</p>
+    <div class="row" style="align-items: center; justify-content: center; gap: 140px; margin-top: 70px">
+      <div class="fig-pie" data-n="8" data-fill="1" data-fill-at="1:один" data-out="1" data-out-at="1:один+0.3" data-size="560" data-at="0" data-fx="blur"></div>
+      <div>
+        <div class="m" style="font-size: 240px; color: var(--primary)" data-at="2:Одна" data-fx="blur">\frac{1}{8}</div>
+        <div class="h" style="font-size: 84px; margin-top: 30px" data-at="2:это и есть">Это <em>дробь</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Доля: полоски на 4 и на 3 части -->
+  <section class="scene" data-poster>
+    <p class="say">Если целое разделить на несколько равных частей, каждая часть называется долей.</p>
+    <p class="say">Разделили на четыре части — получили четверти. Разделили на три — трети.</p>
+    <p class="say">Главное слово здесь — равных. Если куски разные, о долях говорить нельзя.</p>
+    <div class="h" data-at="0+0.2">Доля — одна из <em>равных частей</em></div>
+    <div class="col" style="margin-top: 70px; gap: 56px">
+      <div class="row" style="align-items: center; gap: 56px" data-at="2">
+        <div class="fig-bar" data-n="4" data-fill="1" data-fill-at="2:четверти" data-w="900" data-h="110"></div>
+        <div class="m lg" data-at="2:четверти"><span class="blue">\frac{1}{4}</span></div>
+        <span class="note" data-at="2:четверти+0.3">одна четвёртая</span>
+      </div>
+      <div class="row" style="align-items: center; gap: 56px" data-at="2:Разделили на три">
+        <div class="fig-bar" data-n="3" data-fill="1" data-fill-at="2:трети" data-w="900" data-h="110"></div>
+        <div class="m lg" data-at="2:трети"><span class="blue">\frac{1}{3}</span></div>
+        <span class="note" data-at="2:трети+0.3">одна третья</span>
+      </div>
+    </div>
+    <div class="odz" style="margin-top: 60px" data-at="3">
+      <span class="chip green" data-at="3:равных">части обязательно <b>равные</b></span>
+      <span class="note" data-at="3:разные">разные куски — это не доли</span>
+    </div>
+  </section>
+
+  <!-- 3. Числитель и знаменатель: 3/8 с подписями и пицца -->
+  <section class="scene">
+    <p class="say" data-sub="Возьмём 3 куска из 8. Получится 3/8.">Возьмём три куска из восьми. Получится три восьмых.</p>
+    <p class="say">Число под чертой — знаменатель. Он показывает, на сколько равных частей разделили целое.</p>
+    <p class="say">Число над чертой — числитель. Он показывает, сколько таких частей взяли.</p>
+    <div class="row" style="align-items: center; gap: 110px; margin-top: 60px">
+      <div class="fig-pie" data-n="8" data-fill="3" data-fill-at="1:три куска" data-size="480" data-at="0" data-fx="blur"></div>
+      <div class="row" style="align-items: center; gap: 60px">
+        <div class="m" style="font-size: 260px" data-at="1:Получится" data-fx="blur">\frac{<span class="hl b" data-hl="3:над чертой">3</span>}{<span class="hl b" data-hl="2:под чертой">8</span>}</div>
+        <div class="col" style="gap: 150px">
+          <div class="callout" data-at="3:числитель"><span class="arrow">←</span><span><span class="blue">числитель</span> — сколько частей взяли</span></div>
+          <div class="callout" data-at="2:знаменатель"><span class="arrow">←</span><span><span class="blue">знаменатель</span> — на сколько частей делили</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Дробь — это деление: 3 шоколадки на 4 человек -->
+  <section class="scene" data-tail="1.6">
+    <p class="say">Черта дроби — это ещё и знак деления.</p>
+    <p class="say" data-sub="3 шоколадки на 4 человек: каждому 3 : 4 = 3/4.">Три шоколадки поровну на четверых — каждому достанется три четвёртых шоколадки.</p>
+    <p class="say">Запомните: дробь можно читать как частное числителя и знаменателя.</p>
+    <div class="h" data-at="0+0.2">Дробь — это <em>деление</em></div>
+    <div class="row" style="margin-top: 60px; align-items: stretch">
+      <div class="card" style="flex: 1" data-at="2">
+        <div class="label">3 шоколадки</div>
+        <div class="fig-icons" data-n="3" data-icon="choco" data-size="120" data-at="2"></div>
+        <div class="label" style="margin-top: 40px">4 человека</div>
+        <div class="fig-icons" data-n="4" data-icon="person" data-size="100" data-at="2:на четверых"></div>
+        <div class="label" style="margin-top: 40px">каждому</div>
+        <div class="row" style="align-items: center; gap: 30px" data-at="2:достанется">
+          <div class="fig-bar" data-n="4" data-fill="3" data-fill-at="2:три четвёртых" data-w="360" data-h="70"></div>
+          <span class="note">три четвертинки шоколадки</span>
+        </div>
+      </div>
+      <div class="card glow" style="flex: 0.9; display: flex; flex-direction: column; justify-content: center" data-at="1" data-focus="3:частное">
+        <div class="label">Черта дроби = знак деления</div>
+        <div class="m" style="font-size: 120px">3 <span class="op">:</span> 4 <span class="op">=</span> <span class="hl b" data-hl="2:три четвёртых">\frac{3}{4}</span></div>
+        <div class="note" style="margin-top: 26px" data-at="3">дробь — частное числителя и знаменателя</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Основное тождество</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. sin² + cos² = 1
+       КАДР:
+         Точка на единичной окружности, прямоугольный треугольник с катетами cos α и sin α и гипотенузой 1. Пифагор: cos²α + sin²α = 1.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="sin²α + cos²α = 1.">Точка на единичной окружности вместе с проекциями образует прямоугольный треугольник: катеты — косинус и синус, гипотенуза — единица. По Пифагору: синус в квадрате плюс косинус в квадрате равно единице.</p>
+    <div class="h" data-at="0+0.2">sin² + cos² = 1</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="680" viewBox="0 0 680 680" style="overflow: visible"><circle cx="340" cy="340" r="270" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="340" x2="670" y2="340"/><line x1="340" y1="10" x2="340" y2="670"/></g><circle cx="340" cy="340" r="270" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674.0" y="380.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="354.0" y="30.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="start">y</text><text x="306.0" y="374.0" font-size="28" font-weight="700" fill="#6c7077" text-anchor="start">O</text><line data-at="1" x1="340.0" y1="340.0" x2="502.5" y2="124.4" stroke="var(--text-primary)" stroke-width="5" stroke-linecap="round"/><circle data-at="1" cx="502.5" cy="124.4" r="13" fill="var(--primary)"/><line data-at="1:катеты" x1="340.0" y1="340.0" x2="502.5" y2="340.0" stroke="var(--green)" stroke-width="9" stroke-linecap="round"/><line data-at="1:катеты" x1="502.5" y1="340.0" x2="502.5" y2="124.4" stroke="var(--dark-red)" stroke-width="9" stroke-linecap="round"/><text data-at="1:катеты" x="421.2" y="380.0" font-size="32" font-weight="700" fill="var(--green)" text-anchor="middle">cos α</text><text data-at="1:катеты" x="512.0" y="320.0" font-size="30" font-weight="700" fill="var(--dark-red)" text-anchor="start">sin α</text><text data-at="1:гипотенуза" x="395.2" y="226.2" font-size="34" font-weight="700" fill="var(--primary)" text-anchor="middle">1</text></svg><div class="col" style="gap:22px;align-items:flex-start"><div class="card glow" data-at="1:прямоугольный"><div class="label">треугольник на окружности</div><div class="note" style="font-size:40px;color:var(--text-primary)">катеты — <b>cos α</b> и <b>sin α</b><br>гипотенуза — <b>1</b></div></div><div class="m" style="font-size:70px" data-at="1:Пифагору">cos²α + sin²α = 1</div><div class="card glow" data-at="1:Пифагору"><div class="label">основное тождество</div><div class="m" style="font-size:84px">sin²α + cos²α = <span class="hl b" data-hl="1:единице">1</span></div></div></div></div>
+  </section>
+
+  <!-- 2. tg и ctg
+       КАДР:
+         tg α · ctg α = 1; 1 + tg²α = 1/cos²α; 1 + ctg²α = 1/sin²α.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="1 + tg²α = 1/cos²α.">Тангенс на котангенс — единица. А если разделить основное тождество на косинус в квадрате, получим: один плюс тангенс в квадрате равно единице, делённой на косинус в квадрате.</p>
+    <div class="h" data-at="0+0.2">tg и ctg</div>
+    <div style="display:flex;justify-content:center;margin-top:0px"><div class="col" style="gap:10px;align-items:flex-start"><div class="m" style="font-size:68px" data-at="1">tg α · ctg α = <span class="hl b" data-hl="1:Тангенс">1</span></div><div class="m" style="font-size:50px" data-at="1:разделить">sin²α + cos²α = 1  |  ÷ cos²α</div><div class="m" style="font-size:56px" data-at="1:получим">tg²α + 1 = \frac{1}{cos²α}</div><div class="card glow" data-at="1:получим"><div class="label">следствия</div><div class="m" style="font-size:56px">1 + tg²α = \frac{1}{cos²α}</div><div class="m" style="font-size:56px">1 + ctg²α = \frac{1}{sin²α}</div></div></div></div>
+  </section>
+
+  <!-- 3. Задача
+       КАДР:
+         cos α = −0,8, α ∈ (π/2; π). sin²α = 1 − 0,64 = 0,36, sin α = +0,6 (II четверть). tg α = −0,75.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="sin²α = 0,36.">Типичная задача: косинус минус ноль восемь, угол во второй четверти. Найдите синус. Синус в квадрате — один минус ноль шестьдесят четыре, ноль тридцать шесть.</p>
+    <p class="say" data-sub="sin α = 0,6, tg α = −0,75.">Во второй четверти синус положителен, поэтому синус равен ноль шесть. Тангенс — минус ноль семьдесят пять.</p>
+    <div class="h" data-at="0+0.2">Задача</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:10px"><svg data-at="0+0.3" width="680" height="680" viewBox="0 0 680 680" style="overflow: visible"><circle cx="340" cy="340" r="270" fill="rgba(18,25,243,.04)"/><g stroke="#6c7077" stroke-width="3"><line x1="10" y1="340" x2="670" y2="340"/><line x1="340" y1="10" x2="340" y2="670"/></g><circle cx="340" cy="340" r="270" fill="none" stroke="var(--text-primary)" stroke-width="4"/><text x="674.0" y="380.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="end">x</text><text x="354.0" y="30.0" font-size="30" font-weight="700" fill="#6c7077" text-anchor="start">y</text><text x="306.0" y="374.0" font-size="28" font-weight="700" fill="#6c7077" text-anchor="start">O</text><path d="M340,340 L340.0,70.0 A270.0,270.0 0 0 0 70.0,340.0 Z" fill="var(--green)" fill-opacity="0.2"/><line x1="340.0" y1="340.0" x2="124.4" y2="177.5" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"/><circle cx="124.4" cy="177.5" r="13" fill="var(--primary)"/><line x1="124.4" y1="177.5" x2="124.4" y2="340.0" stroke="var(--green)" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8"/><line x1="124.4" y1="177.5" x2="340.0" y2="177.5" stroke="var(--dark-red)" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8"/><text x="202.2" y="378.0" font-size="28" font-weight="700" fill="var(--green)" text-anchor="middle">−0,8</text><text data-at="1:Найдите" x="354.0" y="268.8" font-size="38" font-weight="700" fill="var(--dark-red)" text-anchor="start">?</text><text x="267.5" y="278.5" font-size="40" font-weight="700" fill="var(--green)" text-anchor="middle">II</text></svg><div class="col" style="gap:22px;align-items:flex-start"><div class="card glow" data-at="1"><div class="label">задача</div><div class="m" style="font-size:52px">cos α = −0,8,  α ∈ (\frac{π}{2}; π)</div></div><div class="m" style="font-size:62px" data-at="1:Синус в квадрате">sin²α = 1 − 0,64 = <span class="hl b" data-hl="1:ноль тридцать шесть">0,36</span></div><div class="m" style="font-size:66px" data-at="2:Во второй">sin α = <span class="hl b" data-hl="2:ноль шесть">0,6</span> <span style="font-size:.5em;color:var(--text-secondary)">(II четверть: «+»)</span></div><div class="m" style="font-size:62px" data-at="2:Тангенс">tg α = \frac{0,6}{−0,8} = <span class="hl b" data-hl="2:минус ноль семьдесят пять">−0,75</span></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

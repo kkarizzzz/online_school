@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Куб в координатах</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Зачем
+       КАДР:
+         Куб и три оси Ox, Oy, Oz, исходящие из вершины A. Подпись «геометрия → арифметика».
+  -->
+  <section class="scene">
+    <p class="say">Координатный метод превращает геометрию в вычисления. Не нужно строить хитрые перпендикуляры — достаточно аккуратно посчитать.</p>
+    <div class="h" data-at="0+0.2">Зачем</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="k1"></div>
+      <script>Fig3D('#k1', {w: 800, h: 680}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 2, {at: '0+0.3', lpos: {A: 'sw', B: 's', D: 'nw', C: 'se', 'C₁': 'e'}});
+        f.axes('A', [3.1, 3.4, 3.1], {at: '1:геометрию', color: 'blue', w: 4});
+        f.point('C₁', {r: 10, color: 'red', label: '(2; 2; 2)', lpos: 'n', size: 34, at: '1:вычисления'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:геометрию"><div class="label">Координатный метод</div><div class="m" style="font-size:52px;margin-top:6px">геометрия → арифметика</div></div>
+        <div class="card" data-at="1:вычисления"><div class="label">Каждая точка — тройка чисел</div><div class="m" style="font-size:50px;margin-top:6px">M(<i>x</i>; <i>y</i>; <i>z</i>)</div></div>
+        <div class="card" data-at="1:перпендикуляры"><div class="note" style="font-size:30px;color:var(--text-primary)"><span class="strike" data-hl="1:перпендикуляры">хитрые построения</span> → векторы, длины, скалярное произведение</div></div>
+        <div class="card glow" data-at="1:посчитать"><div class="note" style="font-size:32px;color:var(--text-primary)">Достаточно аккуратно посчитать</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Куда поставить начало
+       КАДР:
+         Начало — в вершину прямого угла (куб, прямоугольный параллелепипед) или в центр основания (правильная пирамида).
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Начало координат ставим в вершину, где сходятся три прямых угла, или в центр основания правильной пирамиды. Оси направляем по рёбрам.</p>
+    <div class="h" data-at="0+0.2">Куда поставить начало</div>
+    <div class="row" style="margin-top:24px;gap:40px;align-items:flex-start">
+      <div class="col" style="flex:1;gap:12px;align-items:center">
+        <div id="k2a"></div>
+        <script>Fig3D('#k2a', {w: 820, h: 560}, f => {
+          f.box('ABCDA₁B₁C₁D₁', [3, 4, 2.4], {at: '1:вершину', lpos: {A: 'sw', B: 's', D: 'nw', C: 'se'}});
+          f.axes('A', [4.2, 5.4, 3.5], {at: '1:Оси', color: 'blue', w: 4});
+          f.right('A', 'B', 'A₁', {at: '1:прямых', color: 'red'});
+          f.point('A', {r: 11, color: 'red', label: 'O', lpos: 'nw', at: '1:прямых'});
+        });</script>
+        <div class="card" data-at="1:прямых"><div class="note" style="font-size:30px;color:var(--text-primary)">Куб, параллелепипед: начало в вершине трёх прямых углов</div></div>
+      </div>
+      <div class="col" style="flex:1;gap:12px;align-items:center">
+        <div id="k2b"></div>
+        <script>Fig3D('#k2b', {w: 820, h: 560}, f => {
+          f.pyramid('ABCD', 'S', [[-2, -2, 0], [2, -2, 0], [2, 2, 0], [-2, 2, 0]], [0, 0, 4.5], {at: '1:центр', lpos: {S: 'ne', A: 'sw', B: 'se', C: 'e', D: 'nw'}});
+          f.axes([0, 0, 0], [3.4, 4, 6], {at: '1:Оси', color: 'blue', w: 4});
+          f.point([0, 0, 0], {r: 11, color: 'red', label: 'O', lpos: 'sw', at: '1:основания'});
+        });</script>
+        <div class="card" data-at="1:пирамиды"><div class="note" style="font-size:30px;color:var(--text-primary)">Правильная пирамида: начало в центре основания</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Координаты вершин
+       КАДР:
+         Куб с ребром 2: A(0; 0; 0), B(2; 0; 0), D(0; 2; 0), A₁(0; 0; 2), C₁(2; 2; 2). Середины рёбер — полусуммы координат.
+  -->
+  <section class="scene">
+    <p class="say">В кубе с ребром два вершины получают координаты из нулей и двоек. Середина отрезка — полусумма координат концов.</p>
+    <div class="h" data-at="0+0.2">Координаты вершин</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="k3"></div>
+      <script>Fig3D('#k3', {w: 780, h: 680}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 2, {at: '0+0.3', lpos: {A: 'sw', B: 's', D: 'nw', C: 'se', 'C₁': 'ne'}});
+        f.axes('A', [3, 3.3, 3], {at: '0+0.5', w: 3});
+        f.point('A', {r: 10, color: 'blue', label: '', at: '1:нулей'});
+        f.point('B', {r: 10, color: 'blue', label: '', at: '1:двоек'});
+        f.point('D', {r: 10, color: 'blue', label: '', at: '1:двоек+0.3'});
+        f.point('A₁', {r: 10, color: 'blue', label: '', at: '1:двоек+0.6'});
+        f.point('C₁', {r: 10, color: 'blue', label: '', at: '1:двоек+0.9'});
+        f.point(f.mid('C', 'C₁'), {r: 11, color: 'red', label: 'M', lpos: 'e', at: '1:Середина'});
+      });</script>
+      <div class="col" style="flex:1;gap:20px;">
+        <div class="card" data-at="1:нулей"><div class="label">Ребро 2</div>
+          <div class="m" style="font-size:40px;margin-top:6px;line-height:1.5">A(0; 0; 0)&nbsp;&nbsp;&nbsp;B(2; 0; 0)<br>D(0; 2; 0)&nbsp;&nbsp;&nbsp;A₁(0; 0; 2)<br><span class="hl" data-hl="1:двоек">C₁(2; 2; 2)</span></div></div>
+        <div class="card" data-at="1:Середина"><div class="label">Середина отрезка</div><div class="m" style="font-size:40px;margin-top:6px"><i>x</i><sub>M</sub> = \frac{x₁ + x₂}{2}, …</div></div>
+        <div class="card glow" data-at="1:полусумма"><div class="note" style="font-size:28px">M — середина CC₁, C(2; 2; 0)</div><div class="m" style="font-size:44px;margin-top:6px"><span style="color:#ef2c2c">M(2; 2; 1)</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Правильная пирамида
+       КАДР:
+         Четырёхугольная пирамида: начало в центре O основания, S(0; 0; h), вершины основания (±a/2; ±a/2; 0).
+  -->
+  <section class="scene">
+    <p class="say">В правильной четырёхугольной пирамиде начало удобно поставить в центр основания: вершина эс лежит на оси зэт на высоте аш.</p>
+    <div class="h" data-at="0+0.2">Правильная пирамида</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="k4"></div>
+      <script>Fig3D('#k4', {w: 800, h: 700}, f => {
+        f.pyramid('ABCD', 'S', [[-2, -2, 0], [2, -2, 0], [2, 2, 0], [-2, 2, 0]], [0, 0, 5], {at: '0+0.3', lpos: {S: 'ne', A: 'sw', B: 'se', C: 'e', D: 'nw'}});
+        f.axes([0, 0, 0], [3.6, 4.2, 6.6], {at: '1:начало', color: 'blue', w: 4});
+        f.point([0, 0, 0], {r: 11, color: 'red', label: 'O', lpos: 'sw', at: '1:центр'});
+        f.seg([0, 0, 0], 'S', {color: 'red', w: 6, dash: true, label: 'h', lpos: 'w', at: '1:высоте'});
+        f.seg([-2, -2, 0], [2, 2, 0], {color: 'muted', w: 2, dash: '8 8', at: '1:центр'});
+        f.seg([2, -2, 0], [-2, 2, 0], {color: 'muted', w: 2, dash: '8 8', at: '1:центр'});
+      });</script>
+      <div class="col" style="flex:1;gap:20px;">
+        <div class="card" data-at="1:центр"><div class="label">Начало — центр основания</div><div class="m" style="font-size:44px;margin-top:6px">O(0; 0; 0)</div></div>
+        <div class="card glow" data-at="1:вершина"><div class="label">Вершина на оси Oz</div><div class="m" style="font-size:44px;margin-top:6px"><span class="hl" data-hl="1:высоте">S(0; 0; <i>h</i>)</span></div></div>
+        <div class="card" data-at="1:высоте+0.6"><div class="label">Основание, сторона <i>a</i></div>
+          <div class="m" style="font-size:36px;margin-top:6px;line-height:1.6">A(−\frac{a}{2}; −\frac{a}{2}; 0)&nbsp;&nbsp;&nbsp;B(\frac{a}{2}; −\frac{a}{2}; 0)<br>C(\frac{a}{2}; \frac{a}{2}; 0)&nbsp;&nbsp;&nbsp;D(−\frac{a}{2}; \frac{a}{2}; 0)</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

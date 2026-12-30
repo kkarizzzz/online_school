@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Прямая и плоскость</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Параллельность
+       КАДР:
+         Прямая a вне плоскости α параллельна прямой b в α → a ∥ α.
+  -->
+  <section class="scene">
+    <p class="say">Прямая параллельна плоскости, если она параллельна какой-нибудь прямой в этой плоскости.</p>
+    <div class="h" data-at="0+0.2">Параллельность</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="p1"></div>
+      <script>Fig3D('#p1', {w: 800, h: 640}, f => {
+        f.para([0, 0, 0], [10, 0, 0], [0, 12, 0], {label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.plane([[1.5, 4, 0], [8.5, 7, 0], [8.5, 7, 4], [1.5, 4, 4]], {color: 'orange', fillOpacity: .1, w: 2, at: '1:параллельна+0.4'});
+        f.seg([1.5, 4, 0], [8.5, 7, 0], {color: 'green', w: 8, at: '1:прямой', label: 'b', lpos: 'w', lt: 0});
+        f.seg([1.5, 4, 4], [8.5, 7, 4], {color: 'blue', w: 8, at: '1:Прямая', label: 'a', lpos: 'w', lt: 0});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:Прямая"><div class="label">Признак</div><div class="m" style="font-size:50px;margin-top:6px">a ∥ b,  b ⊂ α</div></div>
+        <div class="card glow" data-at="1:плоскости"><div class="m" style="font-size:56px;margin-top:6px">⇒ <span class="blue">a ∥ α</span></div></div>
+        <div class="card" data-at="1:прямой"><div class="note" style="font-size:32px;color:var(--text-primary)">a и b лежат в одной плоскости и не пересекаются, поэтому a не встретит α</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Перпендикулярность
+       КАДР:
+         Флагшток, перпендикулярный двум пересекающимся прямым на земле → перпендикулярен всей плоскости.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Признак перпендикулярности: если прямая перпендикулярна двум пересекающимся прямым плоскости, она перпендикулярна всей плоскости.</p>
+    <p class="say">Так проверяют столб: достаточно двух угольников с разных сторон.</p>
+    <div class="h" data-at="0+0.2">Перпендикулярность</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="p2"></div>
+      <script>Fig3D('#p2', {w: 800, h: 660}, f => {
+        const O = [5, 6, 0], T = [5, 6, 6.5];
+        f.para([0, 0, 0], [10, 0, 0], [0, 12, 0], {color: 'green', label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.seg([1, 6, 0], [9.4, 6, 0], {color: 'blue', w: 6, at: '1:двум', label: 'a', lpos: 'w', lt: 0});
+        f.seg([3.6, 1.2, 0], [6.5, 11.2, 0], {color: 'blue', w: 6, at: '1:пересекающимся', label: 'b', lpos: 's', lt: 0});
+        f.plane([O, [2.8, 6, 0], [5, 6, 3]], {color: 'orange', fill: '#f8d3a0', fillOpacity: .9, w: 3, at: '2:угольников'});
+        f.plane([O, [4.37, 3.9, 0], [5, 6, 3]], {color: 'orange', fill: '#f8d3a0', fillOpacity: .9, w: 3, at: '2:разных'});
+        f.seg(O, T, {color: 'red', w: 9, at: '1:прямая', label: 'l', lpos: 'w', lt: .7});
+        f.plane([T, [5, 6, 4.9], [7.8, 6, 5.7]], {color: 'red', fillOpacity: .6, w: 2, at: '1:прямая+0.6'});
+        f.right(O, [6, 6, 0], T, {size: 34, at: '1:перпендикулярна'});
+        f.right(O, [5.3, 7, 0], T, {size: 34, at: '1:перпендикулярна+0.3'});
+        f.point(O, {r: 10, label: 'O', lpos: [-30, 26], at: '1:пересекающимся'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:Признак"><div class="m" style="font-size:50px;margin-top:6px">l ⊥ a,  l ⊥ b</div><div class="m" style="font-size:44px;margin-top:6px">a ∩ b = O</div></div>
+        <div class="card glow" data-at="1:всей"><div class="m" style="font-size:58px;margin-top:6px">⇒ <span style="color:#ef2c2c">l ⊥ α</span></div></div>
+        <div class="card" data-at="2:столб"><div class="label">Столб</div><div class="note" style="font-size:32px;color:var(--text-primary)">два угольника с разных сторон — и столб перпендикулярен всей земле</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Угол с плоскостью
+       КАДР:
+         Наклонная AB, перпендикуляр AH, проекция HB. Угол между прямой и плоскостью — угол ABH.
+  -->
+  <section class="scene">
+    <p class="say">Угол между наклонной и плоскостью — это угол между наклонной и её проекцией на плоскость.</p>
+    <p class="say">Проекцию строим, опустив перпендикуляр из точки наклонной на плоскость.</p>
+    <div class="h" data-at="0+0.2">Угол с плоскостью</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="p3"></div>
+      <script>Fig3D('#p3', {w: 800, h: 640}, f => {
+        f.para([0, 0, 0], [11, 0, 0], [0, 12, 0], {label: 'α', li: 2, fillOpacity: .12, at: '0+0.3'});
+        f.pt('A', [3, 8, 5.5]); f.pt('H', [3, 8, 0]); f.pt('B', [8.5, 2, 0]);
+        f.seg('A', 'B', {color: 'blue', w: 8, at: '1:наклонной'});
+        f.seg('H', 'B', {color: 'green', w: 8, at: '1:проекцией'});
+        f.angle('B', 'H', 'A', {r: 70, label: 'φ', fill: true, at: '1:проекцией+0.6'});
+        f.seg('A', 'H', {color: 'orange', w: 6, at: '2:перпендикуляр'});
+        f.right('H', 'A', 'B', {size: 28, at: '2:перпендикуляр+0.5'});
+        f.point('A', {r: 10, lpos: 'n', at: '1:наклонной'});
+        f.point('B', {r: 10, lpos: 'e', at: '1:наклонной'});
+        f.point('H', {r: 10, lpos: 'w', at: '1:проекцией'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:наклонной"><div class="note" style="font-size:36px;color:var(--text-primary)"><span class="blue">AB</span> — наклонная, <span style="color:var(--green)">HB</span> — её проекция</div></div>
+        <div class="card glow" data-at="1:проекцией+0.6"><div class="m" style="font-size:52px;margin-top:6px">∠(AB, α) = <span style="color:#ef2c2c">∠ABH</span></div></div>
+        <div class="card" data-at="2:Проекцию"><div class="label">Как строить</div><div class="note" style="font-size:32px;color:var(--text-primary)">из A опускаем перпендикуляр <span style="color:#e8890c">AH ⊥ α</span>, соединяем H с B</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Пример
+       КАДР:
+         Куб: угол между диагональю куба B₁D и плоскостью основания — угол B₁DB, tg = 1/√2.
+  -->
+  <section class="scene">
+    <p class="say">В кубе угол между диагональю и плоскостью основания: проекция диагонали куба — диагональ основания. Тангенс угла — ребро делить на диагональ грани.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="p4"></div>
+      <script>Fig3D('#p4', {w: 800, h: 640}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3'});
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .16, w: 0, at: '1:основания', under: true});
+        f.seg('B₁', 'D', {color: 'red', w: 6, dash: '16 10', at: '1:диагональю'});
+        f.seg('D', 'B', {color: 'green', w: 6, dash: '16 10', at: '1:проекция'});
+        f.seg('B', 'B₁', {color: 'orange', w: 9, at: '1:ребро'});
+        f.right('B', 'D', 'B₁', {size: 26, at: '1:проекция+0.5'});
+        f.angle('D', 'B', 'B₁', {r: 64, label: 'φ', fill: true, at: '1:проекция+1'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:проекция"><div class="m" style="font-size:42px;margin-top:6px">проекция <span style="color:#ef2c2c">B₁D</span> на (ABC) — <span style="color:var(--green)">DB</span></div></div>
+        <div class="card glow" data-at="1:Тангенс"><div class="m" style="font-size:50px;margin-top:6px">tg φ = \frac{BB₁}{BD} = \frac{a}{a√2}</div></div>
+        <div class="answer" data-at="1:грани"><span>Ответ</span><span class="m">tg φ = \frac{1}{√2}</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

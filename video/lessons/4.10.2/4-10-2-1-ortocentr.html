@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ортоцентр</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 50px; }
+  .note { font-size: 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Остроугольный треугольник, три высоты пересекаются в H — ортоцентр. В тупоугольном H снаружи.
+  -->
+  <section class="scene">
+    <p class="say">Высоты треугольника пересекаются в одной точке — ортоцентре. В остроугольном треугольнике она внутри, в тупоугольном — снаружи, в прямоугольном — в вершине прямого угла.</p>
+    <div class="h" data-at="0+0.2">Определение</div>
+    <div class="row" style="margin-top: 10px; gap: 40px; align-items: center">
+      <svg class="geo" width="918" height="728" viewBox="0 0 918 728">
+        <polygon points="65,668 853,668 358,60" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="65" y1="668" x2="539" y2="282" stroke="var(--green)" stroke-width="4" stroke-linecap="round" data-at="1:Высоты"/>
+        <path d="M 522 296 L 508 279 L 525 265" fill="none" stroke="var(--text-primary)" stroke-width="3" data-at="1:Высоты" data-fx="fade"/>
+        <line x1="853" y1="668" x2="213" y2="360" stroke="var(--green)" stroke-width="4" stroke-linecap="round" data-at="1:Высоты"/>
+        <path d="M 233 369 L 243 350 L 223 340" fill="none" stroke="var(--text-primary)" stroke-width="3" data-at="1:Высоты" data-fx="fade"/>
+        <line x1="358" y1="60" x2="358" y2="668" stroke="var(--green)" stroke-width="4" stroke-linecap="round" data-at="1:Высоты"/>
+        <path d="M 358 646 L 380 646 L 380 668" fill="none" stroke="var(--text-primary)" stroke-width="3" data-at="1:Высоты" data-fx="fade"/>
+        <text x="33" y="696" text-anchor="middle">A</text>
+        <text x="885" y="696" text-anchor="middle">B</text>
+        <text x="358" y="41" text-anchor="middle">C</text>
+        <circle cx="358" cy="429" r="11" fill="var(--dark-red)" data-at="1:ортоцентре" data-fx="pop"/>
+        <text x="323" y="384" text-anchor="middle" fill="var(--dark-red)" data-at="1:ортоцентре">H</text>
+      </svg>
+      <div class="col" style="gap: 14px">
+        <div class="note" data-at="1:тупоугольном">тупоугольный: H снаружи</div>
+        <svg class="geo" width="341" height="312" viewBox="0 0 426 390">
+        <polygon points="134,148 367,148 59,36" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="367" y1="148" x2="59" y2="354" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10" data-at="1:тупоугольном" data-fx="fade"/>
+        <line x1="59" y1="36" x2="59" y2="354" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10" data-at="1:тупоугольном" data-fx="fade"/>
+        <line x1="134" y1="148" x2="59" y2="354" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10" data-at="1:тупоугольном" data-fx="fade"/>
+        <line x1="59" y1="36" x2="59" y2="148" stroke="#6c7077" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10" data-at="1:тупоугольном" data-fx="fade"/>
+        <circle cx="59" cy="354" r="8" fill="var(--dark-red)" data-at="1:снаружи" data-fx="pop"/>
+        <text x="93" y="369" text-anchor="middle" fill="var(--dark-red)" font-size="38" data-at="1:снаружи">H</text>
+      </svg>
+        <div class="note" data-at="1:прямоугольном">прямоугольный: H в вершине</div>
+        <svg class="geo" width="341" height="270" viewBox="0 0 426 338">
+        <polygon points="36,287 36,51 390,287" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M 36 265 L 58 265 L 58 287" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <line x1="36" y1="287" x2="145" y2="124" stroke="var(--green)" stroke-width="3" stroke-linecap="round" data-at="1:прямоугольном"/>
+        <circle cx="36" cy="287" r="8" fill="var(--dark-red)" data-at="1:вершине" data-fx="pop"/>
+        <text x="64" y="326" text-anchor="middle" fill="var(--dark-red)" font-size="38" data-at="1:вершине">H</text>
+      </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Расстояние до вершины
+       КАДР:
+         AH = 2R|cos A|.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="AH = 2R · |cos A|.">Расстояние от вершины до ортоцентра — два эр на модуль косинуса угла при этой вершине.</p>
+    <div class="h" data-at="0+0.2">Расстояние до вершины</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="918" height="780" viewBox="0 0 918 780">
+        <circle cx="459" cy="390" r="330" fill="none" stroke="#6c7077" stroke-width="3"/>
+        <polygon points="160,530 758,530 382,69" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="160" y1="530" x2="519" y2="237" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 502 251 L 488 234 L 505 220" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <line x1="758" y1="530" x2="273" y2="296" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 292 306 L 302 286 L 282 277" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <line x1="382" y1="69" x2="382" y2="530" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 382 508 L 404 508 L 404 530" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <line x1="160" y1="530" x2="382" y2="349" stroke="var(--dark-red)" stroke-width="9" stroke-linecap="round" data-at="1:от вершины"/>
+        <line x1="459" y1="390" x2="206" y2="178" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" data-at="1:два эр"/>
+        <path d="M 160 530 L 220 530 A 60 60 0 0 0 186 476 Z" fill="#e9a23b" fill-opacity=".5" data-at="1:косинуса" data-fx="fade"/>
+        <text x="129" y="558" text-anchor="middle">A</text>
+        <text x="789" y="558" text-anchor="middle">B</text>
+        <text x="382" y="50" text-anchor="middle">C</text>
+        <circle cx="382" cy="349" r="8" fill="var(--dark-red)"/>
+        <text x="331" y="369" text-anchor="middle" fill="var(--dark-red)">H</text>
+        <circle cx="459" cy="390" r="8" fill="var(--primary)"/>
+        <text x="469" y="438" text-anchor="middle" fill="var(--primary)">O</text>
+        <text x="333" y="265" text-anchor="middle" fill="var(--primary)" data-at="1:два эр">R</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 96px" data-at="1:два эр" data-fx="write"><span style="color: var(--dark-red)">AH</span> = 2R · |cos A|</div>
+        <div class="note" data-at="1:косинуса">R — радиус описанной окружности,<br>A — угол при той же вершине</div>
+        <div class="card" data-at="1:этой вершине" style="padding: 22px 30px"><div class="note">так же: BH = 2R·|cos B|, CH = 2R·|cos C|</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Ортотреугольник
+       КАДР:
+         Основания высот образуют ортотреугольник; высоты исходного — биссектрисы его углов.
+  -->
+  <section class="scene">
+    <p class="say">Основания высот образуют ортотреугольник. Любопытно, что высоты исходного треугольника — биссектрисы углов ортотреугольника.</p>
+    <div class="h" data-at="0+0.2">Ортотреугольник</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="963" height="754" viewBox="0 0 963 754">
+        <polygon points="71,694 892,694 376,60" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="71" y1="694" x2="564" y2="292" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 547 305 L 534 288 L 551 274" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <line x1="892" y1="694" x2="225" y2="373" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 245 382 L 255 362 L 235 353" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <line x1="376" y1="60" x2="376" y2="694" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 376 672 L 398 672 L 398 694" fill="none" stroke="var(--text-primary)" stroke-width="3"/>
+        <polygon points="564,292 225,373 376,694" fill="#e9a23b" fill-opacity="0.25" stroke="#e9a23b" stroke-width="6" stroke-linejoin="round" data-at="1:образуют" data-fx="fade"/>
+        <path d="M 564 292 L 496 308 A 70 70 0 0 0 510 336 Z" fill="var(--dark-red)" fill-opacity=".5" data-at="1:биссектрисы" data-fx="fade"/>
+        <path d="M 564 292 L 502 342 A 80 80 0 0 0 531 364 Z" fill="var(--primary)" fill-opacity=".5" data-at="1:биссектрисы+0.3" data-fx="fade"/>
+        <text x="39" y="722" text-anchor="middle">A</text>
+        <text x="924" y="722" text-anchor="middle">B</text>
+        <text x="376" y="41" text-anchor="middle">C</text>
+        <text x="598" y="300" text-anchor="middle" fill="#e9a23b" data-at="1:Основания">A₁</text>
+        <text x="192" y="381" text-anchor="middle" fill="#e9a23b" data-at="1:Основания">B₁</text>
+        <text x="376" y="743" text-anchor="middle" fill="#e9a23b" data-at="1:Основания">C₁</text>
+        <circle cx="376" cy="445" r="8" fill="var(--text-primary)"/>
+        <text x="328" y="407" text-anchor="middle">H</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="chip blue" data-at="1:ортотреугольник">ортотреугольник A₁B₁C₁</div>
+        <div class="note" data-at="1:Основания">вершины — основания высот</div>
+        <div class="m" style="font-size: 64px" data-at="1:биссектрисы" data-fx="write">∠B<sub>1</sub>A<sub>1</sub>A = ∠AA<sub>1</sub>C<sub>1</sub></div>
+        <div class="note" data-at="1:Любопытно">высоты AA<sub>1</sub>, BB<sub>1</sub>, CC<sub>1</sub> —<br>биссектрисы углов ортотреугольника</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Прямая Эйлера и окружность 9 точек
+       КАДР:
+         Точки O (центр описанной), G (пересечение медиан), H на одной прямой, GH = 2·OG. Окружность через середины сторон, основания высот и середины AH, BH, CH; радиус R/2.
+  -->
+  <section class="scene">
+    <p class="say">Центр описанной окружности, точка пересечения медиан и ортоцентр лежат на одной прямой — прямой Эйлера.</p>
+    <p class="say">А середины сторон, основания высот и середины отрезков от вершин до ортоцентра лежат на одной окружности радиуса эр пополам — окружности девяти точек.</p>
+    <div class="h" data-at="0+0.2">Прямая Эйлера и окружность 9 точек</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="963" height="780" viewBox="0 0 963 780">
+        <polygon points="60,643 903,643 671,116" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="396" y1="577" x2="757" y2="311" stroke="var(--dark-red)" stroke-width="5" stroke-linecap="round" data-at="1:одной прямой"/>
+        <circle cx="576" cy="444" r="220" fill="none" stroke="#e9a23b" stroke-width="5" data-at="2:лежат на"/>
+        <circle cx="482" cy="514" r="8" fill="var(--primary)" data-at="1:Центр" data-fx="pop"/>
+        <text x="488" y="495" text-anchor="middle" fill="var(--primary)" data-at="1:Центр">O</text>
+        <circle cx="545" cy="467" r="8" fill="var(--green)" data-at="1:медиан" data-fx="pop"/>
+        <text x="557" y="514" text-anchor="middle" fill="var(--green)" data-at="1:медиан">G</text>
+        <circle cx="671" cy="374" r="8" fill="var(--dark-red)" data-at="1:ортоцентр" data-fx="pop"/>
+        <text x="661" y="356" text-anchor="middle" fill="var(--dark-red)" data-at="1:ортоцентр">H</text>
+        <circle cx="787" cy="379" r="7" fill="var(--primary)" data-at="2:середины сторон" data-fx="pop"/>
+        <circle cx="366" cy="379" r="7" fill="var(--primary)" data-at="2:середины сторон" data-fx="pop"/>
+        <circle cx="482" cy="643" r="7" fill="var(--primary)" data-at="2:середины сторон" data-fx="pop"/>
+        <circle cx="766" cy="332" r="7" fill="var(--green)" data-at="2:основания высот" data-fx="pop"/>
+        <circle cx="544" cy="226" r="7" fill="var(--green)" data-at="2:основания высот" data-fx="pop"/>
+        <circle cx="671" cy="643" r="7" fill="var(--green)" data-at="2:основания высот" data-fx="pop"/>
+        <circle cx="366" cy="508" r="7" fill="var(--dark-red)" data-at="2:до ортоцентра" data-fx="pop"/>
+        <circle cx="787" cy="508" r="7" fill="var(--dark-red)" data-at="2:до ортоцентра" data-fx="pop"/>
+        <circle cx="671" cy="245" r="7" fill="var(--dark-red)" data-at="2:до ортоцентра" data-fx="pop"/>
+        <text x="28" y="670" text-anchor="middle">A</text>
+        <text x="935" y="670" text-anchor="middle">B</text>
+        <text x="671" y="97" text-anchor="middle">C</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="chip blue" data-at="1:прямой Эйлера">прямая Эйлера: O, G, H</div>
+        <div class="m" style="font-size: 72px" data-at="1:прямой Эйлера+0.4" data-fx="write">GH = 2 · OG</div>
+        <div class="chip green" data-at="2:девяти точек">окружность девяти точек</div>
+        <div class="note" data-at="2:середины сторон"><span class="blue">●</span> середины сторон <span style="color: var(--green)">●</span> основания высот<br><span style="color: var(--dark-red)">●</span> середины AH, BH, CH</div>
+        <div class="m" style="font-size: 72px" data-at="2:эр пополам" data-fx="write">r = \frac{R}{2}</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

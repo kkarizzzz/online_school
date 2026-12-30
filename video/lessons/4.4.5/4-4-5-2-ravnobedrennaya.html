@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Равнобедренная трапеция</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Свойства
+       КАДР:
+         Равнобедренная трапеция: равные углы при основании, равные диагонали, ось симметрии.
+  -->
+  <section class="scene">
+    <p class="say">У равнобедренной трапеции углы при каждом основании равны и диагонали равны. Она симметрична относительно прямой через середины оснований.</p>
+    <div class="h" data-at="0+0.2">Равнобедренная <em>трапеция</em></div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="520" viewBox="0 0 900 520" data-at="1">
+        <polygon points="80,440 260,120 640,120 820,440" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 80 440 L 170 440 A 90 90 0 0 0 124 362 Z" fill="var(--green)" fill-opacity=".45"/>
+        <path d="M 820 440 L 730 440 A 90 90 0 0 1 776 362 Z" fill="var(--green)" fill-opacity=".45"/>
+        <line x1="80" y1="440" x2="640" y2="120" stroke="var(--primary)" stroke-width="4" data-at="1:диагонали"/>
+        <line x1="820" y1="440" x2="260" y2="120" stroke="var(--primary)" stroke-width="4" data-at="1:диагонали"/>
+        <line x1="450" y1="70" x2="450" y2="490" stroke="var(--dark-red)" stroke-width="3" stroke-dasharray="12 10" data-at="1:симметрична"/>
+      </svg>
+      <div class="col" style="gap: 20px">
+        <span class="chip green" style="font-size: 36px" data-at="1">углы при основании равны</span>
+        <span class="chip" style="font-size: 36px; color: var(--primary)" data-at="1:диагонали">диагонали равны</span>
+        <span class="chip red" style="font-size: 36px" data-at="1:симметрична">ось симметрии</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Высоты и проекция
+       КАДР:
+         Из вершин B и C опущены высоты на AD. Крайние отрезки по (a − b)/2, средний — b. Затем от точки H до D подписано (a + b)/2.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="AH = (a − b)/2.">Опустим высоты из концов меньшего основания. Большое основание делится на три части: по краям по полуразности оснований.</p>
+    <p class="say" data-sub="HD = (a + b)/2.">А отрезок от основания высоты до дальней вершины равен полусумме оснований. Эти отрезки нужны почти в каждой задаче.</p>
+    <div class="h" data-at="0+0.2">Высоты <em>и отрезки</em></div>
+    <div class="row" style="margin-top: 10px; gap: 40px; align-items: center">
+      <svg class="geo" width="1000" height="560" viewBox="0 0 1000 560">
+        <polygon points="80,440 260,120 640,120 820,440" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="260" y1="120" x2="260" y2="440" stroke="var(--dark-red)" stroke-width="5" data-at="1"/><line x1="640" y1="120" x2="640" y2="440" stroke="var(--dark-red)" stroke-width="5" data-at="1"/>
+        <line x1="80" y1="440" x2="260" y2="440" stroke="var(--green)" stroke-width="12" opacity=".7" data-at="1:по краям"/>
+        <line x1="640" y1="440" x2="820" y2="440" stroke="var(--green)" stroke-width="12" opacity=".7" data-at="1:по краям"/>
+        <line x1="260" y1="490" x2="820" y2="490" stroke="#e9a23b" stroke-width="8" data-at="2"/>
+        <text x="40" y="485">A</text><text x="240" y="100">B</text><text x="650" y="100">C</text><text x="830" y="485">D</text><text x="245" y="530">H</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 76px" data-at="1:по краям">AH = \frac{a − b}{2}</div>
+        <div class="m" style="font-size: 76px" data-at="2">HD = \frac{a + b}{2}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         Основания 4 и 10, боковая 5: AH = 3, высота 4, площадь (4 + 10)/2 · 4 = 28.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="AH = 3, h = 4, S = 28.">Основания четыре и десять, боковая сторона пять. Проекция — три, высота по Пифагору — четыре, площадь — двадцать восемь.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:Проекция"><div class="label">проекция</div><div class="m md">\frac{10 − 4}{2} = 3</div></div>
+      <div class="card" style="flex: 1" data-at="1:высота"><div class="label">высота</div><div class="m md">\sqrt{5^{2} − 3^{2}} = 4</div></div>
+      <div class="card glow" style="flex: 1" data-at="1:площадь"><div class="label">площадь</div><div class="m md">\frac{4 + 10}{2} · 4 = <span class="blue">28</span></div></div>
+    </div>
+    <svg class="geo" width="900" height="330" viewBox="0 0 900 330" style="margin: 30px auto 0; display:block" data-at="0+0.8">
+      <polygon points="150,290 750,290 570,50 330,50" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="5"/>
+      <line x1="330" y1="50" x2="330" y2="290" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="10 8" data-at="1:высота"/>
+      <text x="440" y="36" font-size="36">4</text><text x="440" y="326" font-size="36">10</text>
+      <text x="200" y="150" font-size="36">5</text><text x="230" y="326" font-size="36" fill="var(--green)" data-at="1:Проекция">3</text>
+      <text x="290" y="180" font-size="36" fill="var(--dark-red)" data-at="1:высота">4</text>
+    </svg>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

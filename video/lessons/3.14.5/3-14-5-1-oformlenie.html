@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что проверяют эксперты</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Критерии
+       КАДР:
+         Таблица критериев: «2 балла — обоснованно получен верный ответ», «1 балл — вычислительная ошибка при верной последовательности шагов».
+  -->
+  <section class="scene">
+    <p class="say">За задание семнадцать дают два балла. Полный — за обоснованный верный ответ. Один — если ошиблись в вычислениях, но все шаги решения верные.</p>
+    <p class="say">Ответ без решения не оценивается вовсе, поэтому каждый шаг нужно записать.</p>
+    <div class="h" data-at="0+0.2">Критерии</div>
+    <div class="col" style="margin-top:30px;gap:28px"><div class="card glow" data-at="1" style="width:1500px;display:flex;align-items:center;gap:40px;border-color:var(--green)"><div class="m" style="font-size:90px;color:var(--green);min-width:360px">2 балла</div><div class="note" style="font-size:44px;color:var(--text-primary);text-align:left">обоснованно получен <b>верный ответ</b></div></div><div class="card " data-at="1:Один" style="width:1500px;display:flex;align-items:center;gap:40px;border-color:var(--primary)"><div class="m" style="font-size:90px;color:var(--primary);min-width:360px">1 балл</div><div class="note" style="font-size:44px;color:var(--text-primary);text-align:left"><b>вычислительная ошибка</b>, но шаги решения верные</div></div><div class="card " data-at="2" style="width:1500px;display:flex;align-items:center;gap:40px;border-color:var(--dark-red)"><div class="m" style="font-size:90px;color:var(--dark-red);min-width:360px">0 баллов</div><div class="note" style="font-size:44px;color:var(--text-primary);text-align:left">ответ <b>без решения</b> не оценивается</div></div></div>
+  </section>
+
+  <!-- 2. Четыре шага
+       КАДР:
+         Нумерованный список: 1) модель и область определения; 2) производная; 3) знаки и монотонность; 4) вывод с единицами.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Первый шаг — модель: функция и её область определения из смысла задачи. Второй — производная, лучше сразу разложенная на множители.</p>
+    <p class="say">Третий — знаки производной и вывод о возрастании и убывании. Четвёртый — ответ на вопрос задачи, с единицами измерения.</p>
+    <div class="h" data-at="0+0.2">Четыре шага</div>
+    <div class="col" style="margin-top:50px;gap:20px"><div class="card" data-at="1:Первый" style="width:1500px;padding:8px 40px;display:flex;align-items:center;gap:40px"><div class="m" style="font-size:72px;color:var(--primary);min-width:100px">1</div><div class="note" style="font-size:48px;color:var(--text-primary);text-align:left"><b>модель</b> и область определения из смысла задачи</div></div><div class="card" data-at="1:Второй" style="width:1500px;padding:8px 40px;display:flex;align-items:center;gap:40px"><div class="m" style="font-size:72px;color:var(--primary);min-width:100px">2</div><div class="note" style="font-size:48px;color:var(--text-primary);text-align:left"><b>производная</b>, сразу разложенная на множители</div></div><div class="card" data-at="2:Третий" style="width:1500px;padding:8px 40px;display:flex;align-items:center;gap:40px"><div class="m" style="font-size:72px;color:var(--primary);min-width:100px">3</div><div class="note" style="font-size:48px;color:var(--text-primary);text-align:left"><b>знаки</b> производной, возрастание и убывание</div></div><div class="card" data-at="2:Четвёртый" style="width:1500px;padding:8px 40px;display:flex;align-items:center;gap:40px"><div class="m" style="font-size:72px;color:var(--primary);min-width:100px">4</div><div class="note" style="font-size:48px;color:var(--text-primary);text-align:left"><b>вывод</b> с единицами измерения</div></div></div>
+  </section>
+
+  <!-- 3. Где теряют баллы
+       КАДР:
+         Три красные пометки: «нет обоснования максимума», «забыли ограничение R ≥ 0», «ответили не на тот вопрос».
+  -->
+  <section class="scene">
+    <p class="say">Чаще всего баллы теряют, когда нашли нуль производной, но не показали, что это именно максимум.</p>
+    <p class="say">Ещё ошибки — забыть ограничения из смысла задачи и ответить не на тот вопрос: например, найти сопротивление, когда спрашивали мощность.</p>
+    <div class="h" data-at="0+0.2">Где теряют баллы</div>
+    <div class="col" style="margin-top:30px;gap:28px"><div class="card" data-at="1" style="width:1500px;border-color:var(--dark-red);display:flex;align-items:center;gap:30px"><div class="m" style="font-size:80px;color:var(--dark-red)">✗</div><div class="note" style="font-size:46px;color:var(--text-primary);text-align:left">нет обоснования, что это <b>максимум</b></div></div><div class="card" data-at="2" style="width:1500px;border-color:var(--dark-red);display:flex;align-items:center;gap:30px"><div class="m" style="font-size:80px;color:var(--dark-red)">✗</div><div class="note" style="font-size:46px;color:var(--text-primary);text-align:left">забыли ограничение из смысла задачи: <b>R ≥ 0</b></div></div><div class="card" data-at="2:например" style="width:1500px;border-color:var(--dark-red);display:flex;align-items:center;gap:30px"><div class="m" style="font-size:80px;color:var(--dark-red)">✗</div><div class="note" style="font-size:46px;color:var(--text-primary);text-align:left">ответили не на тот вопрос: нашли <b>R</b>, а просили <b>P</b></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

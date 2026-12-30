@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Свойства корней</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .ix { font-size: .5em; vertical-align: .95em; margin-right: -.12em; line-height: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 130px; }
+  .two .card { text-align: center; padding-top: 50px; padding-bottom: 50px; }
+  .big { font-size: 96px; } .mid { font-size: 76px; }
+  .mark { font-size: 90px; line-height: 1; font-weight: 700; }
+  .okc { color: var(--green); } .nok { color: var(--dark-red); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Произведение и дробь
+       КАДР:
+         ∛(8 · 27) = ∛8 · ∛27 = 6. ∜(16/81) = 2/3. Затем ∛2 · ∛4 = ∛8 = 2.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="ⁿ√(ab) = ⁿ√a · ⁿ√b.">Как и у квадратного корня: корень из произведения равен произведению корней, корень из дроби — дроби из корней. Для неотрицательных чисел.</p>
+    <p class="say" data-sub="∛2 · ∛4 = ∛8 = 2.">Кубический корень из двух на кубический корень из четырёх — кубический корень из восьми, то есть два.</p>
+    <div class="h" data-at="0+0.2">Произведение и <em>дробь</em></div>
+    <div class="col" style="margin-top: 20px; gap: 18px">
+      <div class="card" data-at="1"><div class="label">произведение, a ≥ 0, b ≥ 0</div><div class="m mid" style="font-size: 62px"><span class="ix">3</span>\sqrt{8 · 27} = <span class="ix">3</span>\sqrt{8} · <span class="ix">3</span>\sqrt{27} = 2 · 3 = <span class="blue">6</span></div></div>
+      <div class="card" data-at="1:дроби"><div class="label">дробь</div><div class="m mid" style="font-size: 62px"><span class="ix">4</span>\sqrt{\frac{16}{81}} = \frac{<span class="ix">4</span>\sqrt{16}}{<span class="ix">4</span>\sqrt{81}} = <span class="blue">\frac{2}{3}</span></div></div>
+      <div class="card glow" data-at="2"><div class="label">справа налево</div><div class="m mid" style="font-size: 62px"><span class="hl" data-hl="2:двух"><span class="ix">3</span>\sqrt{2} · <span class="ix">3</span>\sqrt{4}</span> = <span class="ix">3</span>\sqrt{8} = <span class="blue">2</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Корень из корня
+       КАДР:
+         √(∛64) = ⁶√64 = 2. Показатели 2 и 3 перемножаются.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="ⁿ√(ᵐ√a) = ⁿᵐ√a.">Корень из корня — это корень с перемноженными показателями. Квадратный корень из кубического корня из шестидесяти четырёх — корень шестой степени, два.</p>
+    <div class="h" data-at="0+0.2">Корень из <em>корня</em></div>
+    <div class="row" style="margin-top: 130px; justify-content: center; align-items: center; gap: 50px">
+      <div class="card" data-at="1"><div class="m big">\sqrt{<span class="ix">3</span>\sqrt{64}}</div><div class="m" style="font-size: 44px; margin-top: 14px; color: var(--text-secondary)"><span class="ix">3</span>\sqrt{64} = 4, \sqrt{4} = 2</div></div>
+      <div class="m big" data-at="1:корень шестой" data-fx="pop">=</div>
+      <div class="card glow" data-at="1:корень шестой"><div class="m big"><span class="ix">6</span>\sqrt{64} = <span class="blue">2</span></div></div>
+    </div>
+    <div class="row" style="margin-top: 110px; justify-content: center; gap: 30px">
+      <div class="chip blue" data-at="1:перемноженными"><span class="m">2 · 3 = 6</span></div>
+      <div class="chip green" data-at="1:перемноженными+0.5"><span class="m">2^{6} = 64</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Сокращение показателей
+       КАДР:
+         ⁶√(a⁴) = ∛(a²): 6 и 4 делятся на 2. Аналогия с сокращением дроби 4/6 = 2/3.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="ⁿᵏ√(aᵐᵏ) = ⁿ√(aᵐ).">Показатель корня и показатель подкоренной степени можно сокращать на общий множитель, как дробь.</p>
+    <div class="h" data-at="0+0.2">Сокращение <em>показателей</em></div>
+    <div class="row" style="margin-top: 70px; justify-content: center; align-items: center; gap: 50px">
+      <div class="card glow" data-at="1"><div class="m big"><span class="ix">6</span>\sqrt{a^{4}} = <span class="ix">3</span>\sqrt{a^{2}}</div><div class="note" style="margin-top: 14px">6 и 4 разделили на 2</div></div>
+    </div>
+    <div class="card" style="margin-top: 60px" data-at="1:как дробь"><div class="label">как сокращение дроби</div><div class="m big">\frac{4}{6} = \frac{2}{3}</div></div>
+  </section>
+
+  <!-- 4. Внесение множителя
+       КАДР:
+         2∛3 = ∛(8 · 3) = ∛24; −2∛3 = ∛(−24) (для нечётного n знак вносится); для чётного: −2√3 = −√12.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2∛3 = ∛24.">Множитель вносится под корень в степени корня. Два кубических корня из трёх — кубический корень из двадцати четырёх.</p>
+    <p class="say">Для нечётного корня можно вносить и минус, для чётного — минус остаётся снаружи.</p>
+    <div class="h" data-at="0+0.2">Внесение <em>множителя</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="label">множитель в степени корня</div><div class="m big">2<span class="ix">3</span>\sqrt{3} = <span class="ix">3</span>\sqrt{2^{3} · 3} = <span class="blue"><span class="ix">3</span>\sqrt{24}</span></div></div>
+    <div class="two" style="margin-top: 50px">
+      <div class="card" data-at="2"><div class="label">нечётный корень</div><div class="m mid">−2<span class="ix">3</span>\sqrt{3} = <span class="blue"><span class="ix">3</span>\sqrt{−24}</span></div><div class="note">минус вносится</div></div>
+      <div class="card" data-at="2:для чётного"><div class="label">чётный корень</div><div class="m mid">−2\sqrt{3} = <span class="blue">−\sqrt{12}</span></div><div class="note">минус остаётся снаружи</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

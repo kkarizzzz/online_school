@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Степень выходит вперёд</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Из аргумента -->
+  <section class="scene" data-tail="1.4">
+    <p class="say" data-sub="log_a xᵖ = p · log_a x.">Показатель степени аргумента можно вынести вперёд множителем. Логарифм восьми в пятой по основанию два — это пять логарифмов восьми, пятнадцать.</p>
+    <div class="h" data-at="0+0.2">Степень <em>выходит вперёд</em></div>
+    <div class="row" style="margin-top: 48px; align-items: stretch">
+      <div class="card glow" style="flex: 1" data-at="0+0.6" data-focus="0:Показатель" data-focus-end="0:Логарифм">
+        <div class="label">Степень аргумента</div>
+        <div class="m xl">log_{a}x^{<span class="hl b" data-hl="0:множителем">p</span>} <span class="op">=</span> <span class="hl b" data-hl="0:вперёд">p</span><span class="op">·</span>log_{a}x</div>
+        <div class="note" data-at="0:вперёд">показатель «спрыгивает» перед логарифмом</div>
+      </div>
+      <div class="card" style="flex: 1.1" data-at="0:Логарифм">
+        <div class="label">Пример</div>
+        <div class="m lg">log_{2}8^{<span class="hl b" data-hl="0:в пятой">5</span>}</div>
+        <div class="steps">
+          <div class="step" data-at="0:это пять"><span class="arrow">=</span><span class="m lg"><span class="hl b" data-hl="0:это пять">5</span><span class="op">·</span>log_{2}8</span></div>
+          <div class="step" data-at="0:пятнадцать"><span class="arrow">=</span><span class="m lg">5<span class="op">·</span>3 <span class="op">=</span> <span class="hl" data-hl="0:пятнадцать">15</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Из основания -->
+  <section class="scene" data-poster data-tail="1.4">
+    <p class="say" data-sub="log_(a^q) b = (1/q) · log_a b.">Показатель основания выносится как обратное число. Логарифм двух по основанию восемь: восемь — два в кубе, получаем одну третью.</p>
+    <div class="h" data-at="0+0.2">Степень в <em>основании</em></div>
+    <div class="row" style="margin-top: 48px; align-items: stretch">
+      <div class="card glow" style="flex: 1" data-at="0+0.6" data-focus="0:Показатель" data-focus-end="0:Логарифм">
+        <div class="label">Степень основания</div>
+        <div class="m xl">log_{a^{<span class="hl b" data-hl="0:обратное">q</span>}}b <span class="op">=</span> <span class="hl b" data-hl="0:обратное">\frac{1}{q}</span><span class="op">·</span>log_{a}b</div>
+        <div class="note" data-at="0:обратное">показатель уходит в знаменатель</div>
+      </div>
+      <div class="card" style="flex: 1.1" data-at="0:Логарифм">
+        <div class="label">Пример</div>
+        <div class="m lg">log_{8}2</div>
+        <div class="steps">
+          <div class="step" data-at="0:восемь —"><span class="arrow">=</span><span class="m lg">log_{<span class="hl b" data-hl="0:в кубе">2^{3}</span>}2</span></div>
+          <div class="step" data-at="0:получаем"><span class="arrow">=</span><span class="m lg">\frac{1}{3}<span class="op">·</span>log_{2}2</span></div>
+          <div class="step" data-at="0:одну третью"><span class="arrow">=</span><span class="m lg"><span class="hl" data-hl="0:третью.">\frac{1}{3}</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Вместе -->
+  <section class="scene" data-tail="1.4">
+    <p class="say" data-sub="log₂₇ 9 = 2/3.">Вместе: показатель аргумента в числитель, показатель основания в знаменатель. Логарифм девяти по основанию двадцать семь — две третьих.</p>
+    <div class="h" data-at="0+0.2">Обе степени <em>вместе</em></div>
+    <div class="row" style="margin-top: 48px; align-items: stretch">
+      <div class="card glow" style="flex: 1.1" data-at="0+0.6" data-focus="0:Вместе" data-focus-end="0:Логарифм">
+        <div class="label">Общая формула</div>
+        <div class="m xl">log_{a^{<span class="hl b" data-hl="0:знаменатель">m</span>}}b^{<span class="hl" data-hl="0:числитель">n</span>} <span class="op">=</span> \frac{<span class="hl" data-hl="0:числитель">n</span>}{<span class="hl b" data-hl="0:знаменатель">m</span>}<span class="op">·</span>log_{a}b</div>
+        <div class="note" data-at="0:числитель">аргумент — в числитель, основание — в знаменатель</div>
+      </div>
+      <div class="card" style="flex: 1" data-at="0:Логарифм">
+        <div class="label">Пример</div>
+        <div class="m lg">log_{27}9</div>
+        <div class="steps">
+          <div class="step" data-at="0:двадцать семь"><span class="arrow">=</span><span class="m lg">log_{<span class="hl b" data-hl="0:двадцать семь">3^{3}</span>}<span class="hl" data-hl="0:девяти">3^{2}</span></span></div>
+          <div class="step" data-at="0:две третьих"><span class="arrow">=</span><span class="m lg"><span class="hl" data-hl="0:третьих.">\frac{2}{3}</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Ловушка чётной степени -->
+  <section class="scene" data-tail="1.6">
+    <p class="say">Осторожно с чётными степенями. Логарифм икс в квадрате определён и при отрицательных икс. Если вынести двойку без модуля, отрицательные икс потеряются.</p>
+    <p class="say" data-sub="log_a x² = 2 log_a |x|.">Правильно: два логарифма модуля икс.</p>
+    <div class="h" data-at="0+0.2">Ловушка <em>чётной степени</em></div>
+    <div class="row" style="margin-top: 44px; align-items: stretch">
+      <div class="card bad" style="flex: 1" data-at="1:Логарифм" data-focus="1:Логарифм" data-focus-end="1:Если">
+        <div class="label">Что нельзя</div>
+        <div class="m lg">log_{2}x^{2} <span class="op">≠</span> <span class="strike" data-hl="1:Если">2<span class="op">·</span>log_{2}x</span></div>
+        <div class="note" data-at="1:Если">при x = −4 справа нет смысла</div>
+      </div>
+      <div class="card glow" style="flex: 1" data-at="2">
+        <div class="label">Правильно</div>
+        <div class="m lg">log_{a}x^{2} <span class="op">=</span> <span class="hl b" data-hl="2:два">2</span><span class="op">·</span>log_{a}<span class="hl b" data-hl="2:модуля">|x|</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 32px" data-at="1:отрицательных" data-fx="rise">
+      <div class="label">Проверка: x = −4</div>
+      <div class="row" style="gap: 40px; align-items: center">
+        <div class="m md">log_{2}(−4)^{2} <span class="op">=</span> log_{2}16 <span class="op">=</span> <span class="hl" data-hl="2:модуля">4</span></div>
+        <div class="m md muted">2<span class="op">·</span>log_{2}(−4) — не существует</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Посторонние корни</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .flow { display: flex; flex-direction: column; gap: 26px; align-items: flex-start; margin-top: 44px; }
+  .flow .m { font-size: 84px; }
+  .bad { background: #ffe6e1; border-radius: 22px; padding: 26px 34px; }
+  .bad .m { color: var(--dark-red); }
+  .num3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; margin-top: 44px; }
+  .num3 .card { padding: 30px 32px; }
+  .num3 .m { font-size: 56px; white-space: normal; }
+  .lens { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 44px; }
+  .lens .m { font-size: 72px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; margin-top: 30px; }
+  .two .flow { margin-top: 0; }
+  .two .flow .m { font-size: 76px; }
+  .side { display: flex; flex-direction: column; gap: 28px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene">
+    <p class="say" data-sub="x − 5 = 2x − 3 ⇒ x = −2.">Решим логарифм икс минус пять равен логарифму два икс минус три. Убираем логарифмы: икс равен минус двум.</p>
+    <p class="say">Подставим: аргумент минус семь. Логарифма отрицательного числа не существует. Корень посторонний — уравнение решений не имеет.</p>
+    <div class="h" data-at="0+0.2">Посторонний <em>корень</em></div>
+    <div class="flow" style="margin-top: 30px">
+      <div class="m" data-at="1">log_{2}(x − 5) = log_{2}(2x − 3)</div>
+      <div class="m" data-at="1:Убираем логарифмы">x − 5 = 2x − 3 ⇒ x = −2</div>
+    </div>
+    <div class="bad" style="margin-top: 30px" data-at="2"><div class="label">подставим x = −2</div><div class="m" style="font-size: 70px">log_{2}(<span class="strike" data-hl="2:минус семь">−7</span>) — не существует</div></div>
+    <div class="chip red" style="margin-top: 28px" data-at="2:решений не имеет">решений нет</div>
+  </section>
+
+  <section class="scene" data-poster>
+    <p class="say">Когда мы убираем логарифмы, равенство эф равно жэ может выполняться и там, где оба аргумента отрицательны. Поэтому появляются лишние корни.</p>
+    <div class="h" data-at="0+0.2">Почему так</div>
+    <div class="lens">
+      <div class="card" data-at="1"><div class="label">до потенцирования</div><div class="m">f &gt; 0 и g &gt; 0</div><div class="note" style="margin-top: 14px">логарифмы существуют</div></div>
+      <div class="card glow" data-at="1:равенство эф равно жэ"><div class="label">после</div><div class="m">f = g</div><div class="note" style="margin-top: 14px">верно и при <span class="hl" data-hl="1:оба аргумента отрицательны">f, g &lt; 0</span></div></div>
+    </div>
+    <div class="chip red" style="margin-top: 34px" data-at="1:лишние корни">ОДЗ расширилось ⇒ лишние корни</div>
+  </section>
+
+  <section class="scene">
+    <p class="say">Правило: найдя корни, подставьте каждый в аргументы всех логарифмов исходного уравнения. Оставляем только корни, при которых все аргументы положительны.</p>
+    <div class="h" data-at="0+0.2">Правило</div>
+    <div class="num3">
+      <div class="card" data-at="1"><div class="label">шаг 1</div><div class="m">решить f = g</div></div>
+      <div class="card" data-at="1:подставьте каждый"><div class="label">шаг 2</div><div class="m">подставить корни в каждый аргумент</div></div>
+      <div class="card glow" data-at="1:Оставляем только"><div class="label">шаг 3</div><div class="m">оставить те, где все аргументы &gt; 0</div></div>
+    </div>
+  </section>
+
+  <section class="scene">
+    <p class="say" data-sub="x² − 4 = 3x ⇒ x = 4 или x = −1.">С квадратными уравнениями особенно часто: десятичный логарифм икс в квадрате минус четыре равен логарифму трёх икс. Корни четыре и минус один.</p>
+    <p class="say">При минус единице аргумент три икс отрицательный. Ответ — только четыре.</p>
+    <div class="h" data-at="0+0.2">Квадратный <em>случай</em></div>
+    <div class="flow" style="margin-top: 30px; gap: 20px">
+      <div class="m" style="font-size: 76px" data-at="1">lg(x² − 4) = lg(3x)</div>
+      <div class="m" style="font-size: 76px" data-at="1:Корни четыре">x² − 3x − 4 = 0 ⇒ x = 4 или x = −1</div>
+    </div>
+    <div class="row" style="margin-top: 34px; gap: 36px">
+      <div class="card" data-at="2"><div class="label">x = −1</div><div class="m" style="font-size: 54px">3x = <span class="hl" data-hl="2:отрицательный">−3</span> &lt; 0</div><div class="chip red" style="margin-top: 14px">не подходит</div></div>
+      <div class="card glow" data-at="2:Ответ"><div class="label">x = 4</div><div class="m" style="font-size: 54px">x² − 4 = 12 &gt; 0, 3x = 12 &gt; 0</div><div class="answer" style="margin-top: 14px"><span>Ответ</span><span class="m">4</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

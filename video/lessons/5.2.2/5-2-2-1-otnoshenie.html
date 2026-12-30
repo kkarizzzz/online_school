@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Отношение через x</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .bricks { display: flex; gap: 8px; }
+  .bricks i { width: 200px; height: 80px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-style: italic; font-size: 46px; color: #fff; }
+  .row3 { display: flex; gap: 30px; align-items: center; }
+  .row3 .label { width: 220px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Салат: огурцы, помидоры и перец в отношении 2 : 3 : 1, всего 900 г. Три цветные полоски длиной 2, 3 и 1 «кирпичик».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2 : 3 : 1, всего 900 г.">Для салата огурцы, помидоры и перец берут в отношении два к трём к одному. Сколько каждого, если салата девятьсот граммов?</p>
+    <div class="h" data-at="0+0.2">Салат <em>2 : 3 : 1</em></div>
+    <div class="col" style="margin-top: 60px; gap: 24px" data-at="1~0.1">
+      <div class="row3"><span class="label">огурцы</span><div class="bricks"><i style="background: var(--green)"></i><i style="background: var(--green)"></i></div></div>
+      <div class="row3"><span class="label">помидоры</span><div class="bricks"><i style="background: var(--dark-red)"></i><i style="background: var(--dark-red)"></i><i style="background: var(--dark-red)"></i></div></div>
+      <div class="row3"><span class="label">перец</span><div class="bricks"><i style="background: #e9a23b"></i></div></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1:девятьсот">всего 900 г</div>
+    <div class="card" style="margin-top: 40px" data-at="1:девятьсот"><div class="label">частей</div><div class="m md">2 + 3 + 1 = 6 частей</div></div>
+  </section>
+
+  <!-- 2. Обозначаем
+       КАДР:
+         Подписи: огурцы 2x, помидоры 3x, перец x. Уравнение 2x + 3x + x = 900 → 6x = 900 → x = 150.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="2x, 3x, x.">Отношение два к трём к одному значит: огурцов две части, помидоров три, перца одна. Пусть одна часть — икс граммов.</p>
+    <p class="say" data-sub="6x = 900, x = 150.">Тогда два икс плюс три икс плюс икс равно девятистам. Шесть икс равно девятистам, икс равен ста пятидесяти.</p>
+    <div class="h" data-at="0+0.2">Обозначаем</div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:огурцов"><div class="label">огурцы</div><div class="m md">2x</div></div>
+      <div class="card" style="flex: 1" data-at="1:помидоров"><div class="label">помидоры</div><div class="m md">3x</div></div>
+      <div class="card" style="flex: 1" data-at="1:перца"><div class="label">перец</div><div class="m md">x</div></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="2">2x + 3x + x = 900</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2:Шесть">6x = 900 &nbsp;⇒&nbsp; x = <span class="blue">150</span></div>
+  </section>
+
+  <!-- 3. Ответ
+       КАДР:
+         300 г огурцов, 450 г помидоров, 150 г перца. Проверка: сумма 900, отношение 300 : 450 : 150 = 2 : 3 : 1.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="300 г, 450 г, 150 г.">Огурцов триста граммов, помидоров четыреста пятьдесят, перца сто пятьдесят.</p>
+    <p class="say">Всегда проверяйте: сумма должна совпасть, а отношение — сократиться до исходного.</p>
+    <div class="h" data-at="0+0.2">Ответ</div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1"><div class="label">огурцы</div><div class="m md">300 г</div></div>
+      <div class="card" style="flex: 1" data-at="1:помидоров"><div class="label">помидоры</div><div class="m md">450 г</div></div>
+      <div class="card" style="flex: 1" data-at="1:перца"><div class="label">перец</div><div class="m md">150 г</div></div>
+    </div>
+    <div class="odz" data-at="2"><span class="chip green">проверка</span><span class="m md">300 + 450 + 150 = 900; &nbsp;300 : 450 : 150 = 2 : 3 : 1</span></div>
+  </section>
+
+  <!-- 4. Если дана не сумма
+       КАДР:
+         Задача: «Отношение 5 : 3, первое больше второго на 14». 5x − 3x = 14 → x = 7 → 35 и 21.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="5 : 3, разность 14.">Иногда дана не сумма, а разность. Числа относятся как пять к трём, и первое больше второго на четырнадцать.</p>
+    <p class="say" data-sub="2x = 14, x = 7: 35 и 21.">Пять икс минус три икс равно четырнадцати, икс равен семи. Числа тридцать пять и двадцать один.</p>
+    <div class="h" data-at="0+0.2">Если дана <em>разность</em></div>
+    <div class="row" style="margin-top: 40px; gap: 24px" data-at="1~0.1">
+      <span class="chip" style="font-size: 40px">5 : 3</span><span class="chip" style="font-size: 40px">первое больше на 14</span>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="2">5x − 3x = 14 &nbsp;⇒&nbsp; x = 7</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2:Числа">5 · 7 = <span class="blue">35</span>, &nbsp;3 · 7 = <span class="blue">21</span></div>
+    <div class="odz" style="margin-top: 40px" data-at="2:Числа"><span class="chip green">проверка</span><span class="m md">35 − 21 = 14</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

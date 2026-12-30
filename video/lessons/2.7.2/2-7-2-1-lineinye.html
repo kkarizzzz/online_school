@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Решаем ax &gt; b</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Как уравнение, но…
+       КАДР:
+         3x − 5 > 7 → 3x > 12 → x > 4. Ответ на прямой: выколотая точка 4, штриховка вправо, запись (4; +∞).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3x − 5 &gt; 7 ⇒ x &gt; 4.">Линейное неравенство решается почти как уравнение. Три икс минус пять больше семи: переносим, три икс больше двенадцати, икс больше четырёх.</p>
+    <p class="say" data-sub="x ∈ (4; +∞).">Ответ — не одно число, а целый промежуток. Рисуем его на прямой и записываем: от четырёх до плюс бесконечности.</p>
+    <div class="h" data-at="0+0.2">Как <em>уравнение, но…</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="1">3x − 5 &gt; 7 &nbsp;⇒&nbsp; 3x &gt; 12 &nbsp;⇒&nbsp; <span class="blue">x &gt; 4</span></div>
+    <div style="margin-top: 170px" data-at="2">
+      <div class="fig-line" data-from="0" data-to="9" data-labels="0,4" data-w="1600" data-spans="4,inf,o,o" data-spans-at="2"></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="2:от четырёх">x ∈ (4; +∞)</div>
+  </section>
+
+  <!-- 2. Главная ловушка
+       КАДР:
+         −2x ≤ 6 → делим на −2 → x ≥ −3 (знак переворачивается, вспышка). На прямой закрашенная точка −3, штриховка вправо: [−3; +∞).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="−2x ≤ 6 ⇒ x ≥ −3.">Единственное отличие от уравнения: при делении на отрицательное число знак неравенства меняется.</p>
+    <p class="say">Минус два икс меньше или равно шести. Делим на минус два — знак переворачивается: икс больше или равно минус трём.</p>
+    <div class="h" data-at="0+0.2">Главная <em>ловушка</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="1">−2x ≤ 6 &nbsp;| : (−2)</div>
+    <div class="m" style="font-size: 90px; margin-top: 20px" data-at="1:меняется">x <span class="hl b" data-hl="1:меняется">≥</span> −3</div>
+    <div style="margin-top: 150px" data-at="2">
+      <div class="fig-line" data-from="-6" data-to="4" data-labels="-3,0" data-w="1600" data-spans="-3,inf,c,o"></div>
+    </div>
+    <div class="m md" style="margin-top: 40px" data-at="2">x ∈ [−3; +∞)</div>
+  </section>
+
+  <!-- 3. Строгие и нестрогие
+       КАДР:
+         Две картинки: «<, >» — точка выколота, круглая скобка; «≤, ≥» — точка закрашена, квадратная скобка. Бесконечность — всегда круглая скобка.
+  -->
+  <section class="scene">
+    <p class="say">Если неравенство строгое, точку выкалываем и ставим круглую скобку. Если нестрогое — закрашиваем и ставим квадратную. У бесконечности скобка всегда круглая.</p>
+    <div class="h" data-at="0+0.2">Строгие <em>и нестрогие</em></div>
+    <div class="row" style="margin-top: 140px; gap: 60px">
+      <div class="col" style="flex: 1; gap: 40px" data-at="1">
+        <div class="fig-line" data-from="0" data-to="5" data-labels="2" data-w="760" data-spans="2,inf,o,o"></div>
+        <div class="m md">&lt;, &gt; &nbsp;→&nbsp; (2; +∞)</div>
+      </div>
+      <div class="col" style="flex: 1; gap: 40px" data-at="1:нестрогое">
+        <div class="fig-line" data-from="0" data-to="5" data-labels="2" data-w="760" data-spans="2,inf,c,o"></div>
+        <div class="m md">≤, ≥ &nbsp;→&nbsp; [2; +∞)</div>
+      </div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="1:бесконечности">у бесконечности скобка всегда круглая</div>
+  </section>
+
+  <!-- 4. Пример
+       КАДР:
+         5 − 2(x + 1) ≥ x − 6 → 5 − 2x − 2 ≥ x − 6 → −3x ≥ −9 → x ≤ 3. Ответ (−∞; 3].
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="−3x ≥ −9.">Пять минус два на скобку икс плюс один больше или равно икс минус шесть. Раскрываем, переносим: минус три икс больше или равно минус девяти.</p>
+    <p class="say" data-sub="x ≤ 3, x ∈ (−∞; 3].">Делим на минус три и переворачиваем знак: икс меньше или равно трём.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="col" style="margin-top: 30px; gap: 16px">
+      <div class="m" style="font-size: 76px" data-at="1">5 − 2(x + 1) ≥ x − 6</div>
+      <div class="m" style="font-size: 76px" data-at="1:Раскрываем">5 − 2x − 2 ≥ x − 6</div>
+      <div class="m" style="font-size: 76px" data-at="1:минус три">−3x ≥ −9</div>
+      <div class="m" style="font-size: 76px" data-at="2">x <span class="hl b" data-hl="2:переворачиваем">≤</span> 3, &nbsp;<span class="blue">x ∈ (−∞; 3]</span></div>
+    </div>
+    <div style="margin-top: 30px" data-at="2:меньше">
+      <div class="fig-line" data-from="-3" data-to="6" data-labels="0,3" data-w="1600" data-spans="-inf,3,o,c" data-spans-at="2:меньше"></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

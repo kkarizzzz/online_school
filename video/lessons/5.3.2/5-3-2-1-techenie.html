@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>По течению и против</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Лодка на реке; течение показано стрелками. По течению лодка «подталкивается», против — «тормозится».
+  -->
+  <section class="scene">
+    <p class="say">Лодка плывёт по реке. По течению вода помогает, против течения — мешает.</p>
+    <div class="h" data-at="0+0.2">Крючок</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <svg width="1500" height="470" viewBox="0 0 1500 470" style="overflow:visible" data-at="0+0.5">
+<g data-at="0+0.5"><rect x="0" y="10" width="1500" height="170" rx="24" fill="#dfe6ff"/><path d="M40,154 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M240,154 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M440,154 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M640,154 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M840,154 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M1040,154 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M1240,154 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M1440,154 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><line x1="60" y1="150" x2="172" y2="150" stroke="#1219F3" stroke-width="6" stroke-linecap="round"/><path d="M190,150 L164,134 L164,166 Z" fill="#1219F3"/><line x1="1250" y1="150" x2="1362" y2="150" stroke="#1219F3" stroke-width="6" stroke-linecap="round"/><path d="M1380,150 L1354,134 L1354,166 Z" fill="#1219F3"/><g transform="translate(560,105)"><path d="M-70,0 L70,0 L52,30 L-52,30 Z" fill="#1219F3"/><rect x="-4" y="-70" width="6" height="70" fill="#171819"/><path d="M2,-68 L48,-14 L2,-14 Z" fill="#FC836D"/></g><line x1="650" y1="100" x2="962" y2="100" stroke="#007c49" stroke-width="8" stroke-linecap="round"/><path d="M980,100 L954,84 L954,116 Z" fill="#007c49"/><text x="1010" y="110" font-size="34" font-weight="700" fill="#007c49">течение помогает</text></g>
+<g data-at="1:против"><rect x="0" y="250" width="1500" height="170" rx="24" fill="#dfe6ff"/><path d="M40,394 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M240,394 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M440,394 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M640,394 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M840,394 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M1040,394 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M1240,394 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M1440,394 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><line x1="60" y1="390" x2="172" y2="390" stroke="#1219F3" stroke-width="6" stroke-linecap="round"/><path d="M190,390 L164,374 L164,406 Z" fill="#1219F3"/><line x1="1250" y1="390" x2="1362" y2="390" stroke="#1219F3" stroke-width="6" stroke-linecap="round"/><path d="M1380,390 L1354,374 L1354,406 Z" fill="#1219F3"/><g transform="translate(900,345) scale(-1,1)"><path d="M-70,0 L70,0 L52,30 L-52,30 Z" fill="#1219F3"/><rect x="-4" y="-70" width="6" height="70" fill="#171819"/><path d="M2,-68 L48,-14 L2,-14 Z" fill="#FC836D"/></g><line x1="810" y1="340" x2="578" y2="340" stroke="#ef2c2c" stroke-width="8" stroke-linecap="round"/><path d="M560,340 L586,324 L586,356 Z" fill="#ef2c2c"/><text x="260" y="350" font-size="34" font-weight="700" fill="#ef2c2c">течение мешает</text></g>
+</svg>
+      <div style="display:flex;gap:40px"><div class="card glow" style="" data-at="1:помогает"><div class="label">по течению</div><div class="note" style="font-size:44px;color:var(--text-primary)">вода <b>помогает</b> ▶▶</div></div><div class="card" style="" data-at="1:мешает"><div class="label">против течения</div><div class="note" style="font-size:44px;color:var(--text-primary)">вода <b>мешает</b> ◀◀</div></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Формулы
+       КАДР:
+         Карточки: v_по = v_соб + v_теч; v_против = v_соб − v_теч. Пример: собственная 12, течение 3 → 15 и 9.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="v_по = v + u, v_пр = v − u.">Собственная скорость — скорость в стоячей воде. По течению к ней прибавляется скорость течения, против течения — вычитается.</p>
+    <p class="say">Собственная скорость двенадцать, течение три: по течению пятнадцать, против — девять.</p>
+    <div class="h" data-at="0+0.2">Формулы</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px"><div class="card glow" style="" data-at="1:По течению"><div class="label">по течению</div><div class="m" style="font-size:80px">v<sub>по</sub> = v <span class="blue">+</span> u</div></div><div class="card" style="" data-at="1:против течения"><div class="label">против течения</div><div class="m" style="font-size:80px">v<sub>пр</sub> = v <span class="blue">−</span> u</div></div></div>
+      <div class="card glow" style="" data-at="2"><div class="label">v = 12, u = 3</div><div class="m" style="font-size:100px"><span class="hl" data-hl="2:пятнадцать">15</span> и <span class="hl" data-hl="2:девять">9</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Обратная задача
+       КАДР:
+         v_по = 20, v_против = 14 → v = (20 + 14)/2 = 17, u = (20 − 14)/2 = 3.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="v = (v_по + v_пр)/2, u = (v_по − v_пр)/2.">Если известны скорости по течению и против, собственная — их полусумма, а скорость течения — полуразность.</p>
+    <div class="h" data-at="0+0.2">Обратная задача</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <div class="note" style="font-size:44px;color:var(--text-primary)" data-at="0+0.5">v<sub>по</sub> = 20, v<sub>пр</sub> = 14</div><svg width="1500" height="330" viewBox="0 0 1500 330" style="overflow:visible" data-at="0+0.8">
+<g data-at="0+0.8"><rect x="100" y="20" width="1200" height="70" rx="14" fill="#C8F8E4"/><text x="120" y="68" font-size="36" font-weight="700" fill="#007c49">v по течению = 20</text></g>
+<g data-at="0+1.2"><rect x="100" y="130" width="840" height="70" rx="14" fill="#ffe6e1"/><text x="120" y="178" font-size="36" font-weight="700" fill="#ef2c2c">v против течения = 14</text></g>
+<g data-at="1:полусумма"><line x1="1020" y1="5" x2="1020" y2="225" stroke="#1219F3" stroke-width="5" stroke-dasharray="14 10"/><text x="1040" y="268" text-anchor="end" font-size="38" font-weight="700" fill="#1219F3">v = 17</text></g>
+<g data-at="1:полуразность"><path d="M940,225 L1300,225" stroke="#171819" stroke-width="5"/><text x="1270" y="268" text-anchor="middle" font-size="34" font-weight="700" fill="#171819">20 − 14 = 6, значит u = 3</text></g>
+</svg>
+      <div class="m" style="font-size:80px" data-at="1:полусумма">v = (20 + 14) / 2 = <span class="blue">17</span></div>
+      <div class="m" style="font-size:80px" data-at="1:полуразность">u = (20 − 14) / 2 = <span class="blue">3</span></div>
+    </div>
+  </section>
+
+  <!-- 4. Плот
+       КАДР:
+         Плот плывёт со скоростью течения, собственная 0.
+  -->
+  <section class="scene">
+    <p class="say">А у плота собственной скорости нет — он плывёт со скоростью течения.</p>
+    <div class="h" data-at="0+0.2">Плот</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <svg width="1500" height="280" viewBox="0 0 1500 280" style="overflow:visible" data-at="0+0.5">
+<rect x="0" y="20" width="1500" height="230" rx="24" fill="#dfe6ff"/><path d="M40,224 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M240,224 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M440,224 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M640,224 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M840,224 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M1040,224 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M1240,224 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><path d="M1440,224 q20,-16 40,0 t40,0" fill="none" stroke="#9aa5ff" stroke-width="4"/><line x1="60" y1="200" x2="172" y2="200" stroke="#1219F3" stroke-width="6" stroke-linecap="round"/><path d="M190,200 L164,184 L164,216 Z" fill="#1219F3"/><line x1="1250" y1="200" x2="1362" y2="200" stroke="#1219F3" stroke-width="6" stroke-linecap="round"/><path d="M1380,200 L1354,184 L1354,216 Z" fill="#1219F3"/>
+<g data-at="0+0.6"><g transform="translate(560,120)"><rect x="-90" y="0" width="180" height="26" rx="6" fill="#b07a3c"/><rect x="-90" y="34" width="180" height="26" rx="6" fill="#b07a3c"/></g></g>
+<g data-at="1:со скоростью течения"><line x1="680" y1="150" x2="982" y2="150" stroke="#1219F3" stroke-width="10" stroke-linecap="round"/><path d="M1000,150 L974,134 L974,166 Z" fill="#1219F3"/><text x="840" y="120" text-anchor="middle" font-size="36" font-weight="700" fill="#1219F3">u</text></g>
+<text x="560" y="105" text-anchor="middle" font-size="34" font-weight="700" fill="#171819">плот, v = 0</text>
+</svg>
+      <div class="m" style="font-size:110px" data-at="1">v = <span class="hl" data-hl="1:нет">0</span></div>
+      <div class="m" style="font-size:90px" data-at="1:со скоростью течения">скорость плота = <span class="blue">u</span></div>
+    </div>
+  </section>
+
+  <!-- 5. Уравнение
+       КАДР:
+         Задача: лодка прошла 24 км против течения и вернулась, на весь путь 5 ч, течение 2 км/ч. Уравнение 24/(v − 2) + 24/(v + 2) = 5.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="24/(v − 2) + 24/(v + 2) = 5.">В задачах егэ обычно неизвестна собственная скорость. Время по течению плюс время против течения даёт всё время пути — так и составляют уравнение.</p>
+    <div class="h" data-at="0+0.2">Уравнение</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <div class="card" style="" data-at="0+0.5"><div class="label">задача</div><div class="note" style="font-size:44px;color:var(--text-primary)">24 км против течения и обратно, 5 ч, течение 2 км/ч</div></div>
+      <div class="card glow" style="" data-at="1:Время"><div class="label">время по течению + время против = всё время</div><div class="m" style="font-size:70px"><span class="hl" data-hl="1:Время по течению">24 / (v + 2)</span> + <span class="hl" data-hl="1:плюс время против течения">24 / (v − 2)</span> = 5</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

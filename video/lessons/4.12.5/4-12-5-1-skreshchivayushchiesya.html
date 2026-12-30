@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Общий перпендикуляр</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Две скрещивающиеся прямые и общий перпендикуляр между ними — самый короткий отрезок.
+  -->
+  <section class="scene" data-tail="2">
+    <p class="say">Расстояние между скрещивающимися прямыми — длина их общего перпендикуляра: отрезка, перпендикулярного обеим прямым.</p>
+    <div class="h" data-at="0+0.2">Определение</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q1"></div>
+      <script>Fig3D('#q1', {w: 800, h: 640, view: 'ortho', az: 25, el: 24}, f => {
+        f.pt('M', [5, 2, 0]); f.pt('N', [5, 2, 4]);
+        f.seg([-1, 2, 0], [11, 2, 0], {color: 'blue', w: 8, at: '0+0.4', label: 'a', lpos: 's', lt: 0});
+        f.seg([8, -3, 4], [2, 7, 4], {color: 'green', w: 8, at: '0+0.8', label: 'b', lpos: 'e', lt: 0});
+        f.seg([8.5, 2, 0], [7.4, -2, 4], {color: 'muted', w: 3, dash: '8 8', at: '1:длина'});
+        f.seg([1.5, 2, 0], [3.2, 5, 4], {color: 'muted', w: 3, dash: '8 8', at: '1:длина+0.3'});
+        f.seg('M', 'N', {color: 'red', w: 9, at: '1:общего'});
+        f.right('M', 'N', [11, 2, 0], {size: 26, at: '1:обеим'});
+        f.right('N', 'M', [2, 7, 4], {size: 26, at: '1:обеим+0.3'});
+        f.point('M', {r: 10, color: 'red', lpos: 'sw', at: '1:общего'});
+        f.point('N', {r: 10, color: 'red', lpos: [-42, -6], at: '1:общего'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="0+0.8"><div class="m" style="font-size:46px;margin-top:6px"><span class="blue">a</span> и <span style="color:var(--green)">b</span> скрещиваются</div></div>
+        <div class="card" data-at="1:обеим"><div class="m" style="font-size:48px;margin-top:6px"><span style="color:#ef2c2c">MN</span> ⊥ <span class="blue">a</span>,  <span style="color:#ef2c2c">MN</span> ⊥ <span style="color:var(--green)">b</span></div></div>
+        <div class="card glow" data-at="1:обеим+0.6"><div class="m" style="font-size:52px;margin-top:6px">ρ(a, b) = MN</div><div class="note" style="font-size:28px;margin-top:6px">самый короткий из отрезков с концами на a и b (серые длиннее)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Через параллельную плоскость
+       КАДР:
+         Через вторую прямую проводится плоскость, параллельная первой. Расстояние = расстояние от любой точки первой прямой до этой плоскости.
+  -->
+  <section class="scene" data-poster data-tail="2">
+    <p class="say">Построить общий перпендикуляр трудно. Проще провести через одну прямую плоскость, параллельную другой, и найти расстояние от любой точки другой прямой до этой плоскости.</p>
+    <div class="h" data-at="0+0.2">Параллельная плоскость</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q2"></div>
+      <script>Fig3D('#q2', {w: 800, h: 640, view: 'ortho', az: 25, el: 24}, f => {
+        f.pt('P', [9, 2, 0]); f.pt('Q', [9, 2, 4]);
+        f.seg([-1, 2, 0], [11, 2, 0], {color: 'blue', w: 8, at: '0+0.4', label: 'a', lpos: 's', lt: 0});
+        f.para([-1, -4, 4], [12, 0, 0], [0, 12, 0], {color: 'green', label: 'β', li: 3, fillOpacity: .14, at: '1:плоскость'});
+        f.seg([8, -3, 4], [2, 7, 4], {color: 'green', w: 8, at: '0+0.8', label: 'b', lpos: 'e', lt: 0});
+        f.seg([-1, 2, 4], [11, 2, 4], {color: 'blue', w: 3, dash: '10 8', at: '1:параллельную'});
+        f.seg('P', 'Q', {color: 'red', w: 8, dash: '14 8', at: '1:любой точки'});
+        f.right('Q', 'P', [11, 2, 4], {size: 24, at: '1:до этой'});
+        f.point('P', {r: 10, color: 'red', lpos: 'se', at: '1:любой точки'});
+        f.point('Q', {r: 8, color: 'red', lpos: 'ne', at: '1:до этой'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:плоскость"><div class="m" style="font-size:48px;margin-top:6px"><span style="color:var(--green)">β ⊃ b</span>,  β ∥ <span class="blue">a</span></div></div>
+        <div class="card glow" data-at="1:любой точки"><div class="m" style="font-size:50px;margin-top:6px">ρ(a, b) = ρ(P, β)</div><div class="note" style="font-size:28px;margin-top:6px">P — любая точка прямой a</div></div>
+        <div class="card" data-at="1:до этой"><div class="note" style="font-size:30px;color:var(--text-primary)">задача свелась к расстоянию от точки до плоскости: перпендикуляр или метод объёмов</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Параллельные плоскости
+       КАДР:
+         Две параллельные плоскости, содержащие прямые; расстояние между плоскостями.
+  -->
+  <section class="scene" data-tail="2.5">
+    <p class="say">Или провести две параллельные плоскости, содержащие эти прямые, — расстояние между плоскостями и будет ответом.</p>
+    <div class="h" data-at="0+0.2">Параллельные плоскости</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q3"></div>
+      <script>Fig3D('#q3', {w: 800, h: 640, view: 'ortho', az: 25, el: 24}, f => {
+        f.para([-1, -4, 0], [12, 0, 0], [0, 12, 0], {color: 'blue', label: 'α', li: 1, fillOpacity: .12, at: '1:две'});
+        f.seg([-1, 2, 0], [11, 2, 0], {color: 'blue', w: 8, at: '0+0.4', label: 'a', lpos: 's', lt: 0});
+        f.para([-1, -4, 4], [12, 0, 0], [0, 12, 0], {color: 'green', label: 'β', li: 2, fillOpacity: .14, at: '1:параллельные'});
+        f.seg([8, -3, 4], [2, 7, 4], {color: 'green', w: 8, at: '0+0.6', label: 'b', lpos: 'e', lt: 0});
+        f.seg([1, 6, 0], [1, 6, 4], {color: 'red', w: 8, dash: '14 8', at: '1:расстояние', label: 'd', lpos: 'w', lt: .5, size: 40});
+        f.right([1, 6, 0], [1, 6, 4], [3, 6, 0], {size: 22, at: '1:расстояние+0.3'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:содержащие"><div class="m" style="font-size:46px;margin-top:6px"><span class="blue">a ⊂ α</span>,  <span style="color:var(--green)">b ⊂ β</span>,  α ∥ β</div></div>
+        <div class="card" data-at="1:содержащие+0.6"><div class="note" style="font-size:30px;color:var(--text-primary)">α проходит через a параллельно b, β — через b параллельно a</div></div>
+        <div class="card glow" data-at="1:ответом"><div class="m" style="font-size:52px;margin-top:6px">ρ(a, b) = ρ(α, β) = d</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Пример
+       КАДР:
+         Куб с ребром a: расстояние между AA₁ и BD = a√2/2 (от A до BD в основании).
+  -->
+  <section class="scene" data-tail="3">
+    <p class="say">В кубе расстояние между ребром а-а-один и диагональю основания бэ-дэ — это расстояние от точки а до бэ-дэ, половина диагонали грани.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q4"></div>
+      <script>Fig3D('#q4', {w: 800, h: 640}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3', lpos: {D: 'nw'}});
+        f.pt('O', [2, 2, 0]);
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .14, w: 0.01, at: '1:основания', under: true});
+        f.seg('A', 'A₁', {color: 'blue', w: 9, at: '1:ребром'});
+        f.seg('B', 'D', {color: 'green', w: 7, dash: '16 10', at: '1:диагональю'});
+        f.seg('O', 'C', {color: 'muted', w: 3, dash: '8 8', at: '1:половина'});
+        f.seg('A', 'O', {color: 'red', w: 8, dash: '14 8', at: '1:от точки'});
+        f.right('O', 'A', 'B', {size: 22, at: '1:до бэ'});
+        f.right('A', 'A₁', 'O', {size: 22, at: '1:до бэ+0.3'});
+        f.point('O', {r: 9, color: 'red', lpos: 'e', at: '1:от точки'});
+      });</script>
+      <div class="col" style="flex:1;gap:20px;">
+        <div class="card" data-at="1:от точки" style="padding:22px 34px"><div class="m" style="font-size:42px"><span style="color:#ef2c2c">AO</span> ⊥ <span style="color:var(--green)">BD</span>  (диагонали квадрата)</div></div>
+        <div class="card" data-at="1:до бэ" style="padding:22px 34px"><div class="m" style="font-size:42px"><span style="color:#ef2c2c">AO</span> ⊥ <span class="blue">AA₁</span>  (AA₁ ⊥ (ABC))</div></div>
+        <div class="card glow" data-at="1:половина" style="padding:22px 34px"><div class="m" style="font-size:44px">AO = \frac{1}{2}AC = \frac{a√2}{2}</div></div>
+        <div class="answer" style="align-self:flex-start" data-at="1:половина+0.8" data-circle="1:половина+1.6"><span>Ответ</span><span class="m">ρ(AA₁, BD) = \frac{a√2}{2}</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

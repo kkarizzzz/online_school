@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Три признака</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: sans-serif; font-size: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Зачем
+       КАДР:
+         Два треугольника; один накладывается на другой и совпадает. Подпись «равны — значит совпадают при наложении».
+  -->
+  <section class="scene">
+    <p class="say">Равные треугольники совпадают при наложении. Но проверять все шесть элементов не нужно — хватает трёх, если выбрать их правильно.</p>
+    <div class="h" data-at="0+0.2">Равные <em>треугольники</em></div>
+    <svg class="geo" width="1500" height="575" viewBox="0 0 1200 460" style="margin: 20px auto 0; display: block">
+      <polygon points="80,400 280,80 520,400" fill="var(--primary)" fill-opacity=".12" stroke="var(--primary)" stroke-width="5" stroke-linejoin="round" data-at="1~0.05"/>
+      <polygon points="680,400 880,80 1120,400" fill="var(--green)" fill-opacity=".12" stroke="var(--green)" stroke-width="5" stroke-linejoin="round" data-at="1~0.15"/>
+    </svg>
+    <div class="note" style="margin-top: 20px" data-at="1:хватает">совпадают при наложении — достаточно проверить три элемента</div>
+  </section>
+
+  <!-- 2. Первый признак
+       КАДР:
+         Две стороны и угол между ними (СУС) подсвечены в обоих треугольниках одинаковыми метками.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Первый признак: если две стороны и угол между ними одного треугольника равны двум сторонам и углу между ними другого, треугольники равны.</p>
+    <div class="h" data-at="0+0.2">1. Две стороны <em>и угол между ними</em></div>
+    <svg class="geo" width="1500" height="575" viewBox="0 0 1200 460" style="margin: 20px auto 0; display: block" data-at="1">
+      <polygon points="80,400 280,80 520,400" fill="none" stroke="var(--text-secondary)" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="80" y1="400" x2="280" y2="80" stroke="var(--primary)" stroke-width="8"/><line x1="80" y1="400" x2="520" y2="400" stroke="var(--green)" stroke-width="8"/>
+      <path d="M 80 400 L 160 400 A 80 80 0 0 0 122 332 Z" fill="var(--dark-red)" fill-opacity=".4"/>
+      <polygon points="680,400 880,80 1120,400" fill="none" stroke="var(--text-secondary)" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="680" y1="400" x2="880" y2="80" stroke="var(--primary)" stroke-width="8"/><line x1="680" y1="400" x2="1120" y2="400" stroke="var(--green)" stroke-width="8"/>
+      <path d="M 680 400 L 760 400 A 80 80 0 0 0 722 332 Z" fill="var(--dark-red)" fill-opacity=".4"/>
+    </svg>
+  </section>
+
+  <!-- 3. Второй признак
+       КАДР:
+         Сторона и два прилежащих угла (УСУ).
+  -->
+  <section class="scene">
+    <p class="say">Второй: равны сторона и два прилежащих к ней угла.</p>
+    <div class="h" data-at="0+0.2">2. Сторона <em>и два прилежащих угла</em></div>
+    <svg class="geo" width="1500" height="575" viewBox="0 0 1200 460" style="margin: 20px auto 0; display: block" data-at="1">
+      <polygon points="80,400 280,80 520,400" fill="none" stroke="var(--text-secondary)" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="80" y1="400" x2="520" y2="400" stroke="var(--green)" stroke-width="8"/>
+      <path d="M 80 400 L 160 400 A 80 80 0 0 0 122 332 Z" fill="var(--dark-red)" fill-opacity=".4"/>
+      <path d="M 520 400 L 440 400 A 80 80 0 0 1 472 336 Z" fill="var(--primary)" fill-opacity=".4"/>
+      <polygon points="680,400 880,80 1120,400" fill="none" stroke="var(--text-secondary)" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="680" y1="400" x2="1120" y2="400" stroke="var(--green)" stroke-width="8"/>
+      <path d="M 680 400 L 760 400 A 80 80 0 0 0 722 332 Z" fill="var(--dark-red)" fill-opacity=".4"/>
+      <path d="M 1120 400 L 1040 400 A 80 80 0 0 1 1072 336 Z" fill="var(--primary)" fill-opacity=".4"/>
+    </svg>
+  </section>
+
+  <!-- 4. Третий признак
+       КАДР:
+         Три стороны (ССС). Шарнирная модель из палочек — жёсткая.
+  -->
+  <section class="scene">
+    <p class="say">Третий: равны три стороны. Поэтому треугольник — жёсткая фигура: из трёх палочек нельзя собрать два разных треугольника.</p>
+    <div class="h" data-at="0+0.2">3. Три <em>стороны</em></div>
+    <svg class="geo" width="1500" height="575" viewBox="0 0 1200 460" style="margin: 20px auto 0; display: block" data-at="1">
+      <line x1="80" y1="400" x2="280" y2="80" stroke="var(--primary)" stroke-width="8"/><line x1="80" y1="400" x2="520" y2="400" stroke="var(--green)" stroke-width="8"/><line x1="280" y1="80" x2="520" y2="400" stroke="#e9a23b" stroke-width="8"/>
+      <line x1="680" y1="400" x2="880" y2="80" stroke="var(--primary)" stroke-width="8"/><line x1="680" y1="400" x2="1120" y2="400" stroke="var(--green)" stroke-width="8"/><line x1="880" y1="80" x2="1120" y2="400" stroke="#e9a23b" stroke-width="8"/>
+    </svg>
+    <div class="row" style="margin-top: 10px"><span class="chip green" style="font-size: 36px" data-at="1:жёсткая">треугольник — жёсткая фигура</span></div>
+  </section>
+
+  <!-- 5. Ловушка
+       КАДР:
+         Две стороны и угол НЕ между ними — два разных треугольника с одинаковыми метками (контрпример).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Осторожно: две стороны и угол не между ними — это не признак. Можно построить два разных треугольника.</p>
+    <div class="h" data-at="0+0.2">Ловушка</div>
+    <svg class="geo" width="960" height="510" viewBox="0 100 640 340" style="margin: 20px auto 0; display: block" data-at="1">
+      <line x1="80" y1="400" x2="560" y2="400" stroke="var(--text-secondary)" stroke-width="3"/>
+      <line x1="80" y1="400" x2="300" y2="140" stroke="var(--primary)" stroke-width="8"/>
+      <line x1="300" y1="140" x2="150" y2="400" stroke="var(--green)" stroke-width="7"/>
+      <line x1="300" y1="140" x2="450" y2="400" stroke="var(--green)" stroke-width="7" stroke-dasharray="14 10" data-at="1:два разных"/>
+      <path d="M 80 400 L 160 400 A 80 80 0 0 0 132 339 Z" fill="var(--dark-red)" fill-opacity=".4"/>
+    </svg>
+    <div class="card bad" style="margin-top: 10px" data-at="1:не признак"><div class="note" style="font-size: 38px; color: var(--text-primary)">две стороны и угол <b>не между ними</b> — не признак</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сокращение и новый знаменатель</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .chain { display: flex; align-items: center; justify-content: center; gap: 40px; margin-top: 90px; }
+  .chain .m { font-size: 150px; }
+  .chain .by { font-family: var(--font-mono); color: var(--primary); font-size: 40px; display: flex; flex-direction: column; align-items: center; }
+  .chain .by::after { content: '→'; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Сокращение
+       КАДР:
+         18/24. Под числителем и знаменателем разложение: 18 = 6·3, 24 = 6·4. Шестёрки зачёркиваются, результат 3/4.
+  -->
+  <section class="scene">
+    <p class="say">Сократить дробь — значит разделить числитель и знаменатель на их общий делитель.</p>
+    <p class="say" data-sub="18/24 = 3/4 (делим на 6).">Восемнадцать двадцать четвёртых. Оба числа делятся на шесть — получаем три четвёртых.</p>
+    <p class="say" data-sub="3/4 — несократимая.">Если делить больше не на что, дробь называют несократимой.</p>
+    <div class="h" data-at="0+0.2">Сокращение</div>
+    <div class="row" style="margin-top: 60px; align-items: center; gap: 60px">
+      <div class="m" style="font-size: 130px" data-at="2~0.05" data-fx="blur">\frac{18}{24} <span class="op">=</span> \frac{<span class="strike" data-hl="2:делятся">6</span>·3}{<span class="strike" data-hl="2:делятся+0.2">6</span>·4} <span class="op" data-at="2:получаем">=</span> <span class="blue" data-at="2:получаем">\frac{3}{4}</span></div>
+    </div>
+    <div class="note" style="margin-top: 30px" data-at="1">делим числитель и знаменатель на их <span class="blue">общий делитель</span></div>
+    <div class="odz" data-at="3">
+      <span class="chip green"><span class="m">\frac{3}{4}</span> — несократимая</span>
+      <span class="note">делить больше не на что</span>
+    </div>
+  </section>
+
+  <!-- 2. Можно по шагам
+       КАДР:
+         48/72 → :2 → 24/36 → :6 → 4/6 → :2 → 2/3. Цепочка стрелок, в конце 2/3 обведено.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="48/72 = 24/36 = 4/6 = 2/3.">Не видите сразу наибольший делитель? Сокращайте по шагам: на два, на три и так далее, пока сокращается.</p>
+    <div class="h" data-at="0+0.2">Можно <em>по шагам</em></div>
+    <div class="chain">
+      <span class="m" data-at="1~0.05">\frac{48}{72}</span>
+      <span class="by" data-at="1:на два">:2</span>
+      <span class="m" data-at="1:на два+0.3">\frac{24}{36}</span>
+      <span class="by" data-at="1:на три">:6</span>
+      <span class="m" data-at="1:на три+0.3">\frac{4}{6}</span>
+      <span class="by" data-at="1:пока">:2</span>
+      <span class="m blue" data-at="1:сокращается"><span class="hl b" data-hl="1:сокращается+0.3">\frac{2}{3}</span></span>
+    </div>
+    <div class="note" style="margin-top: 70px" data-at="1:пока">сокращаем, пока сокращается</div>
+  </section>
+
+  <!-- 3. Новый знаменатель
+       КАДР:
+         3/8 → ?/40. Над стрелкой «40 : 8 = 5 — дополнительный множитель», числитель 3·5 = 15. Ответ 15/40.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="3/8 = ?/40.">Обратная задача: записать три восьмых со знаменателем сорок.</p>
+    <p class="say" data-sub="40 : 8 = 5 — дополнительный множитель.">Делим новый знаменатель на старый — получаем дополнительный множитель, пять.</p>
+    <p class="say" data-sub="3/8 = 15/40.">Умножаем на него числитель: три на пять — пятнадцать. Ответ — пятнадцать сороковых.</p>
+    <div class="h" data-at="0+0.2">Новый <em>знаменатель</em></div>
+    <div class="row" style="margin-top: 60px; align-items: stretch">
+      <div class="card glow" style="flex: 1" data-at="1">
+        <div class="m" style="font-size: 120px">\frac{3}{8} <span class="op">=</span> \frac{<span class="blue" data-at="3:пятнадцать">15</span><span data-at="1" style="opacity:1"></span>}{40}</div>
+        <div class="answer" data-at="3:Ответ">Ответ <span class="m">\frac{15}{40}</span></div>
+      </div>
+      <div class="col" style="flex: 1">
+        <div class="card" data-at="2"><div class="label"><span class="num">1</span>Дополнительный множитель</div><div class="m md">40 <span class="op">:</span> 8 <span class="op">=</span> <span class="hl b" data-hl="2:пять">5</span></div></div>
+        <div class="card" data-at="3"><div class="label"><span class="num">2</span>Умножаем числитель</div><div class="m md">3 <span class="op">·</span> 5 <span class="op">=</span> <span class="hl" data-hl="3:пятнадцать">15</span></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

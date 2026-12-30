@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сокращаем дроби</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Свойство
+       КАДР:
+         P/Q = (P·R)/(Q·R), R ≠ 0. Аналогия с числовой дробью 6/9 = 2/3.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="P·R / Q·R = P/Q.">Как и обычную дробь, алгебраическую можно сократить на общий множитель числителя и знаменателя.</p>
+    <div class="h" data-at="0+0.2">Основное <em>свойство</em></div>
+    <div class="row" style="margin-top: 70px; gap: 40px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="m" style="font-size: 100px">\frac{P · R}{Q · R} = \frac{P}{Q}</div></div>
+      <div class="card" style="flex: 1" data-at="1+0.8"><div class="m" style="font-size: 100px">\frac{6}{9} = \frac{2 · 3}{3 · 3} = \frac{2}{3}</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Сначала разложить
+       КАДР:
+         (x² − 9)/(x² + 3x): числитель (x − 3)(x + 3), знаменатель x(x + 3). Скобки (x + 3) зачёркиваются. Ответ (x − 3)/x.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Главное правило: сначала разложить числитель и знаменатель на множители, потом сокращать.</p>
+    <p class="say" data-sub="(x − 3)(x + 3) / x(x + 3) = (x − 3)/x.">Икс в квадрате минус девять — это икс минус три на икс плюс три. Знаменатель — икс на икс плюс три. Сокращаем скобку икс плюс три.</p>
+    <div class="h" data-at="0+0.2">Сначала <em>разложить</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">\frac{x^{2} − 9}{x^{2} + 3x}</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2">= \frac{(x − 3)<span class="strike" data-hl="2:Сокращаем">(x + 3)</span>}{x<span class="strike" data-hl="2:Сокращаем">(x + 3)</span>} <span data-at="2:Сокращаем">= <span class="blue">\frac{x − 3}{x}</span></span></div>
+  </section>
+
+  <!-- 3. Не слагаемые!
+       КАДР:
+         Красным: (x + 5)/x = 5 — зачёркнуто. «Сокращать можно только множители».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">И снова: сокращают только множители. В дроби икс плюс пять над иксом икс сократить нельзя — он слагаемое.</p>
+    <div class="h" data-at="0+0.2">Только <em>множители!</em></div>
+    <div class="card bad" style="margin-top: 60px" data-at="1"><div class="m" style="font-size: 110px"><span class="strike" data-hl="1:нельзя">\frac{x + 5}{x} = 5</span></div></div>
+    <div class="note" style="margin-top: 40px" data-at="1:слагаемое">x в числителе — слагаемое, а не множитель</div>
+    <div class="card" style="margin-top: 40px" data-at="1:слагаемое"><div class="m" style="font-size: 56px">Можно: \frac{5x}{x} = 5, &nbsp;x — множитель</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

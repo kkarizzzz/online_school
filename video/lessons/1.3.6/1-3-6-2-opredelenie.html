@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как раскрыть модуль</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .brace { display: flex; align-items: center; gap: 24px; font-family: var(--font-serif); font-size: 80px; }
+  .brace .br { font-size: 200px; line-height: 1; font-weight: 300; }
+  .brace .lines { display: flex; flex-direction: column; gap: 10px; font-size: 64px; }
+  .props { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Карточка с фигурной скобкой: |x| = x, если x ≥ 0; |x| = −x, если x < 0. Вторая строка подсвечивается.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="|x| = x при x ≥ 0.">Алгебраически модуль раскрывается так: если икс неотрицательный, модуль икса равен иксу.</p>
+    <p class="say" data-sub="|x| = −x при x &lt; 0.">А если икс отрицательный, модуль равен минус иксу. Минус здесь не делает число отрицательным, а наоборот, убирает минус.</p>
+    <div class="h" data-at="0+0.2">Как раскрыть <em>модуль</em></div>
+    <div class="card glow" style="margin-top: 60px; display: inline-block" data-at="1">
+      <div class="brace"><span>|x| =</span><span class="br">{</span><div class="lines"><span>x, &nbsp;если x ≥ 0</span><span><span class="hl b" data-hl="2:минус иксу">−x</span>, если x &lt; 0</span></div></div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="2:убирает">минус здесь не делает число отрицательным — он убирает минус</div>
+  </section>
+
+  <!-- 2. Пример
+       КАДР:
+         x = −6: |−6| = −(−6) = 6 — стрелка «минус на минус». Затем |3 − π|: 3 − π < 0, поэтому |3 − π| = π − 3.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="|−6| = −(−6) = 6.">Например, модуль минус шести — это минус минус шесть, то есть шесть.</p>
+    <p class="say" data-sub="|3 − π| = π − 3.">Посложнее: модуль три минус пи. Пи больше трёх, выражение отрицательное, поэтому модуль равен пи минус три.</p>
+    <div class="h" data-at="0+0.2">Примеры</div>
+    <div class="col" style="margin-top: 50px; gap: 26px">
+      <div class="card" data-at="1"><div class="m md">|−6| = −(−6) = <span class="blue">6</span></div></div>
+      <div class="card glow" data-at="2"><div class="m md">|3 − π| = <span class="blue">π − 3</span></div><div class="note" data-at="2:Пи больше">π &gt; 3, значит 3 − π &lt; 0</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Свойства
+       КАДР:
+         Четыре карточки: |x| ≥ 0; |−x| = |x|; |x·y| = |x|·|y|; |x/y| = |x|/|y|. Каждая появляется на своей фразе с примером.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="|x| ≥ 0, |−x| = |x|.">Свойства модуля. Модуль всегда неотрицателен. Модули противоположных чисел равны.</p>
+    <p class="say" data-sub="|xy| = |x| · |y|, |x/y| = |x|/|y|.">Модуль произведения равен произведению модулей, модуль частного — частному модулей.</p>
+    <p class="say" data-sub="|x + y| ≠ |x| + |y| в общем случае.">А вот для суммы такого правила нет: модуль суммы, вообще говоря, не равен сумме модулей.</p>
+    <div class="h" data-at="0+0.2">Свойства <em>модуля</em></div>
+    <div class="props">
+      <div class="card" data-at="1"><div class="m md">|x| ≥ 0</div></div>
+      <div class="card" data-at="1:противоположных"><div class="m md">|−x| = |x|</div></div>
+      <div class="card" data-at="2"><div class="m md">|xy| = |x||y|</div></div>
+      <div class="card" data-at="2:частного"><div class="m md">|\frac{x}{y}| = \frac{|x|}{|y|}</div></div>
+    </div>
+    <div class="card bad" style="margin-top: 30px" data-at="3"><div class="label">А для суммы — нет</div><div class="m md">|x + y| ≠ |x| + |y| <span class="note">в общем случае</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

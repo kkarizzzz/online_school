@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что такое квадратный корень</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .g49 { display: grid; grid-template-columns: repeat(7, 66px); gap: 6px; }
+  .g49 i { width: 66px; height: 66px; background: var(--primary); opacity: .75; border-radius: 6px; display: block; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Квадрат площадью 49 клеток. Вопрос «какая сторона?» — сторона 7 подсвечивается. Запись √49 = 7.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="7² = 49.">Площадь квадрата — сорок девять. Какова его сторона? Семь, ведь семь в квадрате — сорок девять.</p>
+    <p class="say" data-sub="√49 = 7.">Мы сейчас извлекли квадратный корень.</p>
+    <div class="h" data-at="0+0.2">Площадь <em>49</em></div>
+    <div class="row" style="margin-top: 40px; gap: 150px; align-items: center">
+      <div class="g49" data-at="1~0.005"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 140px" data-at="1:Семь">7^{2} = 49</div>
+        <div class="m" style="font-size: 160px" data-at="2">\sqrt{49} = <span class="blue">7</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Два кандидата
+       КАДР:
+         Числа 7 и −7, оба в квадрате дают 49. Затем −7 тускнеет, у 7 появляется значок «арифметический».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="7² = (−7)² = 49.">Но минус семь в квадрате — тоже сорок девять. Квадратных корней из сорока девяти два: семь и минус семь.</p>
+    <p class="say" data-sub="√49 = 7, а не −7.">Знаком корня обозначают только неотрицательный из них — арифметический квадратный корень.</p>
+    <div class="h" data-at="0+0.2">Два <em>кандидата</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="1">7^{2} = (−7)^{2} = 49</div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="2"><div class="label">арифметический</div><div class="m md">\sqrt{49} = <span class="blue">7</span></div></div>
+      <div class="card bad" style="flex: 1" data-at="2+1.2"><div class="m md"><span class="strike" data-hl="2+1.6">\sqrt{49} = −7</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Определение
+       КАДР:
+         Карточка: «√a — неотрицательное число, квадрат которого равен a». Условия: a ≥ 0, √a ≥ 0.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="√a = b ⇔ b ≥ 0 и b² = a.">Арифметический квадратный корень из а — это неотрицательное число, квадрат которого равен а.</p>
+    <div class="h" data-at="0+0.2">Определение</div>
+    <div class="card glow" style="margin-top: 60px" data-at="1"><div class="note" style="font-size: 42px; color: var(--text-primary)"><span class="m">\sqrt{a}</span> — <b>неотрицательное</b> число, квадрат которого равен <span class="m">a</span></div></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="1+1">\sqrt{a} = b &nbsp;⇔&nbsp; b ≥ 0 и b^{2} = a</div>
+  </section>
+
+  <!-- 4. Из отрицательного нельзя
+       КАДР:
+         √(−4) с красным крестом: «никакое число в квадрате не даёт −4». ОДЗ: a ≥ 0.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="√a имеет смысл при a ≥ 0.">Корень из отрицательного числа не существует: квадрат любого числа неотрицателен. Поэтому под корнем должно стоять неотрицательное число.</p>
+    <div class="h" data-at="0+0.2">Из отрицательного <em>нельзя</em></div>
+    <div class="card bad" style="margin-top: 60px" data-at="1"><div class="m" style="font-size: 110px"><span class="strike" data-hl="1:не существует">\sqrt{−4}</span></div><div class="note">никакое число в квадрате не даёт −4</div></div>
+    <div class="odz" data-at="1:Поэтому"><span class="chip">ОДЗ</span><span class="m md">\sqrt{a}: &nbsp;a ≥ 0</span></div>
+  </section>
+
+  <!-- 5. Тождество
+       КАДР:
+         (√a)² = a при a ≥ 0. Пример (√7)² = 7, (√5)² · 2 = 10.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(√a)² = a; (√7)² = 7.">И главное тождество: корень из а в квадрате равен а. Корень из семи в квадрате — семь.</p>
+    <div class="h" data-at="0+0.2">Главное <em>тождество</em></div>
+    <div class="card glow" style="margin-top: 60px" data-at="1"><div class="m" style="font-size: 120px">(\sqrt{a})^{2} = a</div></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1:Корень из семи">(\sqrt{7})^{2} = <span class="blue">7</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

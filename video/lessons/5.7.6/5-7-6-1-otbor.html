@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Какой корень правильный</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Два корня
+       КАДР:
+         Мяч: h(t) = 10t − 5t² = 5 → t ≈ 0,3 и t ≈ 1,7. Два момента — на подъёме и на спуске; график с двумя точками на высоте 5.
+  -->
+  <section class="scene">
+    <p class="say">Часто уравнение задачи имеет два корня. Мяч бывает на одной высоте дважды: когда летит вверх и когда падает.</p>
+    <p class="say">Какой корень выбрать — подскажет вопрос: «впервые», «через сколько упадёт», «сколько времени выше».</p>
+    <div class="h" data-at="0+0.2">Два корня</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:50px;margin-top:0px"><svg width="860" height="560" viewBox="0 0 860 560" style="overflow: visible"><line x1="20" y1="490.0" x2="860" y2="490.0" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><line x1="50.0" y1="20" x2="50.0" y2="500" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><text x="860" y="534.0" font-size="28" fill="#6c7077" text-anchor="end">t, с</text><text x="66.0" y="34" font-size="28" fill="#6c7077" text-anchor="start">h, м</text><path d="M50.0,490.0 L59.5,469.8 L69.0,450.0 L78.5,430.8 L88.0,412.1 L97.5,393.9 L107.0,376.2 L116.5,359.1 L126.0,342.4 L135.5,326.3 L145.0,310.6 L154.5,295.5 L164.0,280.9 L173.5,266.8 L183.0,253.2 L192.5,240.2 L202.0,227.6 L211.5,215.6 L221.0,204.0 L230.5,193.0 L240.0,182.5 L249.5,172.5 L259.0,163.0 L268.5,154.1 L278.0,145.6 L287.5,137.7 L297.0,130.2 L306.5,123.3 L316.0,116.9 L325.5,111.0 L335.0,105.6 L344.5,100.8 L354.0,96.4 L363.5,92.6 L373.0,89.2 L382.5,86.4 L392.0,84.1 L401.5,82.3 L411.0,81.0 L420.5,80.3 L430.0,80.0 L439.5,80.3 L449.0,81.0 L458.5,82.3 L468.0,84.1 L477.5,86.4 L487.0,89.2 L496.5,92.6 L506.0,96.4 L515.5,100.8 L525.0,105.6 L534.5,111.0 L544.0,116.9 L553.5,123.3 L563.0,130.2 L572.5,137.7 L582.0,145.6 L591.5,154.1 L601.0,163.0 L610.5,172.5 L620.0,182.5 L629.5,193.0 L639.0,204.0 L648.5,215.6 L658.0,227.6 L667.5,240.2 L677.0,253.2 L686.5,266.8 L696.0,280.9 L705.5,295.5 L715.0,310.6 L724.5,326.3 L734.0,342.4 L743.5,359.1 L753.0,376.2 L762.5,393.9 L772.0,412.1 L781.5,430.8 L791.0,450.0 L800.5,469.8 L810.0,490.0" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><line data-at="1~0.1" x1="50" y1="285.0" x2="830" y2="285.0" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="14 10" stroke-linecap="round"/><text data-at="1~0.1" x="70" y="271.0" font-size="30" fill="var(--dark-red)" text-anchor="start" font-weight="700">h = 2,5</text><circle data-at="1:вверх" cx="161.29942314911193" cy="285.0" r="15" fill="var(--green)"/><text data-at="1:вверх" x="175" y="350" font-size="30" fill="var(--green)" text-anchor="start" font-weight="700">≈ 0,3 — вверх</text><circle data-at="1:падает" cx="698.7005768508881" cy="285.0" r="15" fill="var(--dark-red)"/><text data-at="1:падает" x="690" y="350" font-size="30" fill="var(--dark-red)" text-anchor="end" font-weight="700">≈ 1,7 — вниз</text></svg><div class="col" style="gap:22px;align-items:flex-start;"><div class="card" style="padding:22px 34px;width:640px" data-at="2:впервые"><div class="label">вопрос</div><div style="font-size:36px;font-weight:700">«впервые»</div><div class="m blue" style="font-size:44px">→ меньший корень</div></div><div class="card" style="padding:22px 34px;width:640px" data-at="2:через сколько"><div class="label">вопрос</div><div style="font-size:36px;font-weight:700">«через сколько упадёт»</div><div class="m blue" style="font-size:44px">→ больший корень</div></div><div class="card" style="padding:22px 34px;width:640px" data-at="2:сколько времени"><div class="label">вопрос</div><div style="font-size:36px;font-weight:700">«сколько времени выше»</div><div class="m blue" style="font-size:44px">→ разность корней</div></div></div></div>
+  </section>
+
+  <!-- 2. Отбрасываем
+       КАДР:
+         Отрицательное время, скорость, длина — красный крест.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Отрицательное время, длина или масса не имеют смысла — такие корни отбрасываем.</p>
+    <div class="h" data-at="0+0.2">Отбрасываем</div>
+    <div class="row" style="gap:36px;justify-content:center;margin-top:70px"><div class="card bad" style="text-align:center;width:500px" data-at="1:время"><div class="label">время</div><div class="m" style="font-size:80px;color:var(--text-secondary)"><span class="strike hl" data-hl="1:отбрасываем">t = −2 с</span></div><div style="margin-top:14px"><span class="chip red">✗ нет смысла</span></div></div><div class="card bad" style="text-align:center;width:500px" data-at="1:длина"><div class="label">длина</div><div class="m" style="font-size:80px;color:var(--text-secondary)"><span class="strike hl" data-hl="1:отбрасываем">l = −7 м</span></div><div style="margin-top:14px"><span class="chip red">✗ нет смысла</span></div></div><div class="card bad" style="text-align:center;width:500px" data-at="1:масса"><div class="label">масса</div><div class="m" style="font-size:80px;color:var(--text-secondary)"><span class="strike hl" data-hl="1:отбрасываем">m = −3 кг</span></div><div style="margin-top:14px"><span class="chip red">✗ нет смысла</span></div></div></div><div class="row" style="justify-content:center;gap:40px;margin-top:50px;align-items:center" data-at="1:корни"><div class="m " style="font-size:60px;">t^{2} − t − 6 = 0</div><span class="chip green"><span class="m">t₁ = 3 ✓</span></span><span class="chip red"><span class="m">t₂ = −2 ✗</span></span></div>
+  </section>
+
+  <!-- 3. Наибольшее и наименьшее
+       КАДР:
+         «Наименьшая скорость, при которой…» → неравенство → берём левый конец промежутка.
+  -->
+  <section class="scene">
+    <p class="say">Если спрашивают о наименьшем или наибольшем значении, решаем неравенство и берём соответствующий край промежутка.</p>
+    <div class="h" data-at="0+0.2">Наибольшее и наименьшее</div>
+    <div class="col" style="gap:30px;align-items:center;margin-top:30px"><div class="row" style="gap:40px;align-items:center"><div class="card" style="width:900px" data-at="1~0.05"><div class="label">вопрос</div><div style="font-size:38px;font-weight:700">Наименьшая скорость, при которой …</div></div><div class="m " style="font-size:58px;" data-at="1:решаем">(v − 10)(v − 20) ≤ 0</div></div><div class="m " style="font-size:80px;" data-at="1:неравенство">v ∈ [<span class="hl green" data-hl="1:край">10</span>; 20]</div><svg width="1300" height="200" viewBox="0 0 1300 200" style="overflow: visible"><line x1="40" y1="100" x2="1260" y2="100" stroke="var(--text-primary)" stroke-width="5" stroke-linecap="round"/><g><line x1="1200" y1="100" x2="1280" y2="100" stroke="var(--text-primary)" stroke-width="5" stroke-linecap="round"/><path d="M1280,100 L1263.4,107.0 M1280,100 L1263.4,93.0" stroke="var(--text-primary)" stroke-width="5" fill="none" stroke-linecap="round"/></g><line x1="100" y1="90" x2="100" y2="110" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><text x="100" y="150" font-size="28" fill="#6c7077" text-anchor="middle">0</text><line x1="600" y1="90" x2="600" y2="110" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><text x="600" y="150" font-size="28" fill="#6c7077" text-anchor="middle">10</text><line x1="1100" y1="90" x2="1100" y2="110" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><text x="1100" y="150" font-size="28" fill="#6c7077" text-anchor="middle">20</text><line x1="1600" y1="90" x2="1600" y2="110" stroke="#6c7077" stroke-width="3" stroke-linecap="round"/><text x="1600" y="150" font-size="28" fill="#6c7077" text-anchor="middle">30</text><line data-at="1:неравенство" x1="600" y1="100" x2="1100" y2="100" stroke="var(--green)" stroke-width="14" stroke-linecap="round"/><circle data-at="1:наименьшем" cx="600" cy="100" r="15" fill="var(--green)"/><circle data-at="1:наибольшем" cx="1100" cy="100" r="15" fill="var(--primary)"/><text data-at="1:наименьшем" x="600" y="50" font-size="34" fill="var(--green)" text-anchor="middle" font-weight="700">наименьшее: 10</text><text data-at="1:наибольшем" x="1100" y="50" font-size="34" fill="var(--primary)" text-anchor="middle" font-weight="700">наибольшее: 20</text></svg></div>
+  </section>
+
+  <!-- 4. Ответ в нужных единицах
+       КАДР:
+         Подпись «перевели в часы? проверьте, в чём спрашивают ответ».
+  -->
+  <section class="scene">
+    <p class="say">И последний шаг — убедитесь, что ответ в тех единицах, о которых спрашивают.</p>
+    <div class="h" data-at="0+0.2">Ответ в нужных единицах</div>
+    <div class="col" style="gap:40px;align-items:center;margin-top:60px"><div class="card" style="width:800px" data-at="1~0.1"><div class="label">вопрос задачи</div><div style="font-size:44px;font-weight:700">Сколько <span class="hl b" data-hl="1:единицах">часов</span> заняла дорога?</div></div><div class="row" style="gap:30px;align-items:center"><div class="m " style="font-size:76px;" data-at="1~0.4">t = 90 мин</div><div class="m blue" style="font-size:76px;" data-at="1~0.5">→</div><div class="card glow" data-at="1~0.6"><div class="m " style="font-size:76px;">90 / 60 = <span class="blue">1,5</span> ч</div></div></div><div class="row" style="gap:20px;justify-content:center"><span class="chip green" data-at="1:убедитесь">мин → ч</span><span class="chip green" data-at="1:тех">см → м</span><span class="chip green" data-at="1:единицах">км/ч → м/с</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

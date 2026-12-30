@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Формула деления с остатком</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .seats { display: flex; gap: 30px; align-items: flex-end; }
+  .bus { display: flex; gap: 8px; padding: 18px; border-radius: 22px; background: var(--bg-primary); border: 1px solid var(--border-color); }
+  .bus i { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); display: block; }
+  .bus.r i { background: var(--dark-red); }
+  .lbls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+  .boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
+  .boxes .card .m { font-size: 56px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         23 ученика рассаживаются в автобусы-микроавтобусы по 5 мест: 4 полных микроавтобуса и 3 ученика в пятом. Подпись 23 = 5 · 4 + 3.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="23 = 5 · 4 + 3.">Двадцать три ученика рассаживают по пять человек. Получается четыре полные группы и ещё трое.</p>
+    <div class="h" data-at="0+0.2">23 <em>ученика</em></div>
+    <div class="seats" style="margin-top: 80px" data-at="1~0.15">
+      <div class="bus"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bus"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bus"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bus"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bus r"><i></i><i></i><i></i></div>
+    </div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="1:ещё трое">23 = 5 · 4 + <span class="hl b" data-hl="1:ещё трое">3</span></div>
+    <div class="row" style="margin-top: 50px; gap: 24px" data-at="1:ещё трое">
+      <div class="card" style="flex: 1"><div class="label">Полные группы</div><div class="m md">5 · 4 = 20</div></div>
+      <div class="card" style="flex: 1"><div class="label">Осталось</div><div class="m md">23 − 20 = 3</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Формула
+       КАДР:
+         Карточка: a = b · q + r, 0 ≤ r < b. Подписи: a — делимое, b — делитель, q — неполное частное, r — остаток. Условие 0 ≤ r < b подсвечено.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a = b · q + r.">Разделить а на бэ с остатком — значит представить а в виде бэ умножить на ку плюс эр.</p>
+    <p class="say" data-sub="0 ≤ r &lt; b.">Здесь ку — неполное частное, а эр — остаток. Главное условие: остаток неотрицательный и меньше делителя.</p>
+    <div class="h" data-at="0+0.2">Формула</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 110px">a = b · q + r, &nbsp;<span class="hl b" data-hl="2:Главное">0 ≤ r &lt; b</span></div></div>
+    <div class="lbls">
+      <div class="card" data-at="1+0.3"><div class="label">a</div><div class="note">делимое</div></div>
+      <div class="card" data-at="1+0.5"><div class="label">b</div><div class="note">делитель</div></div>
+      <div class="card" data-at="2"><div class="label">q</div><div class="note">неполное частное</div></div>
+      <div class="card" data-at="2:остаток"><div class="label">r</div><div class="note">остаток</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Проверка условия
+       КАДР:
+         Неправильная запись 23 = 5 · 3 + 8 перечёркнута (8 ≥ 5). Затем 18 : 6 = 3 (ост. 0) — «остаток 0 значит делится».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="23 = 5 · 3 + 8 — не деление с остатком.">Запись двадцать три равно пять на три плюс восемь верная как равенство, но это не деление с остатком: восемь больше пяти.</p>
+    <p class="say">Если остаток равен нулю, число делится нацело.</p>
+    <div class="h" data-at="0+0.2">Проверяем <em>условие</em></div>
+    <div class="card bad" style="margin-top: 50px" data-at="1"><div class="m md"><span class="strike" data-hl="1:но это не">23 = 5 · 3 + 8</span> &nbsp;<span class="note">8 ≥ 5</span></div></div>
+    <div class="card glow" style="margin-top: 30px" data-at="2"><div class="m md">18 = 6 · 3 + <span class="blue">0</span> &nbsp;<span class="note">остаток 0 — делится нацело</span></div></div>
+  </section>
+
+  <!-- 4. Возможные остатки
+       КАДР:
+         При делении на 4: остатки 0, 1, 2, 3 — четыре «ящика», в которые разбегаются числа 0, 1, 2, … по кругу.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">При делении на бэ остатков ровно бэ штук: от нуля до бэ минус один. При делении на четыре — ноль, один, два или три.</p>
+    <div class="h" data-at="0+0.2">Возможные <em>остатки</em></div>
+    <div class="note" style="margin-top: 30px; font-size: 38px" data-at="1">при делении на b — ровно b остатков: 0, 1, …, b − 1</div>
+    <div class="boxes" data-at="1:При делении на четыре~0.12">
+      <div class="card"><div class="label">r = 0</div><div class="m">0, 4, 8, …</div></div>
+      <div class="card"><div class="label">r = 1</div><div class="m">1, 5, 9, …</div></div>
+      <div class="card"><div class="label">r = 2</div><div class="m">2, 6, 10, …</div></div>
+      <div class="card"><div class="label">r = 3</div><div class="m">3, 7, 11, …</div></div>
+    </div>
+    <div class="card glow" style="margin-top: 40px" data-at="1:ноль"><div class="label">Делим на 4</div><div class="m md">r ∈ {0, 1, 2, 3}</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

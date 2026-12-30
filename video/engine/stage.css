@@ -64,7 +64,7 @@ html, body { background: #111; overflow: hidden; }
 .progress { position: absolute; left: 0; bottom: 0; height: 6px; background: var(--primary); z-index: 5; }
 
 /* scenes */
-.scene { position: absolute; inset: 0; padding: 150px 96px 80px; opacity: 0; }
+.scene { position: absolute; inset: 0; padding: 110px 96px 80px; opacity: 0; }
 .eyebrow {
   font-family: var(--font-mono); font-size: 20px; letter-spacing: .3em;
   text-transform: uppercase; color: var(--primary); font-weight: 500;
@@ -114,6 +114,11 @@ html, body { background: #111; overflow: hidden; }
 .fr > span:first-child { border-bottom: .045em solid currentColor; padding: 0 .12em .04em; }
 .fr > span:last-child { padding: .06em .12em 0; }
 .m sup .fr, .m sub .fr { font-size: .9em; }
+/* корень: \sqrt{...} — знак и черта над подкоренным выражением */
+.sq { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.sq > svg { flex: none; align-self: stretch; width: .52em; height: auto; overflow: visible; }
+.sq > svg path { fill: none; stroke: currentColor; stroke-width: .055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.sq > span { border-top: .055em solid currentColor; padding: .12em .06em 0 .06em; }
 .xl { font-size: 104px; }
 .lg { font-size: 80px; }
 .md { font-size: 62px; }
@@ -180,3 +185,37 @@ html, body { background: #111; overflow: hidden; }
   content: ''; position: absolute; left: -96px; right: -96px; top: -52px; height: 150px; z-index: -1;
   background: linear-gradient(var(--bg-secondary) 50%, color-mix(in srgb, var(--bg-secondary) 0%, transparent));
 }
+
+/* прорисовка линий (data-fx="draw"): у линий pathLength="1" */
+[data-fx="draw"] [pathLength], [data-fx="draw"][pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* сцена с непрозрачным фоном на время перехода iris/slide — старая сцена под ней не просвечивает */
+.scene.opaque {
+  background-color: var(--bg-secondary);
+  background-image: radial-gradient(circle at 1px 1px, rgba(23,24,25,.045) 1.2px, transparent 0);
+  background-size: 32px 32px;
+}
+/* блик по карточке (data-shine) */
+[data-shine] { position: relative; overflow: hidden; }
+[data-shine]::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.7) 50%, transparent 65%);
+  transform: translateX(calc((var(--shine, 0) * 2.4 - 1.2) * 100%));
+}
+
+/* панель с графиком и блок условий (ОДЗ) — как в ролике «Что такое логарифм» */
+.panel { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 36px; padding: 44px 48px 36px; box-shadow: 0 30px 80px -40px rgba(18,25,243,.35); }
+.odz { display: flex; gap: 18px; align-items: center; margin-top: 40px; padding: 26px 34px; border-radius: 26px; background: var(--bg-primary); border: 1px dashed rgba(18,25,243,.35); }
+.odz .chip { font-size: 30px; }
+
+/* маркер в индексе (log_{b}, 2^{3}): у sub/sup высота строки нулевая, и подложка сплющивалась —
+   задаём выделению свою высоту строки, а подложке — рамку по самим символам */
+.m sub .hl, .m sup .hl { line-height: 1; vertical-align: baseline; padding: 0 .1em; }
+.m sub .hl::before, .m sup .hl::before { top: -.02em; bottom: -.08em; }
+
+/* части готовых фигур (figs.js) масштабируются от своего центра */
+svg [data-at] { transform-box: fill-box; transform-origin: center; }
+.fig-pie, .fig-bar, .fig-line, .fig-icons { display: inline-block; line-height: 0; }
+
+/* многоэтажная дробь: внутренние дроби мельче, главная черта — длиннее (как в учебнике) */
+.m .fr .fr { font-size: .68em; }

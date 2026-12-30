@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Знак степени</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .pw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 60px; }
+  .pw .card .m { font-size: 84px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Положительное основание
+       КАДР:
+         Ряд 2¹, 2², 2³… все положительные (зелёные плюсы).
+  -->
+  <section class="scene">
+    <p class="say">Положительное число в любой натуральной степени положительно: перемножаем только плюсы.</p>
+    <div class="h" data-at="0+0.2">Положительное <em>основание</em></div>
+    <div class="pw" data-at="1~0.1">
+      <div class="card"><div class="m md">2^{1} = <span style="color: var(--green)">2</span></div></div>
+      <div class="card"><div class="m md">2^{2} = <span style="color: var(--green)">4</span></div></div>
+      <div class="card"><div class="m md">2^{3} = <span style="color: var(--green)">8</span></div></div>
+      <div class="card"><div class="m md">2^{4} = <span style="color: var(--green)">16</span></div></div>
+    </div>
+    <div class="odz" data-at="1+0.6" style="margin-top: 70px; padding: 44px 50px"><span class="chip green" style="font-size: 56px">всегда плюс</span><span class="m" style="font-size: 64px; margin-left: 20px">(+) · (+) = (+)</span></div>
+  </section>
+
+  <!-- 2. Отрицательное основание
+       КАДР:
+         (−2)¹ = −2, (−2)² = 4, (−2)³ = −8, (−2)⁴ = 16. Знаки чередуются, минусы «гасятся» парами.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(−2)² = 4, (−2)³ = −8, (−2)⁴ = 16.">С отрицательным основанием знак чередуется. Минус два в квадрате — четыре, в кубе — минус восемь, в четвёртой — шестнадцать.</p>
+    <p class="say">Правило: чётный показатель даёт плюс, нечётный сохраняет минус.</p>
+    <div class="h" data-at="0+0.2">Отрицательное <em>основание</em></div>
+    <div class="pw">
+      <div class="card" data-at="1"><div class="m md">(−2)^{1} = <span style="color: var(--dark-red)">−2</span></div></div>
+      <div class="card" data-at="1:в квадрате"><div class="m md">(−2)^{2} = <span style="color: var(--green)">4</span></div></div>
+      <div class="card" data-at="1:в кубе"><div class="m md">(−2)^{3} = <span style="color: var(--dark-red)">−8</span></div></div>
+      <div class="card" data-at="1:в четвёртой"><div class="m md">(−2)^{4} = <span style="color: var(--green)">16</span></div></div>
+    </div>
+    <div class="row" style="margin-top: 70px; gap: 24px">
+      <span class="chip green" style="font-size: 52px" data-at="2">чётный показатель → +</span>
+      <span class="chip red" style="font-size: 52px" data-at="2:нечётный">нечётный → −</span>
+    </div>
+  </section>
+
+  <!-- 3. Скобки
+       КАДР:
+         (−3)² = 9 и −3² = −9 — напоминание из урока про скобки.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="−3² = −9, (−3)² = 9.">И помните про скобки: минус три в квадрате без скобок — это минус девять, ведь в квадрат возводится только тройка.</p>
+    <div class="h" data-at="0+0.2">Скобки</div>
+    <div class="row" style="margin-top: 70px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1"><div class="m" style="font-size: 130px">−<span class="hl b" data-hl="1:только тройка">3^{2}</span> = −9</div></div>
+      <div class="card glow" style="flex: 1" data-at="1+0.6"><div class="m" style="font-size: 130px">(−3)^{2} = 9</div></div>
+    </div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:только тройка"><div class="label">в квадрате только тройка</div><div class="m" style="font-size: 84px">−(3 · 3) = −9</div></div>
+      <div class="card" style="flex: 1" data-at="1:только тройка+0.6"><div class="label">в квадрате всё в скобках</div><div class="m" style="font-size: 84px">(−3) · (−3) = 9</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

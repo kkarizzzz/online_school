@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как записать решение</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Структура
+       КАДР:
+         Шаблон решения: 1) ОДЗ (система); 2) «Применим метод рационализации на ОДЗ»; 3) равносильное неравенство; 4) метод интервалов; 5) пересечение с ОДЗ; 6) ответ.
+  -->
+  <section class="scene">
+    <p class="say">Проверяющий должен видеть, что каждый переход законен. Поэтому решение оформляем по шагам.</p>
+    <p class="say">Сначала — о-дэ-зэ системой. Потом фраза: применим метод рационализации на о-дэ-зэ. Затем равносильное рациональное неравенство и метод интервалов.</p>
+    <div class="h" data-at="0+0.2">Структура</div>
+    <div class="col" style="gap: 12px; margin-top: 30px; align-items: center"><div class="card" data-at="1~0.2" style="display:flex;align-items:center;gap:36px;width: 1400px;padding:8px 36px"><div class="chip blue" style="font-size:38px">1</div><div><div class="note" style="font-size: 40px; color: var(--text-primary); font-weight:700">ОДЗ</div><div class="note" style="font-size: 26px">система ограничений</div></div></div><div class="card glow" data-at="2:Сначала" style="display:flex;align-items:center;gap:36px;width: 1400px;padding:8px 36px"><div class="chip blue" style="font-size:38px">2</div><div><div class="note" style="font-size: 40px; color: var(--text-primary); font-weight:700">«Применим метод рационализации на ОДЗ»</div><div class="note" style="font-size: 26px">ссылка на метод</div></div></div><div class="card" data-at="2:Потом" style="display:flex;align-items:center;gap:36px;width: 1400px;padding:8px 36px"><div class="chip blue" style="font-size:38px">3</div><div><div class="note" style="font-size: 40px; color: var(--text-primary); font-weight:700">равносильное рациональное неравенство</div><div class="note" style="font-size: 26px">после замены</div></div></div><div class="card" data-at="2:Затем" style="display:flex;align-items:center;gap:36px;width: 1400px;padding:8px 36px"><div class="chip blue" style="font-size:38px">4</div><div><div class="note" style="font-size: 40px; color: var(--text-primary); font-weight:700">метод интервалов</div><div class="note" style="font-size: 26px">знаки и точки</div></div></div><div class="card glow" data-at="2:метод интервалов" style="display:flex;align-items:center;gap:36px;width: 1400px;padding:8px 36px"><div class="chip blue" style="font-size:38px">5</div><div><div class="note" style="font-size: 40px; color: var(--text-primary); font-weight:700">пересечение с ОДЗ</div><div class="note" style="font-size: 26px">отбрасываем лишнее</div></div></div><div class="card" data-at="2~0.9" style="display:flex;align-items:center;gap:36px;width: 1400px;padding:8px 36px"><div class="chip blue" style="font-size:38px">6</div><div><div class="note" style="font-size: 40px; color: var(--text-primary); font-weight:700">ответ</div><div class="note" style="font-size: 26px">промежутки</div></div></div></div>
+  </section>
+
+  <!-- TODO: визуал по описанию КАДР, привязка data-at / data-hl к фразам -->
+  <section class="scene" data-poster>
+    <p class="say">Полезно одной строкой указать, какую замену вы сделали и почему знаки совпадают. Это снимает вопросы эксперта.</p>
+    <div class="h" data-at="0+0.2">Ссылка на метод</div>
+    <div class="card" style="margin: 50px auto 0; width: 1500px" data-at="0+0.8"><div class="label">пример оформления</div><div class="m" style="font-size: 62px">ОДЗ: <span class="blue">x &gt; 0, x ≠ 1</span></div><div class="m" style="font-size: 62px; margin-top: 12px">Применим метод рационализации на ОДЗ:</div><div class="m" style="font-size: 62px; margin-top: 12px; border-bottom: 6px solid var(--primary); padding-bottom: 8px; width: fit-content" data-at="1:одной строкой">на ОДЗ знак log_{h} f − log_{h} g<br>совпадает со знаком (h − 1)(f − g)</div></div>
+    <div class="chip green" style="margin: 40px auto 0; width: fit-content" data-at="1:Это снимает">это снимает вопросы эксперта</div>
+  </section>
+
+  <!-- 2. Ссылка на метод
+       КАДР:
+         Подчёркнуто: «на ОДЗ знак выражения log_h f − log_h g совпадает со знаком (h − 1)(f − g)».
+  -->
+  <section class="scene">
+    <p class="say">Чаще всего баллы теряют на трёх вещах: забыли о-дэ-зэ, не пересекли с ним ответ, неправильно закрасили точки.</p>
+    <div class="h" data-at="0+0.2">Частые потери баллов</div>
+    <div class="row" style="justify-content: center; gap: 40px; margin-top: 70px"><div class="card bad" data-at="1:забыли" style="width: 480px"><div class="label">потеря 1</div><div class="note" style="font-size: 54px; color: var(--text-primary)"><b>забыли ОДЗ</b></div><div class="m" style="font-size: 44px">x &gt; 0 ?</div></div><div class="card bad" data-at="1:не пересекли" style="width: 480px"><div class="label">потеря 2</div><div class="note" style="font-size: 54px; color: var(--text-primary)"><b>не пересекли с ОДЗ</b></div><div class="m" style="font-size: 44px">ответ ∩ ОДЗ ?</div></div><div class="card bad" data-at="1:неправильно" style="width: 480px"><div class="label">потеря 3</div><div class="note" style="font-size: 54px; color: var(--text-primary)"><b>не те точки</b></div><div class="m" style="font-size: 44px">● вместо ○ ?</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

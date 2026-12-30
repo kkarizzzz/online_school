@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Масштаб карты</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Фрагмент карты с двумя городами и линейкой: между ними 4 см. Внизу карты подпись «1 : 500 000».
+  -->
+  <section class="scene">
+    <p class="say">На карте между городами четыре сантиметра. А сколько ехать на самом деле? Ответ спрятан в маленькой подписи внизу — в масштабе.</p>
+    <div class="h" data-at="0+0.2">Карта</div>
+    <svg width="1700" height="560" viewBox="0 0 1700 560" style="margin-top: 20px" data-at="1~0.05">
+      <rect x="0" y="0" width="1700" height="560" rx="24" fill="#eef5ea" stroke="var(--border-color)"/>
+      <path d="M 0 420 C 300 380 500 470 800 430 S 1300 380 1700 440" fill="none" stroke="#a7c7e7" stroke-width="40" opacity=".7"/>
+      <path d="M 300 220 C 600 140 900 300 1300 200" fill="none" stroke="#d9c7a1" stroke-width="10"/>
+      <circle cx="300" cy="220" r="22" fill="var(--dark-red)"/><text x="300" y="180" text-anchor="middle" font-size="36" font-family="sans-serif">A</text>
+      <circle cx="1300" cy="200" r="22" fill="var(--dark-red)"/><text x="1300" y="160" text-anchor="middle" font-size="36" font-family="sans-serif">B</text>
+      <g data-at="1:четыре">
+        <line x1="300" y1="290" x2="1300" y2="290" stroke="var(--primary)" stroke-width="6"/>
+        <text x="800" y="335" text-anchor="middle" font-size="40" font-family="sans-serif" fill="var(--primary)">4 см</text>
+      </g>
+      <g data-at="1:в масштабе">
+        <rect x="1300" y="480" width="360" height="56" rx="10" fill="#fff" stroke="var(--border-color)"/>
+        <text x="1480" y="520" text-anchor="middle" font-size="34" font-family="monospace">1 : 500 000</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 2. Что такое масштаб
+       КАДР:
+         Запись 1 : 500 000 → «1 см на карте = 500 000 см на местности = 5 км». Нули «съедаются» при переводе в км.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="1 : 500 000.">Масштаб один к пятистам тысячам значит: один сантиметр на карте соответствует пятистам тысячам сантиметров на местности.</p>
+    <p class="say" data-sub="500 000 см = 5 км.">Пятьсот тысяч сантиметров — это пять тысяч метров, то есть пять километров.</p>
+    <div class="h" data-at="0+0.2">Что такое <em>масштаб</em></div>
+    <div class="m" style="font-size: 120px; margin-top: 40px" data-at="1">1 : 500 000</div>
+    <div class="m md" style="margin-top: 30px" data-at="1:соответствует">1 см на карте = 500 000 см на местности</div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2">500 000 см = 5000 м = <span class="blue">5 км</span></div>
+  </section>
+
+  <!-- 3. Считаем
+       КАДР:
+         4 см · 5 км = 20 км. Обратная задача: 35 км на местности → 35 : 5 = 7 см на карте.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="4 · 5 = 20 км.">Значит, четыре сантиметра на карте — это двадцать километров.</p>
+    <p class="say" data-sub="35 : 5 = 7 см.">И обратно: тридцать пять километров на местности займут на этой карте семь сантиметров.</p>
+    <div class="h" data-at="0+0.2">Считаем</div>
+    <div class="row" style="margin-top: 90px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="label">карта → местность</div><div class="m md" style="font-size: 130px; padding: 30px 0">4 · 5 = <span class="blue">20 км</span></div></div>
+      <div class="card" style="flex: 1" data-at="2"><div class="label">местность → карта</div><div class="m md" style="font-size: 130px; padding: 30px 0">35 : 5 = <span class="blue">7 см</span></div></div>
+    </div>
+  </section>
+
+  <!-- 4. Именованный масштаб
+       КАДР:
+         Подпись «в 1 см — 2 км» и шкала-линейка с делениями 0, 2, 4, 6 км.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Часто масштаб пишут словами: в одном сантиметре два километра. Так даже удобнее: сразу умножаем сантиметры на два.</p>
+    <p class="say">Масштаб — это просто пропорция, поэтому все такие задачи решаются умножением или делением.</p>
+    <div class="h" data-at="0+0.2">Именованный <em>масштаб</em></div>
+    <div class="m" style="font-size: 140px; margin-top: 60px" data-at="1">в 1 см — 2 км</div>
+    <svg width="1700" height="198" viewBox="0 0 1200 140" style="margin-top: 70px" data-at="1:в одном">
+      <rect x="20" y="30" width="300" height="30" fill="var(--text-primary)"/><rect x="320" y="30" width="300" height="30" fill="#fff" stroke="var(--text-primary)" stroke-width="3"/>
+      <rect x="620" y="30" width="300" height="30" fill="var(--text-primary)"/>
+      <text x="20" y="110" text-anchor="middle" font-size="34" font-family="monospace">0</text>
+      <text x="320" y="110" text-anchor="middle" font-size="34" font-family="monospace">2</text>
+      <text x="620" y="110" text-anchor="middle" font-size="34" font-family="monospace">4</text>
+      <text x="920" y="110" text-anchor="middle" font-size="34" font-family="monospace">6 км</text>
+    </svg>
+    <div class="odz" data-at="2"><span class="chip green">масштаб — это пропорция</span><span class="note">умножаем или делим</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

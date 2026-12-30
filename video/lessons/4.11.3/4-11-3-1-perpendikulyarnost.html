@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Доказываем перпендикулярность</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Прямая и прямая
+       КАДР:
+         Куб: доказать B₁D ⊥ AC. Проекция B₁D на основание — BD, BD ⊥ AC (диагонали квадрата) → по ТТП B₁D ⊥ AC.
+  -->
+  <section class="scene" data-tail="1">
+    <p class="say">Пункт а задания четырнадцать часто просит доказать перпендикулярность. Удобный путь — теорема о трёх перпендикулярах.</p>
+    <p class="say">Диагональ куба бэ-один-дэ проецируется на основание в диагональ бэ-дэ, а она перпендикулярна а-цэ. Значит, и сама диагональ куба перпендикулярна а-цэ.</p>
+    <div class="h" data-at="0+0.2">Прямая и прямая</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q1"></div>
+      <script>Fig3D('#q1', {w: 800, h: 640}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3'});
+        f.pt('O', [2, 2, 0]);
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .16, w: 0.01, at: '2:основание', under: true});
+        f.seg('B₁', 'D', {color: 'red', w: 6, dash: '16 10', at: '2+0.3'});
+        f.seg('B', 'B₁', {color: 'orange', w: 9, at: '2:проецируется'});
+        f.seg('B', 'D', {color: 'green', w: 6, dash: '16 10', at: '2:основание+0.4'});
+        f.seg('A', 'C', {color: 'blue', w: 6, dash: '16 10', at: '2:перпендикулярна'});
+        f.right('O', 'B', 'C', {size: 24, at: '2:перпендикулярна+0.5'});
+        f.right('B', 'D', 'B₁', {size: 24, at: '2:проецируется+0.5'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:доказать"><div class="label">Задание 14, пункт а</div><div class="m" style="font-size:48px;margin-top:6px">доказать: <span style="color:#ef2c2c">B₁D</span> ⊥ <span class="blue">AC</span></div></div>
+        <div class="card" data-at="1:теорема"><div class="label">ТТП</div><div class="note" style="font-size:30px;color:var(--text-primary)">наклонная ⊥ прямой в плоскости ⇔ её проекция ⊥ этой прямой</div></div>
+        <div class="card" data-at="2:проецируется"><div class="m" style="font-size:40px;margin-top:6px">BB₁ ⊥ (ABC) ⇒ <span style="color:var(--green)">BD</span> — проекция</div><div class="m" style="font-size:40px;margin-top:6px"><span style="color:var(--green)">BD</span> ⊥ <span class="blue">AC</span> (диагонали квадрата)</div></div>
+        <div class="answer" data-at="2:Значит"><span>Итог</span><span class="m">B₁D ⊥ AC</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Прямая и плоскость
+       КАДР:
+         Чтобы доказать a ⊥ α, находим две пересекающиеся прямые в α, перпендикулярные a.
+  -->
+  <section class="scene" data-poster data-tail="1.5">
+    <p class="say">Чтобы доказать, что прямая перпендикулярна плоскости, ищем в плоскости две пересекающиеся прямые, перпендикулярные этой прямой.</p>
+    <div class="h" data-at="0+0.2">Прямая и плоскость</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q2"></div>
+      <script>Fig3D('#q2', {w: 800, h: 660}, f => {
+        const O = [5, 6, 0], T = [5, 6, 6.5];
+        f.para([0, 0, 0], [10, 0, 0], [0, 12, 0], {color: 'green', label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.seg([1, 6, 0], [9.4, 6, 0], {color: 'blue', w: 6, at: '1:две', label: 'b', lpos: 'w', lt: 0});
+        f.seg([3.6, 1.2, 0], [6.5, 11.2, 0], {color: 'blue', w: 6, at: '1:пересекающиеся', label: 'c', lpos: 's', lt: 0});
+        f.seg(O, T, {color: 'red', w: 9, at: '1:прямая', label: 'a', lpos: 'w', lt: .7});
+        f.right(O, [6, 6, 0], T, {size: 34, at: '1:перпендикулярные'});
+        f.right(O, [5.3, 7, 0], T, {size: 34, at: '1:перпендикулярные+0.3'});
+        f.point(O, {r: 10, label: 'O', lpos: [-30, 26], at: '1:пересекающиеся'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:перпендикулярные"><div class="m" style="font-size:50px;margin-top:6px"><span style="color:#ef2c2c">a</span> ⊥ b,  <span style="color:#ef2c2c">a</span> ⊥ c</div><div class="m" style="font-size:44px;margin-top:6px">b ∩ c = O,  b, c ⊂ α</div></div>
+        <div class="card glow" data-at="1:этой"><div class="m" style="font-size:58px;margin-top:6px">⇒ <span style="color:#ef2c2c">a ⊥ α</span></div></div>
+        <div class="card" data-at="1:этой+0.5"><div class="label">Ловушка</div><div class="note" style="font-size:30px;color:var(--text-primary)">одной прямой мало, двух параллельных — тоже: нужны именно пересекающиеся</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Плоскость и плоскость
+       КАДР:
+         α ⊥ β, если α содержит прямую, перпендикулярную β.
+  -->
+  <section class="scene" data-tail="1.5">
+    <p class="say">Для плоскостей: достаточно найти в одной плоскости прямую, перпендикулярную другой.</p>
+    <div class="h" data-at="0+0.2">Плоскость и плоскость</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q3"></div>
+      <script>Fig3D('#q3', {w: 800, h: 660}, f => {
+        const O = [5.5, 6, 0], T = [5.5, 6, 6];
+        f.para([0, 0, 0], [11, 0, 0], [0, 12, 0], {color: 'green', label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.plane([[2, 4, 0], [9, 8, 0], [9, 8, 7.5], [2, 4, 7.5]], {color: 'orange', fillOpacity: .14, w: 2, label: 'β', li: 3, at: '1:одной'});
+        f.seg([2, 4, 0], [9, 8, 0], {color: 'orange', w: 5, at: '1:одной+0.3'});
+        f.seg([7.75, 2.06, 0], [3.25, 9.94, 0], {color: 'blue', w: 5, at: '1:перпендикулярную+0.4', label: 'c', lpos: 's', lt: 0});
+        f.seg(O, T, {color: 'red', w: 9, at: '1:прямую', label: 'm', lpos: 'w', lt: .75});
+        f.right(O, [9, 8, 0], T, {size: 32, at: '1:перпендикулярную'});
+        f.right(O, [7.75, 2.06, 0], T, {size: 32, at: '1:перпендикулярную+0.4'});
+        f.point(O, {r: 10, label: 'O', lpos: [-32, 24], at: '1:прямую'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:прямую"><div class="m" style="font-size:50px;margin-top:6px"><span style="color:#ef2c2c">m</span> ⊂ β,  <span style="color:#ef2c2c">m</span> ⊥ α</div></div>
+        <div class="card glow" data-at="1:другой"><div class="m" style="font-size:58px;margin-top:6px">⇒ β ⊥ α</div></div>
+        <div class="card" data-at="1:другой+0.6"><div class="label">Пример: куб</div><div class="m" style="font-size:36px;margin-top:6px">AA₁ ⊥ (ABC),  AA₁ ⊂ (AA₁C₁)</div><div class="m" style="font-size:36px;margin-top:6px">⇒ (AA₁C₁) ⊥ (ABC)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Оформление
+       КАДР:
+         Цепочка «потому что… следовательно…» в решении.
+  -->
+  <section class="scene" data-tail="3">
+    <p class="say">В решении каждое утверждение обосновывайте ссылкой на теорему — эксперт проверяет логику.</p>
+    <div class="h" data-at="0+0.2">Оформление</div>
+    <div class="row" style="margin-top:24px;gap:50px;align-items:center">
+      <div id="q4"></div>
+      <script>Fig3D('#q4', {w: 600, h: 560}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3'});
+        f.seg('B₁', 'D', {color: 'red', w: 6, dash: '16 10', at: '0+0.5'});
+        f.seg('B', 'B₁', {color: 'orange', w: 9, at: '1:утверждение'});
+        f.seg('B', 'D', {color: 'green', w: 6, dash: '16 10', at: '1:утверждение+0.6'});
+        f.seg('A', 'C', {color: 'blue', w: 6, dash: '16 10', at: '1:обосновывайте+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:16px;">
+        <div class="card" data-at="1:утверждение" style="padding:22px 34px"><div class="m" style="font-size:38px">1) BB₁ ⊥ (ABC)</div><div class="note" style="font-size:28px;margin-top:4px">потому что ABCDA₁B₁C₁D₁ — куб</div></div>
+        <div class="card" data-at="1:утверждение+0.6" style="padding:22px 34px"><div class="m" style="font-size:38px">2) <span style="color:var(--green)">BD</span> — проекция <span style="color:#ef2c2c">B₁D</span> на (ABC)</div><div class="note" style="font-size:28px;margin-top:4px">следовательно, из пункта 1</div></div>
+        <div class="card" data-at="1:обосновывайте+0.4" style="padding:22px 34px"><div class="m" style="font-size:38px">3) <span style="color:var(--green)">BD</span> ⊥ <span class="blue">AC</span></div><div class="note" style="font-size:28px;margin-top:4px">потому что диагонали квадрата перпендикулярны</div></div>
+        <div class="card glow" data-at="1:ссылкой" style="padding:22px 34px"><div class="m" style="font-size:38px">4) <span style="color:#ef2c2c">B₁D</span> ⊥ <span class="blue">AC</span></div><div class="note" style="font-size:28px;margin-top:4px">следовательно, по теореме о трёх перпендикулярах</div></div>
+        <div class="chip" data-at="1:эксперт" style="align-self:flex-start">эксперт проверяет каждый переход</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

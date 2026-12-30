@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Быстрый подбор</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Стандартный вид
+       КАДР:
+         A/x − A/(x + c) = t → Ac / (x(x + c)) = t → x(x + c) = Ac/t.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="x(x + c) = Ac/t.">Вычтем дроби: в числителе останется а на цэ, а в знаменателе — икс на икс плюс цэ. Получаем: икс на икс плюс цэ равно а цэ, делённое на тэ.</p>
+    <div class="h" data-at="0+0.2">Стандартный вид</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column;gap:30px">
+    <div class="m" style="font-size:90px;" data-at="0+0.8">\frac{A}{x} − \frac{A}{x + c} = t</div>
+    <div class="m" style="font-size:90px;" data-at="1+0.5">\frac{Ac}{x(x + c)} = t</div>
+    <div class="card glow" data-at="1+5"><div class="m" style="font-size:100px;">x(x + c) = \frac{Ac}{t}</div></div>
+  </div>
+  </section>
+
+  <!-- 2. Подбор
+       КАДР:
+         Пример 60/x − 60/(x + 10) = 3: x(x + 10) = 200. Ищем два числа с разностью 10 и произведением 200: 10 и 20 → x = 10.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x(x + 10) = 200 ⇒ x = 10.">Это удобно решать подбором. Шестьдесят на десять, делённое на три — двести. Нужны два числа, отличающиеся на десять, с произведением двести. Это десять и двадцать. Икс — десять.</p>
+    <div class="h" data-at="0+0.2">Подбор</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column;gap:30px">
+    <div class="m" style="font-size:72px;" data-at="0+0.6">\frac{60}{x} − \frac{60}{x + 10} = 3</div>
+    <div class="m" style="font-size:80px;" data-at="1+3">x(x + 10) = \frac{60 · 10}{3} = 200</div>
+    <div class="row" style="gap:40px;align-items:center">
+      <div class="card" style="" data-at="1+8"><div class="label">разность 10</div><div class="m" style="font-size:70px;">20 − 10 = 10</div></div>
+      <div class="card" style="" data-at="1+9"><div class="label">произведение 200</div><div class="m" style="font-size:70px;">10 · 20 = 200</div></div>
+    </div>
+    <div class="m" style="font-size:100px;" data-at="1+13">x = <span class="blue">10</span></div>
+  </div>
+  </section>
+
+  <!-- 3. Проверка
+       КАДР:
+         60/10 − 60/20 = 6 − 3 = 3 ✓.
+  -->
+  <section class="scene">
+    <p class="say">Проверка обязательна и занимает секунду: шесть минус три — три. Верно.</p>
+    <div class="h" data-at="0+0.2">Проверка</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column;gap:36px">
+    <div class="m" style="font-size:70px;" data-at="0+0.4">x = 10</div>
+    <div class="m" style="font-size:100px;" data-at="0+1">\frac{60}{10} − \frac{60}{20} = 6 − 3 = <span class="blue">3</span> ✓</div>
+    <div class="chip" data-at="1+1">проверка — секунда</div>
+  </div>
+  </section>
+
+  <!-- 4. Когда не подбирается
+       КАДР:
+         Если произведение «неудобное» — решаем квадратное уравнение через дискриминант.
+  -->
+  <section class="scene">
+    <p class="say">Если подходящие числа не находятся за минуту, просто решите квадратное уравнение через дискриминант.</p>
+    <div class="h" data-at="0+0.2">Когда не подбирается</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column;gap:36px">
+    <div class="row" style="gap:40px;align-items:stretch">
+      <div class="card" style="" data-at="0+0.8"><div class="label">пара чисел находится за минуту</div><div class="note" style="font-size:46px;color:var(--text-primary)">подбор:<br>x(x + c) = Ac/t</div></div>
+      <div class="card" style="" data-at="1+3"><div class="label">не подбирается</div><div class="m" style="font-size:64px;">x^{2} + cx − \frac{Ac}{t} = 0</div><div class="note" style="font-size:46px;color:var(--text-primary)">решаем через дискриминант</div></div>
+    </div>
+    <div class="m" style="font-size:90px;" data-at="1+6">D = b^{2} − 4ac</div>
+  </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

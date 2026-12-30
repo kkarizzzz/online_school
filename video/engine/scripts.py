@@ -256,12 +256,11 @@ def export_stub(lesson, force):
                 sub = f' data-sub="{html.escape(ln["sub"])}"' if ln["sub"] else ""
                 says.append(f'    <p class="say"{sub}>{html.escape(ln["say"], quote=False)}</p>')
             visual = "\n".join(f"         {v}" for v in sc["visual"])
-            head = f'    <div class="eyebrow" data-at="0">Урок {lesson["id"]} · {html.escape(lesson["title"])}</div>' if i == 1 \
-                else f'    <div class="eyebrow" data-at="0">Шаг {i - 1:02d}</div>'
+            # без плашек «Урок …» / «Шаг 01» — стиль, утверждённый на уроке 1.10.2
             parts.append(
                 f"  <!-- {i}. {sc['name']}\n       КАДР:\n{visual}\n  -->\n"
                 f'  <section class="scene"{" data-poster" if i == 2 else ""}>\n'
-                + "\n".join(says) + "\n" + head + "\n"
+                + "\n".join(says) + "\n"
                 f'    <div class="h" data-at="0+0.2">{html.escape(sc["name"])}</div>\n'
                 f"    <!-- TODO: визуал по описанию КАДР, привязка data-at / data-hl к фразам -->\n"
                 f"  </section>\n")
@@ -269,8 +268,8 @@ def export_stub(lesson, force):
             '<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n'
             f"<title>{html.escape(step['title'])}</title>\n"
             '<link rel="stylesheet" href="../../engine/stage.css">\n</head>\n'
-            f'<body data-brand="ЕГЭ · Математика">\n<div id="stage">\n\n' + "\n".join(parts)
-            + '\n</div>\n<script src="../../engine/stage.js"></script>\n</body>\n</html>\n',
+            '<body>\n<div id="stage">\n\n' + "\n".join(parts)
+            + '\n</div>\n<script src="../../engine/figs.js"></script>\n<script src="../../engine/stage.js"></script>\n</body>\n</html>\n',
             encoding="utf-8", newline="\n")
         print(f"  {path.relative_to(ROOT)}")
 

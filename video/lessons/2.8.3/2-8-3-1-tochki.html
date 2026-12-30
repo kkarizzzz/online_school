@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Закрашенные и выколотые</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .cheat { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Строгое неравенство
+       КАДР:
+         (x − 3)/(x + 1) > 0. На прямой точки −1 и 3 — обе выколоты (пустые кружки).
+  -->
+  <section class="scene">
+    <p class="say">Если неравенство строгое — больше или меньше, — нули в ответ не входят: в них выражение равно нулю, а не больше нуля. Все точки выкалываем.</p>
+    <div class="h" data-at="0+0.2">Строгое <em>неравенство</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="0+0.6">\frac{x − 3}{x + 1} &gt; 0</div>
+    <div style="margin-top: 140px" data-at="1:выкалываем">
+      <div class="fig-line" data-from="-4" data-to="6" data-labels="-1,3" data-w="1600" data-crit="-1:o,3:o"></div>
+    </div>
+  </section>
+
+  <!-- 2. Нестрогое неравенство
+       КАДР:
+         (x − 3)/(x + 1) ≥ 0. Точка 3 закрашена (нуль числителя), точка −1 выколота (нуль знаменателя), над ней значок «÷0».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="≥ 0: нули числителя — закрашены.">В нестрогом неравенстве нули числителя закрашиваем: в них выражение равно нулю, а это нам подходит.</p>
+    <p class="say" data-sub="Нули знаменателя — всегда выколоты.">А нули знаменателя выколоты всегда, при любом знаке неравенства: на ноль делить нельзя.</p>
+    <div class="h" data-at="0+0.2">Нестрогое <em>неравенство</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="0+0.6">\frac{x − 3}{x + 1} ≥ 0</div>
+    <div style="margin-top: 140px" data-at="1">
+      <div class="fig-line" data-from="-4" data-to="6" data-labels="-1,3" data-w="1600" data-crit="-1:o,3:c"></div>
+    </div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <span class="chip" style="font-size: 36px; color: var(--primary)" data-at="1:закрашиваем">● 3 — нуль числителя</span>
+      <span class="chip red" style="font-size: 36px" data-at="2">○ −1 — нуль знаменателя</span>
+    </div>
+  </section>
+
+  <!-- 3. Порядок
+       КАДР:
+         Точки 5, −2, 0, 1/2 сортируются и расставляются на прямой слева направо: −2, 0, 1/2, 5.
+  -->
+  <section class="scene">
+    <p class="say">Расставляйте точки строго по возрастанию, слева направо. Масштаб не важен, важен порядок.</p>
+    <div class="h" data-at="0+0.2">По <em>возрастанию</em></div>
+    <div class="row" style="margin-top: 40px; gap: 20px" data-at="0+0.6"><span class="chip" style="font-size: 44px">5</span><span class="chip" style="font-size: 44px">−2</span><span class="chip" style="font-size: 44px">0</span><span class="chip m" style="font-size: 44px">\frac{1}{2}</span></div>
+    <div style="margin-top: 140px" data-at="1">
+      <div class="fig-line" data-from="-4" data-to="7" data-labels="-2,0,5" data-tags="0.5:½" data-w="1600" data-crit="-2:o,0:o,0.5:o,5:o"></div>
+    </div>
+  </section>
+
+  <!-- 4. Шпаргалка
+       КАДР:
+         Таблица: «<, > : все точки ○»; «≤, ≥ : нули числителя ●, нули знаменателя ○».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Запомните: выколотые — все при строгом знаке и знаменатель при любом. Закрашенные — только нули числителя при нестрогом.</p>
+    <div class="h" data-at="0+0.2">Шпаргалка</div>
+    <div class="cheat">
+      <div class="card" data-at="1"><div class="m md">&lt;, &gt;</div><div class="note" style="font-size: 36px">все точки ○</div><div class="fig-line" data-from="-4" data-to="6" data-labels="-1,3" data-w="640" data-crit="-1:o,3:o"></div></div>
+      <div class="card glow" data-at="1:Закрашенные"><div class="m md">≤, ≥</div><div class="note" style="font-size: 36px">нули числителя ●, знаменателя ○</div><div class="fig-line" data-from="-4" data-to="6" data-labels="-1,3" data-w="640" data-crit="-1:o,3:c"></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Фалес и биссектриса</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 50px; }
+  .note { font-size: 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Обобщённая теорема Фалеса
+       КАДР:
+         Две прямые, пересечённые параллельными прямыми: отрезки на одной стороне пропорциональны отрезкам на другой. a₁/a₂ = b₁/b₂.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a₁ : a₂ = b₁ : b₂.">Параллельные прямые, пересекающие стороны угла, отсекают на них пропорциональные отрезки. Это обобщённая теорема Фалеса.</p>
+    <div class="h" data-at="0+0.2">Обобщённая теорема Фалеса</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="1008" height="728" viewBox="0 0 1008 728">
+        <line x1="60" y1="625" x2="948" y2="625" stroke="var(--text-primary)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="60" y1="625" x2="897" y2="103" stroke="var(--text-primary)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="254" y1="658" x2="272" y2="469" stroke="#6c7077" stroke-width="4" stroke-linecap="round" data-at="0+0.6"/>
+        <line x1="449" y1="691" x2="483" y2="312" stroke="#6c7077" stroke-width="4" stroke-linecap="round" data-at="1:Параллельные"/>
+        <line x1="740" y1="740" x2="800" y2="76" stroke="#6c7077" stroke-width="4" stroke-linecap="round" data-at="1:пересекающие"/>
+        <line x1="257" y1="625" x2="455" y2="625" stroke="var(--primary)" stroke-width="9" stroke-linecap="round" data-at="1:пропорциональные"/>
+        <line x1="455" y1="625" x2="751" y2="625" stroke="var(--primary)" stroke-width="9" stroke-linecap="round" data-at="1:пропорциональные+0.4"/>
+        <line x1="269" y1="495" x2="478" y2="364" stroke="var(--green)" stroke-width="9" stroke-linecap="round" data-at="1:пропорциональные"/>
+        <line x1="478" y1="364" x2="792" y2="168" stroke="var(--green)" stroke-width="9" stroke-linecap="round" data-at="1:пропорциональные+0.4"/>
+        <text x="356" y="674" text-anchor="middle" fill="var(--primary)" data-at="1:пропорциональные">a₁</text>
+        <text x="603" y="674" text-anchor="middle" fill="var(--primary)" data-at="1:пропорциональные+0.4">a₂</text>
+        <text x="359" y="414" text-anchor="middle" fill="var(--green)" data-at="1:пропорциональные">b₁</text>
+        <text x="620" y="251" text-anchor="middle" fill="var(--green)" data-at="1:пропорциональные+0.4">b₂</text>
+        <circle cx="60" cy="625" r="8" fill="var(--text-primary)"/>
+        <text x="27" y="650" text-anchor="middle">O</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 96px" data-at="1:отсекают" data-fx="write">\frac{a_{1}}{a_{2}} = \frac{b_{1}}{b_{2}}</div>
+        <div class="note" data-at="1:отсекают">параллельные прямые режут<br>стороны угла пропорционально</div>
+        <div class="chip blue" data-at="1:обобщённая">обобщённая теорема Фалеса</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Биссектриса
+       КАДР:
+         Треугольник ABC, биссектриса AL: BL/LC = AB/AC.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="BL : LC = AB : AC.">Биссектриса делит противоположную сторону в отношении прилежащих сторон. Это частый инструмент в задании восемнадцать.</p>
+    <div class="h" data-at="0+0.2">Биссектриса</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="1008" height="728" viewBox="0 0 1008 728">
+        <polygon points="304,127 60,601 948,601" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="304" y1="127" x2="415" y2="601" stroke="#e9a23b" stroke-width="6" stroke-linecap="round" data-at="0+0.5"/>
+        <path d="M 304 127 L 276 182 A 62 62 0 0 0 318 188 Z" fill="#e9a23b" fill-opacity=".5" data-at="0+0.5" data-fx="fade"/>
+        <path d="M 304 127 L 320 195 A 70 70 0 0 0 361 169 Z" fill="#e9a23b" fill-opacity=".5" data-at="0+0.5" data-fx="fade"/>
+        <line x1="60" y1="601" x2="415" y2="601" stroke="var(--primary)" stroke-width="9" stroke-linecap="round" data-at="1:противоположную"/>
+        <line x1="415" y1="601" x2="948" y2="601" stroke="var(--green)" stroke-width="9" stroke-linecap="round" data-at="1:противоположную+0.3"/>
+        <line x1="304" y1="127" x2="60" y2="601" stroke="var(--primary)" stroke-width="9" stroke-linecap="round" data-at="1:прилежащих"/>
+        <line x1="304" y1="127" x2="948" y2="601" stroke="var(--green)" stroke-width="9" stroke-linecap="round" data-at="1:прилежащих+0.3"/>
+        <text x="304" y="108" text-anchor="middle">A</text>
+        <text x="28" y="628" text-anchor="middle">B</text>
+        <text x="980" y="628" text-anchor="middle">C</text>
+        <text x="415" y="650" text-anchor="middle" data-at="0+0.5">L</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 96px" data-at="1:отношении" data-fx="write">\frac{BL}{LC} = \frac{AB}{AC}</div>
+        <div class="note" data-at="1:прилежащих">отрезки стороны относятся<br>как прилежащие стороны</div>
+        <div class="chip green" data-at="1:восемнадцать">часто нужно в задании 18</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         AB = 6, AC = 9, BC = 10: BL : LC = 2 : 3 → BL = 4, LC = 6.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="BL = 4, LC = 6.">Пример: стороны шесть и девять, третья сторона десять. Биссектриса делит её в отношении два к трём: на четыре и шесть.</p>
+    <p class="say">Если же биссектриса внешнего угла, отношение то же, но точка лежит на продолжении стороны.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="1008" height="728" viewBox="0 0 1008 728">
+        <polygon points="461,215 280,566 938,566" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="461" y1="215" x2="543" y2="566" stroke="#e9a23b" stroke-width="6" stroke-linecap="round" data-at="0+0.5"/>
+        <path d="M 461 215 L 433 270 A 62 62 0 0 0 475 275 Z" fill="#e9a23b" fill-opacity=".5" data-at="0+0.5" data-fx="fade"/>
+        <path d="M 461 215 L 477 283 A 70 70 0 0 0 518 256 Z" fill="#e9a23b" fill-opacity=".5" data-at="0+0.5" data-fx="fade"/>
+        <line x1="461" y1="215" x2="244" y2="266" stroke="var(--dark-red)" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10" data-at="2:внешнего" data-fx="fade"/>
+        <line x1="280" y1="566" x2="70" y2="566" stroke="#6c7077" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10" data-at="2:продолжении" data-fx="fade"/>
+        <text x="461" y="196" text-anchor="middle">A</text>
+        <text x="262" y="612" text-anchor="middle">B</text>
+        <text x="970" y="593" text-anchor="middle">C</text>
+        <text x="543" y="615" text-anchor="middle" data-at="0+0.5">L</text>
+        <text x="338" y="396" text-anchor="middle" fill="var(--primary)" font-style="normal" data-at="0+0.8">6</text>
+        <text x="729" y="388" text-anchor="middle" fill="var(--green)" font-style="normal" data-at="0+0.8">9</text>
+        <text x="412" y="615" text-anchor="middle" fill="var(--primary)" font-style="normal" data-at="1:на четыре">4</text>
+        <text x="741" y="615" text-anchor="middle" fill="var(--green)" font-style="normal" data-at="1:и шесть">6</text>
+        <text x="70" y="615" text-anchor="middle" fill="var(--dark-red)" font-style="normal" data-at="2:продолжении">← L′</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="step" data-at="1:отношении"><span class="m" style="font-size: 64px">BL : LC = 6 : 9 = 2 : 3</span></div>
+        <div class="step" data-at="1:на четыре"><span class="m" style="font-size: 64px">BL = 10 · \frac{2}{5} = <span class="hl" data-hl="1:четыре">4</span></span></div>
+        <div class="step" data-at="1:и шесть"><span class="m" style="font-size: 64px">LC = 10 − 4 = <span class="hl" data-hl="1:шесть">6</span></span></div>
+        <div class="card" data-at="2:внешнего" style="padding: 22px 30px"><div class="note" style="color: var(--dark-red)">внешняя биссектриса: L′ на продолжении</div><div class="m" style="font-size: 54px">L′B : L′C = AB : AC</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

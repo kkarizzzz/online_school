@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Прибыль и расход</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Ценник с бегунком: цена растёт — продаж меньше, цена падает — продаж больше, но выручка тоже падает.
+  -->
+  <section class="scene">
+    <p class="say">Дорого — покупают мало, дёшево — зарабатываем мало. Где оптимальная цена? Производная отвечает точно.</p>
+    <div class="h" data-at="0+0.2">Крючок</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="860" height="640" viewBox="0 0 860 640" style="overflow: visible"><rect x="40" y="20" width="780" height="130" rx="20" fill="#fff" stroke="var(--text-primary)" stroke-width="5"/><text x="80" y="100" font-size="40" font-weight="700" fill="#6c7077" text-anchor="start" >ЦЕНА</text><line x1="330" y1="85" x2="760" y2="85" stroke="#c4c8d0" stroke-width="12" stroke-linecap="round"/><circle cx="520" cy="85" r="26" fill="var(--primary)"/><g data-at="1:Дорого"><text x="430" y="215" font-size="38" font-weight="700" fill="var(--dark-red)" text-anchor="middle" >цена ↑ → продаж меньше</text></g><g data-at="1:дёшево"><text x="430" y="270" font-size="38" font-weight="700" fill="var(--dark-red)" text-anchor="middle" >цена ↓ → выручка меньше</text></g><g transform="translate(150,330)"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="230" x2="560" y2="230"/><line x1="0" y1="0" x2="0" y2="230"/></g><path d="M44.8,385.5 L52.6,364.7 L60.5,344.6 L68.3,325.2 L76.2,306.5 L84.0,288.5 L91.8,271.2 L99.7,254.6 L107.5,238.8 L115.4,223.6 L123.2,209.1 L131.0,195.4 L138.9,182.3 L146.7,170.0 L154.6,158.3 L162.4,147.4 L170.2,137.1 L178.1,127.6 L185.9,118.8 L193.8,110.7 L201.6,103.3 L209.4,96.6 L217.3,90.6 L225.1,85.3 L233.0,80.7 L240.8,76.8 L248.6,73.6 L256.5,71.2 L264.3,69.4 L272.2,68.4 L280.0,68.0 L287.8,68.4 L295.7,69.4 L303.5,71.2 L311.4,73.6 L319.2,76.8 L327.0,80.7 L334.9,85.3 L342.7,90.6 L350.6,96.6 L358.4,103.3 L366.2,110.7 L374.1,118.8 L381.9,127.6 L389.8,137.1 L397.6,147.4 L405.4,158.3 L413.3,170.0 L421.1,182.3 L429.0,195.4 L436.8,209.1 L444.6,223.6 L452.5,238.8 L460.3,254.6 L468.2,271.2 L476.0,288.5 L483.8,306.5 L491.7,325.2 L499.5,344.6 L507.4,364.7 L515.2,385.5" fill="none" stroke="var(--primary)" stroke-width="6"/><g data-at="1:Производная"><circle cx="280" cy="68" r="15" fill="var(--green)"/><text x="280" y="40" font-size="32" font-weight="700" fill="var(--green)" text-anchor="middle" >оптимальная цена</text></g></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card glow" data-at="1:Где"><div class="label">вопрос</div><div class="note" style="font-size:56px;color:var(--text-primary)">Где оптимальная<br>цена?</div></div></div></div>
+  </section>
+
+  <!-- 2. Прибыль
+       КАДР:
+         Π(x) = (x − c)·q(x), q(x) = a − bx.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="Π(x) = (x − c)(a − bx).">Прибыль равна прибыли с одной штуки, умноженной на число проданных штук. Прибыль с одной штуки — цена минус себестоимость.</p>
+    <p class="say">Это квадратичная функция с ветвями вниз. Её максимум находится там, где производная равна нулю.</p>
+    <div class="h" data-at="0+0.2">Прибыль</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="820" height="580" viewBox="0 0 820 580" style="overflow: visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="500" x2="820" y2="500"/><line x1="50" y1="0" x2="50" y2="580"/></g><text x="796" y="536" font-size="28" font-weight="400" fill="#6c7077" text-anchor="middle" >x</text><text x="66" y="26" font-size="28" font-weight="400" fill="#6c7077" text-anchor="start" >Π</text><path d="M195.4,545.0 L202.3,523.4 L209.2,502.4 L216.1,482.0 L223.0,462.2 L229.8,442.9 L236.7,424.3 L243.6,406.3 L250.5,388.8 L257.4,371.9 L264.2,355.7 L271.1,340.0 L278.0,324.9 L284.9,310.4 L291.8,296.5 L298.6,283.2 L305.5,270.5 L312.4,258.3 L319.3,246.8 L326.2,235.9 L333.0,225.5 L339.9,215.7 L346.8,206.6 L353.7,198.0 L360.6,190.0 L367.4,182.6 L374.3,175.8 L381.2,169.6 L388.1,164.0 L395.0,158.9 L401.8,154.5 L408.7,150.7 L415.6,147.4 L422.5,144.7 L429.4,142.7 L436.2,141.2 L443.1,140.3 L450.0,140.0 L456.9,140.3 L463.8,141.2 L470.6,142.7 L477.5,144.7 L484.4,147.4 L491.3,150.7 L498.2,154.5 L505.0,158.9 L511.9,164.0 L518.8,169.6 L525.7,175.8 L532.6,182.6 L539.4,190.0 L546.3,198.0 L553.2,206.6 L560.1,215.7 L567.0,225.5 L573.8,235.9 L580.7,246.8 L587.6,258.3 L594.5,270.5 L601.4,283.2 L608.2,296.5 L615.1,310.4 L622.0,324.9 L628.9,340.0 L635.8,355.7 L642.6,371.9 L649.5,388.8 L656.4,406.3 L663.3,424.3 L670.2,442.9 L677.0,462.2 L683.9,482.0 L690.8,502.4 L697.7,523.4 L704.6,545.0" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><g data-at="2"><line x1="450" y1="140" x2="450" y2="500" stroke="#9aa0aa" stroke-width="4" stroke-dasharray="14 10"/><circle cx="450" cy="140" r="15" fill="var(--green)"/><text x="450" y="546" font-size="34" font-weight="700" fill="var(--green)" text-anchor="middle" >Π′(x) = 0</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card" data-at="1"><div class="label">прибыль = прибыль с штуки × число штук</div><div class="m" style="font-size:80px">Π(x) = <span class="blue">(x − c)</span>(a − bx)</div></div><div style="display:flex;gap:24px" data-at="1:Прибыль с одной"><div class="chip">x − c: цена минус себестоимость</div><div class="chip">q = a − bx: продано</div></div><div class="note" data-at="2" style="font-size:46px;color:var(--text-primary)">квадратичная, ветви <b>вниз</b> →<br>максимум там, где <b>Π′ = 0</b></div></div></div>
+  </section>
+
+  <!-- 3. Затраты на весь путь
+       КАДР:
+         q(v) = a + bv² литров в час, время S/v, Q(v) = S(a/v + bv).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="Q(v) = (a + bv²)·S/v.">Расход топлива в час растёт со скоростью, но чем быстрее едешь, тем меньше времени в пути.</p>
+    <p class="say" data-sub="v = √(a/b).">Производная обнуляется, когда скорость равна корню из а, делённого на бэ. Это и есть самая экономная скорость.</p>
+    <div class="h" data-at="0+0.2">Затраты на весь путь</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="820" height="580" viewBox="0 0 820 580" style="overflow: visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="520" x2="820" y2="520"/><line x1="50" y1="0" x2="50" y2="580"/></g><text x="796" y="556" font-size="28" font-weight="400" fill="#6c7077" text-anchor="middle" >v</text><text x="66" y="26" font-size="28" font-weight="400" fill="#6c7077" text-anchor="start" >Q</text><path d="M89.0,151.9 L95.8,203.7 L102.5,241.8 L109.3,270.8 L116.0,293.7 L122.8,312.0 L129.6,327.0 L136.3,339.4 L143.1,349.8 L149.8,358.6 L156.6,366.2 L163.4,372.6 L170.1,378.2 L176.9,383.0 L183.6,387.2 L190.4,390.8 L197.2,394.0 L203.9,396.8 L210.7,399.2 L217.4,401.4 L224.2,403.2 L231.0,404.8 L237.7,406.2 L244.5,407.4 L251.2,408.4 L258.0,409.3 L264.8,410.0 L271.5,410.6 L278.3,411.1 L285.0,411.4 L291.8,411.7 L298.6,411.9 L305.3,412.0 L312.1,412.0 L318.8,411.9 L325.6,411.8 L332.4,411.6 L339.1,411.4 L345.9,411.1 L352.6,410.8 L359.4,410.4 L366.2,409.9 L372.9,409.5 L379.7,408.9 L386.4,408.4 L393.2,407.8 L400.0,407.2 L406.7,406.6 L413.5,405.9 L420.2,405.2 L427.0,404.5 L433.8,403.7 L440.5,402.9 L447.3,402.1 L454.0,401.3 L460.8,400.5 L467.6,399.7 L474.3,398.8 L481.1,397.9 L487.8,397.0 L494.6,396.1 L501.4,395.2 L508.1,394.2 L514.9,393.2 L521.6,392.3 L528.4,391.3 L535.2,390.3 L541.9,389.3 L548.7,388.3 L555.4,387.2 L562.2,386.2 L569.0,385.2 L575.7,384.1 L582.5,383.0 L589.2,382.0 L596.0,380.9 L602.8,379.8 L609.5,378.7 L616.3,377.6 L623.0,376.5 L629.8,375.4 L636.6,374.2 L643.3,373.1 L650.1,372.0 L656.8,370.8 L663.6,369.7 L670.4,368.5 L677.1,367.4 L683.9,366.2 L690.6,365.0 L697.4,363.9 L704.2,362.7 L710.9,361.5 L717.7,360.3 L724.4,359.1 L731.2,357.9 L738.0,356.7 L744.7,355.5 L751.5,354.3 L758.2,353.1 L765.0,351.9" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><g data-at="2"><line x1="310" y1="412.0" x2="310" y2="520" stroke="#9aa0aa" stroke-width="4" stroke-dasharray="14 10"/><circle cx="310" cy="412.0" r="15" fill="var(--green)"/><text x="310" y="566" font-size="34" font-weight="700" fill="var(--green)" text-anchor="middle" >самая экономная</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card" data-at="1"><div class="label">расход в час · время в пути</div><div class="m" style="font-size:66px">q(v) = a + bv^{2},   t = \frac{S}{v}</div></div><div class="m" style="font-size:70px" data-at="1:Расход">Q(v) = S(\frac{a}{v} + bv)</div><div class="card glow" data-at="2"><div class="label">Q′(v) = 0</div><div class="m" style="font-size:84px">v = √(\frac{a}{b})</div></div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

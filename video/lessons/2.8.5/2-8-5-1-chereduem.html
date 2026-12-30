@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Чередование и «петелька»</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Чередование
+       КАДР:
+         (x + 2)(x − 1)(x − 4): точки −2, 1, 4. Справа «+», затем знаки прыгают через каждую точку: −, +, −. Анимация «змейки» справа налево.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="+ справа, далее − , + , − .">Если каждая скобка встречается один раз, знаки просто чередуются. Ставим плюс справа и, проходя каждую точку, меняем знак.</p>
+    <div class="h" data-at="0+0.2">Чередование</div>
+    <div class="m" style="font-size: 90px; margin-top: 20px" data-at="0+0.6">(x + 2)(x − 1)(x − 4)</div>
+    <div style="margin-top: 160px" data-at="0+0.6">
+      <div class="fig-line" data-from="-5" data-to="7" data-labels="-2,1,4" data-w="1600" data-crit="-2:o,1:o,4:o" data-signs="-,+,-,+" data-signs-at="1:Ставим"></div>
+    </div>
+  </section>
+
+  <!-- 2. Чётная кратность
+       КАДР:
+         (x − 3)²(x + 1): у точки 3 рисуется «петелька» — знак не меняется: справа +, между −1 и 3 тоже +, левее −1 — −.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(x − 3)² ≥ 0.">А что если скобка в квадрате? Икс минус три в квадрате всегда неотрицательна, поэтому при переходе через тройку знак не меняется.</p>
+    <p class="say">На схеме рисуют петельку: знак слева от точки такой же, как справа.</p>
+    <div class="h" data-at="0+0.2">Чётная <em>кратность</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 20px" data-at="0+0.6"><span class="hl b" data-hl="1">(x − 3)^{2}</span>(x + 1)</div>
+    <div style="margin-top: 170px" data-at="0+0.6">
+      <div class="fig-line" data-from="-4" data-to="6" data-labels="-1,3" data-w="1600" data-crit="-1:o,3:o" data-signs="-,+,+" data-loops="3" data-signs-at="1:не меняется"></div>
+    </div>
+    <div class="row" style="margin-top: 40px"><span class="chip" style="font-size: 36px" data-at="2">«петелька» у точки 3 — знак сохраняется</span></div>
+  </section>
+
+  <!-- 3. Правило
+       КАДР:
+         Карточка: «кратность нечётная (1, 3, 5) — знак меняется; чётная (2, 4) — сохраняется».
+  -->
+  <section class="scene">
+    <p class="say">Кратность — это сколько раз скобка встречается. Если нечётное число раз, знак меняется, если чётное — сохраняется.</p>
+    <div class="h" data-at="0+0.2">Правило</div>
+    <div class="r2">
+      <div class="card" data-at="1:нечётное"><div class="label">кратность 1, 3, 5…</div><div class="m md">(x − 1), (x − 1)^{3}</div><div class="note" style="font-size: 38px; color: var(--text-primary)">знак меняется</div></div>
+      <div class="card glow" data-at="1:если чётное"><div class="label">кратность 2, 4…</div><div class="m md">(x − 1)^{2}, (x − 1)^{4}</div><div class="note" style="font-size: 38px; color: var(--text-primary)">знак сохраняется</div></div>
+    </div>
+    <div style="margin-top: 120px" data-at="1:если чётное"><div class="fig-line" data-from="-4" data-to="6" data-labels="-1,3" data-w="1600" data-crit="-1:o,3:o" data-signs="-,+,+" data-loops="3"></div></div>
+  </section>
+
+  <!-- 4. Ловушка с точкой
+       КАДР:
+         (x − 3)²(x + 1) > 0 → (−1; 3) ∪ (3; +∞) — тройка выколота. При ≥ 0: [−1; +∞) — тройка включена.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(x − 3)²(x + 1) &gt; 0 ⇒ (−1; 3) ∪ (3; +∞).">С чётными корнями будьте внимательны в ответе. Для «больше нуля» тройка выпадает: там выражение равно нулю.</p>
+    <p class="say" data-sub="(x − 3)²(x + 1) ≤ 0 ⇒ (−∞; −1] ∪ {3}.">А для «меньше или равно нулю» одинокая точка три как раз войдёт в ответ, её легко потерять.</p>
+    <div class="h" data-at="0+0.2">Не потеряйте <em>точку</em></div>
+    <div class="card" style="margin-top: 40px" data-at="1"><div class="m md">(x − 3)^{2}(x + 1) &gt; 0 &nbsp;⇒&nbsp; <span class="blue">(−1; 3) ∪ (3; +∞)</span></div></div>
+    <div class="card glow" style="margin-top: 30px" data-at="2"><div class="m md">(x − 3)^{2}(x + 1) ≤ 0 &nbsp;⇒&nbsp; <span class="blue">(−∞; −1] ∪ <span class="hl b" data-hl="2:одинокая">{3}</span></span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

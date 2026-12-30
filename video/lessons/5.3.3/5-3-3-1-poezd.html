@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>У поезда есть длина</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Мимо столба
+       КАДР:
+         Поезд длиной L проезжает мимо столба: от момента, когда столб у головы, до момента, когда он у хвоста. Путь = длина поезда.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S = L_поезда.">Поезд проезжает мимо столба. Сколько он проходит? Ровно свою длину: от момента, когда столб поравнялся с локомотивом, до момента, когда он у последнего вагона.</p>
+    <div class="h" data-at="0+0.2">Мимо столба</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <svg width="1500" height="420" viewBox="0 0 1500 420" style="overflow:visible" data-at="1"><g data-at="1"><rect x="100" y="60" width="700" height="70" rx="14" fill="#1219F3"/><text x="450.0" y="107" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">поезд L</text><rect x="124" y="130" width="12" height="110" fill="#ef2c2c"/><text x="150" y="195" text-anchor="start" font-size="30" font-weight="700" fill="#ef2c2c">столб</text></g><g data-at="1:последнего"><rect x="740" y="220" width="700" height="70" rx="14" fill="#6c7077"/><text x="1090.0" y="267" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">поезд L</text><rect x="764" y="290" width="12" height="110" fill="#ef2c2c"/><text x="790" y="360" text-anchor="start" font-size="30" font-weight="700" fill="#ef2c2c">столб</text><line x1="100" y1="255" x2="702" y2="255" stroke="#007c49" stroke-width="8" stroke-linecap="round"/><path d="M720,255 L694,239 L694,271 Z" fill="#007c49"/></g><g data-at="1:Ровно"><path d="M100,350 L100,372 L740,372 L740,350" fill="none" stroke="#1219F3" stroke-width="5"/><text x="420.0" y="418" text-anchor="middle" font-size="40" font-weight="700" fill="#1219F3">путь = L</text></g></svg>
+      <div class="m" style="font-size:100px" data-at="1:Ровно свою длину">S = <span class="blue">L</span><sub>поезда</sub></div>
+    </div>
+  </section>
+
+  <!-- 2. Мимо платформы
+       КАДР:
+         Поезд проезжает платформу длиной P: путь головы = L + P.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="S = L + P.">Мимо платформы поезд проходит свою длину плюс длину платформы.</p>
+    <p class="say" data-sub="(400 + 200) : 20 = 30 с.">Например, поезд длиной четыреста метров со скоростью двадцать метров в секунду проходит платформу в двести метров за тридцать секунд.</p>
+    <div class="h" data-at="0+0.2">Мимо платформы</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <svg width="1500" height="330" viewBox="0 0 1500 330" style="overflow:visible" data-at="1"><rect x="520" y="170" width="500" height="34" rx="6" fill="#6c7077"/><text x="770" y="196" text-anchor="middle" font-size="26" fill="#fff" font-weight="700">платформа P</text><rect x="0" y="95" width="500" height="70" rx="14" fill="#1219F3"/><text x="250.0" y="142" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">поезд L</text><g data-at="1:плюс"><line x1="20" y1="60" x2="1002" y2="60" stroke="#007c49" stroke-width="8" stroke-linecap="round"/><path d="M1020,60 L994,44 L994,76 Z" fill="#007c49"/><path d="M0,215 L0,237 L1020,237 L1020,215" fill="none" stroke="#1219F3" stroke-width="5"/><text x="510.0" y="283" text-anchor="middle" font-size="40" font-weight="700" fill="#1219F3">путь головы = L + P</text></g></svg>
+      <div class="m" style="font-size:100px" data-at="1:плюс длину">S = <span class="blue">L + P</span></div>
+      <div class="card glow" style="" data-at="2:Например"><div class="label">400 м, 20 м/с, платформа 200 м</div><div class="m" style="font-size:80px">(400 + 200) : 20 = <span class="blue">30</span> с</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Встречный поезд
+       КАДР:
+         Два поезда навстречу: путь = L₁ + L₂, скорость = v₁ + v₂. Пассажир в окне — отдельный случай: путь = длина встречного.
+  -->
+  <section class="scene">
+    <p class="say">Когда поезда встречаются, нужно пройти сумму их длин, а скорость — скорость сближения.</p>
+    <p class="say">Если же пассажир смотрит в окно на встречный поезд, путь — длина встречного поезда, а скорость — сумма скоростей.</p>
+    <div class="h" data-at="0+0.2">Встречный поезд</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px">
+      <div class="card glow" style="" data-at="1:встречаются"><div class="label">два поезда навстречу</div><div class="m" style="font-size:70px">S = L₁ + L₂<br>v = v₁ + v₂</div></div>
+      <div class="card" style="" data-at="2:пассажир"><div class="label">пассажир в окне</div><div class="m" style="font-size:70px">S = L<sub>встречного</sub><br>v = v₁ + v₂</div></div>
+    </div><div style="display:flex;justify-content:center;margin-top:40px"><svg width="1500" height="320" viewBox="0 0 1500 320" style="overflow:visible"><g data-at="1:встречаются"><rect x="60" y="20" width="520" height="70" rx="14" fill="#1219F3"/><text x="320.0" y="67" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">L₁</text><line x1="60" y1="125" x2="622" y2="125" stroke="#007c49" stroke-width="8" stroke-linecap="round"/><path d="M640,125 L614,109 L614,141 Z" fill="#007c49"/><rect x="920" y="20" width="520" height="70" rx="14" fill="#ef2c2c"/><text x="1180.0" y="67" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">L₂</text><line x1="1440" y1="125" x2="898" y2="125" stroke="#007c49" stroke-width="8" stroke-linecap="round"/><path d="M880,125 L906,109 L906,141 Z" fill="#007c49"/></g><g data-at="2:пассажир"><rect x="60" y="190" width="520" height="70" rx="14" fill="#1219F3"/><rect x="440" y="205" width="60" height="40" rx="6" fill="#fff"/><circle cx="470" cy="222" r="9" fill="#FC836D"/><rect x="920" y="190" width="520" height="70" rx="14" fill="#ef2c2c"/><text x="1180.0" y="237" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">L встречного</text><line x1="600" y1="225" x2="682" y2="225" stroke="#007c49" stroke-width="8" stroke-linecap="round"/><path d="M700,225 L674,209 L674,241 Z" fill="#007c49"/><line x1="898" y1="225" x2="816" y2="225" stroke="#007c49" stroke-width="8" stroke-linecap="round"/><path d="M798,225 L824,209 L824,241 Z" fill="#007c49"/></g></svg></div>
+  </section>
+
+  <!-- 4. Единицы
+       КАДР:
+         Предупреждение: «км/ч → м/с : 3,6, длины в метрах».
+  -->
+  <section class="scene">
+    <p class="say">Длины обычно в метрах, а скорости в километрах в час. Переведите скорость в метры в секунду — разделите на три и шесть десятых.</p>
+    <div class="h" data-at="0+0.2">Единицы</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <div class="m" style="font-size:120px" data-at="1:скорость">км/ч <span class="blue">: 3,6</span> → м/с</div>
+      <div class="chip" style="font-size:48px" data-at="1:Длины">длины — в метрах</div>
+      <div class="m" style="font-size:80px" data-at="1:три и шесть десятых"><span class="hl" data-hl="1:три и шесть десятых">72 : 3,6 = 20</span> м/с</div><div style="display:flex;justify-content:center"><svg width="1500" height="200" viewBox="0 0 1500 200" style="overflow:visible" data-at="1:скорость"><rect x="200" y="40" width="360" height="110" rx="22" fill="#fff" stroke="#EBEBEB" stroke-width="3"/><text x="380" y="110" text-anchor="middle" font-size="48" font-weight="700" fill="#171819">72 км/ч</text><g data-at="1:три"><line x1="580" y1="110" x2="902" y2="110" stroke="#1219F3" stroke-width="8" stroke-linecap="round"/><path d="M920,110 L894,94 L894,126 Z" fill="#1219F3"/><text x="750" y="75" text-anchor="middle" font-size="40" font-weight="700" fill="#1219F3">: 3,6</text></g><rect x="940" y="40" width="360" height="110" rx="22" fill="#C8F8E4"/><text x="1120" y="110" text-anchor="middle" font-size="48" font-weight="700" fill="#007c49">20 м/с</text><text x="750" y="190" text-anchor="middle" font-size="30" fill="#6c7077">1 км/ч = 1000 м : 3600 с</text></svg></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

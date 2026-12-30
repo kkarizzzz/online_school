@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Половина гипотенузы</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Свойство
+       КАДР:
+         Прямоугольный треугольник ABC, ∠C = 90°, медиана CM к гипотенузе. Отрезки MA, MB, MC подсвечены одинаковыми штрихами.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="CM = AB/2.">Медиана, проведённая к гипотенузе, равна половине гипотенузы.</p>
+    <p class="say">Значит, середина гипотенузы находится на одинаковом расстоянии от всех трёх вершин.</p>
+    <div class="h" data-at="0+0.2">Медиана <em>к гипотенузе</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="860" height="560" viewBox="0 0 860 560">
+        <!-- C(200,460) прямой, A(200,140), B(740,460); M(470,300) -->
+        <polygon points="200,140 200,460 740,460" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 200 425 L 235 425 L 235 460" fill="none" stroke="var(--text-primary)" stroke-width="4"/>
+        <line x1="200" y1="460" x2="470" y2="300" stroke="var(--dark-red)" stroke-width="6" data-at="1"/>
+        <g stroke="var(--dark-red)" stroke-width="5" data-at="2">
+          <line x1="326" y1="208" x2="344" y2="232"/><line x1="596" y1="368" x2="614" y2="392"/><line x1="325" y1="372" x2="345" y2="388"/>
+        </g>
+        <circle cx="470" cy="300" r="10" fill="var(--dark-red)"/>
+        <text x="150" y="140">A</text><text x="150" y="510">C</text><text x="750" y="510">B</text><text x="480" y="285">M</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 100px" data-at="1">CM = \frac{AB}{2}</div>
+        <div class="m" style="font-size: 70px" data-at="2">MA = MB = MC</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Почему
+       КАДР:
+         Достраиваем треугольник до прямоугольника ACBD; диагонали равны и делятся пополам — CM половина диагонали CD = AB.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Достроим треугольник до прямоугольника. Его диагонали равны и делятся точкой пересечения пополам. Медиана — половина одной диагонали, а гипотенуза — другая диагональ.</p>
+    <div class="h" data-at="0+0.2">Почему</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+    <svg class="geo" width="1000" height="560" viewBox="0 0 1000 560">
+      <polygon points="200,140 200,460 740,460" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="200,140 740,140 740,460" fill="none" stroke="var(--text-secondary)" stroke-width="4" stroke-dasharray="14 10" data-at="1:Достроим"/>
+      <line x1="200" y1="140" x2="740" y2="460" stroke="var(--primary)" stroke-width="6" data-at="1:диагонали"/>
+      <line x1="200" y1="460" x2="740" y2="140" stroke="var(--dark-red)" stroke-width="6" data-at="1:диагонали"/>
+      <text x="150" y="140">A</text><text x="150" y="510">C</text><text x="750" y="510">B</text><text x="750" y="140">D</text><text x="455" y="280">M</text>
+    </svg>
+    <div class="col" style="gap: 24px">
+      <div class="card" data-at="1:диагонали"><div class="m md">AB = CD</div></div>
+      <div class="card" data-at="1:пополам"><div class="m md">CM = \frac{CD}{2}</div></div>
+      <div class="card glow" data-at="1:Медиана"><div class="m md">CM = \frac{AB}{2}</div></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- 3. Окружность
+       КАДР:
+         Окружность с центром M проходит через A, B и C. Гипотенуза — диаметр.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="R = c/2.">Поэтому середина гипотенузы — центр описанной окружности, а гипотенуза — её диаметр. Радиус равен половине гипотенузы.</p>
+    <div class="h" data-at="0+0.2">Описанная <em>окружность</em></div>
+    <div class="row" style="margin-top: 0; gap: 60px; align-items: center">
+      <svg class="geo" width="860" height="700" viewBox="0 0 860 700" style="margin-top: 30px">
+        <circle cx="470" cy="330" r="315" fill="none" stroke="var(--green)" stroke-width="5" data-at="1"/>
+        <polygon points="200,170 200,490 740,490" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="200" y1="170" x2="740" y2="490" stroke="var(--dark-red)" stroke-width="7" data-at="1:диаметр"/>
+        <circle cx="470" cy="330" r="10" fill="var(--green)"/>
+        <text x="150" y="170">A</text><text x="150" y="540">C</text><text x="750" y="540">B</text><text x="480" y="315">M</text>
+      </svg>
+      <div class="m" style="font-size: 100px" data-at="1:Радиус">R = \frac{c}{2}</div>
+    </div>
+  </section>
+
+  <!-- 4. Следствие
+       КАДР:
+         Медиана делит прямоугольный треугольник на два равнобедренных.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">И ещё: медиана делит прямоугольный треугольник на два равнобедренных. Это помогает находить углы.</p>
+    <div class="h" data-at="0+0.2">Два <em>равнобедренных</em></div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+    <svg class="geo" width="1000" height="560" viewBox="0 0 1000 560" data-at="1">
+      <polygon points="200,140 200,460 470,300" fill="var(--primary)" fill-opacity=".18" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="200,460 740,460 470,300" fill="var(--green)" fill-opacity=".18" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+      <text x="150" y="140">A</text><text x="150" y="510">C</text><text x="750" y="510">B</text><text x="480" y="285">M</text>
+    </svg>
+    <div class="col" style="gap: 24px">
+      <div class="card" data-at="1:равнобедренных"><div class="m md">MA = MC &nbsp;⇒&nbsp; ∠A = ∠ACM</div></div>
+      <div class="card" data-at="1:равнобедренных+0.6"><div class="m md">MB = MC &nbsp;⇒&nbsp; ∠B = ∠BCM</div></div>
+      <div class="card glow" data-at="1:углы"><div class="m md">∠A + ∠B = 90°</div></div>
+    </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

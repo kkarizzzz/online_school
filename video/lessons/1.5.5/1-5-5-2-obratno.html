@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сколько процентов вернёт цену</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Задача
+       КАДР:
+         «Цену снизили на 20%. На сколько процентов нужно её поднять, чтобы вернуться к исходной?». Ответ «20%» перечёркнут.
+  -->
+  <section class="scene">
+    <p class="say">Цену снизили на двадцать процентов. На сколько теперь её нужно поднять, чтобы вернуться обратно? Двадцать — неверно.</p>
+    <div class="h" data-at="0+0.2">Вернуть <em>цену</em></div>
+    <div class="row" style="margin-top: 70px; gap: 30px; align-items: center" data-at="1~0.05">
+      <span class="chip red" style="font-size: 90px">−20%</span><span class="m" style="font-size: 150px">→</span><span class="chip green" style="font-size: 90px">+ ?%</span>
+    </div>
+    <div class="card bad" style="margin-top: 60px" data-at="1:Двадцать"><div class="m" style="font-size: 140px"><span class="strike" data-hl="1:неверно">+20%</span> <span class="note" style="font-size: 56px">— неверно: база стала меньше</span></div></div>
+  </section>
+
+  <!-- 2. Решение
+       КАДР:
+         Было 100 → стало 80. Чтобы вернуться к 100, нужно добавить 20 к 80: 20/80 = 25%. Через множители: 0,8 · x = 1 → x = 1,25.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="20/80 = 25%.">Пусть было сто. Стало восемьдесят. Чтобы вернуть сто, нужно добавить двадцать — а это четверть от восьмидесяти, двадцать пять процентов.</p>
+    <p class="say" data-sub="0,8 · x = 1, x = 1,25.">Через множители: ноль восемь умножить на икс равно единице, икс равен одной целой двадцати пяти сотым.</p>
+    <div class="h" data-at="0+0.2">Решение</div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1"><div class="m" style="font-size: 100px">100 → 80</div><div class="m" style="font-size: 100px" data-at="1:нужно добавить">80 + 20 = 100</div><div class="m" style="font-size: 100px" data-at="1:четверть">\frac{20}{80} = <span class="blue">25%</span></div></div>
+      <div class="card glow" style="flex: 1" data-at="2"><div class="label">через множители</div><div class="m" style="font-size: 100px">0,8 · x = 1</div><div class="m" style="font-size: 100px" data-at="2:икс равен">x = <span class="blue">1,25</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Вывод
+       КАДР:
+         Плашка «Подъём после спада всегда больше, чем спад: база стала меньше».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Общий вывод: после снижения база становится меньше, поэтому для возврата нужен больший процент.</p>
+    <div class="h" data-at="0+0.2">Вывод</div>
+    <div class="card glow" style="margin-top: 70px" data-at="1"><div class="note" style="font-size: 60px; color: var(--text-primary); line-height: 1.5">после спада база меньше — подъём для возврата всегда <b>больше</b> спада</div></div>
+    <div class="row" style="margin-top: 70px; gap: 40px; align-items: center" data-at="1+0.8"><span class="chip red" style="font-size: 80px">−20%</span><span class="m" style="font-size: 120px">→</span><span class="chip green" style="font-size: 80px">+25%</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

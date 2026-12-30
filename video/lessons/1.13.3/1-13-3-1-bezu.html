@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Соотношение Безу</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Безу
+       КАДР:
+         НОД(a, b) = ax + by. Пример НОД(7, 5) = 1 = 7 · 3 + 5 · (−4).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="НОД(a, b) = ax + by.">Наибольший общий делитель двух чисел всегда можно представить в виде а икс плюс бэ игрек с целыми икс и игрек. Это соотношение Безу.</p>
+    <p class="say">Например, единица — это семь на три плюс пять на минус четыре.</p>
+    <div class="h" data-at="0+0.2">Безу</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <div class="card" data-at="1"><div class="label">соотношение Безу</div><div class="m" style="font-size:100px">НОД(a, b) = a<span class="blue">x</span> + b<span class="blue">y</span></div></div>
+      <div class="card glow" data-at="2"><div class="label">пример</div><div class="m" style="font-size:90px">НОД(7, 5) = 1 = 7 · <span class="hl b" data-hl="2:три">3</span> + 5 · <span class="hl b" data-hl="2:минус четыре">(−4)</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Шаг Евклида
+       КАДР:
+         НОД(a, b) = НОД(a − bk, b). НОД(n + 7, n + 2) = НОД(5, n + 2).
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Полезное свойство: из одного числа можно вычитать кратные другого — эн-о-дэ не изменится. Эн-о-дэ эн плюс семь и эн плюс два — это эн-о-дэ пяти и эн плюс два.</p>
+    <div class="h" data-at="0+0.2">Шаг Евклида</div>
+    <div class="col" style="margin-top:40px;gap:30px">
+      <div class="card" data-at="1"><div class="label">вычитаем кратное</div><div class="m" style="font-size:90px">НОД(a, b) = НОД(a − bk, b)</div></div>
+      <div style="display:flex;justify-content:center;gap:30px;align-items:center;flex-direction:column;gap:14px" data-at="1:плюс семь">
+        <div class="m" style="font-size:90px">НОД(n + 7, n + 2)</div>
+        <div class="m" style="font-size:60px;color:var(--text-secondary)" data-at="1:это">(n + 7) − (n + 2) = 5</div>
+        <div class="m" style="font-size:90px">= НОД(<span class="blue">5</span>, n + 2)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Взаимно простые
+       КАДР:
+         НОД(a, b) = 1 ⇒ НОД(a + b, ab) = 1.
+  -->
+  <section class="scene">
+    <p class="say">Если а и бэ взаимно просты, то их сумма и произведение тоже взаимно просты: общий простой делитель суммы и произведения делил бы и а, и бэ.</p>
+    <div class="h" data-at="0+0.2">Взаимно простые</div>
+    <div class="col" style="margin-top:40px;gap:30px">
+      <div class="m" style="font-size:100px" data-at="1">НОД(a, b) = 1 ⇒ <span class="blue">НОД(a + b, ab) = 1</span></div>
+      <div class="card" data-at="1:общий простой">
+        <div class="label">от противного: простое p делит и a + b, и ab</div>
+        <div class="m" style="font-size:70px">p | ab ⇒ p | a или p | b</div>
+        <div class="m" style="font-size:70px" data-at="1:делил бы">тогда p | a и p | b — противоречие</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

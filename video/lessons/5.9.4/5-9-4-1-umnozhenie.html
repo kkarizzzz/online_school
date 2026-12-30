@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>«И» — умножаем</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .ball { display:inline-block; width:var(--s,96px); height:var(--s,96px); border-radius:50%; background:var(--primary); box-shadow: inset -8px -10px 0 rgba(0,0,0,.18); }
+  .ball.r { background: var(--dark-red); }
+  .bx { display:grid; gap:14px; padding:34px; border-radius:28px; background:var(--bg-secondary); border:3px solid var(--text-primary); justify-self:start; }
+  .big { font-size: 96px; }
+  .two { display:grid; grid-template-columns: auto 1fr; gap:56px; align-items:center; margin-top:44px; }
+  .bar { display:flex; height:90px; border-radius:20px; overflow:hidden; border:3px solid var(--text-primary); }
+  .bar > span { display:flex; align-items:center; justify-content:center; font-weight:700; font-size:34px; color:#fff; }
+  .cell { width:var(--c,84px); height:var(--c,84px); display:flex; align-items:center; justify-content:center; border-radius:14px; background:var(--bg-secondary); font-family:var(--font-mono); font-size:28px; color:var(--text-secondary); }
+  .cell.on { background: var(--primary); color:#fff; font-weight:700; }
+  .cell.hd { background:none; font-weight:700; color:var(--text-primary); }
+  .tag { font-family:var(--font-mono); font-size:34px; font-weight:700; }
+  .vn { position:relative; width:var(--w,900px); height:var(--h,520px); }
+  .vn .c { position:absolute; border-radius:50%; width:var(--d,420px); height:var(--d,420px); top:50px; mix-blend-mode:multiply; display:flex; align-items:center; font-family:var(--font-serif); font-size:70px; }
+  .vn .a { left:var(--ax,60px); background:rgba(18,25,243,.28); border:4px solid var(--primary); justify-content:flex-start; padding-left:90px; }
+  .vn .b { left:var(--bx,420px); background:rgba(239,44,44,.25); border:4px solid var(--dark-red); justify-content:flex-end; padding-right:90px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Независимые события
+       КАДР:
+         Два стрелка: первый попадает с вероятностью 0,8, второй — 0,7. Оба попадут: 0,8 · 0,7 = 0,56.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="P(AB) = P(A) · P(B).">Если события не влияют друг на друга, они независимые. Вероятность, что произойдут оба, — произведение вероятностей.</p>
+    <p class="say">Первый стрелок попадает с вероятностью ноль восемь, второй — ноль семь. Оба попадут с вероятностью ноль пятьдесят шесть.</p>
+    <div class="h" data-at="0+0.2">Оба <em>попадут</em></div>
+    <div class="row" style="margin-top:50px; gap:40px; align-items:center">
+      <div class="card" style="text-align:center; padding:40px 56px" data-at="0+0.6"><div class="label" style="justify-content:center">стрелок 1</div><div class="m" style="font-size:120px">0,8</div></div>
+      <span class="tag" style="font-size:80px" data-at="1:оба">·</span>
+      <div class="card" style="text-align:center; padding:40px 56px" data-at="2:Первый"><div class="label" style="justify-content:center">стрелок 2</div><div class="m" style="font-size:120px">0,7</div></div>
+      <span class="tag" style="font-size:80px" data-at="2:Оба">=</span>
+      <div class="answer" style="margin:0; padding:30px 44px" data-at="2:пятьдесят"><div class="m" style="font-size:96px">0,56</div></div>
+    </div>
+    <div class="card glow" style="margin-top:50px; display:inline-block" data-at="1:произведение"><div class="m" style="font-size:80px">P(AB) = P(A) · P(B)</div></div>
+  </section>
+
+  <!-- 2. Противоположное событие
+       КАДР:
+         P(не A) = 1 − P(A). Промах первого — 0,2.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Вероятность противоположного события — единица минус вероятность события. Промах первого — ноль два.</p>
+    <div class="h" data-at="0+0.2">Противоположное <em>событие</em></div>
+    <div class="card glow" style="margin-top:60px; display:inline-block" data-at="1:единица"><div class="label">противоположное событие</div><div class="m" style="font-size:96px">P(не A) = 1 − P(A)</div></div>
+    <div class="row" style="margin-top:50px; gap:30px; align-items:center" data-at="1:Промах">
+      <div class="bar" style="width:900px"><span style="flex:8; background:var(--primary)">попал 0,8</span><span class="hl b" data-hl="1:ноль два" style="flex:2; background:var(--dark-red)">0,2</span></div>
+      <div class="m" style="font-size:70px">1 − 0,8 = <span style="color:var(--dark-red)">0,2</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Хотя бы один
+       КАДР:
+         «Хотя бы один попадёт» = 1 − «оба промахнутся» = 1 − 0,2 · 0,3 = 0,94.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="1 − 0,2 · 0,3 = 0,94.">Ключевой приём: «хотя бы один» удобно считать через противоположное событие — «ни одного». Оба промахнутся с вероятностью ноль два на ноль три, ноль шесть сотых. Хотя бы один попадёт — ноль девяносто четыре.</p>
+    <div class="h" data-at="0+0.2">Хотя бы <em>один</em></div>
+    <div class="col" style="margin-top:40px; gap:30px">
+      <div class="row" style="gap:24px; align-items:center" data-at="1:удобно">
+        <div class="chip green" style="font-size:36px">хотя бы один попадёт</div><span class="tag">=</span>
+        <div class="chip" style="font-size:36px">1 − «оба промахнутся»</div>
+      </div>
+      <div class="card" data-at="1:Оба"><div class="label">промахи: 0,2 и 0,3</div><div class="m" style="font-size:90px">0,2 · 0,3 = <span style="color:var(--dark-red)">0,06</span></div></div>
+      <div class="row" style="gap:30px; align-items:center">
+        <div class="m" style="font-size:96px" data-at="1:Хотя бы один попадёт">1 − 0,06 =</div>
+        <div class="answer" style="margin:0" data-at="1:девяносто"><div class="m" style="font-size:80px">0,94</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Серия
+       КАДР:
+         Биатлонист 5 раз стреляет с p = 0,8: попадёт все 5 раз — 0,8⁵ ≈ 0,33.
+  -->
+  <section class="scene">
+    <p class="say">Для серии одинаковых испытаний вероятности перемножаются: пять попаданий подряд — ноль восемь в пятой степени.</p>
+    <div class="h" data-at="0+0.2">Серия <em>выстрелов</em></div>
+    <div class="col" style="margin-top:50px; gap:44px">
+      <div class="row" style="gap:20px" data-at="0+0.6">
+        <span class="ball" style="--s:120px"></span><span class="ball" style="--s:120px"></span><span class="ball" style="--s:120px"></span><span class="ball" style="--s:120px"></span><span class="ball" style="--s:120px"></span>
+      </div>
+      <div class="note" data-at="0+0.6">5 выстрелов, p = 0,8, все в цель</div>
+      <div class="m" style="font-size:110px" data-at="1:перемножаются">0,8 · 0,8 · 0,8 · 0,8 · 0,8 = 0,8^{5}</div>
+      <div class="answer" style="margin-top:0; align-self:flex-start" data-at="1:пятой"><div class="m">≈ 0,33</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

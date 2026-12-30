@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Убираем логарифмы</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .flow { display: flex; flex-direction: column; gap: 26px; align-items: flex-start; margin-top: 44px; }
+  .flow .m { font-size: 84px; }
+  .bad { background: #ffe6e1; border-radius: 22px; padding: 26px 34px; }
+  .bad .m { color: var(--dark-red); }
+  .num3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; margin-top: 44px; }
+  .num3 .card { padding: 30px 32px; }
+  .num3 .m { font-size: 56px; white-space: normal; }
+  .lens { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 44px; }
+  .lens .m { font-size: 72px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; margin-top: 30px; }
+  .two .flow { margin-top: 0; }
+  .two .flow .m { font-size: 76px; }
+  .side { display: flex; flex-direction: column; gap: 28px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene">
+    <p class="say" data-sub="log_a f = log_a g ⇒ f = g.">Если слева и справа логарифмы по одному основанию, равны и их аргументы. Логарифм два икс минус один равен логарифму икс плюс четыре — значит, два икс минус один равно икс плюс четыре.</p>
+    <p class="say">Икс равен пяти. Такой переход называют потенцированием.</p>
+    <div class="h" data-at="0+0.2">Убираем <em>логарифмы</em></div>
+    <div class="flow">
+      <div class="m" data-at="1">log_{3}(2x − 1) = log_{3}(x + 4)</div>
+      <div class="m" data-at="1:равны и их аргументы">2x − 1 = x + 4</div>
+      <div class="m" data-at="2">x = <span class="blue">5</span></div>
+    </div>
+    <div class="card glow" style="margin-top: 36px" data-at="1"><div class="label">потенцирование</div><div class="m" style="font-size: 64px">log_{a} f = log_{a} g ⇒ f = g</div></div>
+  </section>
+
+  <section class="scene" data-poster>
+    <p class="say" data-sub="log₂ x + log₂ 3 = log₂(3x).">Часто сначала нужно собрать логарифмы с помощью свойств: сумма логарифмов — логарифм произведения.</p>
+    <p class="say">А число можно записать логарифмом: два — это логарифм двадцати пяти по основанию пять.</p>
+    <div class="h" data-at="0+0.2">Приводим <em>к виду</em></div>
+    <div class="lens">
+      <div class="card" data-at="1"><div class="label">собираем логарифмы</div>
+        <div class="m" style="font-size: 58px">log_{2} x + log_{2} 3 = log_{2} 12</div>
+        <div class="m" style="font-size: 58px; margin-top: 24px" data-at="1:логарифм произведения">log_{2} 3x = log_{2} 12</div>
+        <div class="m" style="font-size: 58px; margin-top: 24px" data-at="1+3">3x = 12 ⇒ x = <span class="blue">4</span></div>
+        <div class="m" style="font-size: 40px; margin-top: 24px; color: var(--text-secondary)">log_{a} b + log_{a} c = log_{a} bc</div></div>
+      <div class="card" data-at="2"><div class="label">число — это логарифм</div>
+        <div class="m" style="font-size: 58px">2 = log_{5} 25</div>
+        <div class="m" style="font-size: 58px; margin-top: 24px" data-at="2:двадцати пяти">5^{2} = 25</div>
+        <div class="m" style="font-size: 58px; margin-top: 24px" data-at="2:двадцати пяти">c = log_{a} a^{c}</div>
+        <div class="note" style="margin-top: 24px">любое число можно записать логарифмом по нужному основанию</div></div>
+    </div>
+  </section>
+
+  <section class="scene">
+    <p class="say">Но здесь, в отличие от решения по определению, обязательно проверьте корни: аргументы обоих логарифмов должны быть положительными. Об этом — следующий урок.</p>
+    <div class="h" data-at="0+0.2">Без проверки <em>нельзя</em></div>
+    <div class="bad" style="margin-top: 50px" data-at="1"><div class="label">обязательно</div><div class="m" style="font-size: 62px">после потенцирования проверить, что аргументы &gt; 0</div></div>
+    <div class="row" style="margin-top: 40px; gap: 36px">
+      <div class="card" data-at="1:аргументы обоих"><div class="m" style="font-size: 64px">f(x) &gt; 0</div></div>
+      <div class="card" data-at="1:аргументы обоих"><div class="m" style="font-size: 64px">g(x) &gt; 0</div></div>
+      <div class="chip blue" data-at="1:следующий урок">дальше: посторонние корни</div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Квадрат Пирсона</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .bk { position: relative; width: 220px; height: 280px; border: 6px solid var(--text-primary); border-top: none; border-radius: 0 0 36px 36px; overflow: hidden; background: #fff; margin: 0 auto; }
+  .bk .liq { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(18,25,243,.22); }
+  .bk .sdots { position: absolute; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle, var(--primary) 6px, transparent 7px); background-size: 34px 34px; }
+  .row { display: flex; align-items: flex-end; justify-content: center; gap: 50px; }
+  .cap { text-align: center; font-family: var(--font-mono); font-size: 34px; margin-bottom: 14px; }
+  .op { font-size: 90px; font-weight: 700; padding-bottom: 120px; }
+  .sub { text-align: center; font-family: var(--font-mono); font-size: 32px; color: var(--primary); margin-top: 14px; }
+  .bar { display: flex; width: 1100px; height: 90px; border-radius: 14px; overflow: hidden; font-family: var(--font-mono); font-size: 34px; color: #fff; }
+  .bar span { display: flex; align-items: center; justify-content: center; }
+  .w { background: #6aa8ff; } .d { background: #8a8f98; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Схема
+       КАДР:
+         Крест: слева сверху 30%, слева снизу 60%, в центре 40%. По диагоналям разности: |60 − 40| = 20 справа сверху, |30 − 40| = 10 справа снизу.
+  -->
+  <section class="scene">
+    <p class="say">Есть быстрый приём — правило креста. Слева пишем концентрации исходных растворов, в центре — нужную концентрацию.</p>
+    <p class="say">По диагоналям вычитаем: шестьдесят минус сорок — двадцать, сорок минус тридцать — десять.</p>
+    <div class="h" data-at="0+0.2">Схема</div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <div class="col" style="gap: 120px">
+        <div class="chip" data-at="1~0.1" style="font-size: 70px">30%</div>
+        <div class="chip" data-at="1~0.3" style="font-size: 70px">60%</div></div>
+      <div class="m blue" style="font-size: 110px" data-at="1:в центре">40%</div>
+      <div class="col" style="gap: 120px">
+        <div class="m" style="font-size: 80px" data-at="2:шестьдесят минус сорок">|60 − 40| = <span class="hl" data-hl="2:двадцать">20</span></div>
+        <div class="m" style="font-size: 80px" data-at="2:сорок минус тридцать">|30 − 40| = <span class="hl" data-hl="2:десять">10</span></div></div>
+    </div>
+
+  </section>
+
+  <!-- 2. Ответ
+       КАДР:
+         Отношение 20 : 10 = 2 : 1 — «30%-го берём 2 части, 60%-го — 1 часть».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Справа получилось отношение масс: двадцать к десяти, то есть два к одному. Тридцатипроцентного раствора нужно взять две части, шестидесятипроцентного — одну.</p>
+    <div class="h" data-at="0+0.2">Ответ</div>
+    <div class="row" style="margin-top: 60px">
+      <div class="m" style="font-size: 100px" data-at="1">20 : 10 = <span class="blue hl b" data-hl="1:два к одному">2 : 1</span></div></div>
+    <div class="row" style="margin-top: 60px; gap: 50px; align-items: stretch">
+      <div class="card" data-at="1:Тридцатипроцентного"><div class="label">30%-го раствора</div><div class="m" style="font-size: 80px">2 части</div></div>
+      <div class="card glow" data-at="1:шестидесятипроцентного"><div class="label">60%-го раствора</div><div class="m" style="font-size: 80px">1 часть</div></div></div>
+
+  </section>
+
+  <!-- 3. Проверка
+       КАДР:
+         2 кг · 0,3 + 1 кг · 0,6 = 1,2 = 3 кг · 0,4 ✓.
+  -->
+  <section class="scene">
+    <p class="say">Проверим стаканчиками: ноль шесть плюс ноль шесть — одна целая две десятых, и три килограмма на ноль сорок — тоже одна целая две десятых.</p>
+    <div class="h" data-at="0+0.2">Проверка</div>
+    <div class="col" style="margin-top: 60px; gap: 40px">
+      <div class="m" style="font-size: 90px" data-at="1">2 · 0,3 + 1 · 0,6 = <span class="hl" data-hl="1:одна целая две десятых">1,2</span></div>
+      <div class="m" style="font-size: 90px" data-at="1:три килограмма">3 · 0,4 = <span class="hl" data-hl="1:тоже">1,2</span></div>
+      <div class="chip" style="font-size: 70px; align-self: flex-start; width: fit-content" data-at="1:тоже">✓ сходится</div></div>
+
+  <svg width="600" height="520" viewBox="0 0 600 520" style="position:absolute;right:60px;top:260px;overflow:visible" data-at="1"><text x="300" y="24" text-anchor="middle" font-size="28" font-weight="700" fill="#6c7077">2 стаканчика по 0,3  и  1 по 0,6</text><path d="M60,50 L170,50 L150,160 L80,160 Z" fill="#1219F3" opacity=".85"/><text x="115" y="128" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">0,3</text><path d="M200,50 L310,50 L290,160 L220,160 Z" fill="#1219F3" opacity=".85"/><text x="255" y="128" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">0,3</text><path d="M340,50 L450,50 L430,160 L360,160 Z" fill="#ef2c2c" opacity=".85"/><text x="395" y="128" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">0,6</text><text x="300" y="230" text-anchor="middle" font-size="56" font-weight="700" fill="#007c49">= 1,2</text><text x="300" y="300" text-anchor="middle" font-size="28" font-weight="700" fill="#6c7077">3 стаканчика по 0,4</text><path d="M60,320 L170,320 L150,430 L80,430 Z" fill="#1219F3" opacity=".85"/><text x="115" y="398" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">0,4</text><path d="M200,320 L310,320 L290,430 L220,430 Z" fill="#1219F3" opacity=".85"/><text x="255" y="398" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">0,4</text><path d="M340,320 L450,320 L430,430 L360,430 Z" fill="#1219F3" opacity=".85"/><text x="395" y="398" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">0,4</text><text x="300" y="500" text-anchor="middle" font-size="56" font-weight="700" fill="#007c49">= 1,2</text></svg>
+  </section>
+
+  <!-- 4. Почему работает
+       КАДР:
+         Подпись «чем ближе концентрация к нужной, тем больше этого раствора».
+  -->
+  <section class="scene">
+    <p class="say">Логика простая: раствора, чья концентрация ближе к нужной, нужно больше.</p>
+    <div class="h" data-at="0+0.2">Почему работает</div>
+    <div class="card" style="margin-top: 60px; padding: 40px 60px" data-at="1">
+      <div class="note" style="font-size: 46px; color: var(--text-primary)">чем <b>ближе</b> концентрация к нужной —<br>тем <b>больше</b> этого раствора</div></div>
+    <div class="m" style="font-size: 70px; margin-top: 50px; text-align: center" data-at="1:ближе">30% ···· <span class="blue">40%</span> ·· 60%</div>
+    <div class="m" style="font-size: 60px; margin-top: 30px; text-align: center" data-at="1:больше">30%-го — <b>2</b> части, 60%-го — <b>1</b></div>
+
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

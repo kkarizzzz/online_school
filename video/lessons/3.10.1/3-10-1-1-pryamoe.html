@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Корни как функции параметра</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Что такое параметр
+       КАДР:
+         Уравнение (x − a)(x − 2)/(x − 5) = 0. Ползунок «a» двигается — корни меняются.
+  -->
+  <section class="scene">
+    <p class="say">Параметр — это буква, которая в задаче считается известным числом, но может принимать разные значения. Нужно понять, как ответ зависит от него.</p>
+    <div class="h" data-at="0+0.2">Что такое параметр</div>
+    <div style="display:flex;justify-content:center;margin-top:50px"><div class="card glow" data-at="1"><div class="m" style="font-size:110px">\frac{(x − a)(x − 2)}{x − 5} = 0</div></div></div><div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:30px"><svg width="1500" height="130" viewBox="0 0 1500 130" style="overflow: visible"><g stroke="#6c7077" stroke-width="4"><line x1="100" y1="60" x2="1400" y2="60"/></g><text x="60.0" y="72.0" font-size="44" font-weight="700" fill="var(--dark-red)" text-anchor="middle">a</text><g data-at="1+1"><circle cx="400" cy="60" r="22" fill="var(--dark-red)"/></g><path data-at="1+1.6" d="M440,60 L960,60" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="4 12" fill="none"/><g data-at="1+1.6"><circle cx="1000" cy="60" r="22" fill="var(--dark-red)"/></g></svg></div><div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:20px"><div class="chip" data-at="1+1.6">a — число, но любое</div><div class="chip" data-at="1+2.4">корни зависят от a</div></div>
+  </section>
+
+  <!-- 2. Прямое решение
+       КАДР:
+         Корни числителя: x = a и x = 2. ОДЗ: x ≠ 5.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Иногда корни находятся явно. Числитель равен нулю при икс, равном а, и икс, равном двум. Знаменатель запрещает пятёрку.</p>
+    <div class="h" data-at="0+0.2">Прямое решение</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:90px;margin-top:50px"><div class="card glow" data-at="1:Числитель"><div class="label">числитель = 0</div><div class="m" style="font-size:84px">x = a &nbsp;&nbsp; x = 2</div></div><div class="card" data-at="1:Знаменатель"><div class="label">ОДЗ</div><div class="m" style="font-size:84px">x ≠ <span class="red">5</span></div></div></div><div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:40px"><svg data-at="1+0.5" width="1500" height="230" viewBox="0 0 1500 230" style="overflow: visible"><g stroke="#6c7077" stroke-width="4"><line x1="40" y1="130" x2="1460" y2="130"/></g><line x1="100" y1="118" x2="100" y2="142" stroke="#6c7077" stroke-width="3"/><text x="100" y="190" font-size="28" fill="#6c7077" text-anchor="middle">0</text><line x1="250" y1="118" x2="250" y2="142" stroke="#6c7077" stroke-width="3"/><text x="250" y="190" font-size="28" fill="#6c7077" text-anchor="middle">1</text><line x1="400" y1="118" x2="400" y2="142" stroke="#6c7077" stroke-width="3"/><text x="400" y="190" font-size="28" fill="#6c7077" text-anchor="middle">2</text><line x1="550" y1="118" x2="550" y2="142" stroke="#6c7077" stroke-width="3"/><text x="550" y="190" font-size="28" fill="#6c7077" text-anchor="middle">3</text><line x1="700" y1="118" x2="700" y2="142" stroke="#6c7077" stroke-width="3"/><text x="700" y="190" font-size="28" fill="#6c7077" text-anchor="middle">4</text><line x1="850" y1="118" x2="850" y2="142" stroke="#6c7077" stroke-width="3"/><text x="850" y="190" font-size="28" fill="#6c7077" text-anchor="middle">5</text><line x1="1000" y1="118" x2="1000" y2="142" stroke="#6c7077" stroke-width="3"/><text x="1000" y="190" font-size="28" fill="#6c7077" text-anchor="middle">6</text><line x1="1150" y1="118" x2="1150" y2="142" stroke="#6c7077" stroke-width="3"/><text x="1150" y="190" font-size="28" fill="#6c7077" text-anchor="middle">7</text><line x1="1300" y1="118" x2="1300" y2="142" stroke="#6c7077" stroke-width="3"/><text x="1300" y="190" font-size="28" fill="#6c7077" text-anchor="middle">8</text><line x1="1450" y1="118" x2="1450" y2="142" stroke="#6c7077" stroke-width="3"/><text x="1450" y="190" font-size="28" fill="#6c7077" text-anchor="middle">9</text><g data-at="1:равном двум"><circle cx="400.0" cy="130.0" r="16" fill="var(--green)"/><text x="400.0" y="104.0" font-size="34" font-weight="700" fill="var(--green)" text-anchor="middle">2</text></g><g data-at="1:Числитель"><circle cx="1000.0" cy="130.0" r="16" fill="var(--primary)"/><text x="1000.0" y="104.0" font-size="34" font-weight="700" fill="var(--primary)" text-anchor="middle">a</text></g><g data-at="1:Знаменатель"><circle cx="850" cy="130" r="18" fill="#fff" stroke="var(--dark-red)" stroke-width="6"/><text x="850.0" y="80.0" font-size="34" font-weight="700" fill="var(--dark-red)" text-anchor="middle">5 — запрет</text></g></svg></div>
+  </section>
+
+  <!-- 3. Отсев
+       КАДР:
+         Таблица случаев: a = 5 — корень a выпадает (один корень 2); a = 2 — корни совпадают (один корень); иначе два корня.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a ≠ 5, a ≠ 2.">Теперь разбираем, когда корней ровно два. Если а равно пяти, корень а запрещён. Если а равно двум, корни совпадают.</p>
+    <p class="say">При остальных а — два различных корня.</p>
+    <div class="h" data-at="0+0.2">Отсев</div>
+    <div class="col" style="gap:26px;margin-top:40px;align-items:center"><div class="card" style="display:flex;align-items:center;gap:50px;min-width:1300px" data-at="1:пяти"><div class="m" style="font-size:70px;min-width:300px">a = 5</div><div class="note" style="font-size:44px;color:var(--text-primary);flex:1">корень a запрещён ОДЗ</div><div class="m" style="font-size:60px"><span class="red">1 корень</span>: 2</div></div><div class="card" style="display:flex;align-items:center;gap:50px;min-width:1300px" data-at="1:двум"><div class="m" style="font-size:70px;min-width:300px">a = 2</div><div class="note" style="font-size:44px;color:var(--text-primary);flex:1">корни совпадают</div><div class="m" style="font-size:60px"><span class="red">1 корень</span>: 2</div></div><div class="card glow" style="display:flex;align-items:center;gap:50px;min-width:1300px" data-at="2"><div class="m" style="font-size:70px;min-width:300px">a ≠ 5, a ≠ 2</div><div class="note" style="font-size:44px;color:var(--text-primary);flex:1">два различных корня</div><div class="m" style="font-size:60px"><span class="blue">2 корня</span>: a и 2</div></div></div>
+  </section>
+
+  <!-- 4. Квадратное с параметром
+       КАДР:
+         x² − (a + 3)x + 3a = 0 → (x − 3)(x − a) = 0: корни 3 и a.
+  -->
+  <section class="scene">
+    <p class="say">Если квадратное уравнение раскладывается на множители, корни выражаются через параметр сразу. Дальше — тот же разбор случаев.</p>
+    <div class="h" data-at="0+0.2">Квадратное с параметром</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:40px"><div class="card" data-at="1"><div class="m" style="font-size:90px">x^{2} − (a + 3)x + 3a = 0</div></div></div><div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:0px"><div class="m" style="font-size:90px;color:var(--primary)" data-at="1+0.8">↓</div></div><div style="display:flex;align-items:center;justify-content:center;gap:60px;margin-top:0px"><div class="card glow" data-at="1+1.2"><div class="label">раскладываем</div><div class="m" style="font-size:96px">(x − 3)(x − a) = 0</div></div></div><div style="display:flex;align-items:center;justify-content:center;gap:50px;margin-top:40px"><div class="chip" data-at="1+2">x = 3</div><div class="chip" data-at="1+2.4">x = a</div><div class="chip" data-at="1+3">дальше — разбор случаев</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

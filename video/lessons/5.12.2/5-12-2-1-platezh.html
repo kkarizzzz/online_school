@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Из чего состоит платёж</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .bars { display: flex; align-items: flex-end; gap: 34px; justify-content: center; border-bottom: 4px solid var(--text-primary); padding: 0 30px; }
+  .bar { position: relative; width: 170px; border-radius: 14px 14px 0 0; background: var(--primary); display: flex; flex-direction: column; justify-content: flex-end; }
+  .bar .bv { position: absolute; left: -20px; right: -20px; bottom: 100%; margin-bottom: 10px; text-align: center; font-family: var(--font-serif); font-size: 38px; white-space: nowrap; color: var(--text-primary); }
+  .bar .sg { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 30px; color: #fff; }
+  .bar .sg.top { border-radius: 14px 14px 0 0; }
+  .cap { text-align: center; font-family: var(--font-mono); font-size: 28px; color: var(--text-secondary); margin-top: 12px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 30px; }
+  .tbl { display: grid; gap: 10px; margin-top: 26px; }
+  .tbl > div { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 18px; padding: 16px 12px; text-align: center; font-family: var(--font-serif); font-size: 38px; white-space: nowrap; }
+  .tbl > div.th { background: transparent; border: none; font-family: var(--font-mono); font-size: 26px; color: var(--text-secondary); padding: 6px; }
+  .quote { font-size: 50px; line-height: 1.3; font-family: var(--font-serif); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Две части
+       КАДР:
+         Платёж — столбик из двух частей: нижняя «тело S/n» (одинаковая), верхняя «проценты на остаток» (уменьшается).
+  -->
+  <section class="scene">
+    <p class="say">Каждый платёж состоит из двух частей. Первая — погашение тела кредита, она каждый раз одна и та же: эс на эн. Вторая — проценты, начисленные на текущий остаток.</p>
+    <div class="h" data-at="0+0.2">Две части</div>
+    <div class="row" style="margin-top:70px; gap:60px; align-items:flex-end">
+      <div class="bars" style="height:420px;"><div class="bar" style="height:378px;background:none" data-at="1~0.1" data-fx="rise"><span class="bv">420</span><div class="sg top" style="height:108px;background:var(--dark-red)">120</div><div class="sg" style="height:270px;background:var(--primary)">300</div></div><div class="bar" style="height:351px;background:none" data-at="1~0.3" data-fx="rise"><span class="bv">390</span><div class="sg top" style="height:81px;background:var(--dark-red)">90</div><div class="sg" style="height:270px;background:var(--primary)">300</div></div><div class="bar" style="height:324px;background:none" data-at="1~0.5" data-fx="rise"><span class="bv">360</span><div class="sg top" style="height:54px;background:var(--dark-red)">60</div><div class="sg" style="height:270px;background:var(--primary)">300</div></div><div class="bar" style="height:297px;background:none" data-at="1~0.7" data-fx="rise"><span class="bv">330</span><div class="sg top" style="height:27px;background:var(--dark-red)">30</div><div class="sg" style="height:270px;background:var(--primary)">300</div></div></div>
+      <div class="col" style="width:560px; gap:20px; margin-bottom:10px">
+        <div class="card" data-at="1:Первая"><div class="label">тело кредита</div><div class="m" style="font-size:64px"><span class="blue">\frac{S}{n}</span> <span class="muted" style="font-size:36px">всегда одинаково</span></div></div>
+        <div class="card" data-at="1:Вторая"><div class="label" style="color:var(--dark-red)">проценты</div><div class="note" style="font-size:36px;color:var(--text-primary)">на текущий остаток, уменьшаются</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Пример
+       КАДР:
+         S = 1200, n = 4, r = 10%: проценты 120, 90, 60, 30; платежи 420, 390, 360, 330.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="120, 90, 60, 30.">Кредит тысяча двести тысяч на четыре года под десять процентов. Тело — по триста тысяч. Проценты в первый год — сто двадцать, потом девяносто, шестьдесят и тридцать.</p>
+    <p class="say">Платежи: четыреста двадцать, триста девяносто, триста шестьдесят, триста тридцать — убывают на одно и то же число.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="tbl" style="grid-template-columns: .6fr 1.2fr 1fr 1fr 1fr">
+      <div class="th">год</div><div class="th">долг перед платежом</div><div class="th">тело</div><div class="th">проценты 10%</div><div class="th">платёж</div>
+      <div data-at="1">1</div><div data-at="1">1200</div><div data-at="1">300</div><div data-at="1:сто двадцать" style="color:var(--dark-red)">120</div><div data-at="2:четыреста двадцать"><b class="blue">420</b></div>
+      <div data-at="1~0.3">2</div><div data-at="1~0.3">900</div><div data-at="1~0.3">300</div><div data-at="1:девяносто" style="color:var(--dark-red)">90</div><div data-at="2:триста девяносто"><b class="blue">390</b></div>
+      <div data-at="1~0.5">3</div><div data-at="1~0.5">600</div><div data-at="1~0.5">300</div><div data-at="1:шестьдесят" style="color:var(--dark-red)">60</div><div data-at="2:триста шестьдесят"><b class="blue">360</b></div>
+      <div data-at="1~0.7">4</div><div data-at="1~0.7">300</div><div data-at="1~0.7">300</div><div data-at="1:тридцать" style="color:var(--dark-red)">30</div><div data-at="2:триста тридцать"><b class="blue">330</b></div>
+    </div>
+    <div class="row" style="margin-top:34px; gap:24px; justify-content:center"><span class="chip" data-at="2~0.6" style="font-size:40px">S = 1200 · n = 4 · r = 10%</span><span class="chip" data-at="2~0.8" style="font-size:40px">шаг −30</span></div>
+  </section>
+
+  <!-- 3. Формула
+       КАДР:
+         X_k = S/n + (r/100) · S(n − k + 1)/n.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="X_k = S/n + (r/100) · S(n − k + 1)/n.">Общая формула ка-го платежа: эс на эн плюс эр сотых от долга перед этим платежом.</p>
+    <div class="h" data-at="0+0.2">Формула</div>
+    <div class="card glow" style="margin-top:50px; padding:50px 60px" data-at="1"><div class="label">k-й платёж</div>
+      <div class="m" style="font-size:84px">X_{k} = <span class="blue">\frac{S}{n}</span> + \frac{r}{100} · \frac{S(n − k + 1)}{n}</div>
+      <div class="row" style="gap:40px; margin-top:26px"><div class="note" style="font-size:34px"><b class="blue">тело</b> — одинаково</div><div class="note" style="font-size:34px"><b style="color:var(--dark-red)">проценты</b> — на долг перед платежом</div></div></div>
+    <div class="m" style="font-size:56px; margin-top:34px" data-at="1~0.6">k = 1: 300 + 0,1 · 1200 = <span class="blue">420</span></div>
+  </section>
+
+  <!-- 4. Самый большой платёж
+       КАДР:
+         Первый платёж наибольший, последний — наименьший.
+  -->
+  <section class="scene">
+    <p class="say">Первый платёж всегда самый большой: проценты начисляются на весь долг. Вопрос о наибольшем платеже — это вопрос о первом.</p>
+    <div class="h" data-at="0+0.2">Самый большой платёж</div>
+    <div class="row" style="margin-top:60px; gap:60px; align-items:flex-end">
+      <div class="bars" style="height:420px;"><div class="bar" style="height:378px;background:var(--primary)" data-at="1" data-fx="rise"><span class="bv">420</span></div><div class="bar" style="height:351px;background:var(--primary)" data-at="1~0.2" data-fx="rise"><span class="bv">390</span></div><div class="bar" style="height:324px;background:var(--primary)" data-at="1~0.3" data-fx="rise"><span class="bv">360</span></div><div class="bar" style="height:297px;background:var(--primary)" data-at="1~0.4" data-fx="rise"><span class="bv">330</span></div></div>
+      <div class="col" style="width:520px; gap:20px; margin-bottom:10px">
+        <div class="card glow" data-at="1:Первый"><div class="label">первый платёж</div><div class="note" style="font-size:36px;color:var(--text-primary)">проценты на весь долг — <b class="blue">наибольший</b></div></div>
+        <div class="card" data-at="1:Вопрос"><div class="label">последний</div><div class="note" style="font-size:36px;color:var(--text-primary)">наименьший</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

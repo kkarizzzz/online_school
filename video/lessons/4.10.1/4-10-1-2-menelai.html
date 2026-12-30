@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Менелай и Чева</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 50px; }
+  .note { font-size: 34px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Теорема Менелая
+       КАДР:
+         Треугольник ABC, прямая пересекает AB в C₁, BC в A₁, продолжение AC в B₁. Обход по контуру: (AC₁/C₁B)·(BA₁/A₁C)·(CB₁/B₁A) = 1.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(AC₁/C₁B) · (BA₁/A₁C) · (CB₁/B₁A) = 1.">Если прямая пересекает две стороны треугольника и продолжение третьей, произведение трёх отношений отрезков равно единице.</p>
+    <p class="say">Главное — правильный обход: от вершины к точке, от точки к следующей вершине, по кругу.</p>
+    <div class="h" data-at="0+0.2">Теорема Менелая</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="1008" height="702" viewBox="0 0 1008 702">
+        <polygon points="60,600 332,102 785,600" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="785" y1="600" x2="948" y2="600" stroke="#6c7077" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 10" data-at="1:продолжение" data-fx="fade"/>
+        <line x1="167" y1="209" x2="1004" y2="628" stroke="var(--dark-red)" stroke-width="6" stroke-linecap="round" data-at="1:прямая"/>
+        <text x="28" y="628" text-anchor="middle">A</text>
+        <text x="332" y="83" text-anchor="middle">B</text>
+        <text x="785" y="649" text-anchor="middle">C</text>
+        <text x="184" y="306" text-anchor="middle" data-at="1:прямая">C₁</text>
+        <circle cx="250" cy="251" r="8" fill="var(--dark-red)" data-at="1:прямая" data-fx="pop"/>
+        <text x="666" y="437" text-anchor="middle" data-at="1:прямая">A₁</text>
+        <circle cx="649" cy="451" r="8" fill="var(--dark-red)" data-at="1:прямая" data-fx="pop"/>
+        <text x="956" y="648" text-anchor="middle" data-at="1:прямая">B₁</text>
+        <circle cx="948" cy="600" r="8" fill="var(--dark-red)" data-at="1:прямая" data-fx="pop"/>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 62px" data-at="1:произведение" data-fx="write">\frac{AC_{1}}{C_{1}B} · \frac{BA_{1}}{A_{1}C} · \frac{CB_{1}}{B_{1}A} = 1</div>
+        <div class="note" data-at="2:обход">обход по контуру:</div>
+        <div class="m blue" style="font-size: 52px" data-at="2:вершины" data-fx="write">A → C<sub>1</sub> → B → A<sub>1</sub> → C → B<sub>1</sub> → A</div>
+        <div class="note" data-at="2:по кругу">вершина → точка → вершина → … до начала</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Теорема Чевы
+       КАДР:
+         Три чевианы AA₁, BB₁, CC₁ пересекаются в одной точке ⇔ (AC₁/C₁B)·(BA₁/A₁C)·(CB₁/B₁A) = 1.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Теорема Чевы похожа: три отрезка из вершин к противоположным сторонам пересекаются в одной точке тогда и только тогда, когда то же произведение отношений равно единице.</p>
+    <div class="h" data-at="0+0.2">Теорема Чевы</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="1008" height="702" viewBox="0 0 1008 702">
+        <polygon points="81,642 398,60 927,642" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="81" y1="642" x2="683" y2="373" stroke="var(--green)" stroke-width="5" stroke-linecap="round" data-at="1:из вершин"/>
+        <line x1="398" y1="60" x2="504" y2="642" stroke="var(--green)" stroke-width="5" stroke-linecap="round" data-at="1:к противоположным"/>
+        <line x1="927" y1="642" x2="227" y2="373" stroke="var(--green)" stroke-width="5" stroke-linecap="round" data-at="1:сторонам"/>
+        <circle cx="472" cy="467" r="8" fill="var(--dark-red)" data-at="1:в одной точке" data-fx="pop"/>
+        <text x="49" y="670" text-anchor="middle">A</text>
+        <text x="398" y="41" text-anchor="middle">B</text>
+        <text x="959" y="670" text-anchor="middle">C</text>
+        <text x="194" y="382" text-anchor="middle">C₁</text>
+        <text x="716" y="379" text-anchor="middle">A₁</text>
+        <text x="504" y="691" text-anchor="middle">B₁</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="note" data-at="1:три отрезка">чевианы AA<sub>1</sub>, BB<sub>1</sub>, CC<sub>1</sub> пересекаются в одной точке</div>
+        <div class="m" style="font-size: 52px" data-at="1:тогда и только" data-fx="pop">⇔</div>
+        <div class="m" style="font-size: 70px" data-at="1:то же произведение" data-fx="write">\frac{AC_{1}}{C_{1}B} · \frac{BA_{1}}{A_{1}C} · \frac{CB_{1}}{B_{1}A} = 1</div>
+        <div class="chip green" data-at="1:единице">тот же обход, что у Менелая</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Применение
+       КАДР:
+         Медианы: каждое отношение = 1 → пересекаются в одной точке. Деление медианы точкой пересечения 2 : 1 через Менелая.
+  -->
+  <section class="scene">
+    <p class="say">Например, медианы: все отношения равны единице, поэтому медианы пересекаются в одной точке. А Менелай показывает, что эта точка делит медиану в отношении два к одному.</p>
+    <div class="h" data-at="0+0.2">Применение</div>
+    <div class="row" style="margin-top: 20px; gap: 40px; align-items: center">
+      <svg class="geo" width="1008" height="702" viewBox="0 0 1008 702">
+        <polygon points="81,642 398,60 927,642" fill="var(--primary)" fill-opacity="0.05" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="520" y1="215" x2="541" y2="196" stroke="var(--primary)" stroke-width="4" data-at="1:все отношения" data-fx="fade"/>
+        <line x1="785" y1="506" x2="805" y2="487" stroke="var(--primary)" stroke-width="4" data-at="1:все отношения" data-fx="fade"/>
+        <line x1="292" y1="656" x2="292" y2="628" stroke="var(--primary)" stroke-width="4" data-at="1:все отношения" data-fx="fade"/>
+        <line x1="716" y1="656" x2="716" y2="628" stroke="var(--primary)" stroke-width="4" data-at="1:все отношения" data-fx="fade"/>
+        <line x1="172" y1="503" x2="148" y2="490" stroke="var(--primary)" stroke-width="4" data-at="1:все отношения" data-fx="fade"/>
+        <line x1="331" y1="212" x2="307" y2="199" stroke="var(--primary)" stroke-width="4" data-at="1:все отношения" data-fx="fade"/>
+        <line x1="398" y1="60" x2="504" y2="642" stroke="var(--green)" stroke-width="4" stroke-linecap="round" data-at="1:медианы"/>
+        <line x1="927" y1="642" x2="239" y2="351" stroke="var(--green)" stroke-width="4" stroke-linecap="round" data-at="1:медианы"/>
+        <line x1="81" y1="642" x2="663" y2="351" stroke="var(--green)" stroke-width="4" stroke-linecap="round" data-at="1:медианы"/>
+        <line x1="81" y1="642" x2="469" y2="448" stroke="var(--dark-red)" stroke-width="8" stroke-linecap="round" data-at="1:два к одному"/>
+        <line x1="469" y1="448" x2="663" y2="351" stroke="#e9a23b" stroke-width="8" stroke-linecap="round" data-at="1:два к одному+0.3"/>
+        <circle cx="469" cy="448" r="8" fill="var(--text-primary)" data-at="1:в одной точке" data-fx="pop"/>
+        <text x="522" y="518" text-anchor="middle" data-at="1:в одной точке">G</text>
+        <text x="49" y="670" text-anchor="middle">A</text>
+        <text x="398" y="41" text-anchor="middle">B</text>
+        <text x="959" y="670" text-anchor="middle">C</text>
+        <text x="695" y="356" text-anchor="middle">A₁</text>
+      </svg>
+      <div class="col" style="gap: 26px">
+        <div class="m" style="font-size: 72px" data-at="1:все отношения" data-fx="write">1 · 1 · 1 = 1</div>
+        <div class="note" data-at="1:поэтому">по Чеве медианы пересекаются в одной точке</div>
+        <div class="m" style="font-size: 72px" data-at="1:показывает" data-fx="write"><span style="color: var(--dark-red)">AG</span> : <span style="color: #e9a23b">GA<sub>1</sub></span> = <span class="hl" data-hl="1:два к одному">2 : 1</span></div>
+        <div class="note" data-at="1:Менелай">Менелай для треугольника ABA<sub>1</sub> и прямой CC<sub>1</sub></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

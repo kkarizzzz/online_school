@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Проценты и процентные пункты</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .pb { display: flex; height: 70px; border-radius: 12px; overflow: hidden; font-family: var(--font-mono); font-size: 30px; color: #fff; margin-top: 20px; }
+  .pb span { display: flex; align-items: center; justify-content: center; }
+</style>
+<body>
+<div id="stage">
+
+  <!-- 1. Ловушка
+       КАДР:
+         Банк: ставка по вкладу была 10%, стала 12%. Два заголовка-новости: «Ставка выросла на 2%» (перечёркнут) и «Ставка выросла на 2 п. п. (на 20%)».
+  -->
+  <section class="scene">
+    <p class="say">Ставка по вкладу была десять процентов, а стала двенадцать. На сколько она выросла? На два процента? Не совсем.</p>
+    <div class="h" data-at="0+0.2">Ставка <em>по вкладу</em></div>
+    <div class="m" style="font-size: 220px; margin-top: 60px" data-at="1~0.05">10% &nbsp;→&nbsp; <span class="blue" data-at="1:стала">12%</span></div>
+    <div class="card bad" style="margin-top: 50px" data-at="1:На два"><div class="m" style="font-size: 90px"><span class="strike" data-hl="1:Не совсем">выросла на 2%</span></div></div>
+  </section>
+
+  <!-- 2. Пункты
+       КАДР:
+         Слева: 12 − 10 = 2 «процентных пункта». Справа: 2 : 10 = 0,2 = 20% — «относительное изменение».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="12% − 10% = 2 п. п.">Разность двух процентов называют процентными пунктами: ставка выросла на два процентных пункта.</p>
+    <p class="say" data-sub="2/10 = 20%.">А в процентах рост считают от старого значения: два от десяти — двадцать процентов. Ставка выросла на двадцать процентов.</p>
+    <div class="h" data-at="0+0.2">Пункты <em>и проценты</em></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1"><div class="label">разность — процентные пункты</div><div class="m" style="font-size: 82px">12% − 10% = <span class="blue">2 п. п.</span></div></div>
+      <div class="card glow" style="flex: 1" data-at="2"><div class="label">рост от старого значения</div><div class="m" style="font-size: 82px">\frac{2}{10} = <span class="blue">20%</span></div></div>
+    </div>
+    <div class="pb" style="margin-top: 50px; width: 1000px" data-at="1"><span style="width: 1000px; background: var(--primary)">10%</span></div>
+    <div class="pb" style="width: 1200px" data-at="1:выросла"><span style="width: 1000px; background: var(--primary)">10%</span><span style="width: 200px; background: var(--green)">+2 п. п.</span></div>
+  </section>
+
+  <!-- 3. Как читать задачи
+       КАДР:
+         Пример: «Доля отличников была 25%, увеличилась на 4 процентных пункта» → 29%. «Увеличилась на 4%» → 25 · 1,04 = 26%.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="25% + 4 п. п. = 29%.">Поэтому в задачах читайте внимательно. Доля была двадцать пять процентов. Увеличилась на четыре пункта — стала двадцать девять процентов.</p>
+    <p class="say" data-sub="25% · 1,04 = 26%.">А если увеличилась на четыре процента — стала двадцать шесть процентов: это двадцать пять, умноженное на одну целую четыре сотых.</p>
+    <div class="h" data-at="0+0.2">Читайте <em>внимательно</em></div>
+    <div class="m" style="font-size: 80px; margin-top: 40px" data-at="1">доля отличников была 25%</div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:Увеличилась"><div class="label">+4 пункта</div><div class="m" style="font-size: 80px">25% + 4 п. п. = <span class="blue">29%</span></div></div>
+      <div class="card" style="flex: 1" data-at="2"><div class="label">+4 процента</div><div class="m" style="font-size: 80px">25% · 1,04 = <span class="blue">26%</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

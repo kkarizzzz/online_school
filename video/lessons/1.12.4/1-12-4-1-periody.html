@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Последние цифры</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Последняя цифра — остаток по 10 -->
+  <section class="scene">
+    <p class="say">Последняя цифра числа — его остаток при делении на десять. Посмотрим на степени семёрки: семь, девять, три, один, и снова семь. Цикл длины четыре.</p>
+    <div class="h" data-at="0+0.2">Последняя цифра — <em>остаток по 10</em></div>
+    <div class="row" style="margin-top: 64px; gap: 18px; justify-content: center">
+      <div class="card" style="flex: 1; text-align: center" data-at="1:семь"><div class="label">7¹</div><div class="m lg blue">7</div><div class="note" style="margin-top: 6px; font-size: 40px">7</div></div>
+      <div class="card" style="flex: 1; text-align: center" data-at="1:девять"><div class="label">7²</div><div class="m lg blue">9</div><div class="note" style="margin-top: 6px; font-size: 40px">49</div></div>
+      <div class="card" style="flex: 1; text-align: center" data-at="1:три"><div class="label">7³</div><div class="m lg blue">3</div><div class="note" style="margin-top: 6px; font-size: 40px">343</div></div>
+      <div class="card" style="flex: 1; text-align: center" data-at="1:один"><div class="label">7⁴</div><div class="m lg blue">1</div><div class="note" style="margin-top: 6px; font-size: 40px">2401</div></div>
+      <div class="card" style="flex: 1; text-align: center; opacity: .6" data-at="1:снова"><div class="label">7⁵</div><div class="m lg">7</div><div class="note" style="margin-top: 6px; font-size: 40px">16807</div></div>
+    </div>
+    <div class="row" style="margin-top: 64px; justify-content: center" data-at="1:Цикл">
+      <span class="chip green" data-circle="1:Цикл">цикл длины 4: 7 → 9 → 3 → 1</span>
+    </div>
+    <div class="note" style="margin-top: 24px; text-align: center" data-at="1+0.5">Последняя цифра = n mod 10</div>
+  </section>
+
+  <!-- 2. Пример -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="2026 ≡ 2 (mod 4) ⇒ 9.">Какой цифрой оканчивается семь в степени две тысячи двадцать шесть? Делим показатель на четыре: остаток два. Вторая цифра цикла — девять.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="card glow" style="margin-top: 40px; text-align: center" data-at="1"><div class="label">Последняя цифра числа</div><div class="m" style="font-size: 110px">7^{2026}</div></div>
+    <div class="card" style="margin-top: 30px; text-align: center" data-at="1:Делим"><div class="m md">2026 = 4 · 506 + <span class="blue hl" data-hl="1:два.">2</span></div></div>
+    <div class="row" style="margin-top: 30px; gap: 16px; justify-content: center" data-at="1:Вторая">
+      <span class="chip">1-я: 7</span><span class="chip blue">2-я: 9</span><span class="chip">3-я: 3</span><span class="chip">4-я: 1</span>
+    </div>
+    <div class="answer" style="margin-top: 30px" data-at="1:девять"><div class="m">Ответ: 9</div></div>
+  </section>
+
+  <!-- 3. Две последние цифры -->
+  <section class="scene">
+    <p class="say">Две последние цифры — остаток по модулю сто. Семь в четвёртой — две тысячи четыреста один, то есть один по модулю сто. Значит, семь в сотой оканчивается на ноль один.</p>
+    <div class="h" data-at="0+0.2">Две последние цифры</div>
+    <div class="card" style="margin-top: 40px; text-align: center" data-at="1:остаток"><div class="label">последние две цифры = остаток по модулю</div><div class="m" style="font-size: 100px">100</div></div>
+    <div class="card" style="margin-top: 28px; text-align: center" data-at="1:Семь в четвёртой"><div class="m md">7⁴ = 24<span class="blue hl" data-hl="1:один">01</span> ≡ 1 (mod 100)</div></div>
+    <div class="card glow" style="margin-top: 28px; text-align: center" data-at="1:Значит"><div class="m md">7^{100} = (7⁴)^{25} ≡ 1^{25} = <span class="blue">01</span></div></div>
+  </section>
+
+  <!-- 4. Малая теорема Ферма -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="a^(p−1) ≡ 1 (mod p).">Малая теорема Ферма: если пэ — простое и а на него не делится, то а в степени пэ минус один даёт остаток один при делении на пэ.</p>
+    <div class="h" data-at="0+0.2">Малая теорема <em>Ферма</em></div>
+    <div class="card glow" style="margin-top: 40px; text-align: center" data-at="1"><div class="label">p — простое, a не делится на p</div><div class="m" style="font-size: 110px">a^{p−1} ≡ <span class="blue">1</span> (mod p)</div></div>
+    <div class="card" style="margin-top: 36px; text-align: center" data-at="1:если"><div class="label">Пример: p = 13, a = 3</div><div class="m md">3^{12} ≡ 1 (mod 13)</div><div class="note">3³ = 27 = 2·13 + 1, и 12 = 3 · 4</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

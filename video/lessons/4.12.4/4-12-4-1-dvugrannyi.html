@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Угол между плоскостями</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Линейный угол
+       КАДР:
+         Две грани с общим ребром; в точке ребра — два перпендикуляра к ребру в каждой грани. Угол между ними подсвечен.
+  -->
+  <section class="scene" data-tail="2">
+    <p class="say">Угол между плоскостями измеряют линейным углом: в одной точке ребра проводим в каждой плоскости перпендикуляр к ребру.</p>
+    <div class="h" data-at="0+0.2">Линейный угол</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q1"></div>
+      <script>Fig3D('#q1', {w: 800, h: 640}, f => {
+        const c = Math.cos(60 * Math.PI / 180), s = Math.sin(60 * Math.PI / 180);
+        f.pt('O', [5, 0, 0]); f.pt('A', [5, 7, 0]); f.pt('B', [5, 7 * c, 7 * s]); f.pt('E', [10, 0, 0]);
+        f.plane([[0, 0, 0], [10, 0, 0], [10, 10, 0], [0, 10, 0]], {color: 'blue', label: 'α', li: 2, at: '0+0.3'});
+        f.plane([[0, 0, 0], [10, 0, 0], [10, 10 * c, 10 * s], [0, 10 * c, 10 * s]], {color: 'green', label: 'β', li: 3, at: '0+0.6'});
+        f.seg([0, 0, 0], [10, 0, 0], {color: 'red', w: 8, ext: [.08, .08], at: '1:ребра', label: 'ребро', lpos: [0, 34], lt: .15, size: 32});
+        f.point('O', {r: 11, color: 'red', lpos: [0, 36], at: '1:одной точке'});
+        f.seg('O', 'A', {color: 'blue', w: 7, at: '1:перпендикуляр'});
+        f.seg('O', 'B', {color: 'green', w: 7, at: '1:перпендикуляр+0.4'});
+        f.right('O', 'A', 'E', {size: 28, at: '1:к ребру'});
+        f.right('O', 'B', 'E', {size: 28, at: '1:к ребру+0.3'});
+        f.angle('O', 'A', 'B', {r: 90, label: 'φ', fill: true, at: '1:к ребру+0.8'});
+        f.point('A', {r: 9, lpos: 'e', at: '1:перпендикуляр'});
+        f.point('B', {r: 9, lpos: 'w', at: '1:перпендикуляр+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:одной точке"><div class="m" style="font-size:46px;margin-top:6px">O ∈ ребру</div></div>
+        <div class="card" data-at="1:перпендикуляр"><div class="m" style="font-size:44px;margin-top:6px"><span class="blue">OA ⊂ α</span>, <span class="blue">OA</span> ⊥ ребру</div><div class="m" style="font-size:44px;margin-top:6px"><span style="color:var(--green)">OB ⊂ β</span>, <span style="color:var(--green)">OB</span> ⊥ ребру</div></div>
+        <div class="card glow" data-at="1:к ребру+0.8"><div class="m" style="font-size:54px;margin-top:6px">∠(α, β) = ∠AOB = φ</div><div class="note" style="font-size:28px;margin-top:6px">не зависит от выбора точки O</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Через ТТП
+       КАДР:
+         Пирамида: из основания высоты O перпендикуляр OK к ребру основания, SK ⊥ ребру по ТТП → угол SKO.
+  -->
+  <section class="scene" data-poster data-tail="2">
+    <p class="say">Чаще всего перпендикуляры строят по теореме о трёх перпендикулярах: из основания высоты — к ребру, и наклонная к той же точке тоже перпендикулярна ребру.</p>
+    <div class="h" data-at="0+0.2">Через ТТП</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q2"></div>
+      <script>Fig3D('#q2', {w: 760, h: 640}, f => {
+        f.pyramid('ABCD', 'S', [[0, 0, 0], [6, 0, 0], [6, 6, 0], [0, 6, 0]], [3, 3, 5], {at: '0+0.3'});
+        f.pt('O', [3, 3, 0]); f.pt('K', [6, 3, 0]);
+        f.seg('S', 'O', {color: 'orange', w: 7, dash: '14 8', at: '1:основания высоты'});
+        f.right('O', 'S', 'K', {size: 24, at: '1:основания высоты+0.4'});
+        f.seg('O', 'K', {color: 'blue', w: 7, dash: '14 8', at: '1:к ребру'});
+        f.right('K', 'O', 'C', {size: 24, at: '1:к ребру+0.4'});
+        f.seg('S', 'K', {color: 'red', w: 8, at: '1:наклонная'});
+        f.right('K', 'S', 'C', {size: 24, at: '1:тоже'});
+        f.angle('K', 'O', 'S', {r: 60, label: 'φ', fill: true, at: '1:тоже+0.8'});
+        f.point('O', {r: 8, color: 'orange', lpos: 's', at: '1:основания высоты'});
+        f.point('K', {r: 9, color: 'red', lpos: 'e', at: '1:к ребру'});
+      });</script>
+      <div class="col" style="flex:1;gap:20px;">
+        <div class="card" data-at="1:основания высоты" style="padding:22px 34px"><div class="m" style="font-size:40px"><span style="color:#e8890c">SO ⊥ (ABC)</span>,  <span class="blue">OK ⊥ BC</span></div></div>
+        <div class="card" data-at="1:наклонная" style="padding:22px 34px"><div class="m" style="font-size:40px">по ТТП: <span style="color:#ef2c2c">SK ⊥ BC</span></div><div class="note" style="font-size:28px;margin-top:4px">OK — проекция наклонной SK</div></div>
+        <div class="card glow" data-at="1:тоже+0.8" style="padding:22px 34px"><div class="m" style="font-size:44px">φ = ∠SKO — линейный угол при ребре BC</div></div>
+        <div class="card" data-at="1:тоже+1.4" style="padding:22px 34px"><div class="m" style="font-size:44px">tg φ = \frac{SO}{OK}</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Площадь проекции
+       КАДР:
+         S_пр = S · cos φ. Треугольник и его проекция на плоскость.
+  -->
+  <section class="scene" data-tail="3">
+    <p class="say" data-sub="S_пр = S · cos φ.">Если построить угол трудно, помогает теорема о площади проекции: площадь проекции фигуры равна площади фигуры, умноженной на косинус угла между плоскостями.</p>
+    <div class="h" data-at="0+0.2">Площадь проекции</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q3"></div>
+      <script>Fig3D('#q3', {w: 800, h: 640}, f => {
+        const c = Math.cos(60 * Math.PI / 180), s = Math.sin(60 * Math.PI / 180);
+        f.pt('A', [1, 1, 0]); f.pt('B', [9, 1, 0]); f.pt('C', [5, 1 + 6 * c, 6 * s]); f.pt('C′', [5, 1 + 6 * c, 0]); f.pt('K', [5, 1, 0]);
+        f.para([0, 0, 0], [10, 0, 0], [0, 10, 0], {color: 'green', label: 'α', li: 2, fillOpacity: .1, at: '0+0.3'});
+        f.plane(['A', 'B', 'C'], {color: 'blue', fillOpacity: .2, w: 5, at: '1:фигуры'});
+        f.seg('C', 'C′', {color: 'muted', w: 4, dash: '10 8', at: '1:площадь проекции'});
+        f.plane(['A', 'B', 'C′'], {color: 'green', fillOpacity: .3, w: 5, at: '1:площадь проекции+0.4'});
+        f.seg('K', 'C', {color: 'red', w: 5, dash: '12 8', at: '1:косинус'});
+        f.seg('K', 'C′', {color: 'red', w: 5, dash: '12 8', at: '1:косинус'});
+        f.angle('K', 'C′', 'C', {r: 70, label: 'φ', fill: true, at: '1:угла'});
+        f.point('C', {r: 9, color: 'blue', lpos: 'n', at: '1:фигуры'});
+        f.point('C′', {r: 8, color: 'green', lpos: 'e', at: '1:площадь проекции+0.4'});
+        f.point('A', {r: 8, lpos: 'w', label: 'A', at: '1:фигуры'});
+        f.point('B', {r: 8, lpos: 'e', label: 'B', at: '1:фигуры'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card glow" data-at="1:умноженной"><div class="m" style="font-size:62px;margin-top:6px">S_{пр} = S · cos φ</div></div>
+        <div class="card" data-at="1:угла"><div class="note" style="font-size:30px;color:var(--text-primary)">φ — угол между плоскостью фигуры и плоскостью проекции; строить линейный угол не нужно</div></div>
+        <div class="card" data-at="1:плоскостями"><div class="label">Пример</div><div class="m" style="font-size:42px;margin-top:6px">S = 20, S_{пр} = 10 ⇒ cos φ = \frac{1}{2} ⇒ φ = 60°</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Обратные числа и деление</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .pair { display: flex; align-items: center; gap: 22px; }
+  .pair .m { font-size: 80px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Обратные числа
+       КАДР:
+         Пары-карточки: 3/4 ↔ 4/3, 5 ↔ 1/5, 2 1/2 = 5/2 ↔ 2/5. Под каждой парой: «произведение = 1».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a/b · b/a = 1.">Два числа называют взаимно обратными, если их произведение равно единице.</p>
+    <p class="say" data-sub="3/4 ↔ 4/3, 5 ↔ 1/5.">Чтобы получить обратное, переверните дробь: три четвёртых и четыре третьих. Пять и одна пятая.</p>
+    <p class="say">У нуля обратного числа нет, ведь ноль на что ни умножай, единицы не получится.</p>
+    <div class="h" data-at="0+0.2">Взаимно обратные <em>числа</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="2:три четвёртых"><div class="pair"><span class="m">\frac{3}{4}</span><span class="note">↔</span><span class="m blue">\frac{4}{3}</span></div></div>
+      <div class="card" style="flex: 1" data-at="2:Пять"><div class="pair"><span class="m">5</span><span class="note">↔</span><span class="m blue">\frac{1}{5}</span></div></div>
+      <div class="card bad" style="flex: 1" data-at="3"><div class="pair"><span class="m">0</span><span class="note">↔</span><span class="m" style="color: var(--dark-red)">нет</span></div></div>
+    </div>
+    <div class="odz" data-at="1:произведение">
+      <span class="chip green"><span class="m">a · \frac{1}{a} = 1</span></span>
+      <span class="note">произведение взаимно обратных — единица</span>
+    </div>
+  </section>
+
+  <!-- 2. Деление
+       КАДР:
+         Правило: a/b : c/d = a/b · d/c. Делитель «переворачивается» анимацией. Пример 3/5 : 9/10 = 3/5 · 10/9 = 2/3.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a/b : c/d = a/b · d/c.">Делить на дробь — значит умножать на обратную ей дробь.</p>
+    <p class="say" data-sub="3/5 : 9/10 = 3/5 · 10/9 = 2/3.">Три пятых разделить на девять десятых: переворачиваем делитель и умножаем. Получаем две трети.</p>
+    <div class="h" data-at="0+0.2">Деление <em>на дробь</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1">
+      <div class="label">Правило</div>
+      <div class="m" style="font-size: 100px">\frac{a}{b} <span class="op">:</span> \frac{c}{d} <span class="op">=</span> \frac{a}{b} <span class="op">·</span> <span class="hl b" data-hl="1:обратную">\frac{d}{c}</span></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="2">\frac{3}{5} <span class="op">:</span> \frac{9}{10} <span class="op" data-at="2:переворачиваем">=</span> <span data-at="2:переворачиваем">\frac{3}{5} <span class="op">·</span> \frac{10}{9}</span> <span class="op" data-at="2:Получаем">=</span> <span class="blue" data-at="2:Получаем">\frac{2}{3}</span></div>
+  </section>
+
+  <!-- 3. Почему так
+       КАДР:
+         Половина пиццы делится на куски по 1/4: видно, что их 2. Запись 1/2 : 1/4 = 2 = 1/2 · 4.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="1/2 : 1/4 = 2.">Почему это работает? Сколько четвертинок помещается в половине? Две. И правда, одна вторая умножить на четыре — два.</p>
+    <div class="h" data-at="0+0.2">Почему <em>так</em></div>
+    <div class="row" style="margin-top: 50px; align-items: center; gap: 100px">
+      <div class="fig-pie" data-n="4" data-fill="2" data-fill-at="1:четвертинок" data-out="1" data-out-at="1:Две" data-size="420" data-at="1~0.05"></div>
+      <div class="col" style="gap: 30px">
+        <div class="note" style="font-size: 36px" data-at="1:Сколько">сколько четвертинок в половине?</div>
+        <div class="m" style="font-size: 110px" data-at="1:Две">\frac{1}{2} <span class="op">:</span> \frac{1}{4} <span class="op">=</span> <span class="blue">2</span></div>
+        <div class="m" style="font-size: 90px" data-at="1:И правда">\frac{1}{2} <span class="op">·</span> 4 <span class="op">=</span> 2</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Осторожно
+       КАДР:
+         6 : 2/3 = 6 · 3/2 = 9 и 2/3 : 6 = 2/3 · 1/6 = 1/9 — два столбца, подпись «переворачиваем только делитель».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="6 : 2/3 = 9, но 2/3 : 6 = 1/9.">Переворачиваем только то, на что делим. Шесть разделить на две трети — девять, а две трети разделить на шесть — одна девятая.</p>
+    <div class="h" data-at="0+0.2">Переворачиваем <em>только делитель</em></div>
+    <div class="row" style="margin-top: 60px; gap: 40px">
+      <div class="card" style="flex: 1" data-at="1:Шесть"><div class="m" style="font-size: 84px">6 <span class="op">:</span> \frac{2}{3} <span class="op">=</span> 6 · <span class="hl b" data-hl="1:девять">\frac{3}{2}</span> <span class="op">=</span> 9</div></div>
+      <div class="card" style="flex: 1" data-at="1:а две трети"><div class="m" style="font-size: 84px">\frac{2}{3} <span class="op">:</span> 6 <span class="op">=</span> \frac{2}{3} · <span class="hl b" data-hl="1:одна девятая">\frac{1}{6}</span> <span class="op">=</span> \frac{1}{9}</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

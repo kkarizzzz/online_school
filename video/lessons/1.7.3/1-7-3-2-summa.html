@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Корень из суммы</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Ловушка
+       КАДР:
+         √(9 + 16) = √25 = 5. Рядом неверно: √9 + √16 = 3 + 4 = 7 (красным). 5 ≠ 7.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="√(9 + 16) = 5.">Самая опасная ошибка — извлекать корень из суммы по частям. Корень из девяти плюс шестнадцати — это корень из двадцати пяти, пять.</p>
+    <p class="say" data-sub="√9 + √16 = 7.">А корень из девяти плюс корень из шестнадцати — семь. Ответы разные.</p>
+    <div class="h" data-at="0+0.2">Ловушка</div>
+    <div class="row" style="margin-top: 70px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="m" style="font-size: 90px">\sqrt{9 + 16} = \sqrt{25} = <span class="blue">5</span></div></div>
+      <div class="card bad" style="flex: 1" data-at="2"><div class="m" style="font-size: 90px">\sqrt{9} + \sqrt{16} = 3 + 4 = 7</div></div>
+    </div>
+    <div class="m" style="font-size: 110px; margin-top: 50px; text-align: center" data-at="2:Ответы">5 ≠ 7</div>
+  </section>
+
+  <!-- 2. Правило
+       КАДР:
+         Плашка: √(a ± b) ≠ √a ± √b. Геометрическая иллюстрация: прямоугольный треугольник с катетами 3 и 4 — гипотенуза 5, а не 7.
+  -->
+  <section class="scene" data-poster data-tail="1.8">
+    <p class="say">Корень из суммы не равен сумме корней. Наглядно: катеты три и четыре, гипотенуза — корень из девяти плюс шестнадцати, пять, а не семь.</p>
+    <p class="say">С разностью то же самое. Сначала считаем под корнем, потом извлекаем.</p>
+    <div class="h" data-at="0+0.2">Правило</div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <svg width="560" height="440" viewBox="0 0 560 440" data-at="1:Наглядно">
+        <polygon points="60,380 480,380 60,60" fill="var(--primary)" fill-opacity=".1" stroke="var(--primary)" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="60" y="350" width="30" height="30" fill="none" stroke="var(--primary)" stroke-width="3"/>
+        <g font-family="serif" font-size="48">
+          <text x="270" y="430" text-anchor="middle">4</text>
+          <text x="25" y="230" text-anchor="middle">3</text>
+          <text x="300" y="200" fill="var(--dark-red)">5</text>
+        </g>
+      </svg>
+      <div class="col" style="gap: 30px">
+        <div class="card bad" data-at="1"><div class="m" style="font-size: 80px">\sqrt{a ± b} ≠ \sqrt{a} ± \sqrt{b}</div></div>
+        <div class="note" data-at="2">сначала считаем под корнем, потом извлекаем</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

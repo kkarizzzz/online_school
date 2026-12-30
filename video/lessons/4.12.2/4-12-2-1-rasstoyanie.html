@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Три способа</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Прямое построение
+       КАДР:
+         Куб, расстояние от A до плоскости A₁BD. Перпендикуляр строится к линии пересечения через вспомогательную плоскость.
+  -->
+  <section class="scene" data-tail="1.5">
+    <p class="say">Расстояние от точки до плоскости — длина перпендикуляра. Иногда его удаётся построить напрямую, но придётся доказать перпендикулярность двум прямым плоскости.</p>
+    <div class="h" data-at="0+0.2">Прямое построение</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q1"></div>
+      <script>Fig3D('#q1', {w: 800, h: 640, view: 'ortho', az: -25, el: 22}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3', lpos: {C: 'ne'}});
+        f.pt('O', [2, 2, 0]); f.pt('H', [4 / 3, 4 / 3, 4 / 3]);
+        f.plane(['A₁', 'B', 'D'], {color: 'green', fillOpacity: .2, w: 0.01, at: '0+0.6', under: true});
+        f.text([1.28, 0.32, 2.4], 'α', {color: 'green', size: 44, at: '0+0.6'});
+        f.seg('A₁', 'B', {color: 'green', w: 5, at: '0+0.6'});
+        f.seg('B', 'D', {color: 'green', w: 5, dash: '16 10', at: '0+0.6'});
+        f.seg('A₁', 'D', {color: 'green', w: 5, at: '0+0.6'});
+        f.plane(['A', 'C', 'C₁', 'A₁'], {color: 'orange', fillOpacity: .12, w: 0.01, at: '1:напрямую', under: true});
+        f.seg('A', 'C', {color: 'orange', w: 4, dash: '12 8', at: '1:напрямую'});
+        f.seg('A₁', 'O', {color: 'orange', w: 6, dash: '16 10', at: '1:напрямую+0.4'});
+        f.seg('A', 'H', {color: 'red', w: 8, dash: '14 8', at: '1:перпендикуляра'});
+        f.right('H', 'A', 'A₁', {size: 22, at: '1:перпендикулярность'});
+        f.point('A', {r: 10, color: 'red', label: '', at: '0+0.4'});
+        f.point('H', {r: 9, color: 'red', lpos: 'e', at: '1:перпендикуляра'});
+        f.point('O', {r: 8, color: 'orange', lpos: 's', at: '1:напрямую+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:перпендикуляра"><div class="m" style="font-size:48px;margin-top:6px">ρ(A, α) = <span style="color:#ef2c2c">AH</span>,  AH ⊥ α</div><div class="note" style="font-size:28px;margin-top:6px">α = (A₁BD)</div></div>
+        <div class="card" data-at="1:напрямую"><div class="label">Вспомогательная плоскость</div><div class="m" style="font-size:40px;margin-top:6px">BD ⊥ (AA₁C) ⇒ <span style="color:#ef2c2c">AH</span> ⊥ BD</div><div class="m" style="font-size:40px;margin-top:6px"><span style="color:#ef2c2c">AH</span> ⊥ <span style="color:#e8890c">A₁O</span> (по построению)</div></div>
+        <div class="card glow" data-at="1:двум"><div class="note" style="font-size:30px;color:var(--text-primary)">две пересекающиеся прямые плоскости: BD и A₁O ⇒ AH ⊥ α</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Перенос точки
+       КАДР:
+         Точка заменяется другой на прямой, параллельной плоскости, — расстояние не меняется.
+  -->
+  <section class="scene" data-poster data-tail="1.5">
+    <p class="say">Если провести через точку прямую, параллельную плоскости, все её точки на одном расстоянии от плоскости. Можно выбрать удобную точку.</p>
+    <div class="h" data-at="0+0.2">Перенос точки</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q2"></div>
+      <script>Fig3D('#q2', {w: 800, h: 640}, f => {
+        f.pt('M', [2, 4, 5]); f.pt('N', [9, 7, 5]); f.pt('H', [2, 4, 0]); f.pt('K', [9, 7, 0]);
+        f.para([0, 0, 0], [12, 0, 0], [0, 12, 0], {color: 'green', label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.seg('M', 'N', {color: 'blue', w: 7, ext: [.25, .25], at: '1:прямую', label: 'ℓ', lpos: 'n', lt: 1.15});
+        f.seg('H', 'K', {color: 'green', w: 3, dash: '10 8', at: '1:параллельную'});
+        f.seg('M', 'H', {color: 'red', w: 7, dash: '14 8', at: '1:одном'});
+        f.seg('N', 'K', {color: 'red', w: 7, dash: '14 8', at: '1:одном+0.4'});
+        f.right('H', 'M', 'K', {size: 24, at: '1:одном'});
+        f.right('K', 'N', 'H', {size: 24, at: '1:одном+0.4'});
+        f.point('M', {r: 10, lpos: 'nw', at: '0+0.5'});
+        f.point('N', {r: 10, color: 'blue', lpos: 'ne', at: '1:удобную'});
+        f.point('H', {r: 7, color: 'red', lpos: 'sw', at: '1:одном'});
+        f.point('K', {r: 7, color: 'red', lpos: 'se', at: '1:одном+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:параллельную"><div class="m" style="font-size:50px;margin-top:6px"><span class="blue">ℓ</span> ∋ M,  <span class="blue">ℓ</span> ∥ α</div></div>
+        <div class="card glow" data-at="1:одном"><div class="m" style="font-size:52px;margin-top:6px">ρ(M, α) = ρ(N, α)</div><div class="note" style="font-size:28px;margin-top:6px">MHKN — прямоугольник: MH = NK</div></div>
+        <div class="card" data-at="1:удобную"><div class="label">Зачем</div><div class="note" style="font-size:30px;color:var(--text-primary)">берём точку N, из которой перпендикуляр строится и считается проще</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Метод объёмов
+       КАДР:
+         Тетраэдр AA₁BD: V = ⅓·S(ABD)·AA₁ = ⅓·S(A₁BD)·h → h = a/√3 для куба с ребром a.
+  -->
+  <section class="scene" data-tail="3">
+    <p class="say">Самый универсальный — метод объёмов. Объём пирамиды считаем двумя способами: с удобным основанием и с основанием в нужной плоскости. Неизвестная высота и есть расстояние.</p>
+    <p class="say">Для куба с ребром а расстояние от вершины а до плоскости а-один-бэ-дэ получается а, делённое на корень из трёх.</p>
+    <div class="h" data-at="0+0.2">Метод объёмов</div>
+    <div class="row" style="margin-top:24px;gap:50px;align-items:center">
+      <div id="q3"></div>
+      <script>Fig3D('#q3', {w: 660, h: 600, view: 'ortho', az: -25, el: 22}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3'});
+        f.pt('H', [4 / 3, 4 / 3, 4 / 3]);
+        f.plane(['A', 'B', 'D'], {color: 'blue', fillOpacity: .16, w: 0.01, at: '1:удобным', under: true});
+        f.seg('A', 'B', {color: 'blue', w: 7, at: '1:удобным'});
+        f.seg('A', 'D', {color: 'blue', w: 7, at: '1:удобным'});
+        f.seg('A', 'A₁', {color: 'orange', w: 8, at: '1:удобным+0.4'});
+        f.plane(['A₁', 'B', 'D'], {color: 'green', fillOpacity: .22, w: 0.01, at: '1:нужной'});
+        f.seg('A₁', 'B', {color: 'green', w: 6, at: '1:нужной'});
+        f.seg('B', 'D', {color: 'green', w: 6, dash: '14 8', at: '1:нужной'});
+        f.seg('A₁', 'D', {color: 'green', w: 6, at: '1:нужной'});
+        f.seg('A', 'H', {color: 'red', w: 7, dash: '12 8', at: '1:высота', label: 'h', lpos: 'e', lt: .6});
+        f.point('H', {r: 8, color: 'red', label: '', at: '1:высота'});
+      });</script>
+      <div class="col" style="flex:1;gap:18px;">
+        <div class="card" data-at="1:удобным" style="padding:20px 32px"><div class="m" style="font-size:40px;color:#1219F3">V = \frac{1}{3}·S_{ABD}·AA₁ = \frac{1}{3}·\frac{a^{2}}{2}·a = \frac{a^{3}}{6}</div></div>
+        <div class="card" data-at="1:нужной" style="padding:20px 32px"><div class="m" style="font-size:40px"><span style="color:var(--green)">V = </span>\frac{1}{3}·S_{A₁BD}·h,  S_{A₁BD} = \frac{√3}{4}(a√2)^{2} = \frac{a^{2}√3}{2}</div></div>
+        <div class="card glow" data-at="1:высота" style="padding:20px 32px"><div class="m" style="font-size:42px">\frac{1}{3}·\frac{a^{2}√3}{2}·h = \frac{a^{3}}{6}</div></div>
+        <div class="answer" style="align-self:flex-start" data-at="2:получается" data-circle="2:получается+0.8"><span>Ответ</span><span class="m">h = \frac{a}{√3} = \frac{a√3}{3}</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

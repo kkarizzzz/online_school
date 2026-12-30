@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Три главные задачи</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Процент от числа
+       КАДР:
+         «Найти 15% от 240». 15% = 0,15; 240 · 0,15 = 36. Подпись формулы S · p/100.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S · p/100.">Задача первая: найти процент от числа. Переводим проценты в дробь и умножаем.</p>
+    <p class="say" data-sub="15% от 240 = 240 · 0,15 = 36.">Пятнадцать процентов от двухсот сорока — это двести сорок на ноль пятнадцать, тридцать шесть.</p>
+    <div class="h" data-at="0+0.2">Процент <em>от числа</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="m" style="font-size: 90px">S · \frac{p}{100}</div></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="2">15% от 240 = 240 · 0,15 = <span class="blue" data-at="2:тридцать шесть">36</span></div>
+  </section>
+
+  <!-- 2. Число по проценту
+       КАДР:
+         «30% числа равны 48. Найти число». 48 : 0,3 = 160. Схема: 30% → 48, 100% → ?.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="30% числа = 48.">Задача вторая — обратная: найти число по его проценту. Тридцать процентов числа равны сорока восьми.</p>
+    <p class="say" data-sub="48 : 0,3 = 160.">Делим на дробь: сорок восемь на ноль три — сто шестьдесят.</p>
+    <p class="say">Удобно рассуждать и через один процент: один процент — это сорок восемь на тридцать, а сто процентов — в сто раз больше.</p>
+    <div class="h" data-at="0+0.2">Число <em>по проценту</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="1">30% числа = 48</div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="2">48 : 0,3 = <span class="blue">160</span></div>
+    <div class="card" style="margin-top: 40px" data-at="3"><div class="label">через 1%</div><div class="m md">1% = \frac{48}{30}, &nbsp;100% = \frac{48}{30} · 100 = 160</div></div>
+  </section>
+
+  <!-- 3. Сколько процентов
+       КАДР:
+         «Какой процент составляет 18 от 72?» 18 : 72 = 0,25 = 25%. Формула (A/B) · 100%.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(A/B) · 100%.">Задача третья: сколько процентов одно число составляет от другого. Делим и умножаем на сто процентов.</p>
+    <p class="say" data-sub="18/72 · 100% = 25%.">Восемнадцать от семидесяти двух — это одна четвёртая, или двадцать пять процентов.</p>
+    <div class="h" data-at="0+0.2">Сколько <em>процентов</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="m" style="font-size: 90px">\frac{A}{B} · 100%</div></div>
+    <div class="m" style="font-size: 150px; margin-top: 60px" data-at="2">\frac{18}{72} · 100% = <span class="blue">25%</span></div>
+  </section>
+
+  <!-- 4. Как не перепутать
+       КАДР:
+         Три иконки-подсказки: «от числа → умножаем», «число по части → делим», «какую часть → делим одно на другое».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Главное — понять, что принято за сто процентов. Это то, с чем сравнивают, — обычно число после слова «от».</p>
+    <div class="h" data-at="0+0.2">Как <em>не перепутать</em></div>
+    <div class="tips">
+      <div class="card" data-at="0+0.6"><div class="label">процент от числа</div><div class="m md">умножаем</div></div>
+      <div class="card" data-at="0+0.8"><div class="label">число по части</div><div class="m md">делим</div></div>
+      <div class="card" data-at="0+1"><div class="label">какую часть</div><div class="m md">A : B</div></div>
+    </div>
+    <div class="odz" data-at="1"><span class="chip green">100% — то, с чем сравнивают</span><span class="note">обычно число после слова «от»</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

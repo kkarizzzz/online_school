@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Трёхчлен через корни</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Формула
+       КАДР:
+         ax² + bx + c = a(x − x₁)(x − x₂). Стрелки от корней к скобкам. Пример x² − 5x + 6 = (x − 2)(x − 3).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="ax² + bx + c = a(x − x₁)(x − x₂).">Если квадратный трёхчлен имеет корни икс один и икс два, его можно разложить: а, умноженное на икс минус икс один и на икс минус икс два.</p>
+    <p class="say" data-sub="x² − 5x + 6 = (x − 2)(x − 3).">Икс в квадрате минус пять икс плюс шесть: корни два и три, значит, икс минус два на икс минус три.</p>
+    <div class="h" data-at="0+0.2">Трёхчлен <em>через корни</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="m" style="font-size: 90px">ax^{2} + bx + c = a(x − x_{1})(x − x_{2})</div></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="2">x^{2} − 5x + 6 = <span class="blue">(x − 2)(x − 3)</span></div>
+  </section>
+
+  <!-- 2. Не забыть а
+       КАДР:
+         2x² + 3x − 2: корни 1/2 и −2. Разложение 2(x − 1/2)(x + 2) = (2x − 1)(x + 2). Коэффициент 2 подсвечен.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="2x² + 3x − 2: x₁ = 1/2, x₂ = −2.">Главная ошибка — потерять старший коэффициент. Два икс в квадрате плюс три икс минус два: корни одна вторая и минус два.</p>
+    <p class="say" data-sub="= 2(x − 1/2)(x + 2) = (2x − 1)(x + 2).">Разложение: два на икс минус одна вторая на икс плюс два. Двойку удобно внести в первую скобку: два икс минус один.</p>
+    <div class="h" data-at="0+0.2">Не забыть <em>a</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1">2x^{2} + 3x − 2: &nbsp;x_{1} = \frac{1}{2}, x_{2} = −2</div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="2">= <span class="hl b" data-hl="2">2</span>(x − \frac{1}{2})(x + 2) <span data-at="2:Двойку">= <span class="blue">(2x − 1)(x + 2)</span></span></div>
+  </section>
+
+  <!-- 3. Нет корней
+       КАДР:
+         x² + x + 1: D < 0 → «на линейные множители не раскладывается».
+  -->
+  <section class="scene">
+    <p class="say">Если дискриминант отрицательный, трёхчлен на множители вида икс минус число не раскладывается.</p>
+    <div class="h" data-at="0+0.2">Нет <em>корней</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 70px" data-at="0+0.6">x^{2} + x + 1: &nbsp;D = 1 − 4 &lt; 0</div>
+    <div class="card bad" style="margin-top: 40px" data-at="0+1.2"><div class="label">пример проверки</div><div class="m md">D = b^{2} − 4ac = 1 − 4 = −3 &lt; 0 &nbsp; ⇒ корней нет</div></div>
+    <div class="row" style="margin-top: 40px"><span class="chip red" style="font-size: 38px" data-at="1:не раскладывается">на множители (x − число) не раскладывается</span></div>
+  </section>
+
+  <!-- 4. Применение
+       КАДР:
+         Дробь (x² − x − 6)/(x² − 9) = (x − 3)(x + 2)/((x − 3)(x + 3)) = (x + 2)/(x + 3).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(x − 3)(x + 2)/((x − 3)(x + 3)) = (x + 2)/(x + 3).">Разложение нужно для сокращения дробей. Икс в квадрате минус икс минус шесть — это икс минус три на икс плюс два. Сокращаем с икс в квадрате минус девять.</p>
+    <div class="h" data-at="0+0.2">Сокращение <em>дробей</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="1">\frac{x^{2} − x − 6}{x^{2} − 9} = \frac{<span class="strike" data-hl="1:Сокращаем">(x − 3)</span>(x + 2)}{<span class="strike" data-hl="1:Сокращаем">(x − 3)</span>(x + 3)}</div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1:Сокращаем">= <span class="blue">\frac{x + 2}{x + 3}</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

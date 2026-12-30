@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сколько отдали банку</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Общая сумма
+       КАДР:
+         n платежей по X → n·X. Переплата = n·X − S.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="Переплата = nX − S.">Общая сумма выплат при равных платежах — эн, умноженное на икс. Переплата — это то, что отдали сверх взятого: эн икс минус эс.</p>
+    <div class="h" data-at="0+0.2">Общая сумма</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="700" height="450" viewBox="0 0 700 450" style="overflow:visible"><line x1="0" y1="380" x2="700" y2="380" stroke="#6c7077" stroke-width="3"/><text x="175.0" y="428" font-size="30" text-anchor="middle" fill="#6c7077" data-at="0+0.8">сумма кредита</text><g data-at="0+0.8"><rect x="120" y="98" width="110" height="282" rx="8" fill="var(--primary)"/><text x="175" y="86" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">550</text></g><text x="525.0" y="428" font-size="30" text-anchor="middle" fill="#6c7077" data-at="0+2">все платежи</text><g data-at="0+2"><rect x="410" y="98" width="110" height="282" rx="8" fill="var(--primary)"/><text x="465" y="86" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">550</text></g><g data-at="0+3"><rect x="530" y="293" width="110" height="87" rx="8" fill="var(--dark-red)"/><text x="585" y="281" font-size="26" font-weight="700" text-anchor="middle" fill="var(--dark-red)">170</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card" data-at="0+1"><div class="m" style="font-size:90px" data-at="0">n · X</div></div><div class="m" style="font-size:64px" data-at="1:эн">переплата = nX − S</div><div class="chip" data-at="1+6" style="font-size:40px;color:var(--dark-red)">переплата — сверх взятого</div></div></div>
+  </section>
+
+  <!-- 2. Пример
+       КАДР:
+         S = 550 тыс., X = 360 тыс., n = 2 → 720 − 550 = 170 тыс.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Взяли пятьсот пятьдесят тысяч, отдали два раза по триста шестьдесят — семьсот двадцать. Переплата — сто семьдесят тысяч.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="700" height="430" viewBox="0 0 700 430" style="overflow:visible"><line x1="0" y1="360" x2="700" y2="360" stroke="#6c7077" stroke-width="3"/><text x="175.0" y="408" font-size="30" text-anchor="middle" fill="#6c7077" data-at="0+1">взяли S</text><g data-at="0+1"><rect x="120" y="92" width="110" height="268" rx="8" fill="var(--primary)"/><text x="175" y="80" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">550</text></g><text x="525.0" y="408" font-size="30" text-anchor="middle" fill="#6c7077" data-at="0+3">отдали 2 · 360</text><g data-at="0+3"><rect x="410" y="185" width="110" height="175" rx="8" fill="var(--green)"/><text x="465" y="173" font-size="26" font-weight="700" text-anchor="middle" fill="var(--green)">360</text></g><g data-at="0+4"><rect x="530" y="185" width="110" height="175" rx="8" fill="var(--green)"/><text x="585" y="173" font-size="26" font-weight="700" text-anchor="middle" fill="var(--green)">360</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:72px" data-at="1:два">2 · 360 = 720</div><div class="m" style="font-size:80px" data-at="1:семьсот">720 − 550 = <span class="red hl" data-hl="1:сто">170</span> тыс.</div></div></div>
+  </section>
+
+  <!-- 3. Типичный вопрос
+       КАДР:
+         «На сколько процентов общая выплата больше суммы кредита?» → 170/550 ≈ 30,9%.
+  -->
+  <section class="scene">
+    <p class="say">Иногда спрашивают переплату в процентах от кредита. Делим переплату на сумму кредита.</p>
+    <div class="h" data-at="0+0.2">Типичный вопрос</div>
+    <div class="col" style="gap:20px;align-items:center;margin-top:10px"><div class="m" style="font-size:48px" data-at="0+0.5">«на сколько % больше?»</div><div class="card glow" data-at="1:Делим"><div class="m" style="font-size:70px" data-at="0">\frac{170}{550} ≈ 0,309</div></div><div class="card" data-at="1+4"><div class="m" style="font-size:70px" data-at="0">≈ <span class="blue">30,9%</span></div></div><svg width="500" height="172" viewBox="0 0 640 220" style="overflow:visible"><line x1="0" y1="150" x2="640" y2="150" stroke="#6c7077" stroke-width="3"/><text x="320.0" y="198" font-size="32" text-anchor="middle" fill="#6c7077" data-at="1+1"></text><g data-at="1+1"><rect x="205" y="32" width="110" height="118" rx="8" fill="var(--primary)"/><text x="260" y="20" font-size="28" font-weight="700" text-anchor="middle" fill="var(--primary)">550 — 100%</text></g><g data-at="1+2.5"><rect x="325" y="114" width="110" height="36" rx="8" fill="var(--dark-red)"/><text x="325" y="102" font-size="28" font-weight="700" text-anchor="start" fill="var(--dark-red)">170 — 30,9%</text></g></svg></div>
+  </section>
+
+  <!-- 4. Сравнение
+       КАДР:
+         Чем дольше срок, тем меньше платёж, но больше переплата — две диаграммы.
+  -->
+  <section class="scene">
+    <p class="say">Чем длиннее срок, тем меньше ежегодный платёж, но тем больше переплата: проценты начисляются дольше.</p>
+    <div class="h" data-at="0+0.2">Сравнение</div>
+    <div class="col" style="gap:20px;align-items:center;margin-top:70px"><svg width="1250" height="450" viewBox="0 0 1250 450" style="overflow:visible"><line x1="0" y1="380" x2="1250" y2="380" stroke="#6c7077" stroke-width="3"/><text x="208.33333333333334" y="428" font-size="34" text-anchor="middle" fill="#6c7077" data-at="0+1">2 года</text><g data-at="0+1"><rect x="93" y="20" width="110" height="360" rx="8" fill="var(--green)"/><text x="148" y="8" font-size="30" font-weight="700" text-anchor="middle" fill="var(--green)">360</text></g><g data-at="0+2"><rect x="213" y="210" width="110" height="170" rx="8" fill="var(--dark-red)"/><text x="268" y="198" font-size="30" font-weight="700" text-anchor="middle" fill="var(--dark-red)">170</text></g><text x="625.0" y="428" font-size="34" text-anchor="middle" fill="#6c7077" data-at="0+3.5">3 года</text><g data-at="0+3.5"><rect x="510" y="119" width="110" height="261" rx="8" fill="var(--green)"/><text x="565" y="107" font-size="30" font-weight="700" text-anchor="middle" fill="var(--green)">261</text></g><g data-at="0+4.5"><rect x="630" y="147" width="110" height="233" rx="8" fill="var(--dark-red)"/><text x="685" y="135" font-size="30" font-weight="700" text-anchor="middle" fill="var(--dark-red)">233</text></g><text x="1041.6666666666667" y="428" font-size="34" text-anchor="middle" fill="#6c7077" data-at="0+6">4 года</text><g data-at="0+6"><rect x="927" y="167" width="110" height="213" rx="8" fill="var(--green)"/><text x="982" y="155" font-size="30" font-weight="700" text-anchor="middle" fill="var(--green)">213</text></g><g data-at="0+7"><rect x="1047" y="80" width="110" height="300" rx="8" fill="var(--dark-red)"/><text x="1102" y="68" font-size="30" font-weight="700" text-anchor="middle" fill="var(--dark-red)">300</text></g></svg><div class="row" style="gap:30px;justify-content:center" data-at="0+0.5"><div style="display:flex;align-items:center;gap:10px;font-size:30px"><span style="width:28px;height:28px;border-radius:7px;background:var(--green)"></span>платёж за год</div><div style="display:flex;align-items:center;gap:10px;font-size:30px"><span style="width:28px;height:28px;border-radius:7px;background:var(--dark-red)"></span>переплата</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

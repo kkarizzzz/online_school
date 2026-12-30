@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Неизвестная ставка</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Ставка
+       КАДР:
+         S = 550, X = 360, n = 2, k неизвестно: (550k − 360)k = 360 → 550k² − 360k − 360 = 0 → 55k² − 36k − 36 = 0 → k = 1,2 → r = 20%.
+  -->
+  <section class="scene">
+    <p class="say">Обратная задача: известны кредит, срок и платёж, нужна ставка. Уравнение то же, только неизвестное — ка.</p>
+    <p class="say" data-sub="55k² − 36k − 36 = 0 ⇒ k = 1,2.">Пятьсот пятьдесят ка минус триста шестьдесят, умноженное на ка, равно тремстам шестидесяти. Получаем квадратное уравнение, корень — одна целая две десятых. Ставка — двадцать процентов.</p>
+    <div class="h" data-at="0+0.2">Ставка</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="640" height="400" viewBox="0 0 640 400" style="overflow:visible"><line x1="0" y1="330" x2="640" y2="330" stroke="#6c7077" stroke-width="3"/><text x="106.66666666666667" y="378" font-size="30" text-anchor="middle" fill="#6c7077" data-at="0+1">начало</text><g data-at="0+1"><rect x="52" y="28" width="110" height="302" rx="8" fill="var(--primary)"/><text x="107" y="16" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">550</text></g><text x="320.0" y="378" font-size="30" text-anchor="middle" fill="#6c7077" data-at="2+0.5">год 1</text><g data-at="2+0.5"><rect x="265" y="165" width="110" height="165" rx="8" fill="var(--primary)"/><text x="320" y="153" font-size="26" font-weight="700" text-anchor="middle" fill="var(--primary)">300</text></g><text x="533.3333333333334" y="378" font-size="30" text-anchor="middle" fill="#6c7077" data-at="2+2.5">год 2</text><g data-at="2+2.5"><rect x="478" y="327" width="110" height="3" rx="8" fill="var(--green)"/><text x="533" y="315" font-size="26" font-weight="700" text-anchor="middle" fill="var(--green)">0</text></g></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="m" style="font-size:60px" data-at="0+1">(550k − 360)k = 360</div><div class="m" style="font-size:64px" data-at="2+0.3">55k² − 36k − 36 = 0</div><div class="m" style="font-size:54px" data-at="2+2">D = 96², k = \frac{36 ± 96}{110}</div><div class="card glow" data-at="2:Ставка"><div class="m" style="font-size:90px" data-at="0">k = 1,2 → <span class="blue">r = 20%</span></div></div></div></div>
+  </section>
+
+  <!-- 2. Срок
+       КАДР:
+         S = 1 млн, k = 1,1, X = 0,3 млн. Таблица долга по годам: 1,1 − 0,3 = 0,8; 0,88 − 0,3 = 0,58; … пока не станет ≤ X.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Если неизвестен срок, удобнее всего таблица: год за годом умножаем долг на ка и вычитаем платёж, пока он не закончится.</p>
+    <div class="h" data-at="0+0.2">Срок</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:50px;margin-top:20px"><table style="border-collapse:collapse;font-size:32px;text-align:center" data-at="0+0.5"><tr><th style="padding:10px 22px;border-bottom:3px solid #6c7077;color:#6c7077">год</th><th style="padding:10px 22px;border-bottom:3px solid #6c7077;color:#6c7077">долг · k</th><th style="padding:10px 22px;border-bottom:3px solid #6c7077;color:#6c7077">платёж</th><th style="padding:10px 22px;border-bottom:3px solid #6c7077;color:#6c7077">остаток</th></tr><tr data-at="0+1.1"><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">1</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">1,0 · 1,1 = 1,1</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,3</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,8</td></tr><tr data-at="0+2.0"><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">2</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,8 · 1,1 = 0,88</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,3</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,58</td></tr><tr data-at="0+2.9"><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">3</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,58 · 1,1 = 0,638</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,3</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,338</td></tr><tr data-at="0+3.8"><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">4</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,338 · 1,1 = 0,372</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,3</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,072</td></tr><tr data-at="0+4.7"><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">5</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,072 · 1,1 = 0,079</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0,079</td><td style="padding:10px 22px;border-bottom:1px solid #EBEBEB">0</td></tr></table><div class="col" style="gap:24px;align-items:flex-start"><svg width="560" height="370" viewBox="0 0 560 370" style="overflow:visible"><line x1="0" y1="300" x2="560" y2="300" stroke="#6c7077" stroke-width="3"/><text x="93.33333333333333" y="348" font-size="26" text-anchor="middle" fill="#6c7077" data-at="0+1.5">1</text><g data-at="0+1.5"><rect x="25" y="25" width="39" height="275" rx="8" fill="var(--primary)"/><text x="44" y="13" font-size="22" font-weight="700" text-anchor="middle" fill="var(--primary)">1,1</text></g><g data-at="0+1.5"><rect x="74" y="275" width="39" height="25" rx="8" fill="var(--dark-red)"/><text x="93" y="263" font-size="22" font-weight="700" text-anchor="middle" fill="var(--dark-red)">0,1</text></g><g data-at="0+1.5"><rect x="123" y="225" width="39" height="75" rx="8" fill="var(--green)"/><text x="142" y="213" font-size="22" font-weight="700" text-anchor="middle" fill="var(--green)">0,3</text></g><text x="280.0" y="348" font-size="26" text-anchor="middle" fill="#6c7077" data-at="0+2.4">2</text><g data-at="0+2.4"><rect x="212" y="100" width="39" height="200" rx="8" fill="var(--primary)"/><text x="231" y="88" font-size="22" font-weight="700" text-anchor="middle" fill="var(--primary)">0,8</text></g><g data-at="0+2.4"><rect x="261" y="280" width="39" height="20" rx="8" fill="var(--dark-red)"/><text x="280" y="268" font-size="22" font-weight="700" text-anchor="middle" fill="var(--dark-red)">0,08</text></g><g data-at="0+2.4"><rect x="309" y="225" width="39" height="75" rx="8" fill="var(--green)"/><text x="329" y="213" font-size="22" font-weight="700" text-anchor="middle" fill="var(--green)">0,3</text></g><text x="466.66666666666663" y="348" font-size="26" text-anchor="middle" fill="#6c7077" data-at="0+3.3">3</text><g data-at="0+3.3"><rect x="398" y="155" width="39" height="145" rx="8" fill="var(--primary)"/><text x="418" y="143" font-size="22" font-weight="700" text-anchor="middle" fill="var(--primary)">0,6</text></g><g data-at="0+3.3"><rect x="447" y="285" width="39" height="15" rx="8" fill="var(--dark-red)"/><text x="467" y="273" font-size="22" font-weight="700" text-anchor="middle" fill="var(--dark-red)">0,06</text></g><g data-at="0+3.3"><rect x="496" y="225" width="39" height="75" rx="8" fill="var(--green)"/><text x="516" y="213" font-size="22" font-weight="700" text-anchor="middle" fill="var(--green)">0,3</text></g></svg><div class="row" style="gap:30px;justify-content:center" data-at="0+0.5"><div style="display:flex;align-items:center;gap:10px;font-size:30px"><span style="width:28px;height:28px;border-radius:7px;background:var(--primary)"></span>долг</div><div style="display:flex;align-items:center;gap:10px;font-size:30px"><span style="width:28px;height:28px;border-radius:7px;background:var(--dark-red)"></span>проценты</div><div style="display:flex;align-items:center;gap:10px;font-size:30px"><span style="width:28px;height:28px;border-radius:7px;background:var(--green)"></span>платёж</div></div></div></div>
+  </section>
+
+  <!-- 3. Проверка
+       КАДР:
+         Найденный k подставляем обратно: долг обнуляется ✓.
+  -->
+  <section class="scene">
+    <p class="say">Ответ всегда проверяйте подстановкой — для ставки это особенно важно, потому что квадратное уравнение даёт и лишний корень.</p>
+    <div class="h" data-at="0+0.2">Проверка</div>
+    <div class="col" style="gap:36px;align-items:center;margin-top:40px"><div class="m" style="font-size:66px" data-at="0+0.8">k = 1,2: &nbsp; 550 · 1,2 − 360 = 300</div><div class="m" style="font-size:66px" data-at="0+2.5">300 · 1,2 − 360 = <span class="green hl" data-hl="0:проверяйте">0</span> ✓</div><div class="card" data-at="0+5"><div class="m" style="font-size:64px" data-at="0">k = \frac{36 − 96}{110} ≈ −0,55</div><div style="font-size:38px;color:var(--dark-red)">лишний корень: k должен быть &gt; 1</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

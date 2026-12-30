@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вынесение общего множителя</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. В обратную сторону
+       КАДР:
+         ab + ac = a(b + c). Стрелка распределительного закона разворачивается. Пример 13 · 47 + 13 · 53 = 13 · 100 = 1300.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="ab + ac = a(b + c).">Распределительный закон работает и в обратную сторону: общий множитель можно вынести за скобки.</p>
+    <p class="say" data-sub="13 · 47 + 13 · 53 = 13 · 100 = 1300.">Тринадцать на сорок семь плюс тринадцать на пятьдесят три — это тринадцать на сто, тысяча триста.</p>
+    <div class="h" data-at="0+0.2">В обратную <em>сторону</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="m" style="font-size: 100px">ab + ac = a(b + c)</div></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="2"><span class="hl b" data-hl="2">13</span> · 47 + <span class="hl b" data-hl="2">13</span> · 53 <span data-at="2:это тринадцать">= 13 · 100</span> <span data-at="2:тысяча">= <span class="blue">1300</span></span></div>
+  </section>
+
+  <!-- 2. С буквами
+       КАДР:
+         5x + 5y = 5(x + y); 12a − 8 = 4(3a − 2). Общий множитель подсвечен в каждом слагаемом.
+  -->
+  <section class="scene" data-poster data-tail="1.8">
+    <p class="say" data-sub="12a − 8 = 4(3a − 2).">С буквами то же самое. Двенадцать а минус восемь: общий множитель четыре. Получаем четыре, умноженное на три а минус два.</p>
+    <p class="say">Проверить себя легко: раскройте скобки обратно — должно получиться исходное выражение.</p>
+    <div class="h" data-at="0+0.2">С <em>буквами</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="0+0.6"><span class="hl" data-hl="0+1">5</span>x + <span class="hl" data-hl="0+1">5</span>y = <span class="blue">5(x + y)</span></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1"><span class="hl b" data-hl="1:общий">4</span> · 3a − <span class="hl b" data-hl="1:общий">4</span> · 2 = <span class="blue" data-at="1:Получаем">4(3a − 2)</span></div>
+    <div class="odz" data-at="2"><span class="chip green">проверка</span><span class="m md">4(3a − 2) = 12a − 8 ✓</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

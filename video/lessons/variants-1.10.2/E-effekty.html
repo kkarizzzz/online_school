@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вариант E · эффекты и переходы</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  svg [data-at] { transform-box: fill-box; transform-origin: center; }
+  .plot { width: 640px; height: 520px; overflow: visible; }
+  .plot .grid line { stroke: #dfe1e6; stroke-width: 1.5; }
+  .plot .axis { stroke: var(--text-primary); stroke-width: 3; }
+  .plot .curve { fill: none; stroke: var(--primary); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .plot .guide { fill: none; stroke: var(--primary); stroke-width: 3.5; stroke-dasharray: 1; }
+  .plot text { font-family: var(--font-serif); font-size: 34px; fill: var(--text-secondary); }
+  .plot .tag { font-family: var(--font-sans); font-weight: 700; font-size: 30px; fill: var(--primary); }
+  .panel { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 36px; padding: 44px 48px 36px; box-shadow: 0 30px 80px -40px rgba(18,25,243,.35); }
+  .odz { display: flex; gap: 18px; align-items: center; margin-top: 40px; padding: 26px 34px; border-radius: 26px; background: var(--bg-primary); border: 1px dashed rgba(18,25,243,.35); }
+  .odz .chip { font-size: 30px; }
+  .spark { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(18,25,243,.55), rgba(18,25,243,0) 70%); pointer-events: none; }
+  .halo { fill: none; stroke: var(--primary); stroke-width: 3; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 999px; background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--primary); font-family: var(--font-mono); font-size: 18px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+  .badge::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--primary); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок: вопрос и график y = 2^x -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="2 в какой степени даёт 8? В третьей.">Два в какой степени дают восемь? В третьей.</p>
+    <p class="say">Вот этот показатель — тройку — и называют логарифмом. Разберёмся, что это такое.</p>
+    <div class="ghost" data-at="0">log</div>
+    <div class="row" style="align-items: center; gap: 72px; margin-top: 40px">
+      <div style="flex: 1">
+        <div class="m" style="font-size: 170px" data-at="1~0.1" data-fx="blur">2^{<span class="blue">?</span>} <span class="op">=</span> 8</div>
+        <span class="chip blue" style="font-size: 40px; padding: 18px 34px; margin-top: 30px" data-at="1:третьей"><span class="m" style="font-size: 48px">? = 3</span></span>
+        <div class="h" style="font-size: 104px; margin-top: 50px" data-at="2:логарифмом">Что такое <em>логарифм</em></div>
+      </div>
+      <div class="panel" data-at="0+0.4" data-fx="right" data-shine="1:третьей+1">
+        <svg class="plot" viewBox="0 0 640 520">
+          <g class="grid">
+            <line x1="20" y1="0" x2="20" y2="480"/><line x1="260" y1="0" x2="260" y2="480"/><line x1="380" y1="0" x2="380" y2="480"/><line x1="500" y1="0" x2="500" y2="480"/><line x1="620" y1="0" x2="620" y2="480"/>
+            <line x1="0" y1="428" x2="640" y2="428"/><line x1="0" y1="376" x2="640" y2="376"/><line x1="0" y1="324" x2="640" y2="324"/><line x1="0" y1="272" x2="640" y2="272"/><line x1="0" y1="220" x2="640" y2="220"/><line x1="0" y1="168" x2="640" y2="168"/><line x1="0" y1="116" x2="640" y2="116"/><line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="12" x2="640" y2="12"/>
+          </g>
+          <line class="axis" x1="0" y1="480" x2="640" y2="480"/><line class="axis" x1="140" y1="0" x2="140" y2="520"/>
+          <text x="610" y="515">x</text><text x="150" y="30">y</text>
+          <path class="curve" pathLength="1" data-fx="draw" data-dur="1.6" data-at="1~0.05"
+            d="M 20.0 454.0 L 50.0 449.1 L 80.0 443.2 L 110.0 436.3 L 140.0 428.0 L 170.0 418.2 L 200.0 406.5 L 230.0 392.5 L 260.0 376.0 L 290.0 356.3 L 320.0 332.9 L 350.0 305.1 L 380.0 272.0 L 410.0 232.6 L 440.0 185.8 L 470.0 130.2 L 500.0 64.0 L 518.0 18.4"/>
+          <path class="guide" pathLength="1" data-fx="draw" data-dur="0.9" data-at="1:третьей" d="M 500 480 L 500 64 L 140 64"/>
+          <circle class="halo" cx="500" cy="64" r="34" pathLength="1" data-fx="draw" data-dur="0.6" data-at="1:третьей+0.9"/>
+          <circle cx="500" cy="64" r="13" fill="var(--primary)" data-fx="pop" data-at="1:третьей+0.8"/>
+          <text class="tag" x="486" y="512" data-at="1:третьей+0.2">3</text>
+          <text class="tag" x="96" y="74" data-at="1:третьей+0.7">8</text>
+          <text x="200" y="200" data-at="1~0.6" style="font-style: italic">y = 2ˣ</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Определение: раскрывается кругом из точки (3; 8) на графике -->
+  <section class="scene" data-poster data-trans="iris" data-origin="86% 27%">
+    <p class="say" data-sub="Логарифм числа b по основанию a — это показатель степени, в которую нужно возвести a, чтобы получить b.">Логарифм числа бэ по основанию а — это показатель степени, в которую нужно возвести а, чтобы получить бэ.</p>
+    <p class="say" data-sub="Например, log₂ 8 = 3, потому что 2³ = 8.">Например, логарифм восьми по основанию два равен трём, потому что два в кубе — восемь.</p>
+    <p class="say" data-sub="Условия: основание положительно и не равно единице, число под логарифмом строго положительно.">Важно помнить условия: основание положительно и не равно единице, а число под логарифмом — строго положительно.</p>
+    <div class="h" data-at="0+0.2">Что такое <em>логарифм</em></div>
+    <div class="row" style="margin-top: 48px">
+      <div class="card glow" style="flex: 1.3" data-at="1~0.05" data-focus="1:показатель" data-shine="1~0.05+0.8">
+        <div class="label">Логарифм числа b по основанию a</div>
+        <div class="m xl">log_{a}b <span class="op">=</span> <span class="hl b" data-hl="1:показатель">c</span> <span class="op blue">⇔</span> a^{<span class="hl b" data-hl="1:показатель+0.4">c</span>} <span class="op">=</span> b</div>
+        <div class="note" style="margin-top: 22px" data-at="1:в которую">c — показатель степени, в которую возводят a, чтобы получить b</div>
+      </div>
+      <div class="card" style="flex: 1" data-at="2" data-focus="2:трём" data-shine="2+0.8">
+        <div class="label">Пример</div>
+        <div class="m lg">log_{2}8 <span class="op">=</span> <span class="hl" data-hl="2:трём">3</span></div>
+        <div class="m md muted" style="margin-top: 16px" data-at="2:потому">так как 2^{3} <span class="op">=</span> 8</div>
+      </div>
+    </div>
+    <div class="odz" data-at="3" data-shine="3:строго+0.6">
+      <span class="note" style="margin-right: 10px">Условия (ОДЗ):</span>
+      <span class="chip green" data-at="3:положительно"><span class="m">a &gt; 0</span></span>
+      <span class="chip green" data-at="3:не равно"><span class="m">a &ne; 1</span></span>
+      <span class="chip green" data-at="3:строго"><span class="m">b &gt; 0</span></span>
+    </div>
+  </section>
+
+  <!-- 3. Следствия: наезд с размытием -->
+  <section class="scene" data-tail="1.6" data-trans="zoom">
+    <p class="say">Из определения сразу следуют три факта.</p>
+    <p class="say" data-sub="log_a 1 = 0, ведь любое число в нулевой степени — единица.">Логарифм единицы по любому основанию равен нулю: любое число в нулевой степени — единица.</p>
+    <p class="say" data-sub="log_a a = 1.">Логарифм основания по этому же основанию равен единице.</p>
+    <p class="say" data-sub="Основное логарифмическое тождество: a^(log_a b) = b.">И основное логарифмическое тождество: а в степени логарифм бэ по основанию а равно бэ.</p>
+    <p class="say" data-sub="Например, 5^(log₅ 7) = 7.">Например, пять в степени логарифм семи по основанию пять — это просто семь.</p>
+    <div class="h" data-at="1">Три факта <em>«из коробки»</em></div>
+    <div class="row" style="margin-top: 48px">
+      <div class="col" style="flex: 1">
+        <div class="card" data-at="2" data-shine="2+0.7">
+          <div class="label"><span class="num">1</span>Логарифм единицы</div>
+          <div class="m lg">log_{a}1 <span class="op">=</span> <span class="hl b" data-hl="2:нулю">0</span></div>
+        </div>
+        <div class="card" data-at="3" data-shine="3+0.7">
+          <div class="label"><span class="num">2</span>Логарифм основания</div>
+          <div class="m lg">log_{a}a <span class="op">=</span> <span class="hl b" data-hl="3:единице">1</span></div>
+        </div>
+      </div>
+      <div class="card glow" style="flex: 1.35; display: flex; flex-direction: column; justify-content: space-between" data-at="4" data-focus="4:тождество" data-focus-end="5:просто+1.2" data-shine="4+0.8">
+        <div>
+          <div class="label"><span class="num">3</span>Основное логарифмическое тождество</div>
+          <div class="m" style="font-size: 120px; margin-top: 10px">a^{log_{a}b} <span class="op">=</span> b</div>
+        </div>
+        <div style="border-top: 1px solid var(--border-color); padding-top: 26px" data-at="5">
+          <div class="label" style="margin-bottom: 8px">Пример</div>
+          <div class="m md">5^{log_{5}7} <span class="op">=</span> <span class="hl" data-hl="5:просто">7</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/stage.js"></script>
+<script>
+  // плавающие частицы на фоне: положение — функция времени, поэтому кадры одинаковы при каждой сборке
+  (() => {
+    const stage = document.getElementById('stage'), anchor = document.getElementById('blob');
+    const sparks = Array.from({ length: 16 }, (_, i) => {
+      const el = Object.assign(document.createElement('div'), { className: 'spark' });
+      const size = 18 + (i * 37) % 46;
+      Object.assign(el.style, { width: size + 'px', height: size + 'px', opacity: .25 + (i % 5) * .08 });
+      anchor.after(el);
+      return { el, x: (i * 137) % 1920, y: (i * 271) % 1080, sp: 6 + (i % 7) * 3, ph: i * 1.7 };
+    });
+    const base = window.__render;
+    window.__render = (t) => {
+      base(t);
+      sparks.forEach(s => {
+        const y = (s.y - t * s.sp * 4 + 1200) % 1200 - 60;
+        s.el.style.transform = `translate(${s.x + 40 * Math.sin(t / 3 + s.ph)}px, ${y}px)`;
+      });
+    };
+  })();
+</script>
+</body>
+</html>

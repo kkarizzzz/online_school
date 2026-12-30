@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Степень произведения и дроби</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Степень произведения
+       КАДР:
+         (2 · 5)³ = (2·5)(2·5)(2·5) = 2³ · 5³. Двойки собираются к двойкам, пятёрки к пятёркам.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(2 · 5)³ = 2³ · 5³.">Возведём в куб произведение два на пять. Это три скобки два на пять. Переставим множители: двойки к двойкам, пятёрки к пятёркам.</p>
+    <p class="say" data-sub="(ab)ⁿ = aⁿbⁿ.">Значит, степень произведения равна произведению степеней.</p>
+    <div class="h" data-at="0+0.2">Степень <em>произведения</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1">(2 · 5)^{3} = <span data-at="1:три скобки">(2 · 5)(2 · 5)(2 · 5)</span></div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="1:Переставим">= <span class="hl" data-hl="1:двойки к двойкам">2 · 2 · 2</span> · <span class="hl b" data-hl="1:пятёрки к пятёркам">5 · 5 · 5</span> = <span class="blue">2^{3} · 5^{3}</span></div>
+    <div class="card glow" style="margin-top: 50px" data-at="2"><div class="m" style="font-size: 100px">(ab)^{n} = a^{n}b^{n}</div></div>
+  </section>
+
+  <!-- 2. Степень дроби
+       КАДР:
+         (2/3)⁴ = 2⁴/3⁴ = 16/81.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(a/b)ⁿ = aⁿ/bⁿ; (2/3)⁴ = 16/81.">С дробью так же: в степень возводятся и числитель, и знаменатель. Две трети в четвёртой — шестнадцать восемьдесят первых.</p>
+    <div class="h" data-at="0+0.2">Степень <em>дроби</em></div>
+    <div class="card glow" style="margin-top: 70px" data-at="1"><div class="m" style="font-size: 130px">(\frac{a}{b})^{n} = \frac{a^{n}}{b^{n}}</div></div>
+    <div class="m" style="font-size: 130px; margin-top: 70px" data-at="1:Две трети">(\frac{2}{3})^{4} = \frac{2^{4}}{3^{4}} = <span class="blue">\frac{16}{81}</span></div>
+  </section>
+
+  <!-- 3. Обратная сторона
+       КАДР:
+         25³ · 4³ = (25 · 4)³ = 100³ = 1 000 000. Затем 0,5¹⁰ · 2¹⁰ = (0,5 · 2)¹⁰ = 1.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="25³ · 4³ = 100³ = 10⁶.">Правило полезно читать справа налево. Двадцать пять в кубе на четыре в кубе — это сто в кубе, миллион.</p>
+    <p class="say" data-sub="0,5¹⁰ · 2¹⁰ = 1¹⁰ = 1.">Ноль пять в десятой на два в десятой — один в десятой, то есть один.</p>
+    <div class="h" data-at="0+0.2">Справа <em>налево</em></div>
+    <div class="m" style="font-size: 117px; margin-top: 70px" data-at="1">25^{3} · 4^{3} = (25 · 4)^{3} = 100^{3} = <span class="blue">10^{6}</span></div>
+    <div class="m" style="font-size: 117px; margin-top: 70px" data-at="2">0,5^{10} · 2^{10} = (0,5 · 2)^{10} = 1^{10} = <span class="blue">1</span></div>
+  </section>
+
+  <!-- 4. Одночлены
+       КАДР:
+         (−2x³y)² = 4x⁶y². Каждый множитель возводится в квадрат по очереди.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(−2x³y)² = 4x⁶y².">А в алгебре так возводят одночлены. Минус два икс в кубе игрек — в квадрат: четыре икс в шестой игрек в квадрате.</p>
+    <div class="h" data-at="0+0.2">Одночлены</div>
+    <div class="m" style="font-size: 156px; margin-top: 112px" data-at="1">(−2x^{3}y)^{2} = <span class="blue" data-at="1:четыре">4x^{6}y^{2}</span></div>
+    <div class="row" style="margin-top: 70px; gap: 20px" data-at="1:четыре~0.15">
+      <span class="chip m" style="font-size: 46px">(−2)^{2} = 4</span><span class="chip m" style="font-size: 46px">(x^{3})^{2} = x^{6}</span><span class="chip m" style="font-size: 46px">y^{2}</span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

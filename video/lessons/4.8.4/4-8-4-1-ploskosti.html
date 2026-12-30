@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Плоскости и двугранный угол</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Параллельность
+       КАДР:
+         Пол и потолок. Две пересекающиеся прямые одной плоскости параллельны двум прямым другой → плоскости параллельны.
+  -->
+  <section class="scene">
+    <p class="say">Две плоскости параллельны, если две пересекающиеся прямые одной плоскости соответственно параллельны двум прямым другой. Пример — пол и потолок.</p>
+    <div class="h" data-at="0+0.2">Параллельность</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q1"></div>
+      <script>Fig3D('#q1', {w: 800, h: 660}, f => {
+        f.para([0, 0, 0], [10, 0, 0], [0, 12, 0], {color: 'green', label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.para([0, 0, 6], [10, 0, 0], [0, 12, 0], {color: 'blue', label: 'β', li: 1, fillOpacity: .1, at: '0+0.6'});
+        f.seg([1.5, 4, 0], [8.5, 8, 0], {color: 'green', w: 7, at: '1:пересекающиеся', label: 'a', lpos: 'w', lt: 0});
+        f.seg([2.5, 10, 0], [7.5, 2, 0], {color: 'green', w: 7, at: '1:пересекающиеся+0.3', label: 'b', lpos: 'w', lt: 0});
+        f.seg([1.5, 4, 6], [8.5, 8, 6], {color: 'blue', w: 7, at: '1:соответственно', label: 'a₁', lpos: 'w', lt: 0});
+        f.seg([2.5, 10, 6], [7.5, 2, 6], {color: 'blue', w: 7, at: '1:соответственно+0.3', label: 'b₁', lpos: 'w', lt: 0});
+        f.text([10, 0, 0], 'пол', {color: 'green', dx: 50, dy: 10, size: 36, at: '1:пол'});
+        f.text([10, 0, 6], 'потолок', {color: 'blue', dx: 80, dy: 10, size: 36, at: '1:потолок'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:пересекающиеся"><div class="m" style="font-size:48px;margin-top:6px">a ∩ b,  a, b ⊂ α</div></div>
+        <div class="card" data-at="1:соответственно"><div class="m" style="font-size:46px;margin-top:6px">a ∥ a₁,  b ∥ b₁,  a₁, b₁ ⊂ β</div></div>
+        <div class="card glow" data-at="1:другой"><div class="m" style="font-size:58px;margin-top:6px">⇒ <span class="blue">α ∥ β</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Двугранный угол
+       КАДР:
+         Приоткрытая книга: две полуплоскости с общим ребром. Из точки ребра в каждой полуплоскости проведены перпендикуляры к ребру — угол между ними — линейный угол.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Две полуплоскости с общей прямой образуют двугранный угол — как приоткрытая книга.</p>
+    <p class="say">Его измеряют линейным углом: из одной точки ребра в каждой грани проводим перпендикуляр к ребру. Угол между этими перпендикулярами и есть мера двугранного угла.</p>
+    <div class="h" data-at="0+0.2">Двугранный угол</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q2"></div>
+      <script>Fig3D('#q2', {w: 800, h: 660}, f => {
+        const c = Math.cos(60 * Math.PI / 180), s = Math.sin(60 * Math.PI / 180);
+        f.pt('O', [5, 0, 0]); f.pt('A', [5, 7, 0]); f.pt('B', [5, 7 * c, 7 * s]); f.pt('E', [10, 0, 0]);
+        f.plane([[0, 0, 0], [10, 0, 0], [10, 10, 0], [0, 10, 0]], {color: 'blue', label: 'α', li: 2, at: '1:полуплоскости'});
+        f.plane([[0, 0, 0], [10, 0, 0], [10, 10 * c, 10 * s], [0, 10 * c, 10 * s]], {color: 'green', label: 'β', li: 3, at: '1:полуплоскости+0.4'});
+        f.seg([0, 0, 0], [10, 0, 0], {color: 'red', w: 8, ext: [.08, .08], at: '1:общей', label: 'ребро', lpos: [0, 34], lt: .15, size: 32});
+        f.seg('O', 'A', {color: 'blue', w: 7, at: '2:перпендикуляр'});
+        f.seg('O', 'B', {color: 'green', w: 7, at: '2:перпендикуляр+0.4'});
+        f.right('O', 'A', 'E', {size: 28, at: '2:ребру'});
+        f.right('O', 'B', 'E', {size: 28, at: '2:ребру+0.3'});
+        f.angle('O', 'A', 'B', {r: 90, label: 'φ', fill: true, at: '2:Угол'});
+        f.point('O', {r: 11, color: 'red', lpos: [0, 36], at: '2:точки'});
+        f.point('A', {r: 9, lpos: 'e', at: '2:перпендикуляр'});
+        f.point('B', {r: 9, lpos: 'w', at: '2:перпендикуляр+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:двугранный"><div class="label">Двугранный угол</div><div class="note" style="font-size:32px;color:var(--text-primary)">две полуплоскости α и β с общим ребром — как приоткрытая книга</div></div>
+        <div class="card" data-at="2:перпендикуляр"><div class="m" style="font-size:44px;margin-top:6px">OA ⊥ ребру,  OB ⊥ ребру</div></div>
+        <div class="card glow" data-at="2:Угол"><div class="m" style="font-size:46px;margin-top:6px"><span style="color:#ef2c2c">∠AOB = φ</span> — линейный угол</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Перпендикулярность
+       КАДР:
+         Дверь, повёрнутая на 90°, проходит через перпендикуляр к полу (петли) → плоскость двери ⊥ пол.
+  -->
+  <section class="scene">
+    <p class="say">Плоскости перпендикулярны, если одна из них проходит через прямую, перпендикулярную другой. Дверь в любом положении перпендикулярна полу: она проходит через вертикальную ось петель.</p>
+    <div class="h" data-at="0+0.2">Перпендикулярность</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q3"></div>
+      <script>Fig3D('#q3', {w: 800, h: 660}, f => {
+        const t = 25 * Math.PI / 180, t2 = 75 * Math.PI / 180, H = [2, 3, 0], H1 = [2, 3, 6.5];
+        const d = a => [2 + 6 * Math.cos(a), 3 + 6 * Math.sin(a)];
+        f.para([0, 0, 0], [11, 0, 0], [0, 13, 0], {color: 'green', label: 'α', li: 1, fillOpacity: .12, at: '0+0.3'});
+        f.plane([H, [...d(t2), 0], [...d(t2), 6.5], H1], {color: 'muted', fillOpacity: .06, w: 2, at: '1:любом'});
+        f.plane([H, [...d(t), 0], [...d(t), 6.5], H1], {color: 'blue', label: 'β', li: 2, fillOpacity: .14, at: '1:проходит'});
+        f.seg(H, H1, {color: 'red', w: 9, ext: [0, .1], at: '1:прямую', label: 'l', lpos: 'w', lt: .8});
+        f.right(H, [3, 3, 0], H1, {size: 26, at: '1:перпендикулярную'});
+        f.right(H, [...d(t), 0], H1, {size: 26, at: '1:перпендикулярную+0.3'});
+        f.text(f.mid(H1, [...d(t), 6.5]), 'дверь', {color: 'blue', dy: 60, size: 34, at: '1:Дверь'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:Плоскости"><div class="label">Признак</div><div class="m" style="font-size:50px;margin-top:6px"><span style="color:#ef2c2c">l ⊥ α</span>,  l ⊂ β</div></div>
+        <div class="card glow" data-at="1:другой"><div class="m" style="font-size:58px;margin-top:6px">⇒ <span class="blue">β ⊥ α</span></div></div>
+        <div class="card" data-at="1:Дверь"><div class="label">Дверь</div><div class="note" style="font-size:32px;color:var(--text-primary)">ось петель вертикальна, поэтому дверь в любом положении перпендикулярна полу</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Общий знаменатель многочленов</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Одинаковые знаменатели
+       КАДР:
+         (3x + 1)/(x − 2) − (x + 5)/(x − 2) = (3x + 1 − x − 5)/(x − 2) = (2x − 4)/(x − 2) = 2. Скобка вокруг вычитаемого числителя подсвечена.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(3x + 1 − (x + 5))/(x − 2).">С одинаковыми знаменателями всё как с числами: складываем числители. Но вычитаемый числитель обязательно берём в скобки.</p>
+    <p class="say" data-sub="= 2(x − 2)/(x − 2) = 2.">Получается два икс минус четыре над икс минус два, то есть просто два.</p>
+    <div class="h" data-at="0+0.2">Одинаковые <em>знаменатели</em></div>
+    <div class="m" style="font-size: 84px; margin-top: 40px" data-at="1">\frac{3x + 1}{x − 2} − \frac{x + 5}{x − 2} = \frac{3x + 1 − <span class="hl b" data-hl="1:в скобки">(x + 5)</span>}{x − 2}</div>
+    <div class="m" style="font-size: 84px; margin-top: 40px" data-at="2">= \frac{2x − 4}{x − 2} = \frac{2(x − 2)}{x − 2} = <span class="blue">2</span></div>
+  </section>
+
+  <!-- 2. Разные знаменатели
+       КАДР:
+         1/(x² − 4) + 1/(x² + 2x): разложения (x − 2)(x + 2) и x(x + 2). Общий знаменатель x(x − 2)(x + 2) — «все множители по одному разу в наибольшей степени».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x² − 4 = (x − 2)(x + 2).">С разными знаменателями сначала раскладываем их на множители. Икс в квадрате минус четыре — это икс минус два на икс плюс два.</p>
+    <p class="say" data-sub="x² + 2x = x(x + 2).">А икс в квадрате плюс два икс — это икс на икс плюс два.</p>
+    <p class="say" data-sub="x(x − 2)(x + 2).">Общий знаменатель — как эн-о-ка: берём каждый множитель один раз. Икс на икс минус два на икс плюс два.</p>
+    <div class="h" data-at="0+0.2">Разные <em>знаменатели</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="0+0.6">\frac{1}{x^{2} − 4} + \frac{1}{x^{2} + 2x}</div>
+    <div class="row" style="margin-top: 30px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1"><div class="m md">x^{2} − 4 = (x − 2)<span class="hl" data-hl="3">(x + 2)</span></div></div>
+      <div class="card" style="flex: 1" data-at="2"><div class="m md">x^{2} + 2x = x<span class="hl" data-hl="3">(x + 2)</span></div></div>
+    </div>
+    <div class="card glow" style="margin-top: 30px" data-at="3"><div class="label">общий знаменатель</div><div class="m md">x(x − 2)(x + 2)</div></div>
+  </section>
+
+  <!-- 3. Дополнительные множители
+       КАДР:
+         Над первой дробью «·x», над второй «·(x − 2)». Числитель: x + x − 2 = 2x − 2. Итог (2x − 2)/(x(x − 2)(x + 2)).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="1·x + 1·(x − 2) = 2x − 2.">Дополнительные множители — то, чего не хватает каждому знаменателю. Первой дроби — икс, второй — икс минус два.</p>
+    <p class="say" data-sub="(2x − 2)/(x(x − 2)(x + 2)).">Итог: два икс минус два над икс на икс минус два на икс плюс два.</p>
+    <div class="h" data-at="0+0.2">Дополнительные <em>множители</em></div>
+    <div class="m" style="font-size: 84px; margin-top: 40px" data-at="1">\frac{1 · <span class="hl b" data-hl="1:Первой">x</span>}{x(x − 2)(x + 2)} + \frac{1 · <span class="hl b" data-hl="1:второй">(x − 2)</span>}{x(x − 2)(x + 2)}</div>
+    <div class="m" style="font-size: 84px; margin-top: 40px" data-at="2">= <span class="blue">\frac{2x − 2}{x(x − 2)(x + 2)}</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

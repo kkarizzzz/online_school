@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Правило креста</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Уравнение (x + 1)/3 = (2x − 4)/5. Два знаменателя мешают, затем появляется крест из стрелок.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="(x + 1)/3 = (2x − 4)/5.">Уравнение, где одна дробь равна другой, — это пропорция. А для пропорции у нас есть удобное правило креста.</p>
+    <div class="h" data-at="0+0.2">Дробь <em>равна дроби</em></div>
+    <div class="m" style="font-size: 140px; margin-top: 80px" data-at="1~0.05">\frac{x + 1}{3} = \frac{2x − 4}{5}</div>
+    <div class="row" style="margin-top: 50px"><span class="chip green" style="font-size: 40px" data-at="1:правило креста">пропорция → правило креста</span></div>
+  </section>
+
+  <!-- 2. Крест
+       КАДР:
+         Стрелки по диагоналям: 5 · (x + 1) = 3 · (2x − 4). Затем 5x + 5 = 6x − 12 → −x = −17 → x = 17.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="5(x + 1) = 3(2x − 4).">Перемножаем крест-накрест: пять на скобку икс плюс один равно три на скобку два икс минус четыре.</p>
+    <p class="say" data-sub="5x + 5 = 6x − 12 ⇒ x = 17.">Раскрываем скобки: пять икс плюс пять равно шесть икс минус двенадцать. Отсюда икс равен семнадцати.</p>
+    <div class="h" data-at="0+0.2">Крест-накрест</div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">5(x + 1) = 3(2x − 4)</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2">5x + 5 = 6x − 12</div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="2:Отсюда">x = <span class="blue">17</span></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1~0.6"><div class="label">Правило креста</div><div class="m md">\frac{a}{b} = \frac{c}{d} &nbsp;⇒&nbsp; a · d = b · c</div></div>
+  </section>
+
+  <!-- 3. Скобки обязательно
+       КАДР:
+         Красным: 5 · x + 1 (без скобок) — ошибка. Зелёным: 5(x + 1).
+  -->
+  <section class="scene">
+    <p class="say">Важно: числитель целиком умножаем на число, поэтому обязательно ставим скобки.</p>
+    <div class="h" data-at="0+0.2">Скобки <em>обязательно</em></div>
+    <div class="row" style="margin-top: 70px; gap: 30px">
+      <div class="card bad" style="flex: 1" data-at="1"><div class="m" style="font-size: 100px"><span class="strike" data-hl="1:обязательно">5 · x + 1</span></div></div>
+      <div class="card glow" style="flex: 1" data-at="1:обязательно"><div class="m" style="font-size: 100px">5(x + 1)</div></div>
+    </div>
+    <div class="row" style="margin-top: 30px; gap: 30px" data-at="1~0.8">
+      <div class="card bad" style="flex: 1"><div class="label">Умножили только x</div><div class="m md">5 · x + 1 = 5x + 1</div></div>
+      <div class="card glow" style="flex: 1"><div class="label">Умножили всю скобку</div><div class="m md">5(x + 1) = 5x + <span class="blue">5</span></div></div>
+    </div>
+  </section>
+
+  <!-- 4. Икс в знаменателе
+       КАДР:
+         4/(x − 1) = 6/(x + 2): ОДЗ x ≠ 1, x ≠ −2 сначала. Крест: 4(x + 2) = 6(x − 1) → 4x + 8 = 6x − 6 → x = 7. Проверка ОДЗ ✓.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="ОДЗ: x ≠ 1, x ≠ −2.">Если икс стоит в знаменателе, сначала записываем о-дэ-зэ: знаменатели не равны нулю.</p>
+    <p class="say" data-sub="4(x + 2) = 6(x − 1) ⇒ x = 7.">Крест: четыре на икс плюс два равно шесть на икс минус один. Получаем икс равен семи. Семь в о-дэ-зэ входит, значит, это ответ.</p>
+    <div class="h" data-at="0+0.2">Икс <em>в знаменателе</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1">\frac{4}{x − 1} = \frac{6}{x + 2}</div>
+    <div class="odz" data-at="1+0.6"><span class="chip">ОДЗ</span><span class="m md">x ≠ 1, &nbsp;x ≠ −2</span></div>
+    <div class="m" style="font-size: 84px; margin-top: 30px" data-at="2">4(x + 2) = 6(x − 1) &nbsp;⇒&nbsp; x = <span class="blue">7</span> <span class="chip green" style="font-size: 34px; vertical-align: middle" data-at="2:Семь">в ОДЗ ✓</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

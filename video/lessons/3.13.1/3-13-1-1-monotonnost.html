@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Монотонность решает</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Теорема о корне
+       КАДР:
+         Возрастающая функция и горизонталь y = c — пересечение не больше одного. Пример 2ˣ + x = 3: x = 1 подобран, других корней нет.
+  -->
+  <section class="scene">
+    <p class="say">Если функция строго возрастает или строго убывает, уравнение эф от икс равно цэ имеет не больше одного корня.</p>
+    <p class="say" data-sub="2ˣ + x = 3 ⇒ x = 1.">Два в степени икс плюс икс равно трём. Подбираем: икс равен единице. Левая часть возрастает — значит, других корней нет.</p>
+    <div class="h" data-at="0+0.2">Теорема о корне</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="760" height="560" viewBox="0 0 760 560" style="overflow: visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="428.2" x2="760" y2="428.2"/><line x1="330.4" y1="0" x2="330.4" y2="560"/></g><text x="736" y="462.2" font-size="28" fill="#6c7077">x</text><text x="342.4" y="26" font-size="28" fill="#6c7077">y</text><path data-at="0+0.5" d="M0.0,543.5 L4.8,541.3 L9.5,539.1 L14.2,536.8 L19.0,534.6 L23.8,532.3 L28.5,530.1 L33.2,527.8 L38.0,525.5 L42.8,523.2 L47.5,521.0 L52.2,518.7 L57.0,516.4 L61.8,514.0 L66.5,511.7 L71.2,509.4 L76.0,507.0 L80.8,504.7 L85.5,502.3 L90.2,500.0 L95.0,497.6 L99.8,495.2 L104.5,492.8 L109.2,490.4 L114.0,488.0 L118.8,485.5 L123.5,483.1 L128.2,480.7 L133.0,478.2 L137.7,475.7 L142.5,473.2 L147.2,470.7 L152.0,468.2 L156.8,465.7 L161.5,463.2 L166.3,460.6 L171.0,458.1 L175.8,455.5 L180.5,452.9 L185.2,450.3 L190.0,447.7 L194.8,445.1 L199.5,442.4 L204.2,439.8 L209.0,437.1 L213.7,434.4 L218.5,431.7 L223.2,429.0 L228.0,426.2 L232.8,423.5 L237.5,420.7 L242.3,417.9 L247.0,415.1 L251.8,412.3 L256.5,409.4 L261.2,406.5 L266.0,403.7 L270.8,400.7 L275.5,397.8 L280.2,394.9 L285.0,391.9 L289.8,388.9 L294.5,385.9 L299.2,382.9 L304.0,379.8 L308.8,376.7 L313.5,373.6 L318.2,370.5 L323.0,367.3 L327.8,364.2 L332.5,361.0 L337.2,357.7 L342.0,354.5 L346.8,351.2 L351.5,347.9 L356.3,344.5 L361.0,341.2 L365.8,337.7 L370.5,334.3 L375.2,330.9 L380.0,327.4 L384.8,323.8 L389.5,320.3 L394.2,316.7 L399.0,313.1 L403.8,309.4 L408.5,305.7 L413.2,302.0 L418.0,298.2 L422.8,294.4 L427.5,290.5 L432.3,286.6 L437.0,282.7 L441.7,278.8 L446.5,274.7 L451.2,270.7 L456.0,266.6 L460.8,262.5 L465.5,258.3 L470.2,254.0 L475.0,249.8 L479.8,245.4 L484.5,241.1 L489.2,236.6 L494.0,232.2 L498.8,227.6 L503.5,223.0 L508.3,218.4 L513.0,213.7 L517.8,209.0 L522.5,204.2 L527.2,199.3 L532.0,194.4 L536.8,189.4 L541.5,184.4 L546.2,179.3 L551.0,174.1 L555.8,168.8 L560.5,163.5 L565.2,158.2 L570.0,152.7 L574.7,147.2 L579.5,141.6 L584.2,135.9 L589.0,130.2 L593.8,124.4 L598.5,118.5 L603.2,112.5 L608.0,106.4 L612.8,100.3 L617.5,94.1 L622.2,87.8 L627.0,81.4 L631.8,74.9 L636.5,68.3 L641.3,61.6 L646.0,54.8 L650.8,47.9 L655.5,41.0 L660.2,33.9 L665.0,26.7 L669.7,19.4 L674.5,12.0 L679.2,4.5" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><line data-at="0+1" x1="0.0" y1="230.6" x2="760.0" y2="230.6" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="14 10"/><text data-at="0+1" x="640.0" y="216.6" font-size="34" font-weight="700" fill="var(--dark-red)">y = c</text><g data-at="2:единице"><circle cx="495.7" cy="230.6" r="15" fill="var(--green)"/><text x="517.7" y="274.6" font-size="32" font-weight="700" fill="var(--green)">(1; 3)</text></g><text data-at="0+0.8" x="40.0" y="375.0" font-size="32" font-weight="700" fill="var(--primary)">возрастает</text></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card glow" data-at="0+0.6"><div class="label">теорема</div><div class="m" style="font-size:84px">f(x) = c</div><div class="note" style="font-size:40px;color:var(--text-primary)">строго монотонна → <b>не больше одного</b> корня</div></div><div class="m" style="font-size:76px" data-at="2">2^{x} + x = 3</div><div class="m" style="font-size:80px" data-at="2:Подбираем">x = <span class="blue hl" data-hl="2:единице">1</span></div><div class="chip" data-at="2:Левая">других корней нет</div></div></div>
+  </section>
+
+  <!-- 2. Снятие функции
+       КАДР:
+         f(t) = t³ + t — возрастает. Уравнение (x + 1)³ + (x + 1) = (2x)³ + 2x ⇔ x + 1 = 2x.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Второй приём. Если функция эф строго монотонна, то из эф от жэ равно эф от аш следует жэ равно аш. Функцию можно «снять».</p>
+    <p class="say">Тэ куб плюс тэ возрастает, поэтому уравнение сводится к икс плюс один равно два икс. Икс — единица.</p>
+    <div class="h" data-at="0+0.2">Снятие функции</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:70px;margin-top:20px"><svg width="620" height="520" viewBox="0 0 620 520" style="overflow: visible"><g stroke="#6c7077" stroke-width="3"><line x1="0" y1="260.0" x2="620" y2="260.0"/><line x1="310.0" y1="0" x2="310.0" y2="520"/></g><text x="596" y="294.0" font-size="28" fill="#6c7077">x</text><text x="322.0" y="26" font-size="28" fill="#6c7077">y</text><path data-at="0+0.5" d="M77.5,513.5 L81.4,503.6 L85.2,493.9 L89.1,484.6 L93.0,475.5 L96.9,466.7 L100.7,458.1 L104.6,449.9 L108.5,441.8 L112.4,434.1 L116.2,426.6 L120.1,419.3 L124.0,412.3 L127.9,405.5 L131.8,398.9 L135.6,392.5 L139.5,386.4 L143.4,380.5 L147.2,374.8 L151.1,369.3 L155.0,364.0 L158.9,358.9 L162.8,354.0 L166.6,349.3 L170.5,344.7 L174.4,340.3 L178.2,336.1 L182.1,332.1 L186.0,328.2 L189.9,324.5 L193.8,320.9 L197.6,317.5 L201.5,314.2 L205.4,311.1 L209.2,308.1 L213.1,305.2 L217.0,302.4 L220.9,299.8 L224.8,297.3 L228.6,294.8 L232.5,292.5 L236.4,290.3 L240.2,288.1 L244.1,286.1 L248.0,284.1 L251.9,282.2 L255.8,280.4 L259.6,278.7 L263.5,277.0 L267.4,275.4 L271.2,273.8 L275.1,272.3 L279.0,270.8 L282.9,269.4 L286.8,268.0 L290.6,266.6 L294.5,265.3 L298.4,263.9 L302.2,262.6 L306.1,261.3 L310.0,260.0 L313.9,258.7 L317.8,257.4 L321.6,256.1 L325.5,254.7 L329.4,253.4 L333.2,252.0 L337.1,250.6 L341.0,249.2 L344.9,247.7 L348.8,246.2 L352.6,244.6 L356.5,243.0 L360.4,241.3 L364.2,239.6 L368.1,237.8 L372.0,235.9 L375.9,233.9 L379.8,231.9 L383.6,229.7 L387.5,227.5 L391.4,225.2 L395.2,222.7 L399.1,220.2 L403.0,217.6 L406.9,214.8 L410.8,211.9 L414.6,208.9 L418.5,205.8 L422.4,202.5 L426.2,199.1 L430.1,195.5 L434.0,191.8 L437.9,187.9 L441.8,183.9 L445.6,179.7 L449.5,175.3 L453.4,170.7 L457.2,166.0 L461.1,161.1 L465.0,156.0 L468.9,150.7 L472.8,145.2 L476.6,139.5 L480.5,133.6 L484.4,127.5 L488.2,121.1 L492.1,114.5 L496.0,107.7 L499.9,100.7 L503.8,93.4 L507.6,85.9 L511.5,78.2 L515.4,70.1 L519.2,61.9 L523.1,53.3 L527.0,44.5 L530.9,35.4 L534.8,26.1 L538.6,16.4 L542.5,6.5" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/><text data-at="0+0.8" x="330" y="490.0" font-size="34" font-weight="700" fill="var(--primary)">f(t) = t³ + t ↑</text></svg><div class="col" style="gap:24px;align-items:flex-start"><div class="card glow" data-at="1"><div class="label">снятие функции</div><div class="note" style="font-size:56px;color:var(--text-primary)">f(g) = f(h) ⇒ g = h</div></div><div class="m" style="font-size:58px" data-at="2">(x+1)^{3} + (x+1) = (2x)^{3} + 2x</div><div class="m" style="font-size:66px" data-at="2:возрастает">f(x+1) = f(2x)</div><div class="m" style="font-size:72px" data-at="2:сводится">x + 1 = 2x</div><div class="m" style="font-size:80px" data-at="2:Икс">x = <span class="blue hl" data-hl="2:Икс">1</span></div></div></div>
+  </section>
+
+  <!-- 3. Как доказать монотонность
+       КАДР:
+         Сумма возрастающих — возрастает; производная > 0.
+  -->
+  <section class="scene">
+    <p class="say">Доказать монотонность можно производной или заметив, что функция — сумма возрастающих слагаемых.</p>
+    <div class="h" data-at="0+0.2">Как доказать монотонность</div>
+    <div style="display:flex;justify-content:center;gap:90px;margin-top:50px"><div class="col" style="gap:24px"><div class="card glow" data-at="1:производной"><div class="label">способ 1</div><div class="m" style="font-size:96px">f'(x) &gt; 0</div><div class="note" style="font-size:38px;color:var(--text-primary)">производная положительна → функция возрастает</div></div><div class="m" style="font-size:60px" data-at="1:производной">(x^{3} + x)' = 3x^{2} + 1 &gt; 0</div></div><div class="col" style="gap:24px"><div class="card glow" data-at="1:сумма"><div class="label">способ 2</div><div class="m" style="font-size:96px">↑ + ↑ = ↑</div><div class="note" style="font-size:38px;color:var(--text-primary)">сумма возрастающих слагаемых — возрастает</div></div><div class="m" style="font-size:54px" data-at="1:возрастающих">x^{3} ↑ + x ↑ ⇒ x^{3} + x ↑</div></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

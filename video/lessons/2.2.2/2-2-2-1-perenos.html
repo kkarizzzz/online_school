@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Перенос слагаемых</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .jump { color: var(--dark-red); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Весы
+       КАДР:
+         Весы: слева 2x и гиря 5, справа 17. С обеих чаш одновременно снимают по гире 5 — равновесие сохраняется: 2x = 12.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="2x + 5 = 17 ⇒ 2x = 17 − 5.">Представьте уравнение как весы. Если с обеих чаш снять одинаковый груз, равновесие сохранится.</p>
+    <p class="say">Так можно вычесть или прибавить к обеим частям одно и то же число.</p>
+    <div class="h" data-at="0+0.2">Уравнение — <em>весы</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="1~0.05">2x + 5 = 17</div>
+    <div class="m" style="font-size: 110px; margin-top: 40px" data-at="1:сохранится">2x + 5 <span class="jump">− 5</span> = 17 <span class="jump">− 5</span></div>
+    <div class="odz" data-at="2"><span class="chip green">к обеим частям — одно и то же число</span></div>
+    <div class="row" style="margin-top: 40px; gap: 30px" data-at="2~0.3">
+      <div class="card" style="flex: 1"><div class="label">Слева</div><div class="m" style="font-size: 80px">2x + 5 <span class="jump">− 5</span> = 2x</div></div>
+      <div class="card" style="flex: 1"><div class="label">Справа</div><div class="m" style="font-size: 80px">17 <span class="jump">− 5</span> = <span class="blue">12</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Правило переноса
+       КАДР:
+         2x + 5 = 17: «+5» перелетает через знак «=» и превращается в «−5». Подпись «перенос — смена знака».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">На практике это выглядит как перенос: слагаемое переходит в другую часть уравнения с противоположным знаком.</p>
+    <p class="say" data-sub="2x = 17 − 5 = 12.">Плюс пять слева становится минус пятью справа. Два икс равно двенадцати.</p>
+    <div class="h" data-at="0+0.2">Перенос — <em>смена знака</em></div>
+    <div class="row" style="margin-top: 60px; gap: 60px; align-items: center">
+      <div class="m" style="font-size: 120px" data-at="1">2x <span class="hl b" data-hl="2">+ 5</span> = 17</div>
+      <div class="m" style="font-size: 80px" data-at="2">→</div>
+      <div class="m" style="font-size: 120px" data-at="2">2x = 17 <span class="jump">− 5</span></div>
+    </div>
+    <div class="m" style="font-size: 110px; margin-top: 50px" data-at="2:Два икс">2x = <span class="blue">12</span></div>
+  </section>
+
+  <!-- 3. Иксы — влево, числа — вправо
+       КАДР:
+         7x − 4 = 3x + 8: 3x переносится влево (−3x), −4 вправо (+4): 7x − 3x = 8 + 4 → 4x = 12.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Обычно все слагаемые с иксом переносят влево, а числа — вправо.</p>
+    <p class="say" data-sub="7x − 3x = 8 + 4, 4x = 12.">Семь икс минус четыре равно три икс плюс восемь. Получаем семь икс минус три икс равно восемь плюс четыре, то есть четыре икс равно двенадцати.</p>
+    <div class="h" data-at="0+0.2">Иксы — влево, <em>числа — вправо</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="2">7x <span class="hl" data-hl="2:Получаем">− 4</span> = <span class="hl b" data-hl="2:Получаем">3x</span> + 8</div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="2:Получаем">7x <span class="jump">− 3x</span> = 8 <span class="jump">+ 4</span></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="2:то есть">4x = <span class="blue">12</span></div>
+    <div class="note" style="margin-top: 30px" data-at="1">слагаемые с x — в левую часть, числа — в правую</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

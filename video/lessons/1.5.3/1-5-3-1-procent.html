@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что такое процент</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .grid100 { display: grid; grid-template-columns: repeat(10, 52px); gap: 5px; }
+  .grid100 i { width: 52px; height: 52px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--border-color); display: block; }
+  .grid100 i.on { background: var(--primary); border-color: var(--primary); }
+  .pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Квадрат 10 × 10 из 100 клеток. Одна клетка закрашивается — «1%». Затем 25 клеток — «25% = 1/4».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="1% = 1/100.">Процент — это просто сотая часть. Разделим квадрат на сто клеток: одна клетка — один процент.</p>
+    <p class="say" data-sub="25% = 25/100 = 1/4.">Двадцать пять клеток — двадцать пять процентов, то есть четверть квадрата.</p>
+    <div class="row" style="margin-top: 40px; gap: 100px; align-items: center">
+      <div class="grid100" data-at="1~0.003">
+        <i class="on"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i></i><i></i><i></i><i></i><i></i>
+        <i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i></i><i></i><i></i><i></i><i></i>
+        <i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i></i><i></i><i></i><i></i><i></i>
+        <i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i></i><i></i><i></i><i></i><i></i>
+        <i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i class="on" data-at="2"></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="col" style="gap: 40px">
+        <div class="m" style="font-size: 100px" data-at="1:одна клетка">1% = \frac{1}{100}</div>
+        <div class="m" style="font-size: 100px" data-at="2">25% = \frac{25}{100} <span data-at="2:четверть">= <span class="blue">\frac{1}{4}</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Перевод
+       КАДР:
+         Две стрелки: «p% → p/100» (пример 7% = 0,07; 120% = 1,2) и «дробь → ·100%» (0,35 = 35%; 3/5 = 0,6 = 60%).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="7% = 0,07; 120% = 1,2.">Чтобы перевести проценты в дробь, делим на сто. Семь процентов — это ноль ноль семь, сто двадцать процентов — одна целая две десятых.</p>
+    <p class="say" data-sub="3/5 = 0,6 = 60%.">Обратно: дробь умножаем на сто процентов. Три пятых — это ноль шесть, то есть шестьдесят процентов.</p>
+    <div class="h" data-at="0+0.2">Перевод</div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1"><div class="label">% → дробь: делим на 100</div><div class="m" style="font-size: 100px">7% = 0,07</div><div class="m" style="font-size: 100px" data-at="1:сто двадцать">120% = 1,2</div></div>
+      <div class="card" style="flex: 1" data-at="2"><div class="label">дробь → %: умножаем на 100%</div><div class="m" style="font-size: 100px">\frac{3}{5} = 0,6 = <span class="blue">60%</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Табличка
+       КАДР:
+         Карточки: 50% = 1/2, 25% = 1/4, 75% = 3/4, 20% = 1/5, 10% = 1/10, 1% = 1/100.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="50% = 1/2, 25% = 1/4, 20% = 1/5, 10% = 1/10.">Запомните пары: пятьдесят процентов — половина, двадцать пять — четверть, двадцать — пятая часть, десять — десятая.</p>
+    <p class="say">С ними многие задачи решаются в уме.</p>
+    <div class="h" data-at="0+0.2">Запомните <em>пары</em></div>
+    <div class="pairs">
+      <div class="card" data-at="1:пятьдесят"><div class="m md">50% = \frac{1}{2}</div></div>
+      <div class="card" data-at="1:двадцать пять"><div class="m md">25% = \frac{1}{4}</div></div>
+      <div class="card" data-at="1:двадцать —"><div class="m md">20% = \frac{1}{5}</div></div>
+      <div class="card" data-at="1:десять"><div class="m md">10% = \frac{1}{10}</div></div>
+      <div class="card" data-at="2"><div class="m md">75% = \frac{3}{4}</div></div>
+      <div class="card" data-at="2+0.3"><div class="m md">1% = \frac{1}{100}</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

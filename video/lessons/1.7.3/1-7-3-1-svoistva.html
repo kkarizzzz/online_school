@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Произведение и дробь</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         √(16 · 25) — сначала «долгий» путь √400 = 20, затем быстрый: √16 · √25 = 4 · 5 = 20.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="√(16 · 25) = √16 · √25 = 20.">Корень из шестнадцати на двадцать пять. Можно перемножить и извлечь корень из четырёхсот. А можно проще: корень из шестнадцати — четыре, из двадцати пяти — пять, ответ двадцать.</p>
+    <div class="h" data-at="0+0.2">Корень <em>из произведения</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="1~0.05">\sqrt{16 · 25}</div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:Можно"><div class="label">долго</div><div class="m md">\sqrt{400} = 20</div></div>
+      <div class="card glow" style="flex: 1" data-at="1:А можно"><div class="label">быстро</div><div class="m md">\sqrt{16} · \sqrt{25} = 4 · 5 = <span class="blue">20</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Произведение
+       КАДР:
+         Формула √(ab) = √a · √b, a ≥ 0, b ≥ 0. Обратное направление: √2 · √8 = √16 = 4.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="√(ab) = √a · √b при a, b ≥ 0.">Корень из произведения неотрицательных чисел равен произведению корней.</p>
+    <p class="say" data-sub="√2 · √8 = √16 = 4.">И в обратную сторону: корень из двух на корень из восьми — корень из шестнадцати, четыре.</p>
+    <div class="h" data-at="0+0.2">Произведение</div>
+    <div class="card glow" style="margin-top: 50px" data-at="1"><div class="m" style="font-size: 110px">\sqrt{ab} = \sqrt{a} · \sqrt{b}</div><div class="note">a ≥ 0, b ≥ 0</div></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="2">\sqrt{2} · \sqrt{8} = \sqrt{16} = <span class="blue">4</span></div>
+    <div class="row" style="margin-top: 40px; gap: 30px" data-at="2">
+      <div class="card" style="flex: 1"><div class="label">слева направо</div><div class="m md">\sqrt{4 · 9} = \sqrt{4} · \sqrt{9}</div></div>
+      <div class="card" style="flex: 1"><div class="label">справа налево</div><div class="m md">\sqrt{3} · \sqrt{12} = \sqrt{36} = <span class="blue">6</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Дробь
+       КАДР:
+         √(a/b) = √a/√b, a ≥ 0, b > 0. Пример √(9/49) = 3/7; √72/√2 = √36 = 6.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="√(9/49) = 3/7.">Корень из дроби — дробь из корней. Корень из девяти сорок девятых — три седьмых.</p>
+    <p class="say" data-sub="√72 : √2 = √36 = 6.">Корень из семидесяти двух делить на корень из двух — корень из тридцати шести, шесть.</p>
+    <div class="h" data-at="0+0.2">Дробь</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 100px">\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}</div></div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:Корень из девяти"><div class="m md">\sqrt{\frac{9}{49}} = <span class="blue">\frac{3}{7}</span></div></div>
+      <div class="card" style="flex: 1" data-at="2"><div class="m md">\frac{\sqrt{72}}{\sqrt{2}} = \sqrt{36} = <span class="blue">6</span></div></div>
+    </div>
+  </section>
+
+  <!-- 4. Отрицательные множители
+       КАДР:
+         √((−4)(−9)) = √36 = 6. Неверно: √(−4) · √(−9) — красным. Верно: √4 · √9.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="√((−4)(−9)) ≠ √(−4) · √(−9).">Осторожно с отрицательными множителями. Минус четыре на минус девять — тридцать шесть, корень есть. Но разбить на корни из минус четырёх и минус девяти нельзя.</p>
+    <p class="say" data-sub="√(ab) = √(−a) · √(−b) при a, b ≤ 0.">Правильно — взять корни из модулей: корень из четырёх на корень из девяти.</p>
+    <div class="h" data-at="0+0.2">Отрицательные <em>множители</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1">\sqrt{(−4)(−9)} = \sqrt{36} = 6</div>
+    <div class="card bad" style="margin-top: 30px" data-at="1:Но разбить"><div class="m md"><span class="strike" data-hl="1:нельзя">\sqrt{−4} · \sqrt{−9}</span></div></div>
+    <div class="card glow" style="margin-top: 30px" data-at="2"><div class="m md">\sqrt{4} · \sqrt{9} = 2 · 3 = <span class="blue">6</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

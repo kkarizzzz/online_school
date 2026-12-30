@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Длины и площади</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Длина окружности
+       КАДР:
+         Колесо прокатывается один оборот, оставляя след длиной ≈ 3,14 диаметра. C = 2πR = πd.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="C = 2πR.">Прокатим колесо на один оборот. Путь окажется чуть больше трёх диаметров — ровно пи диаметров. Длина окружности — два пи эр.</p>
+    <div class="h" data-at="0+0.2">Длина <em>окружности</em></div>
+    <svg class="geo" width="1700" height="420" viewBox="0 0 1700 420" style="margin-top: 20px">
+      <circle cx="160" cy="220" r="130" fill="none" stroke="var(--primary)" stroke-width="6" data-at="1~0.05"/>
+      <line x1="30" y1="220" x2="290" y2="220" stroke="var(--text-secondary)" stroke-width="3" data-at="1~0.05"/>
+      <line x1="160" y1="360" x2="976" y2="360" stroke="var(--primary)" stroke-width="8" data-at="1:Путь" data-fx="left"/>
+      <g data-at="1:трёх диаметров" stroke="var(--text-secondary)" stroke-width="3"><line x1="420" y1="340" x2="420" y2="380"/><line x1="680" y1="340" x2="680" y2="380"/><line x1="940" y1="340" x2="940" y2="380"/></g>
+      <text x="800" y="320" font-style="normal" fill="var(--primary)" data-at="1:ровно">≈ 3,14 d</text>
+    </svg>
+    <div class="m" style="font-size: 110px" data-at="1:Длина окружности">C = 2πR = πd</div>
+  </section>
+
+  <!-- 2. Длина дуги
+       КАДР:
+         Дуга с центральным углом α: l = 2πR · α/360. Пример R = 6, α = 60° → l = 2π.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="l = 2πR · α/360°.">Дуга — это часть окружности. Если её центральный угол альфа, она составляет альфа делить на триста шестьдесят от всей окружности.</p>
+    <p class="say" data-sub="l = 12π / 6 = 2π.">Радиус шесть, угол шестьдесят градусов: шестая часть от двенадцати пи — два пи.</p>
+    <div class="h" data-at="0+0.2">Длина <em>дуги</em></div>
+    <div class="row" style="margin-top: 0; gap: 60px; align-items: center">
+      <svg class="geo" width="600" height="560" viewBox="0 0 600 560" data-at="0+0.6">
+        <circle cx="300" cy="300" r="220" fill="none" stroke="var(--text-secondary)" stroke-width="4"/>
+        <path d="M 520 300 A 220 220 0 0 0 410 109" fill="none" stroke="var(--dark-red)" stroke-width="10"/>
+        <line x1="300" y1="300" x2="520" y2="300" stroke="var(--text-primary)" stroke-width="4"/><line x1="300" y1="300" x2="410" y2="109" stroke="var(--text-primary)" stroke-width="4"/>
+        <text x="345" y="280" font-size="36">α</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 84px" data-at="1">l = 2πR · \frac{α}{360°}</div>
+        <div class="m" style="font-size: 70px" data-at="2">R = 6, α = 60°: &nbsp;l = \frac{12π}{6} = <span class="blue">2π</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Площадь круга
+       КАДР:
+         Круг разрезан на тонкие секторы, которые выкладываются «зубчиками» в почти прямоугольник πR × R. S = πR².
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S = πR².">Разрежем круг на тонкие секторы и уложим их зубчиками. Получится почти прямоугольник: длина пи эр, высота эр. Площадь круга — пи эр в квадрате.</p>
+    <div class="h" data-at="0+0.2">Площадь <em>круга</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="1100" height="420" viewBox="0 0 1100 420" data-at="1">
+        <g fill="var(--primary)" fill-opacity=".25" stroke="var(--primary)" stroke-width="2">
+          <path d="M60 340 L120 100 L180 340 Z"/><path d="M120 100 L180 340 L240 100 Z" fill="var(--green)" stroke="var(--green)"/>
+          <path d="M240 100 L300 340 L180 340 Z"/><path d="M240 100 L300 340 L360 100 Z" fill="var(--green)" stroke="var(--green)"/>
+          <path d="M360 100 L420 340 L300 340 Z"/><path d="M360 100 L420 340 L480 100 Z" fill="var(--green)" stroke="var(--green)"/>
+          <path d="M480 100 L540 340 L420 340 Z"/><path d="M480 100 L540 340 L600 100 Z" fill="var(--green)" stroke="var(--green)"/>
+          <path d="M600 100 L660 340 L540 340 Z"/><path d="M600 100 L660 340 L720 100 Z" fill="var(--green)" stroke="var(--green)"/>
+        </g>
+        <text x="350" y="400" font-style="normal" font-size="40">πR</text><text x="740" y="240" font-size="40">R</text>
+      </svg>
+      <div class="m" style="font-size: 110px" data-at="1:Площадь круга">S = πR^{2}</div>
+    </div>
+  </section>
+
+  <!-- 4. Площадь сектора
+       КАДР:
+         S_сект = πR² · α/360. Пример R = 4, α = 90° → 4π.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="S = πR² · α/360° = 16π/4 = 4π.">Площадь сектора — такая же доля от площади круга. Четверть круга радиуса четыре — четыре пи.</p>
+    <div class="h" data-at="0+0.2">Площадь <em>сектора</em></div>
+    <div class="row" style="margin-top: 0; gap: 60px; align-items: center">
+      <svg class="geo" width="600" height="560" viewBox="0 0 600 560" data-at="0+0.6">
+        <circle cx="300" cy="300" r="220" fill="none" stroke="var(--text-secondary)" stroke-width="4"/>
+        <path d="M 300 300 L 520 300 A 220 220 0 0 0 300 80 Z" fill="#e9a23b" fill-opacity=".5" stroke="#e9a23b" stroke-width="4"/>
+        <text x="330" y="280" font-style="normal" font-size="34">90°</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 84px" data-at="1">S = πR^{2} · \frac{α}{360°}</div>
+        <div class="m" style="font-size: 70px" data-at="1:Четверть">\frac{16π}{4} = <span class="blue">4π</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

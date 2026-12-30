@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Разные знаменатели</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .mul { font-family: var(--font-mono); color: var(--primary); font-size: 34px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Проблема
+       КАДР:
+         3/4 и 5/7 с вопросом «?». Надпись «ни числители, ни знаменатели не совпадают».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3/4 или 5/7?">Три четвёртых или пять седьмых? Здесь не совпадают ни числители, ни знаменатели.</p>
+    <p class="say">Значит, нужно сделать одинаковыми знаменатели.</p>
+    <div class="h" data-at="0+0.2">Разные <em>знаменатели</em></div>
+    <div class="m" style="font-size: 180px; margin-top: 80px; text-align: center" data-at="1~0.05" data-fx="blur">\frac{3}{4} <span class="op blue">?</span> \frac{5}{7}</div>
+    <div class="odz" style="margin-top: 70px" data-at="1:не совпадают">
+      <span class="chip red">не совпадают ни числители, ни знаменатели</span>
+      <span class="note" data-at="2">→ сделаем одинаковыми <span class="blue">знаменатели</span></span>
+    </div>
+  </section>
+
+  <!-- 2. Общий знаменатель
+       КАДР:
+         Дополнительные множители над дробями: «·7» над 3/4, «·4» над 5/7. Получаются 21/28 и 20/28. Затем 21 > 20, вывод 3/4 > 5/7.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="Общий знаменатель 28 = 4 · 7.">Приводим обе дроби к знаменателю двадцать восемь: это четыре на семь.</p>
+    <p class="say" data-sub="3/4 = 21/28, 5/7 = 20/28.">Три четвёртых — это двадцать одна двадцать восьмая, а пять седьмых — двадцать двадцать восьмых.</p>
+    <p class="say" data-sub="21/28 &gt; 20/28, поэтому 3/4 &gt; 5/7.">Двадцать одна больше двадцати. Значит, три четвёртых больше.</p>
+    <div class="h" data-at="0+0.2">Общий <em>знаменатель</em></div>
+    <div class="row" style="margin-top: 60px; align-items: center; justify-content: center; gap: 90px">
+      <div class="col" style="align-items: center" data-at="1">
+        <span class="mul" data-at="1:четыре на семь">·7</span>
+        <div class="m" style="font-size: 130px">\frac{3}{4} <span class="op">=</span> <span class="blue" data-at="2:двадцать одна">\frac{21}{28}</span></div>
+      </div>
+      <div class="col" style="align-items: center" data-at="1">
+        <span class="mul" data-at="1:четыре на семь+0.3">·4</span>
+        <div class="m" style="font-size: 130px">\frac{5}{7} <span class="op">=</span> <span class="blue" data-at="2:двадцать двадцать">\frac{20}{28}</span></div>
+      </div>
+    </div>
+    <div class="answer" data-at="3" style="margin-top: 60px">21 &gt; 20 → <span class="m">\frac{3}{4} &gt; \frac{5}{7}</span></div>
+  </section>
+
+  <!-- 3. Крест-накрест
+       КАДР:
+         Схема перекрёстного умножения: стрелки от 3 к 7 и от 5 к 4; произведения 21 и 20 подписаны над соответствующими дробями.
+  -->
+  <section class="scene">
+    <p class="say">Для двух дробей есть быстрый приём: умножьте числитель каждой дроби на знаменатель другой.</p>
+    <p class="say" data-sub="3 · 7 = 21 &gt; 5 · 4 = 20.">Три на семь — двадцать одна, пять на четыре — двадцать. Где произведение больше, та дробь и больше.</p>
+    <div class="h" data-at="0+0.2">Крест-<em>накрест</em></div>
+    <div class="row" style="margin-top: 60px; align-items: center; justify-content: center; gap: 120px">
+      <div style="position: relative" data-at="1~0.05">
+        <div class="m" style="font-size: 200px; letter-spacing: .1em">\frac{3}{4} \frac{5}{7}</div>
+        <svg width="460" height="300" viewBox="0 0 460 300" style="position: absolute; left: 0; top: 30px; overflow: visible">
+          <path d="M 165 150 L 340 290" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" fill="none" pathLength="1" data-fx="draw" data-dur="0.7" data-at="2:Три на семь"/>
+          <path d="M 345 150 L 160 290" stroke="var(--green)" stroke-width="6" stroke-linecap="round" fill="none" pathLength="1" data-fx="draw" data-dur="0.7" data-at="2:пять на четыре"/>
+        </svg>
+      </div>
+      <div class="col" style="gap: 30px">
+        <div class="card" data-at="2:Три на семь"><div class="m md">3 <span class="op">·</span> 7 <span class="op">=</span> <span class="hl b" data-hl="2:двадцать одна">21</span></div></div>
+        <div class="card" data-at="2:пять на четыре"><div class="m md">5 <span class="op">·</span> 4 <span class="op">=</span> <span class="hl" data-hl="2:двадцать.">20</span></div></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="2:Где">где произведение больше — та дробь и больше</div>
+  </section>
+
+  <!-- 4. Сравнение с половиной
+       КАДР:
+         Луч от 0 до 1, середина 1/2. Точки 4/9 (левее половины) и 6/11 (правее) — подписано «удобный ориентир».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="4/9 &lt; 1/2 &lt; 6/11.">Ещё один ориентир — половина. Четыре девятых меньше половины, а шесть одиннадцатых больше. Ответ виден сразу.</p>
+    <div class="h" data-at="0+0.2">Ориентир — <em>половина</em></div>
+    <div style="margin-top: 140px" data-at="1~0.05">
+      <div class="fig-line" data-from="0" data-to="1" data-div="2" data-labels="0,1" data-w="1600" data-points="4/9,6/11" data-points-at="1:Четыре девятых"></div>
+    </div>
+    <div class="row" style="margin-top: 50px; gap: 40px">
+      <div class="card" style="flex: 1" data-at="1:Четыре девятых"><div class="m md">\frac{4}{9} <span class="op">&lt;</span> \frac{1}{2}</div></div>
+      <div class="card" style="flex: 1" data-at="1:шесть одиннадцатых"><div class="m md">\frac{6}{11} <span class="op">&gt;</span> \frac{1}{2}</div></div>
+      <div class="card glow" style="flex: 1" data-at="1:Ответ"><div class="m md">\frac{4}{9} <span class="op blue">&lt;</span> \frac{6}{11}</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

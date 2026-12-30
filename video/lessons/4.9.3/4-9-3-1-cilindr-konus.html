@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Цилиндр и конус</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Цилиндр
+       КАДР:
+         Прямоугольник вращается вокруг стороны — получается цилиндр. Подписи R, h. V = πR²h, S_бок = 2πRh. Развёртка — прямоугольник 2πR × h.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="V = πR²h.">Цилиндр получается вращением прямоугольника. Его объём — площадь круга в основании на высоту: пи эр квадрат аш.</p>
+    <p class="say" data-sub="S_бок = 2πRh.">Боковая поверхность разворачивается в прямоугольник: длина окружности на высоту.</p>
+    <div class="h" data-at="0+0.2">Цилиндр</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="c1"></div>
+      <script>Fig3D('#c1', {w: 720, h: 660, view: 'ortho', az: 0, el: 18}, f => {
+        f.pt('O', [0, 0, 0]); f.pt('O₁', [0, 0, 6]); f.pt('A', [3, 0, 0]); f.pt('A₁', [3, 0, 6]);
+        f.plane(['O', 'A', 'A₁', 'O₁'], {color: 'blue', fillOpacity: .22, w: 4, at: '1:прямоугольника'});
+        f.cylinder([0, 0, 0], 3, 6, {fill: true, at: '1:Цилиндр+0.4'});
+        f.circle([0, 0, 0], 3, {fill: 'blue', fillOpacity: .18, vis: () => false, hidden: false, at: '1:круга'});
+        f.seg('O', 'O₁', {dash: true, color: 'muted', ext: [0.12, 0.12], at: '1:вращением'});
+        f.seg('O₁', 'A₁', {color: 'red', w: 6, label: 'R', lpos: 'n', at: '1:эр'});
+        f.seg('A', 'A₁', {color: 'orange', w: 6, label: 'h', lpos: 'e', at: '1:высоту'});
+        f.point('O', {r: 8, lpos: 'w', at: '1:Цилиндр+0.4'});
+        f.point('O₁', {r: 8, lpos: 'w', at: '1:Цилиндр+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:площадь"><div class="label">Объём</div><div class="m" style="font-size:60px;margin-top:6px">V = <span class="hl" data-hl="1:круга">πR²</span> · <span class="hl" data-hl="1:высоту">h</span></div></div>
+        <div class="card" data-at="2:разворачивается">
+          <div class="label">Развёртка боковой поверхности</div>
+          <svg width="640" height="230" viewBox="0 0 640 230" style="margin-top:10px">
+            <rect x="40" y="20" width="500" height="160" fill="#1219F3" fill-opacity=".1" stroke="#1219F3" stroke-width="5"/>
+            <text x="290" y="218" text-anchor="middle" style="font-family:var(--font-serif);font-style:italic;font-size:38px" fill="#ef2c2c" data-at="2:окружности" data-fx="fade">2πR</text>
+            <text x="575" y="112" text-anchor="middle" style="font-family:var(--font-serif);font-style:italic;font-size:38px" fill="#e8890c" data-at="2:высоту" data-fx="fade">h</text>
+          </svg>
+        </div>
+        <div class="card glow" data-at="2:высоту+0.3"><div class="m" style="font-size:56px">S<sub>бок</sub> = 2πR · h</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Конус
+       КАДР:
+         Прямоугольный треугольник вращается вокруг катета — конус. R, h, образующая l = √(R² + h²). V = ⅓πR²h, S_бок = πRl.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="V = ⅓πR²h.">Конус — вращение прямоугольного треугольника. Его объём — треть объёма цилиндра с тем же основанием и высотой.</p>
+    <p class="say" data-sub="S_бок = πRl.">Боковая поверхность — пи эр эл, где эл — образующая.</p>
+    <div class="h" data-at="0+0.2">Конус</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="c2"></div>
+      <script>Fig3D('#c2', {w: 720, h: 660, view: 'ortho', az: 0, el: 18}, f => {
+        f.pt('O', [0, 0, 0]); f.pt('S', [0, 0, 6.5]); f.pt('A', [3.2, 0, 0]);
+        f.plane(['O', 'A', 'S'], {color: 'blue', fillOpacity: .22, w: 4, at: '1:треугольника'});
+        f.cone([0, 0, 0], 3.2, 6.5, {fill: true, at: '1:Конус+0.4'});
+        f.seg('S', 'O', {color: 'orange', w: 6, dash: '14 9', label: 'h', lpos: 'w', at: '1:высотой'});
+        f.right('O', 'S', 'A', {size: 24, at: '1:прямоугольного'});
+        f.seg('O', 'A', {color: 'red', w: 6, label: 'R', lpos: 's', at: '1:основанием'});
+        f.seg('S', 'A', {color: 'blue', w: 8, label: 'l', lpos: 'e', at: '2:образующая'});
+        f.point('S', {r: 8, lpos: 'n', at: '1:Конус+0.4'});
+        f.point('O', {r: 8, lpos: [-30, 20], at: '1:Конус+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:объём"><div class="label">Объём</div><div class="m" style="font-size:60px;margin-top:6px">V = <span class="hl" data-hl="1:треть">⅓</span> πR²h</div><div class="note" style="font-size:30px;color:var(--text-primary)">треть цилиндра с тем же основанием и высотой</div></div>
+        <div class="card" data-at="2:Боковая"><div class="label">Боковая поверхность</div><div class="m" style="font-size:60px;margin-top:6px">S<sub>бок</sub> = πR<span class="hl" data-hl="2:образующая">l</span></div></div>
+        <div class="card glow" data-at="2:образующая+0.3"><div class="label">Образующая</div><div class="m" style="font-size:56px;margin-top:6px">l = √(R² + h²)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Осевое сечение
+       КАДР:
+         Цилиндр в разрезе — прямоугольник 2R × h; конус — равнобедренный треугольник.
+  -->
+  <section class="scene">
+    <p class="say">Осевое сечение цилиндра — прямоугольник, конуса — равнобедренный треугольник. Через них удобно находить размеры.</p>
+    <div class="h" data-at="0+0.2">Осевое сечение</div>
+    <div class="row" style="margin-top:30px;gap:80px;align-items:flex-end;justify-content:center">
+      <div class="col" style="align-items:center;gap:10px">
+        <div id="c3"></div>
+        <script>Fig3D('#c3', {w: 620, h: 560, view: 'ortho', az: 0, el: 18}, f => {
+          f.cylinder([0, 0, 0], 3, 6, {at: '0+0.4'});
+          f.plane([[-3, 0, 0], [3, 0, 0], [3, 0, 6], [-3, 0, 6]], {color: 'blue', fillOpacity: .25, w: 5, at: '1:цилиндра'});
+          f.seg([-3, 0, 0], [3, 0, 0], {color: 'red', w: 7, label: '2R', lpos: 's', at: '1:цилиндра+0.5'});
+          f.seg([3, 0, 0], [3, 0, 6], {color: 'orange', w: 7, label: 'h', lpos: 'e', at: '1:цилиндра+0.5'});
+        });</script>
+        <div class="card" data-at="1:прямоугольник"><div class="m" style="font-size:44px">прямоугольник 2R × h</div></div>
+      </div>
+      <div class="col" style="align-items:center;gap:10px">
+        <div id="c4"></div>
+        <script>Fig3D('#c4', {w: 620, h: 560, view: 'ortho', az: 0, el: 18}, f => {
+          f.cone([0, 0, 0], 3.2, 6.5, {at: '0+0.6'});
+          f.plane([[-3.2, 0, 0], [3.2, 0, 0], [0, 0, 6.5]], {color: 'green', fillOpacity: .25, w: 5, at: '1:конуса'});
+          f.seg([0, 0, 6.5], [0, 0, 0], {color: 'orange', w: 5, dash: '14 9', label: 'h', lpos: 'w', at: '1:конуса+0.5'});
+          f.seg([-3.2, 0, 0], [3.2, 0, 0], {color: 'red', w: 7, label: '2R', lpos: 's', at: '1:конуса+0.5'});
+          f.seg([3.2, 0, 0], [0, 0, 6.5], {color: 'blue', w: 7, label: 'l', lpos: 'e', at: '1:конуса+0.5'});
+          f.seg([-3.2, 0, 0], [0, 0, 6.5], {color: 'blue', w: 7, label: 'l', lpos: 'w', at: '1:конуса+0.5'});
+        });</script>
+        <div class="card" data-at="1:треугольник"><div class="m" style="font-size:44px">равнобедренный △, боковые — l</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

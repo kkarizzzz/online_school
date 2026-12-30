@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Логическое «и»</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .sys { display: inline-flex; align-items: center; gap: 16px; font-family: var(--font-serif); }
+  .sys .br { font-size: 2.4em; line-height: 1; font-weight: 300; }
+  .sys .rows { display: flex; flex-direction: column; gap: 4px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Смысл
+       КАДР:
+         Фигурная скобка { x > 2; x ≤ 5 }. Подпись «{ — оба условия одновременно, И».
+  -->
+  <section class="scene">
+    <p class="say">Фигурная скобка означает «и»: икс должен удовлетворять всем неравенствам одновременно.</p>
+    <div class="h" data-at="0+0.2">Система — <em>«и»</em></div>
+    <div class="sys m" style="font-size: 90px; margin-top: 60px" data-at="1"><span class="br">{</span><span class="rows"><span>x &gt; 2</span><span>x ≤ 5</span></span></div>
+    <div class="note" style="margin-top: 40px; font-size: 40px" data-at="1:одновременно">оба условия <b>одновременно</b></div>
+    <div class="row" style="margin-top: 50px; gap: 30px" data-at="1:одновременно">
+      <div class="chip green"><span class="m">x = 3: 3 &gt; 2 и 3 ≤ 5, подходит</span></div>
+      <div class="chip red"><span class="m">x = 1: 1 &gt; 2 неверно</span></div>
+      <div class="chip red"><span class="m">x = 7: 7 ≤ 5 неверно</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Пересечение
+       КАДР:
+         Числовая прямая: штриховка сверху от 2 вправо, снизу от 5 влево. Общая часть (2; 5] подсвечена двойной штриховкой.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Решаем каждое неравенство отдельно и рисуем ответы на одной прямой — штриховкой разной высоты.</p>
+    <p class="say" data-sub="x ∈ (2; 5].">Ответ системы — там, где штриховки перекрываются. Здесь — от двух, не включая, до пяти включительно.</p>
+    <div class="h" data-at="0+0.2">Пересечение</div>
+    <div style="margin-top: 200px" data-at="1">
+      <div class="fig-line" data-from="0" data-to="8" data-labels="2,5" data-w="1600" data-spans="2,inf,o,o;-inf,5,o,c" data-spans-at="1+0.5"></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 60px" data-at="2">x ∈ <span class="blue">(2; 5]</span></div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         { 3x − 1 > 5; 4 − x ≥ −2 } → { x > 2; x ≤ 6 } → (2; 6].
+  -->
+  <section class="scene">
+    <p class="say" data-sub="x &gt; 2 и x ≤ 6.">Три икс минус один больше пяти даёт икс больше двух. Четыре минус икс больше или равно минус двум — икс меньше или равно шести.</p>
+    <p class="say" data-sub="x ∈ (2; 6].">Пересечение: от двух до шести, шесть включено.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top: 40px; gap: 60px; align-items: center">
+      <div class="sys m" style="font-size: 70px" data-at="0+0.6"><span class="br">{</span><span class="rows"><span>3x − 1 &gt; 5</span><span>4 − x ≥ −2</span></span></div>
+      <div class="m" style="font-size: 70px" data-at="1">⇒</div>
+      <div class="sys m" style="font-size: 70px" data-at="1"><span class="br">{</span><span class="rows"><span>x &gt; 2</span><span data-at="1:Четыре минус">x ≤ 6</span></span></div>
+    </div>
+    <div style="margin-top: 130px" data-at="2">
+      <div class="fig-line" data-from="0" data-to="9" data-labels="2,6" data-w="1600" data-spans="2,inf,o,o;-inf,6,o,c"></div>
+    </div>
+    <div class="m md" style="margin-top: 40px" data-at="2">x ∈ <span class="blue">(2; 6]</span></div>
+  </section>
+
+  <!-- 4. Пустое пересечение
+       КАДР:
+         { x < 1; x > 4 } — штриховки не перекрываются. Ответ ∅.
+  -->
+  <section class="scene">
+    <p class="say">Если штриховки не пересекаются, у системы нет решений.</p>
+    <div class="h" data-at="0+0.2">Нет <em>пересечения</em></div>
+    <div class="sys m" style="font-size: 80px; margin-top: 30px" data-at="0+0.6"><span class="br">{</span><span class="rows"><span>x &lt; 1</span><span>x &gt; 4</span></span></div>
+    <div style="margin-top: 170px" data-at="0+0.8">
+      <div class="fig-line" data-from="-2" data-to="7" data-labels="1,4" data-w="1600" data-spans="-inf,1,o,o;4,inf,o,o"></div>
+    </div>
+    <div class="m md" style="margin-top: 40px" data-at="1:нет решений">решений нет: <span class="blue">∅</span></div>
+  </section>
+
+  <!-- 5. Двойное неравенство
+       КАДР:
+         −3 < 2x + 1 ≤ 7 → вычитаем 1 из всех частей → −4 < 2x ≤ 6 → −2 < x ≤ 3.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="−3 &lt; 2x + 1 ≤ 7 ⇒ −2 &lt; x ≤ 3.">Двойное неравенство — это тоже система. Его удобно решать сразу: делаем одинаковые действия со всеми тремя частями.</p>
+    <div class="h" data-at="0+0.2">Двойное <em>неравенство</em></div>
+    <div class="col" style="margin-top: 60px; gap: 24px">
+      <div class="m" style="font-size: 90px" data-at="1">−3 &lt; 2x + 1 ≤ 7 &nbsp;<span class="note" style="font-size: 36px">| − 1</span></div>
+      <div class="m" style="font-size: 90px" data-at="1+1.2">−4 &lt; 2x ≤ 6 &nbsp;<span class="note" style="font-size: 36px">| : 2</span></div>
+      <div class="m" style="font-size: 90px" data-at="1+2.2"><span class="blue">−2 &lt; x ≤ 3</span></div>
+    </div>
+    <div style="margin-top: 40px" data-at="1+2.2">
+      <div class="fig-line" data-from="-5" data-to="6" data-labels="-2,0,3" data-w="1600" data-spans="-2,3,o,c" data-spans-at="1+2.4"></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

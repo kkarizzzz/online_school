@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Деление в отношении</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; width: 1600px; }
+  .strip i { height: 110px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-style: normal; font-family: var(--font-serif); font-size: 40px; color: #fff; }
+  .strip .a { background: var(--primary); }
+  .strip .b { background: var(--green); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Задача
+       КАДР:
+         1200 рублей делят между двумя братьями в отношении 3 : 5. Деньги-полоска разбивается на 8 равных клеток: 3 клетки одному, 5 другому.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="1200 р. в отношении 3 : 5.">Тысячу двести рублей разделили между братьями в отношении три к пяти. Сколько получил каждый?</p>
+    <div class="h" data-at="0+0.2">Делим <em>в отношении</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 60px" data-at="1~0.05">1200 р. &nbsp;→&nbsp; 3 : 5</div>
+    <div class="strip" style="margin-top: 70px" data-at="1:три к пяти~0.08">
+      <i class="a"></i><i class="a"></i><i class="a"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i>
+    </div>
+    <div class="note" style="margin-top: 30px" data-at="1:Сколько">сколько получил каждый?</div>
+  </section>
+
+  <!-- 2. Части
+       КАДР:
+         Шаги: «1. Сколько всего частей? 3 + 5 = 8», «2. Одна часть: 1200 : 8 = 150», «3. 3 · 150 = 450, 5 · 150 = 750». Проверка 450 + 750 = 1200.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="3 + 5 = 8 частей.">Отношение три к пяти значит: один брат получает три равные части, другой — пять. Всего восемь частей.</p>
+    <p class="say" data-sub="1 часть = 1200 : 8 = 150.">Одна часть — тысяча двести на восемь, то есть сто пятьдесят.</p>
+    <p class="say" data-sub="3 · 150 = 450, 5 · 150 = 750.">Первому — три части, четыреста пятьдесят рублей, второму — пять частей, семьсот пятьдесят.</p>
+    <div class="h" data-at="0+0.2">Считаем <em>части</em></div>
+    <div class="strip" style="margin-top: 40px" data-at="1~0.06">
+      <i class="a" data-at="2">150</i><i class="a" data-at="2">150</i><i class="a" data-at="2">150</i><i class="b" data-at="2">150</i><i class="b" data-at="2">150</i><i class="b" data-at="2">150</i><i class="b" data-at="2">150</i><i class="b" data-at="2">150</i>
+    </div>
+    <div class="col" style="margin-top: 40px; gap: 18px">
+      <div class="m md" data-at="1:Всего">1) 3 + 5 = 8 частей</div>
+      <div class="m md" data-at="2" data-focus="2">2) 1 часть = 1200 : 8 = <span class="blue">150</span></div>
+      <div class="m md" data-at="3">3) 3 · 150 = <span class="blue" data-circle="3:четыреста">450</span>, &nbsp;<span data-at="3:второму">5 · 150 = <span class="blue" data-circle="3:семьсот">750</span></span></div>
+    </div>
+  </section>
+
+  <!-- 3. Три части
+       КАДР:
+         Сплав из меди, цинка и олова в отношении 2 : 3 : 5, масса 40 кг. 2 + 3 + 5 = 10 частей, часть = 4 кг → 8, 12, 20 кг.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="2 : 3 : 5, 40 кг: 1 часть = 4 кг.">Так же работает отношение из трёх чисел. Сорок килограммов сплава в отношении два к трём к пяти: всего десять частей, каждая по четыре килограмма.</p>
+    <p class="say" data-sub="8, 12 и 20 кг.">Получаем восемь, двенадцать и двадцать килограммов.</p>
+    <div class="h" data-at="0+0.2">Три <em>части</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 40px" data-at="1">40 кг &nbsp;→&nbsp; 2 : 3 : 5</div>
+    <div class="m md" style="margin-top: 30px" data-at="1:всего десять">2 + 3 + 5 = 10 частей, &nbsp;1 часть = <span class="blue">4 кг</span></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">медь</div><div class="m md">2 · 4 = <span class="blue">8 кг</span></div></div>
+      <div class="card" style="flex: 1" data-at="2:двенадцать"><div class="label">цинк</div><div class="m md">3 · 4 = <span class="blue">12 кг</span></div></div>
+      <div class="card" style="flex: 1" data-at="2:двадцать"><div class="label">олово</div><div class="m md">5 · 4 = <span class="blue">20 кг</span></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

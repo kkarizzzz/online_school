@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Две точки — одна прямая</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Идея
+       КАДР:
+         Через две точки проходит ровно одна прямая — линейка прикладывается к двум точкам.
+  -->
+  <section class="scene">
+    <p class="say">Через две точки проходит единственная прямая. Поэтому для графика линейной функции достаточно двух точек.</p>
+    <div class="h" data-at="0+0.2">Идея</div>
+    <div class="row" style="margin-top:30px;gap:40px;align-items:center;justify-content:center"><div class="card" style="padding:20px" data-at="0"><svg width="560" height="560" viewBox="0 0 560 560" style="overflow:visible"><line x1="0.0" y1="0" x2="0.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="560.0" x2="560" y2="560.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="56.0" y1="0" x2="56.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="504.0" x2="560" y2="504.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="112.0" y1="0" x2="112.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="448.0" x2="560" y2="448.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="168.0" y1="0" x2="168.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="392.0" x2="560" y2="392.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="224.0" y1="0" x2="224.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="336.0" x2="560" y2="336.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="280.0" y1="0" x2="280.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="280.0" x2="560" y2="280.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="336.0" y1="0" x2="336.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="224.0" x2="560" y2="224.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="392.0" y1="0" x2="392.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="168.0" x2="560" y2="168.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="448.0" y1="0" x2="448.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="112.0" x2="560" y2="112.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="504.0" y1="0" x2="504.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="56.0" x2="560" y2="56.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="560.0" y1="0" x2="560.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="0.0" x2="560" y2="0.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="280.0" x2="560" y2="280.0" stroke="#171819" stroke-width="3"/><line x1="280.0" y1="0" x2="280.0" y2="560" stroke="#171819" stroke-width="3"/><text x="538" y="310.0" font-size="26" fill="#171819">x</text><text x="292.0" y="26" font-size="26" fill="#171819">y</text><g data-at="0"><circle cx="168.0" cy="336.0" r="11" fill="#1219F3"/></g><g data-at="0+0.3"><circle cx="392.0" cy="112.0" r="11" fill="#1219F3"/></g><g data-at="1:единственная"><line x1="0.0" y1="504.0" x2="504.0" y2="0.0" stroke="#007c49" stroke-width="6" stroke-linecap="round"/></g></svg></div><div style="display:flex;flex-direction:column;gap:28px;flex:1"><div class="m" style="font-size:100px;text-align:center" data-at="0+0.3">2 точки</div><div class="card" data-at="1:единственная"><div class="label">Через них</div><div class="m md">единственная прямая</div></div></div></div>
+  </section>
+
+  <!-- 2. Таблица
+       КАДР:
+         y = −2x + 4. Таблица: x = 0 → y = 4; x = 2 → y = 0. Точки на плоскости, прямая через них.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(0; 4) и (2; 0).">Строим игрек равно минус два икс плюс четыре. Возьмём икс, равный нулю: игрек — четыре. Икс, равный двум: игрек — ноль.</p>
+    <p class="say">Отмечаем точки и проводим через них прямую. Выбирайте такие икс, чтобы игрек получался целым.</p>
+    <div class="h" data-at="0+0.2">Таблица</div>
+    <div class="row" style="margin-top:30px;gap:40px;align-items:center;justify-content:center"><div class="card" style="padding:20px" data-at="0"><svg width="560" height="560" viewBox="0 0 560 560" style="overflow:visible"><line x1="0.0" y1="0" x2="0.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="560.0" x2="560" y2="560.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="56.0" y1="0" x2="56.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="504.0" x2="560" y2="504.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="112.0" y1="0" x2="112.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="448.0" x2="560" y2="448.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="168.0" y1="0" x2="168.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="392.0" x2="560" y2="392.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="224.0" y1="0" x2="224.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="336.0" x2="560" y2="336.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="280.0" y1="0" x2="280.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="280.0" x2="560" y2="280.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="336.0" y1="0" x2="336.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="224.0" x2="560" y2="224.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="392.0" y1="0" x2="392.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="168.0" x2="560" y2="168.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="448.0" y1="0" x2="448.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="112.0" x2="560" y2="112.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="504.0" y1="0" x2="504.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="56.0" x2="560" y2="56.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="560.0" y1="0" x2="560.0" y2="560" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="0.0" x2="560" y2="0.0" stroke="#e3e6ec" stroke-width="1.5"/><line x1="0" y1="280.0" x2="560" y2="280.0" stroke="#171819" stroke-width="3"/><line x1="280.0" y1="0" x2="280.0" y2="560" stroke="#171819" stroke-width="3"/><text x="538" y="310.0" font-size="26" fill="#171819">x</text><text x="292.0" y="26" font-size="26" fill="#171819">y</text><g data-at="1:Возьмём"><circle cx="280.0" cy="56.0" r="11" fill="#ef2c2c"/><text x="304.0" y="74.0" font-size="28" font-weight="700" fill="#ef2c2c">(0; 4)</text></g><g data-at="1:двум"><circle cx="392.0" cy="280.0" r="11" fill="#ef2c2c"/><text x="402.0" y="266.0" font-size="28" font-weight="700" fill="#ef2c2c">(2; 0)</text></g><g data-at="2:проводим"><line x1="252.0" y1="0.0" x2="532.0" y2="560.0" stroke="#1219F3" stroke-width="6" stroke-linecap="round"/></g></svg></div><div style="display:flex;flex-direction:column;gap:28px;flex:1"><div class="m" style="font-size:80px;" data-at="0+0.2">y = −2x + 4</div><div class="card" style="padding:20px 40px" data-at="1+0.2"><div class="m md" style="line-height:1.5"><div>x = 0 ⇒ y = <span class="blue">4</span></div><div data-at="1:двум">x = 2 ⇒ y = <span class="blue">0</span></div></div></div></div></div>
+  </section>
+
+  <!-- 3. Обратная задача
+       КАДР:
+         Точки (1; 1) и (3; 7). k = (7 − 1)/(3 − 1) = 3; b = 1 − 3 = −2 → y = 3x − 2.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="k = (7 − 1)/(3 − 1) = 3.">А если даны две точки и нужна формула? Сначала ка: разность игреков на разность иксов. Семь минус один на три минус один — три.</p>
+    <p class="say" data-sub="1 = 3 · 1 + b ⇒ b = −2; y = 3x − 2.">Затем бэ: подставим точку один и один. Один равно три плюс бэ, бэ — минус два.</p>
+    <div class="h" data-at="0+0.2">Обратная задача</div>
+    <div class="card" style="margin-top:10px;padding:14px 40px" data-at="0+0.5"><div class="label">Точки</div><div class="m md">(1; 1) и (3; 7)</div></div><div class="card glow" style="margin-top:20px;padding:14px 40px" data-at="1"><div class="m" style="font-size:64px">k = \frac{7 − 1}{3 − 1} = <span class="blue">3</span></div></div><div class="card glow" style="margin-top:20px;padding:14px 40px" data-at="2"><div class="m" style="font-size:64px">1 = 3 · 1 + b ⇒ b = <span class="blue">−2</span></div></div><div class="m" style="font-size:84px;margin-top:16px" data-at="2:минус два">y = 3x − 2</div>
+  </section>
+
+  <!-- 4. Проверка
+       КАДР:
+         Подстановка второй точки: 3 · 3 − 2 = 7 ✓.
+  -->
+  <section class="scene">
+    <p class="say">Проверяем по второй точке: три на три минус два — семь. Совпало.</p>
+    <div class="h" data-at="0+0.2">Проверка</div>
+    <div class="card glow" style="margin-top:80px" data-at="1:Проверяем"><div class="m" style="font-size:96px">y = 3x − 2, точка (3; 7)</div></div><div class="m" style="font-size:100px;margin-top:50px" data-at="1:три на три">3 · 3 − 2 = <span class="blue">7</span> <span class="green" data-at="1:Совпало">✓</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

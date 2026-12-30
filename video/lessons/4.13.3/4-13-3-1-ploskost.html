@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Уравнение плоскости</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Общий вид
+       КАДР:
+         Ax + By + Cz + D = 0; нормальный вектор n⃗(A; B; C) перпендикулярен плоскости — стрелка из плоскости.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="Ax + By + Cz + D = 0, n⃗(A; B; C).">Любая плоскость задаётся уравнением а икс плюс бэ игрек плюс цэ зэт плюс дэ равно нулю. Коэффициенты а, бэ, цэ — координаты нормального вектора, перпендикулярного плоскости.</p>
+    <div class="h" data-at="0+0.2">Общий вид</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q1"></div>
+      <script>Fig3D('#q1', {w: 800, h: 640}, f => {
+        f.para([0, 0, 0], [10, 0, 0], [0, 12, 0], {fillOpacity: .12, label: 'α', li: 1, at: '0+0.3'});
+        f.pt('H', [5, 6, 0]);
+        f.seg([1.5, 6, 0], [8.5, 6, 0], {w: 4, color: 'muted', at: '1:перпендикулярного'});
+        f.seg([5, 1.5, 0], [5, 10.5, 0], {w: 4, color: 'muted', at: '1:перпендикулярного'});
+        f.seg('H', [5, 6, 6], {color: 'red', w: 8, arrow: true, label: 'n(A; B; C)', lpos: [120, 0], lt: 0.85, size: 38, at: '1:нормального'});
+        f.right('H', [8, 6, 0], [5, 6, 6], {at: '1:перпендикулярного', color: 'red'});
+        f.right('H', [5, 1.5, 0], [5, 6, 6], {at: '1:перпендикулярного+0.3', color: 'red'});
+        f.point('H', {r: 9, label: '', at: '1:нормального'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:уравнением"><div class="label">Уравнение плоскости</div><div class="m" style="font-size:56px;margin-top:6px"><span class="hl" data-hl="1:Коэффициенты">A</span><i>x</i> + <span class="hl" data-hl="1:Коэффициенты+0.3">B</span><i>y</i> + <span class="hl" data-hl="1:Коэффициенты+0.6">C</span><i>z</i> + D = 0</div></div>
+        <div class="card glow" data-at="1:нормального"><div class="label">Нормальный вектор</div><div class="m" style="font-size:56px;margin-top:6px"><span style="color:#ef2c2c">n⃗ = (A; B; C)</span></div></div>
+        <div class="card" data-at="1:перпендикулярного"><div class="note" style="font-size:30px;color:var(--text-primary)"><span class="m">n⃗</span> ⊥ α: перпендикулярен любой прямой плоскости</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. По трём точкам
+       КАДР:
+         Куб с ребром 1, плоскость A₁BD: A₁(0; 0; 1), B(1; 0; 0), D(0; 1; 0). Подстановка: система, D = −1 → x + y + z − 1 = 0.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Чтобы составить уравнение по трём точкам, подставляем их в общее уравнение и решаем систему. Удобно положить дэ равным минус единице или другому удобному числу.</p>
+    <p class="say" data-sub="x + y + z − 1 = 0.">Для плоскости а-один-бэ-дэ куба получаем: икс плюс игрек плюс зэт минус один равно нулю.</p>
+    <div class="h" data-at="0+0.2">По трём точкам</div>
+    <div class="row" style="margin-top:24px;gap:50px;align-items:center">
+      <div id="q2"></div>
+      <script>Fig3D('#q2', {w: 760, h: 680}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 1, {at: '0+0.3', lpos: {A: 'sw', B: 's', D: 'nw', C: 'se', 'A₁': 'w'}});
+        f.axes('A', [1.5, 1.7, 1.5], {at: '0+0.5', w: 3});
+        f.plane(['A₁', 'B', 'D'], {color: 'blue', fillOpacity: .22, w: 0.01, at: '1:трём'});
+        f.seg('A₁', 'B', {color: 'blue', w: 7, at: '1:трём'});
+        f.seg('B', 'D', {color: 'blue', w: 5, dash: true, at: '1:трём'});
+        f.seg('D', 'A₁', {color: 'blue', w: 5, dash: true, at: '1:трём'});
+        ['A₁', 'B', 'D'].forEach((p, i) => f.point(p, {r: 11, color: 'red', label: '', at: '1:подставляем+' + (i * 0.3)}));
+      });</script>
+      <div class="col" style="flex:1;gap:18px;">
+        <div class="card" data-at="1:трём"><div class="m" style="font-size:38px;margin-top:6px">A₁(0; 0; 1)&nbsp;&nbsp;&nbsp;B(1; 0; 0)&nbsp;&nbsp;&nbsp;D(0; 1; 0)</div></div>
+        <div class="card" data-at="1:подставляем"><div class="label">Подставляем в A<i>x</i> + B<i>y</i> + C<i>z</i> + D = 0</div>
+          <div class="m" style="font-size:40px;margin-top:6px;line-height:1.5">A₁:  C + D = 0<br>B:  A + D = 0<br>D:  B + D = 0</div></div>
+        <div class="card" data-at="1:минус"><div class="m" style="font-size:42px;margin-top:6px"><span class="hl" data-hl="1:минус">D = −1</span>  ⇒  A = B = C = 1</div></div>
+        <div class="answer" data-at="2:получаем"><span>Плоскость A₁BD</span><span class="m"><i>x</i> + <i>y</i> + <i>z</i> − 1 = 0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Уравнение в отрезках
+       КАДР:
+         x/a + y/b + z/c = 1 — если плоскость отсекает на осях отрезки a, b, c.
+  -->
+  <section class="scene">
+    <p class="say">Если плоскость пересекает оси в точках а, бэ и цэ, уравнение пишется сразу: икс на а плюс игрек на бэ плюс зэт на цэ равно единице.</p>
+    <div class="h" data-at="0+0.2">Уравнение в отрезках</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q3"></div>
+      <script>Fig3D('#q3', {w: 780, h: 680}, f => {
+        f.pt('a', [4, 0, 0]); f.pt('b', [0, 3, 0]); f.pt('c', [0, 0, 4]);
+        f.axes([0, 0, 0], [5.6, 5.2, 5.4], {at: '0+0.3', w: 3, neg: [0.8, 0, 0.6]});
+        f.plane(['a', 'b', 'c'], {color: 'blue', fillOpacity: .2, w: 5, at: '1:пересекает'});
+        f.point([0, 0, 0], {r: 8, label: 'O', lpos: 'sw', at: '0+0.3', color: 'muted'});
+        f.point('a', {r: 11, color: 'red', lpos: 's', at: '1:точках'});
+        f.point('b', {r: 11, color: 'red', lpos: 'se', at: '1:бэ'});
+        f.point('c', {r: 11, color: 'red', lpos: 'w', at: '1:цэ'});
+        f.seg([0, 0, 0], 'a', {color: 'red', w: 7, at: '1:точках'});
+        f.seg([0, 0, 0], 'b', {color: 'red', w: 7, at: '1:бэ'});
+        f.seg([0, 0, 0], 'c', {color: 'red', w: 7, at: '1:цэ'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:точках"><div class="label">Отрезки на осях</div><div class="m" style="font-size:44px;margin-top:6px">(<i>a</i>; 0; 0),  (0; <i>b</i>; 0),  (0; 0; <i>c</i>)</div></div>
+        <div class="card glow" data-at="1:сразу"><div class="m" style="font-size:60px;margin-top:6px">\frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1</div></div>
+        <div class="card" data-at="1:единице"><div class="label">Пример: плоскость A₁BD куба</div><div class="m" style="font-size:40px;margin-top:6px"><i>a</i> = <i>b</i> = <i>c</i> = 1  ⇒  <i>x</i> + <i>y</i> + <i>z</i> = 1</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

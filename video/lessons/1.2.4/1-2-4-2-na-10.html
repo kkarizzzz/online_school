@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>На 10, 100 и на 0,1, 0,01</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .jump { display: flex; align-items: center; gap: 40px; font-family: var(--font-serif); font-size: 78px; padding: 22px 40px !important; }
+  .jump .note { font-family: var(--font-sans); font-size: 34px; }
+  .jump .k { font-family: var(--font-mono); color: var(--primary); font-size: 40px; width: 200px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. На десять, сто, тысячу
+       КАДР:
+         Число 3,725 и скользящая запятая: · 10 → 37,25 (запятая прыгает на 1 вправо), · 100 → 372,5, · 1000 → 3725. Число нулей подсвечено и связано с числом прыжков.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3,725 · 10 = 37,25; · 100 = 372,5; · 1000 = 3725.">Умножить на десять, сто или тысячу — значит перенести запятую вправо на столько знаков, сколько нулей в множителе.</p>
+    <p class="say" data-sub="0,4 · 100 = 40.">Не хватает цифр — дописываем нули. Ноль целых четыре десятых на сто — сорок.</p>
+    <div class="h" data-at="0+0.2">На 10, 100, <em>1000</em></div>
+    <div class="col" style="margin-top: 40px; gap: 18px">
+      <div class="card jump" data-at="1~0.1"><span class="k">· 10</span><span>3,725 → 37,25</span><span class="note">запятая на 1 вправо</span></div>
+      <div class="card jump" data-at="1:сто"><span class="k">· 100</span><span>3,725 → 372,5</span><span class="note">на 2 вправо</span></div>
+      <div class="card jump" data-at="1:тысячу"><span class="k">· 1000</span><span>3,725 → 3725</span><span class="note">на 3 вправо</span></div>
+      <div class="card glow jump" data-at="2"><span class="k">· 100</span><span>0,4 → 0,40 → <span class="blue">40</span></span><span class="note">не хватает — дописываем нули</span></div>
+    </div>
+  </section>
+
+  <!-- 2. На ноль одну десятую и сотую
+       КАДР:
+         52,6 · 0,1 → 5,26 (запятая прыгает влево), · 0,01 → 0,526, · 0,001 → 0,0526. Подпись «· 0,1 — это то же, что : 10».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="52,6 · 0,1 = 5,26.">А умножение на ноль целых одну десятую — это деление на десять: запятая уходит влево.</p>
+    <p class="say" data-sub="52,6 · 0,01 = 0,526; 52,6 · 0,001 = 0,0526.">На одну сотую — влево на два знака, на одну тысячную — на три.</p>
+    <div class="h" data-at="0+0.2">На 0,1 и <em>0,01</em></div>
+    <div class="col" style="margin-top: 40px; gap: 18px">
+      <div class="card jump" data-at="1"><span class="k">· 0,1</span><span>52,6 → 5,26</span><span class="note">влево на 1</span></div>
+      <div class="card jump" data-at="2:сотую"><span class="k">· 0,01</span><span>52,6 → 0,526</span><span class="note">влево на 2</span></div>
+      <div class="card jump" data-at="2:тысячную"><span class="k">· 0,001</span><span>52,6 → 0,0526</span><span class="note">влево на 3</span></div>
+    </div>
+    <div class="odz" data-at="1:деление на десять">
+      <span class="chip blue">· 0,1 — то же, что : 10</span>
+    </div>
+  </section>
+
+  <!-- 3. Проверка здравым смыслом
+       КАДР:
+         Две стрелки: «× число > 1 → результат больше», «× число < 1 → результат меньше». Пример 8 · 0,5 = 4.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="8 · 0,5 = 4.">Проверяйте себя: умножение на число меньше единицы уменьшает результат. Восемь на ноль пять — четыре, а не сорок.</p>
+    <div class="h" data-at="0+0.2">Проверка <em>здравым смыслом</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1~0.05"><div class="label">Множитель больше 1</div><div class="note">результат <b>больше</b></div></div>
+      <div class="card glow" style="flex: 1" data-at="1:меньше единицы"><div class="label">Множитель меньше 1</div><div class="note">результат <b>меньше</b></div></div>
+    </div>
+    <div class="m" style="font-size: 120px; margin-top: 50px" data-at="1:Восемь">8 <span class="op">·</span> 0,5 <span class="op">=</span> <span class="blue">4</span> <span class="note" style="font-size: 36px">а не 40</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

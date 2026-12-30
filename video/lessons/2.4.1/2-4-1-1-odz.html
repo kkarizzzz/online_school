@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Знаменатель не ноль</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .tb { display: inline-grid; grid-template-columns: 200px repeat(5, 150px); grid-auto-rows: 100px; text-align: center; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-primary); }
+  .tb > div { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); font-family: var(--font-serif); font-size: 44px; }
+  .tb .hd { background: var(--bg-secondary); color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Дробь (x + 1)/(x − 4) и таблица подстановок: x = 0, 1, 2, 3 — числа; x = 4 — красная ошибка «÷ 0».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="(x + 1)/(x − 4): x ≠ 4.">Алгебраическая дробь — это дробь, в которой есть переменные. Подставлять в неё можно не всё: при икс, равном четырём, знаменатель обнуляется.</p>
+    <div class="h" data-at="0+0.2">Алгебраическая <em>дробь</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 30px" data-at="1~0.05">\frac{x + 1}{x − 4}</div>
+    <div class="tb m" style="margin-top: 30px" data-at="1:Подставлять~0.04">
+      <div class="hd m">x</div><div>0</div><div>1</div><div>2</div><div>3</div><div style="color: var(--dark-red)">4</div>
+      <div class="hd">дробь</div><div>−0,25</div><div>−\frac{2}{3}</div><div>−1,5</div><div>−4</div><div style="background: rgba(239,44,44,.12); color: var(--dark-red)" data-at="1:обнуляется">÷ 0</div>
+    </div>
+    <div class="card bad" style="margin-top: 40px" data-at="1:обнуляется"><div class="m" style="font-size: 64px">x − 4 = 0 ⇒ <span style="color: var(--dark-red)">x = 4</span> — дробь не существует</div></div>
+  </section>
+
+  <!-- 2. Правило
+       КАДР:
+         Карточка: «ОДЗ дроби P/Q: Q ≠ 0». Важно: числитель может быть нулём — тогда дробь равна нулю.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Область допустимых значений дроби — все икс, при которых знаменатель не равен нулю.</p>
+    <p class="say">Числитель при этом может быть каким угодно, даже нулём. Тогда сама дробь просто равна нулю.</p>
+    <div class="h" data-at="0+0.2">Правило</div>
+    <div class="card glow" style="margin-top: 60px" data-at="1"><div class="m" style="font-size: 100px">\frac{P}{Q}: &nbsp;Q ≠ 0</div></div>
+    <div class="note" style="margin-top: 40px; font-size: 38px" data-at="2">числитель может быть нулём — тогда дробь равна нулю</div>
+  </section>
+
+  <!-- 3. Как искать
+       КАДР:
+         Пример (2x)/(x² − 9): решаем x² − 9 = 0 → x = ±3. ОДЗ: x ≠ 3, x ≠ −3. На прямой две выколотые точки.
+  -->
+  <section class="scene">
+    <p class="say">Чтобы найти о-дэ-зэ, решаем уравнение «знаменатель равен нулю» и исключаем его корни.</p>
+    <p class="say" data-sub="x² − 9 = 0 ⇒ x = ±3; ОДЗ: x ≠ ±3.">Для дроби два икс над икс в квадрате минус девять исключаем три и минус три.</p>
+    <div class="h" data-at="0+0.2">Как <em>искать</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1">\frac{2x}{x^{2} − 9}</div>
+    <div class="m md" style="margin-top: 20px" data-at="2">x^{2} − 9 = 0 &nbsp;⇒&nbsp; x = ±3</div>
+    <div style="margin-top: 130px" data-at="2:исключаем">
+      <div class="fig-line" data-from="-5" data-to="5" data-labels="-3,0,3" data-w="1500" data-holes="-3,3"></div>
+    </div>
+    <div class="m md" style="margin-top: 50px" data-at="2:исключаем">ОДЗ: <span class="blue">x ≠ ±3</span></div>
+  </section>
+
+  <!-- 4. Без ограничений
+       КАДР:
+         5/(x² + 1): x² + 1 ≥ 1 > 0 — ОДЗ: все x.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="x² + 1 &gt; 0 ⇒ ОДЗ: x ∈ R.">А бывает, что знаменатель никогда не равен нулю. Икс в квадрате плюс один всегда не меньше единицы, так что о-дэ-зэ — все числа.</p>
+    <div class="h" data-at="0+0.2">Без <em>ограничений</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 50px" data-at="0+0.6">\frac{5}{x^{2} + 1}</div>
+    <div class="m md" style="margin-top: 40px" data-at="1:всегда">x^{2} + 1 ≥ 1 &gt; 0</div>
+    <div class="tb m" style="margin-top: 30px" data-at="1:всегда">
+      <div class="hd m">x</div><div>−2</div><div>−1</div><div>0</div><div>1</div><div>2</div>
+      <div class="hd m">x² + 1</div><div>5</div><div>2</div><div>1</div><div>2</div><div>5</div>
+    </div>
+    <div class="m md" style="margin-top: 30px" data-at="1:так что">ОДЗ: <span class="blue">x — любое</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

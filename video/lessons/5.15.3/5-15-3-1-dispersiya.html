@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Насколько велик разброс</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .dt { display: grid; gap: 14px; justify-content: center; }
+  .dt .c { min-width: 170px; padding: 16px 10px; border: 3px solid #cfd3da; border-radius: 16px; text-align: center; background: #fff; }
+  .dt .c.hd { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .dt .c.hd .m { color: #fff; }
+  .sp { display: flex; justify-content: center; align-items: center; gap: 70px; margin-top: 30px; }
+  .tag { font-size: 40px; font-weight: 700; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Две мишени: на одной пули кучно у центра, на другой разбросаны. Среднее попадание у обеих — в центре.
+  -->
+  <section class="scene">
+    <p class="say">У двух стрелков одинаковое среднее попадание, но один стреляет кучно, а другой — как придётся. Как это измерить?</p>
+    <div class="h" data-at="0+0.2">Насколько велик <em>разброс</em></div>
+    <div class="sp" style="margin-top:20px;gap:130px"><div class="col" style="align-items:center;gap:10px" data-at="0+0.3"><svg width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="260" fill="#fff" stroke="#cfd3da" stroke-width="4"/><circle cx="280" cy="280" r="190" fill="#ffe6e1" stroke="#cfd3da" stroke-width="4"/><circle cx="280" cy="280" r="120" fill="#fff" stroke="#cfd3da" stroke-width="4"/><circle cx="280" cy="280" r="50" fill="#ffe6e1" stroke="#cfd3da" stroke-width="4"/><circle cx="270" cy="265" r="14" fill="var(--primary)"/><circle cx="295" cy="285" r="14" fill="var(--primary)"/><circle cx="262" cy="298" r="14" fill="var(--primary)"/><circle cx="288" cy="262" r="14" fill="var(--primary)"/><circle cx="278" cy="280" r="14" fill="var(--primary)"/><circle cx="300" cy="270" r="14" fill="var(--primary)"/></svg><div class="tag" style="color:var(--green)">кучно</div></div><div class="col" style="align-items:center;gap:10px" data-at="1~0.3"><svg width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="260" fill="#fff" stroke="#cfd3da" stroke-width="4"/><circle cx="280" cy="280" r="190" fill="#ffe6e1" stroke="#cfd3da" stroke-width="4"/><circle cx="280" cy="280" r="120" fill="#fff" stroke="#cfd3da" stroke-width="4"/><circle cx="280" cy="280" r="50" fill="#ffe6e1" stroke="#cfd3da" stroke-width="4"/><circle cx="130" cy="170" r="14" fill="var(--dark-red)"/><circle cx="420" cy="150" r="14" fill="var(--dark-red)"/><circle cx="300" cy="440" r="14" fill="var(--dark-red)"/><circle cx="180" cy="380" r="14" fill="var(--dark-red)"/><circle cx="440" cy="330" r="14" fill="var(--dark-red)"/><circle cx="260" cy="90" r="14" fill="var(--dark-red)"/></svg><div class="tag" style="color:var(--dark-red)">как придётся</div></div></div><div class="card glow" style="margin:20px auto 0;width:1400px;text-align:center" data-at="1:Как это измерить"><div class="m" style="font-size:64px;">среднее одинаковое — а разброс?</div></div>
+  </section>
+
+  <!-- 2. Дисперсия
+       КАДР:
+         Формула D(X) = E(X − E(X))², отклонения от среднего возводятся в квадрат.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="D(X) = E(X − EX)².">Дисперсия — это математическое ожидание квадрата отклонения величины от её среднего.</p>
+    <p class="say">Чем больше разброс значений, тем больше дисперсия.</p>
+    <div class="h" data-at="0+0.2">Формула <em>дисперсии</em></div>
+    <div class="card glow" style="margin:30px auto 0;width:1500px;text-align:center" data-at="1"><div class="label">дисперсия</div><div class="m" style="font-size:96px;"><i>D</i>(<i>X</i>) = <i>E</i><span class="hl b" data-hl="1:квадрата">(<i>X</i> − <i>EX</i>)^{2}</span></div></div><svg width="1300" height="320" viewBox="0 0 1300 320" style="display:block;margin:30px auto 0" data-at="1:отклонения"><line x1="60" y1="190" x2="1240" y2="190" stroke="#6c7077" stroke-width="4"/><circle cx="200" cy="190" r="18" fill="var(--primary)"/><circle cx="1100" cy="190" r="18" fill="var(--primary)"/><circle cx="650" cy="190" r="18" fill="var(--green)"/><text x="200" y="250" font-size="38" text-anchor="middle" font-weight="700" fill="#6c7077">0</text><text x="1100" y="250" font-size="38" text-anchor="middle" font-weight="700" fill="#6c7077">2</text><text x="650" y="250" font-size="38" text-anchor="middle" font-weight="700" fill="var(--green)">среднее 1</text><path d="M200 150 Q425 60 640 150" fill="none" stroke="var(--dark-red)" stroke-width="5"/><path d="M660 150 Q875 60 1100 150" fill="none" stroke="var(--dark-red)" stroke-width="5"/><text x="425" y="70" font-size="42" font-weight="800" text-anchor="middle" fill="var(--dark-red)">−1 → 1</text><text x="875" y="70" font-size="42" font-weight="800" text-anchor="middle" fill="var(--dark-red)">+1 → 1</text></svg><div class="note" style="text-align:center;font-size:40px;margin-top:10px" data-at="2">чем больше разброс, тем больше D</div>
+  </section>
+
+  <!-- 3. Удобная формула
+       КАДР:
+         D(X) = E(X²) − (EX)². Пример: X = 0 или 2 с вероятностями ½: E(X²) = 2, EX = 1, D = 1.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="D(X) = E(X²) − (E X)².">Считать удобнее так: из ожидания квадрата вычесть квадрат ожидания.</p>
+    <p class="say" data-sub="σ = √D(X).">Стандартное отклонение — квадратный корень из дисперсии, оно измеряется в тех же единицах, что и сама величина.</p>
+    <div class="h" data-at="0+0.2">Удобная <em>формула</em></div>
+    <div class="card glow" style="margin:10px auto 0;width:1500px;text-align:center" data-at="1"><div class="label">из ожидания квадрата вычесть квадрат ожидания</div><div class="m" style="font-size:76px;"><i>D</i>(<i>X</i>) = <i>E</i>(<i>X</i>^{2}) − (<i>EX</i>)^{2}</div></div><div class="sp" style="margin-top:20px;gap:50px;align-items:center"><div class="dt" style="grid-template-columns: repeat(3, auto)"><div class="c hd" data-at="1~0.8"><div class="m" style="font-size:56px;">X</div></div><div class="c" data-at="1~0.8"><div class="m" style="font-size:56px;">0</div></div><div class="c" data-at="1~0.8"><div class="m" style="font-size:56px;">2</div></div><div class="c hd" data-at="1~0.8"><div class="m" style="font-size:56px;">P</div></div><div class="c" data-at="1~0.8"><div class="m" style="font-size:56px;">\frac{1}{2}</div></div><div class="c" data-at="1~0.8"><div class="m" style="font-size:56px;">\frac{1}{2}</div></div></div><div class="col" style="gap:8px" data-at="1~0.9"><div class="m" style="font-size:56px;"><i>EX</i> = 1,  <i>E</i>(<i>X</i>^{2}) = 2</div><div class="m" style="font-size:64px;"><i>D</i> = 2 − 1^{2} = <span class="blue">1</span></div></div></div><div class="card" style="margin:16px auto 0;width:1100px;text-align:center" data-at="2"><div class="label">стандартное отклонение</div><div class="m" style="font-size:64px;">σ = √<i>D</i>(<i>X</i>)</div><div class="note" style="font-size:30px">в тех же единицах, что и сама величина</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

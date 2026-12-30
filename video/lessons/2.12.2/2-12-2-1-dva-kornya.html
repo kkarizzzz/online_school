@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Корень равен корню</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Идея -->
+  <section class="scene">
+    <p class="say" data-sub="√f = √g ⇒ f = g.">Если два корня равны, равны и подкоренные выражения. Корень из два икс минус три равен корню из икс плюс один — значит, два икс минус три равно икс плюс один. Икс — четыре.</p>
+    <div class="h" data-at="0+0.2">Корень <em>равен корню</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 40px" data-at="1">√(2x − 3) = √(x + 1)</div>
+    <div class="m" style="font-size: 100px; margin-top: 24px" data-at="1:значит">2x − 3 = x + 1</div>
+    <div class="m" style="font-size: 100px; margin-top: 24px" data-at="1:Икс —">x = <span class="blue">4</span></div>
+    <div class="card glow" style="margin-top: 36px" data-at="1:Икс —"><div class="label">проверка</div><div class="m md">√5 = √5 <span style="color: var(--green)">✓</span></div></div>
+  </section>
+
+  <!-- 2. Ловушка -->
+  <section class="scene" data-poster>
+    <p class="say">Но проверка обязательна. Корень из икс минус пять равен корню из один минус икс. Получаем икс равен трём, а под корнем — минус два. Корень посторонний.</p>
+    <div class="h" data-at="0+0.2"><em>Ловушка</em></div>
+    <div class="m" style="font-size: 96px; margin-top: 40px" data-at="1~0.1">√(x − 5) = √(1 − x)</div>
+    <div class="m" style="font-size: 96px; margin-top: 24px" data-at="1:Получаем">x − 5 = 1 − x &nbsp;⇒&nbsp; x = 3</div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card bad" style="flex: 1" data-at="1:под корнем"><div class="m md">x − 5 = <span class="hl b" data-hl="1:минус два">−2</span> &lt; 0</div><div class="note">√(−2) не существует</div></div>
+      <div class="card bad" style="flex: 1" data-at="1:посторонний"><div class="m md">1 − x = −2 &lt; 0</div><span class="chip red" style="font-size: 36px">корней нет</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Правило -->
+  <section class="scene">
+    <p class="say">Достаточно проверить, что одно из подкоренных выражений неотрицательно: второе ему равно.</p>
+    <div class="h" data-at="0+0.2"><em>Правило</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="label">√f = √g равносильно</div><div class="sys m" style="font-size: 90px">f = g,&nbsp; f ≥ 0</div></div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:одно"><div class="m md">f ≥ 0 <span style="color: var(--green)">✓</span></div><div class="note">проверяем одно</div></div>
+      <div class="card" style="flex: 1" data-at="1:второе"><div class="m md">g = f ≥ 0 <span style="color: var(--green)">✓</span></div><div class="note">второе равно ему</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

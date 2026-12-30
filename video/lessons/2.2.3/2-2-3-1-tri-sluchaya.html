@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Три случая</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .sum { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-primary); margin-top: 40px; }
+  .sum > div { padding: 26px 34px; border: 1px solid var(--border-color); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Главный случай
+       КАДР:
+         ax = b, a ≠ 0 → x = b/a. Пример 6x = −15 → x = −2,5.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="ax = b.">Любое линейное уравнение после переносов приходит к виду а икс равно бэ.</p>
+    <p class="say" data-sub="x = b/a; 6x = −15 ⇒ x = −2,5.">Если а не равно нулю, делим на а и получаем единственный корень: бэ, делённое на а. Шесть икс равно минус пятнадцати — икс равен минус двум с половиной.</p>
+    <div class="h" data-at="0+0.2">Главный <em>случай</em></div>
+    <div class="m" style="font-size: 130px; margin-top: 40px" data-at="1">ax = b</div>
+    <div class="row" style="margin-top: 40px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="2"><div class="label">a ≠ 0 — один корень</div><div class="m" style="font-size: 100px">x = \frac{b}{a}</div></div>
+      <div class="card" style="flex: 1" data-at="2:Шесть икс"><div class="label">Пример</div><div class="m md">6x = −15</div><div class="m md">x = <span class="blue">−2,5</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Ноль равно нулю
+       КАДР:
+         2(x + 3) = 2x + 6 → 0 · x = 0. Таблица подстановок x = 1, 5, −100 — каждый раз верно. Ответ «x — любое число».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="2(x + 3) = 2x + 6 ⇒ 0 · x = 0.">А если а равно нулю? Например, два на скобку икс плюс три равно два икс плюс шесть. Переносим — и иксы сокращаются: ноль икс равно нулю.</p>
+    <p class="say" data-sub="x — любое число.">Это равенство верно при любом икс. Корней бесконечно много: подходит любое число.</p>
+    <div class="h" data-at="0+0.2">Ноль <em>равно нулю</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="1">2(x + 3) = 2x + 6</div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="1:ноль икс">0 · x = 0</div>
+    <div class="row" style="margin-top: 40px; gap: 24px" data-at="2~0.15">
+      <div class="card" style="flex: 1"><div class="label">x = 1</div><div class="m md">8 = 8 <span style="color: var(--green)">✓</span></div></div>
+      <div class="card" style="flex: 1"><div class="label">x = 5</div><div class="m md">16 = 16 <span style="color: var(--green)">✓</span></div></div>
+      <div class="card" style="flex: 1"><div class="label">x = −100</div><div class="m md">−194 = −194 <span style="color: var(--green)">✓</span></div></div>
+    </div>
+    <div class="m md" style="margin-top: 40px" data-at="2:подходит">x — <span class="blue">любое число</span></div>
+  </section>
+
+  <!-- 3. Нет корней
+       КАДР:
+         3x − 1 = 3x + 4 → 0 · x = 5. Перечёркнутое множество: «∅ — корней нет».
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3x − 1 = 3x + 4 ⇒ 0 · x = 5.">А теперь три икс минус один равно три икс плюс четыре. Получаем ноль икс равно пяти.</p>
+    <p class="say">Ноль на любое число — ноль, а не пять. Корней нет.</p>
+    <div class="h" data-at="0+0.2">Нет <em>корней</em></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="1">3x − 1 = 3x + 4</div>
+    <div class="m" style="font-size: 90px; margin-top: 30px" data-at="1:ноль икс">0 · x = <span class="hl b" data-hl="2">5</span></div>
+    <div class="row" style="margin-top: 40px; gap: 24px" data-at="2~0.1">
+      <div class="card bad" style="flex: 1"><div class="label">x = 1</div><div class="m md">0 ≠ 5 <span style="color: var(--dark-red)">✗</span></div></div>
+      <div class="card bad" style="flex: 1"><div class="label">x = 7</div><div class="m md">0 ≠ 5 <span style="color: var(--dark-red)">✗</span></div></div>
+      <div class="card bad" style="flex: 1"><div class="label">x = −3</div><div class="m md">0 ≠ 5 <span style="color: var(--dark-red)">✗</span></div></div>
+    </div>
+    <div class="row" style="margin-top: 30px"><span class="chip red" style="font-size: 40px" data-at="2:Корней нет">корней нет</span></div>
+  </section>
+
+  <!-- 4. Итог
+       КАДР:
+         Таблица из трёх строк: a ≠ 0 — один корень x = b/a; a = 0, b = 0 — любое x; a = 0, b ≠ 0 — нет корней.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Итак: при а, не равном нулю, — один корень. При а и бэ, равных нулю, — любое число. При а, равном нулю, и бэ, не равном нулю, — корней нет.</p>
+    <div class="h" data-at="0+0.2">Итог: <em>ax = b</em></div>
+    <div class="sum">
+      <div data-at="1"><span class="m md">a ≠ 0</span></div><div data-at="1"><span class="m md">один корень x = \frac{b}{a}</span></div>
+      <div data-at="1:При а и"><span class="m md">a = 0, b = 0</span></div><div data-at="1:При а и"><span class="m md">x — любое</span></div>
+      <div data-at="1:При а, равном"><span class="m md">a = 0, b ≠ 0</span></div><div data-at="1:При а, равном"><span class="m md">корней нет</span></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

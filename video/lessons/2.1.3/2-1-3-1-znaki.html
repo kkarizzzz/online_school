@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Плюс и минус перед скобкой</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Перед плюсом
+       КАДР:
+         a + (b − c + d) → a + b − c + d. Скобки исчезают, знаки внутри остаются прежними (зелёная галочка над каждым).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a + (b − c) = a + b − c.">Если перед скобкой стоит плюс, скобки просто убираем, знаки слагаемых внутри сохраняются.</p>
+    <div class="h" data-at="0+0.2">Плюс <em>перед скобкой</em></div>
+    <div class="m" style="font-size: 120px; margin-top: 90px" data-at="1~0.05">a + (b − c + d) <span class="op">=</span> <span class="blue">a + b − c + d</span></div>
+    <div class="odz" style="margin-top: 60px" data-at="1:сохраняются"><span class="chip green">знаки внутри не меняются</span></div>
+  </section>
+
+  <!-- 2. Перед минусом
+       КАДР:
+         a − (b − c + d) → a − b + c − d. Каждый знак внутри по очереди переворачивается. Первое слагаемое без знака b получает «−».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="a − (b − c + d) = a − b + c − d.">Если перед скобкой минус, меняем знаки у всех слагаемых внутри. У первого слагаемого знак плюс просто не пишут, но он тоже меняется на минус.</p>
+    <div class="h" data-at="0+0.2">Минус <em>перед скобкой</em></div>
+    <div class="m" style="font-size: 120px; margin-top: 80px" data-at="1~0.05">a − (b − c + d) <span class="op">=</span> a <span class="hl b" data-hl="1:У первого">−</span> b <span class="hl b" data-hl="1:меняем знаки">+</span> c <span class="hl b" data-hl="1:меняем знаки">−</span> d</div>
+    <div class="note" style="margin-top: 50px" data-at="1:не пишут">у первого слагаемого «+» не пишут, но он тоже меняется</div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         5x − (3 − 2x + y) = 5x − 3 + 2x − y = 7x − 3 − y.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="5x − (3 − 2x + y) = 5x − 3 + 2x − y.">Пять икс минус скобка три минус два икс плюс игрек. Раскрываем: пять икс минус три плюс два икс минус игрек.</p>
+    <p class="say" data-sub="= 7x − 3 − y.">Осталось собрать иксы: семь икс минус три минус игрек.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="m" style="font-size: 120px; margin-top: 40px" data-at="1">5x − (3 − 2x + y)</div>
+    <div class="m" style="font-size: 120px; margin-top: 25px" data-at="1:Раскрываем">= <span class="hl" data-hl="2">5x</span> − 3 + <span class="hl" data-hl="2">2x</span> − y</div>
+    <div class="m" style="font-size: 120px; margin-top: 25px" data-at="2:семь">= <span class="blue">7x − 3 − y</span></div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <span class="chip red" style="font-size: 36px" data-at="1:Раскрываем">знаки в скобке меняются</span>
+      <span class="chip green" style="font-size: 36px" data-at="2:семь"><span class="m">5x + 2x = 7x</span></span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

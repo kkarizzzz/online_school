@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Общий множитель и группировка</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Зачем раскладывать
+       КАДР:
+         Уравнение x² − 5x = 0 → x(x − 5) = 0 → x = 0 или x = 5. Подпись «произведение = 0 ⇔ один из множителей = 0».
+  -->
+  <section class="scene">
+    <p class="say">Зачем превращать сумму в произведение? Произведение равно нулю, когда хотя бы один множитель равен нулю. Это главный ключ к уравнениям.</p>
+    <div class="h" data-at="0+0.2">Зачем <em>раскладывать</em></div>
+    <div class="row" style="margin-top: 40px; gap: 80px; align-items: center">
+      <div class="col">
+        <div class="m" style="font-size: 100px" data-at="0+0.6">x^{2} − 5x = 0</div>
+        <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1:Произведение">x(x − 5) = 0</div>
+        <div class="m" style="font-size: 100px; margin-top: 30px" data-at="1:хотя бы">x = 0 &nbsp;или&nbsp; x = 5</div>
+      </div>
+      <div class="col" style="gap: 24px; align-items: flex-start">
+        <div class="card" style="padding:18px 26px" data-at="1:хотя бы"><div class="label">первый множитель</div><div class="m" style="font-size:54px">x = 0</div></div><div class="card" style="padding:18px 26px" data-at="1:хотя бы+1"><div class="label">второй множитель</div><div class="m" style="font-size:54px">x − 5 = 0 → x = 5</div></div>
+        <span class="chip green" style="font-size: 44px" data-at="1:главный">ab = 0 ⇔ a = 0 или b = 0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Общий множитель
+       КАДР:
+         6x³ − 9x² = 3x²(2x − 3). Общий множитель 3x² подсвечен в обоих слагаемых: НОД коэффициентов и наименьшая степень x.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="6x³ − 9x² = 3x²(2x − 3).">Первый способ — вынести общий множитель. У шести и девяти общий делитель три, у икс в кубе и икс в квадрате — икс в квадрате.</p>
+    <p class="say">Число берём как наибольший общий делитель коэффициентов, а буквы — в наименьшей степени.</p>
+    <div class="h" data-at="0+0.2">Общий <em>множитель</em></div>
+    <div class="m" style="font-size: 110px; margin-top: 60px" data-at="1"><span class="hl b" data-hl="1:общий делитель">6</span>x^{3} − <span class="hl b" data-hl="1:общий делитель">9</span>x^{2} = <span class="blue" data-at="1:у икс">3x^{2}(2x − 3)</span></div>
+    <div class="row" style="margin-top: 30px; gap: 24px">
+      <div class="card" style="padding:18px 26px" data-at="1:у икс"><div class="m" style="font-size:46px">6x^{3} = 3x^{2} · 2x</div></div><div class="card" style="padding:18px 26px" data-at="1:у икс+2"><div class="m" style="font-size:46px">9x^{2} = 3x^{2} · 3</div></div>
+    </div>
+    <div class="row" style="margin-top: 30px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="2"><div class="label">число</div><div class="note">НОД коэффициентов</div></div>
+      <div class="card" style="flex: 1" data-at="2:буквы"><div class="label">буквы</div><div class="note">в наименьшей степени</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Группировка
+       КАДР:
+         ax + ay + bx + by → a(x + y) + b(x + y) → (x + y)(a + b). Одинаковая скобка подсвечена.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a(x + y) + b(x + y).">Если общего множителя у всех нет, пробуем группировку. А икс плюс а игрек плюс бэ икс плюс бэ игрек: из первой пары выносим а, из второй — бэ.</p>
+    <p class="say" data-sub="= (x + y)(a + b).">Появилась одинаковая скобка. Выносим её: икс плюс игрек на а плюс бэ.</p>
+    <div class="h" data-at="0+0.2">Группировка</div>
+    <div class="row" style="margin-top: 40px; gap: 60px; align-items: flex-start">
+      <div class="col">
+        <div class="m" style="font-size: 90px" data-at="1">ax + ay + bx + by</div>
+        <div class="m" style="font-size: 90px; margin-top: 30px" data-at="1:выносим а">= a<span class="hl b" data-hl="2">(x + y)</span> + b<span class="hl b" data-hl="2">(x + y)</span></div>
+        <div class="m" style="font-size: 90px; margin-top: 30px" data-at="2:Выносим">= <span class="blue">(x + y)(a + b)</span></div>
+      </div>
+      <div class="col" style="gap: 20px">
+        <div class="card" style="padding:18px 26px" data-at="1:из первой"><div class="label">первая пара</div><div class="m" style="font-size:44px">ax + ay = a(x + y)</div></div><div class="card" style="padding:18px 26px" data-at="1:из второй"><div class="label">вторая пара</div><div class="m" style="font-size:44px">bx + by = b(x + y)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Пример
+       КАДР:
+         x³ − 2x² − 4x + 8 = x²(x − 2) − 4(x − 2) = (x − 2)(x² − 4) = (x − 2)²(x + 2).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="x²(x − 2) − 4(x − 2).">Икс в кубе минус два икс в квадрате минус четыре икс плюс восемь. Группируем: икс в квадрате на икс минус два, минус четыре на икс минус два.</p>
+    <p class="say" data-sub="= (x − 2)(x² − 4) = (x − 2)²(x + 2).">Выносим скобку и замечаем разность квадратов. Итог: икс минус два в квадрате на икс плюс два.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top: 30px; gap: 60px; align-items: flex-start">
+      <div class="col">
+        <div class="m" style="font-size: 84px" data-at="1">x^{3} − 2x^{2} − 4x + 8</div>
+        <div class="m" style="font-size: 84px; margin-top: 30px" data-at="1:Группируем">= x^{2}(x − 2) − 4(x − 2)</div>
+        <div class="m" style="font-size: 84px; margin-top: 30px" data-at="2">= (x − 2)(<span class="hl b" data-hl="2:разность">x^{2} − 4</span>)</div>
+        <div class="m" style="font-size: 84px; margin-top: 30px" data-at="2:Итог">= <span class="blue">(x − 2)^{2}(x + 2)</span></div>
+      </div>
+      <div class="col" style="gap: 20px">
+        <div class="card" style="padding:18px 26px" data-at="1:Группируем"><div class="label">группа 1</div><div class="m" style="font-size:40px">x^{3} − 2x^{2} = x^{2}(x − 2)</div></div><div class="card" style="padding:18px 26px" data-at="1:минус четыре"><div class="label">группа 2</div><div class="m" style="font-size:40px">−4x + 8 = −4(x − 2)</div></div><div class="card" style="padding:18px 26px" data-at="2:разность"><div class="label">разность квадратов</div><div class="m" style="font-size:40px">x^{2} − 4 = (x − 2)(x + 2)</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

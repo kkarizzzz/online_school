@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вынесение и внесение множителя</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Вынесение
+       КАДР:
+         √72 = √(36 · 2) = 6√2. Под корнем выделяется полный квадрат 36 (подсвечен), он «выходит» наружу как 6.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="√72 = √(36 · 2).">Корень из семидесяти двух не извлекается нацело. Но семьдесят два — это тридцать шесть на два.</p>
+    <p class="say" data-sub="= 6√2.">Корень из тридцати шести равен шести, и шестёрка выходит наружу: получаем шесть корней из двух.</p>
+    <p class="say">Ищите под корнем наибольший множитель-квадрат: четыре, девять, шестнадцать, двадцать пять и так далее.</p>
+    <div class="h" data-at="0+0.2">Вынесение <em>множителя</em></div>
+    <div class="row" style="margin-top: 40px; gap: 60px; align-items: center">
+      <div class="col" style="gap: 30px">
+        <div class="m" style="font-size: 110px" data-at="1">\sqrt{72} = \sqrt{<span class="hl b" data-hl="2">36</span> · 2}</div>
+        <div class="m" style="font-size: 110px" data-at="2:выходит">= <span class="blue">6\sqrt{2}</span></div>
+      </div>
+      <div class="card" style="flex: 1" data-at="3~0.1">
+        <div class="label">квадраты под корнем</div>
+        <div class="row" style="flex-wrap: wrap; gap: 16px; margin-top: 16px">
+          <span class="chip" style="font-size: 48px">4</span><span class="chip" style="font-size: 48px">9</span><span class="chip" style="font-size: 48px">16</span><span class="chip" style="font-size: 48px">25</span><span class="chip" style="font-size: 48px">36</span><span class="chip" style="font-size: 48px">49</span><span class="chip" style="font-size: 48px">…</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. С буквами
+       КАДР:
+         √(a² · b) = |a|√b. Пример √(18x²) = 3|x|√2.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="√(a²b) = |a|√b.">С буквами не забываем модуль: корень из а в квадрате на бэ — модуль а на корень из бэ.</p>
+    <div class="h" data-at="0+0.2">С <em>буквами</em></div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="label">общий вид</div><div class="m" style="font-size: 84px">\sqrt{a^{2}b} = <span class="hl b" data-hl="1:модуль">|a|</span>\sqrt{b}</div></div>
+      <div class="card" style="flex: 1" data-at="1+1.5"><div class="label">пример</div><div class="m" style="font-size: 84px">\sqrt{18x^{2}} = 3|x|\sqrt{2}</div></div>
+    </div>
+    <div class="note" style="margin-top: 36px; font-size: 38px" data-at="1+1.5">18x² = 9 · 2 · x², поэтому 3 и |x| выходят наружу</div>
+  </section>
+
+  <!-- 3. Внесение
+       КАДР:
+         3√5 = √(9 · 5) = √45. Затем −2√3 = −√12 (минус остаётся снаружи).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3√5 = √45.">Обратное действие — внесение. Три корня из пяти — это корень из девяти на пять, корень из сорока пяти.</p>
+    <p class="say" data-sub="−2√3 = −√12.">Отрицательный множитель внести нельзя: минус остаётся снаружи. Минус два корня из трёх — минус корень из двенадцати.</p>
+    <div class="h" data-at="0+0.2">Внесение</div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+    <div class="card" style="flex: 1" data-at="1"><div class="label">положительный</div><div class="m" style="font-size: 88px">3\sqrt{5} = \sqrt{9 · 5} = <span class="blue">\sqrt{45}</span></div></div>
+    <div class="card bad" style="flex: 1" data-at="2"><div class="label">отрицательный</div><div class="m" style="font-size: 88px"><span class="hl b" data-hl="2:минус остаётся">−</span>2\sqrt{3} = <span class="hl b" data-hl="2:минус остаётся">−</span>\sqrt{12}</div></div>
+    </div>
+    <div class="card" style="margin-top: 40px" data-at="2:минус остаётся"><div class="label">почему минус снаружи</div><div class="m" style="font-size: 88px">−2\sqrt{3} = −\sqrt{4 · 3} = −\sqrt{12}</div></div>
+  </section>
+
+  <!-- 4. Зачем
+       КАДР:
+         Сравнение 3√5 и 2√11: √45 и √44 → 3√5 больше.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="3√5 = √45 &gt; √44 = 2√11.">Внесение помогает сравнивать. Три корня из пяти и два корня из одиннадцати — это корень из сорока пяти и корень из сорока четырёх. Первое больше.</p>
+    <div class="h" data-at="0+0.2">Сравниваем</div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1"><div class="m" style="font-size: 84px">3\sqrt{5} = \sqrt{45}</div></div>
+      <div class="card" style="flex: 1" data-at="1"><div class="m" style="font-size: 84px">2\sqrt{11} = \sqrt{44}</div></div>
+    </div>
+    <div class="m" style="font-size: 130px; margin-top: 40px" data-at="1:это корень">\sqrt{45} <span class="blue">&gt;</span> \sqrt{44}</div>
+    <div class="row" style="margin-top: 30px"><span class="chip green" style="font-size: 38px" data-at="1:Первое больше">3√5 больше</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

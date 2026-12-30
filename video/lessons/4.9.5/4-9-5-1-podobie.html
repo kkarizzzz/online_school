@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Подобные тела</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Подобие
+       КАДР:
+         Два кубика: ребро 1 и 2. Площадь поверхности 6 и 24 (×4), объём 1 и 8 (×8).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S ~ k², V ~ k³.">Если все размеры тела увеличить в ка раз, площади вырастут в ка в квадрате раз, а объёмы — в ка в кубе.</p>
+    <div class="h" data-at="0+0.2">Подобие</div>
+    <div class="row" style="margin-top:24px;gap:50px;align-items:center">
+      <div id="d1"></div>
+      <script>Fig3D('#d1', {w: 760, h: 560}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 1, {labels: false, at: '0+0.3'});
+        f.seg('A', 'B', {color: 'red', w: 6, label: '1', lpos: 's', at: '0+0.3'});
+        f.box('KLMNK₁L₁M₁N₁', [2, 2, 2], {origin: [2.2, 0, 0], labels: false, at: '1:размеры'});
+        f.seg('K', 'L', {color: 'red', w: 6, label: '2', lpos: 's', at: '1:размеры'});
+        // большой куб — из 8 маленьких
+        [[[3.2, 0, 0], [3.2, 0, 2]], [[2.2, 0, 1], [4.2, 0, 1]], [[4.2, 1, 0], [4.2, 1, 2]], [[4.2, 0, 1], [4.2, 2, 1]],
+         [[3.2, 0, 2], [3.2, 2, 2]], [[2.2, 1, 2], [4.2, 1, 2]]].forEach(([a, b]) => f.seg(a, b, {color: 'muted', w: 2.5, at: '1:объёмы'}));
+      });</script>
+      <div class="col" style="flex:1;gap:22px;">
+        <div class="card" data-at="1:площади">
+          <div class="label">Кубики с ребром 1 и 2 (k = 2)</div>
+          <div class="m" style="font-size:44px;margin-top:8px">S: 6 → 24   <span style="color:#e8890c">×4 = 2²</span></div>
+          <div class="m" style="font-size:44px;margin-top:8px" data-at="1:объёмы">V: 1 → 8   <span style="color:#ef2c2c">×8 = 2³</span></div>
+        </div>
+        <div class="card glow" data-at="1:кубе"><div class="m" style="font-size:58px">S ~ <span class="hl" data-hl="1:квадрате">k²</span>,  V ~ <span class="hl" data-hl="1:кубе">k³</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Пример ЕГЭ
+       КАДР:
+         Конус, заполненный жидкостью до половины высоты: объём жидкости — (1/2)³ = 1/8 всего объёма.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="(1/2)³ = 1/8.">Классика: сосуд-конус заполнен до половины высоты. Жидкость — маленький конус, подобный большому с коэффициентом одна вторая. Её объём — одна восьмая всего.</p>
+    <div class="h" data-at="0+0.2">Пример ЕГЭ</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="d2"></div>
+      <script>Fig3D('#d2', {w: 720, h: 660, view: 'ortho', az: 0, el: 18}, f => {
+        f.cone([0, 0, 6], 3.2, -6, {at: '0+0.3'});
+        f.cone([0, 0, 3], 1.6, -3, {fill: 'blue', fillOpacity: .35, color: 'blue', w: 4, at: '1:половины'});
+        f.circle([0, 0, 3], 1.6, {fill: 'blue', fillOpacity: .25, color: 'blue', w: 4, at: '1:половины'});
+        f.seg([0, 0, 0], [0, 0, 6], {color: 'muted', dash: true, at: '1:заполнен'});
+        f.seg([4.2, 0, 0], [4.2, 0, 6], {color: 'ink', w: 4, label: 'h', lpos: 'e', at: '1:высоты'});
+        f.seg([2.4, 0, 0], [2.4, 0, 3], {color: 'blue', w: 6, label: 'h/2', lpos: [46, 0], at: '1:высоты+0.4'});
+        f.seg([0, 0, 3], [1.6, 0, 3], {color: 'blue', w: 4, label: 'r/2', lpos: [32, -58], at: '1:подобный'});
+        f.seg([0, 0, 6], [3.2, 0, 6], {color: 'red', w: 4, label: 'r', lpos: 'n', at: '1:подобный'});
+      });</script>
+      <div class="col" style="flex:1;gap:24px;">
+        <div class="card" data-at="1:Жидкость"><div class="note" style="font-size:34px;color:var(--text-primary)"><span class="blue">Жидкость</span> — конус, подобный сосуду</div></div>
+        <div class="card" data-at="1:вторая"><div class="m" style="font-size:56px">k = ½</div></div>
+        <div class="card glow" data-at="1:восьмая"><div class="m" style="font-size:58px">V<sub>ж</sub> = (½)³ · V = <span class="hl" data-hl="1:восьмая+0.3">⅛ V</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Шар в кубе
+       КАДР:
+         Шар вписан в куб: диаметр = ребро. Шар в цилиндре: R шара = R цилиндра, h = 2R.
+  -->
+  <section class="scene">
+    <p class="say">Комбинации тел: шар, вписанный в куб, касается всех граней — его диаметр равен ребру. Шар в цилиндре: высота цилиндра — диаметр шара.</p>
+    <div class="h" data-at="0+0.2">Шар в кубе</div>
+    <div class="row" style="margin-top:20px;gap:80px;align-items:flex-start;justify-content:center">
+      <div class="col" style="align-items:center;gap:14px">
+        <div id="d3"></div>
+        <script>Fig3D('#d3', {w: 620, h: 560, view: 'ortho', az: 25, el: 18}, f => {
+          f.cube('ABCDA₁B₁C₁D₁', 6, {labels: false, at: '1:куб'});
+          f.sphere([3, 3, 3], 3, {fill: 'blue', fillOpacity: .18, color: 'blue', at: '1:шар'});
+          [[3, 3, 0], [3, 3, 6]].forEach(p => f.point(p, {r: 9, color: 'red', label: '', at: '1:граней'}));
+          f.seg([3, 3, 0], [3, 3, 6], {color: 'red', w: 6, dash: '14 9', label: '2R', lpos: [44, 0], lt: 0.73, at: '1:диаметр'});
+        });</script>
+        <div class="card" data-at="1:ребру"><div class="m" style="font-size:44px">2R = a</div></div>
+      </div>
+      <div class="col" style="align-items:center;gap:14px">
+        <div id="d4"></div>
+        <script>Fig3D('#d4', {w: 620, h: 560, view: 'ortho', az: 0, el: 18}, f => {
+          f.cylinder([0, 0, 0], 3, 6, {at: '1:цилиндре'});
+          f.sphere([0, 0, 3], 3, {fill: 'blue', fillOpacity: .18, color: 'blue', at: '1:цилиндре+0.3'});
+          f.seg([0, 0, 0], [0, 0, 6], {color: 'red', w: 6, dash: '14 9', at: '1:высота'});
+          f.seg([-3.9, 0, 0], [-3.9, 0, 6], {color: 'red', w: 5, label: 'h = 2R', lpos: [-86, 0], at: '1:высота'});
+          f.seg([0, 0, 3], [3, 0, 3], {color: 'green', w: 5, label: 'R', lpos: 'n', at: '1:цилиндре+0.6'});
+        });</script>
+        <div class="card" data-at="1:высота"><div class="m" style="font-size:44px">R<sub>ш</sub> = R<sub>ц</sub>,  h = 2R</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Куб в шаре
+       КАДР:
+         Куб вписан в шар: диагональ куба = диаметр шара, a√3 = 2R.
+  -->
+  <section class="scene">
+    <p class="say">А куб, вписанный в шар, касается сферы вершинами: диагональ куба равна диаметру.</p>
+    <div class="h" data-at="0+0.2">Куб в шаре</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="d5"></div>
+      <script>Fig3D('#d5', {w: 760, h: 660, view: 'ortho', az: 25, el: 18}, f => {
+        f.sphere([0, 0, 0], 3.464, {fill: 'blue', fillOpacity: .1, color: 'blue', equator: false, at: '0+0.3'});
+        f.box('ABCDA₁B₁C₁D₁', [4, 4, 4], {origin: [-2, -2, -2], labels: false, at: '1:куб'});
+        ['A', 'B', 'C', 'D', 'A₁', 'B₁', 'C₁', 'D₁'].forEach((v, i) => f.point(v, {r: 9, color: 'red', label: '', at: `1:вершинами+${(i * 0.08).toFixed(2)}`}));
+        f.seg('A', 'C₁', {color: 'red', w: 6, dash: '14 9', at: '1:диагональ'});
+        f.point([0, 0, 0], {r: 9, label: 'O', lpos: 'e', at: '1:диаметру'});
+        f.seg('A', 'B', {color: 'ink', w: 6, label: 'a', lpos: 's', at: '1:куб'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:вершинами"><div class="note" style="font-size:34px;color:var(--text-primary)">Все <span style="color:#ef2c2c">8 вершин</span> куба лежат на сфере</div></div>
+        <div class="card" data-at="1:диагональ"><div class="label">Диагональ куба</div><div class="m" style="font-size:54px;margin-top:6px">d = a√3</div></div>
+        <div class="card glow" data-at="1:диаметру"><div class="m" style="font-size:60px">a√3 = 2R</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

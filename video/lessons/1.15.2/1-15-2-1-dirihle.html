@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кролики и клетки</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Принцип
+       КАДР:
+         4 клетки, 5 кроликов — в какой-то клетке двое.
+  -->
+  <section class="scene">
+    <p class="say">Если пять кроликов посадить в четыре клетки, в какой-то клетке окажутся хотя бы два кролика. Это принцип Дирихле.</p>
+    <div class="h" data-at="0+0.2">Принцип</div>
+    <div class="row" style="margin-top:60px;gap:30px;justify-content:center"><div class="card" style="width:340px;text-align:center" data-at="1~0.1"><div class="label">клетка 1</div><div style="font-size:90px;min-height:110px">🐇</div></div><div class="card" style="width:340px;text-align:center" data-at="1~0.2"><div class="label">клетка 2</div><div style="font-size:90px;min-height:110px">🐇</div></div><div class="card" style="width:340px;text-align:center" data-at="1~0.3"><div class="label">клетка 3</div><div style="font-size:90px;min-height:110px">🐇</div></div><div class="card" style="width:340px;text-align:center" data-at="1~0.4"><div class="label">клетка 4</div><div style="font-size:90px;min-height:110px">🐇🐇</div></div></div>
+    <div class="m" style="font-size:80px;margin-top:50px" data-at="1:пять кроликов">5 кроликов &gt; 4 клеток</div>
+    <div class="chip blue" style="font-size:52px;margin-top:30px" data-at="1:хотя бы два">в одной клетке ≥ 2 кроликов</div>
+  </section>
+
+  <!-- 2. Обобщение
+       КАДР:
+         N объектов, k групп → в какой-то группе ≥ ⌈N/k⌉. 100 учеников, 7 дней недели → 15 родились в один день.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="⌈100/7⌉ = 15.">Обобщение: если эн объектов разложить на ка групп, в какой-то группе окажется не меньше эн делить на ка, округлённого вверх. Из ста человек хотя бы пятнадцать родились в один день недели.</p>
+    <div class="h" data-at="0+0.2">Обобщение</div>
+    <div class="card glow" style="margin-top:20px" data-at="1"><div class="label">обобщение</div><div class="m" style="font-size:68px">N объектов, k групп → в одной группе ≥ <span class="blue">⌈N/k⌉</span></div></div>
+    <div class="card" style="margin-top:36px" data-at="1:Из ста"><div class="label">пример</div><div class="m" style="font-size:80px">100 человек, 7 дней недели</div><div class="m" style="font-size:90px;margin-top:16px">⌈100/7⌉ = <span class="hl b" data-hl="1:пятнадцать">15</span></div></div>
+  </section>
+
+  <!-- 3. Что считать клетками
+       КАДР:
+         Пример с остатками: из 6 любых целых чисел два дают одинаковый остаток при делении на 5 → их разность делится на 5.
+  -->
+  <section class="scene">
+    <p class="say">Главное — понять, что считать клетками. Часто это остатки: из шести чисел два имеют одинаковый остаток при делении на пять, и их разность делится на пять.</p>
+    <div class="h" data-at="0+0.2">Что считать клетками</div>
+    <div class="card" style="margin-top:20px" data-at="1:Часто"><div class="label">клетки — остатки при делении на 5</div><div class="row" style="gap:20px;margin-top:10px"><div class="chip" style="font-size:44px">остаток 0</div><div class="chip" style="font-size:44px">остаток 1</div><div class="chip" style="font-size:44px">остаток 2</div><div class="chip" style="font-size:44px">остаток 3</div><div class="chip" style="font-size:44px">остаток 4</div></div></div>
+    <div class="m" style="font-size:76px;margin-top:40px" data-at="1:шести чисел">6 чисел &gt; 5 остатков</div>
+    <div class="card glow" style="margin-top:30px" data-at="1:и их разность"><div class="m" style="font-size:80px">a ≡ b (mod 5) ⇒ <span class="blue">5 | (a − b)</span></div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Разность времён</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Откуда уравнение
+       КАДР:
+         Две полоски времени t₁ и t₂, разница Δt подсвечена. Формула t₁ − t₂ = Δt, где t = S/v.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="t₁ − t₂ = Δt.">В большинстве задач десятого номера сравнивают время: один приехал на сколько-то раньше, другой потратил на столько-то больше. Это разность времён.</p>
+    <p class="say">Время — путь на скорость, поэтому уравнение получается с дробями.</p>
+    <div class="h" data-at="0+0.2">Откуда уравнение</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column;gap:30px">
+    <div><svg width="1300" height="300" viewBox="0 0 1300 300" style="overflow: visible"><g data-at="0+0.6"><rect x="120" y="20" width="1000" height="70" rx="14" fill="var(--primary)"/><text x="140" y="70" font-size="42" font-weight="700" fill="#fff">t₁ (медленнее)</text></g><g data-at="0+1.5"><rect x="120" y="130" width="640" height="70" rx="14" fill="var(--green)"/><text x="140" y="180" font-size="42" font-weight="700" fill="#fff">t₂ (быстрее)</text></g><g data-at="1+1"><rect x="760" y="130" width="360" height="70" rx="14" fill="none" stroke="var(--dark-red)" stroke-width="5" stroke-dasharray="14 10"/><text x="940" y="260" font-size="52" font-weight="700" fill="var(--dark-red)" text-anchor="middle">Δt</text></g></svg></div>
+    <div class="row" style="gap:70px;align-items:center">
+      <div class="m" style="font-size:90px;" data-at="1+1.5">t₁ − t₂ = Δt</div>
+      <div class="card glow" style="" data-at="2"><div class="m" style="font-size:80px;">t = \frac{S}{v}</div></div>
+    </div></div>
+  </section>
+
+  <!-- 2. Кто дольше
+       КАДР:
+         Подпись: «из большего времени вычитаем меньшее; медленнее — значит, дольше».
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Главное — не перепутать, что из чего вычитать. Кто ехал медленнее, тот ехал дольше. Из его времени вычитаем время быстрого.</p>
+    <div class="h" data-at="0+0.2">Кто дольше</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column;gap:40px">
+    <div class="row" style="gap:50px;align-items:stretch">
+      <div class="card" style="" data-at="1+0.5"><div class="label">медленнее</div><div class="note" style="font-size:50px;color:var(--text-primary)">v меньше → t больше</div></div>
+      <div class="card" style="" data-at="1+4"><div class="label">быстрее</div><div class="note" style="font-size:50px;color:var(--text-primary)">v больше → t меньше</div></div>
+    </div>
+    <div class="m" style="font-size:70px;" data-at="1+7"><span class="red">t медленного</span> − <span class="blue">t быстрого</span> = Δt</div>
+    <div class="chip" data-at="1+9">из большего вычитаем меньшее</div>
+  </div>
+  </section>
+
+  <!-- 3. От дробей к квадратному
+       КАДР:
+         60/x − 60/(x + 10) = 3 → 60(x + 10) − 60x = 3x(x + 10) → 600 = 3x² + 30x → x² + 10x − 200 = 0 → x = 10.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="600 = 3x² + 30x.">Умножаем обе части на общий знаменатель. Получается шестьсот равно три икс квадрат плюс тридцать икс.</p>
+    <p class="say">Делим на три: икс в квадрате плюс десять икс минус двести равно нулю. Корни десять и минус двадцать. Отрицательная скорость не подходит.</p>
+    <div class="h" data-at="0+0.2">От дробей к квадратному</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column;gap:22px">
+    <div class="m" style="font-size:74px;" data-at="0+0.8">\frac{60}{x} − \frac{60}{x + 10} = 3</div>
+    <div class="m" style="font-size:74px;" data-at="1+0.5">60(x + 10) − 60x = 3x(x + 10)</div>
+    <div class="m" style="font-size:74px;" data-at="1+3">600 = 3x^{2} + 30x</div>
+    <div class="m" style="font-size:74px;" data-at="2+0.5">x^{2} + 10x − 200 = 0</div>
+    <div class="row" style="gap:40px;align-items:center">
+      <div class="m" style="font-size:80px;" data-at="2+5">x = <span class="blue">10</span></div>
+      <div class="chip" data-at="2+6">x = −20 — не подходит</div>
+    </div></div>
+  </section>
+
+  <!-- 4. Минуты
+       КАДР:
+         «Опоздал на 20 мин» → Δt = 1/3 ч.
+  -->
+  <section class="scene">
+    <p class="say">Будьте внимательны с единицами: двадцать минут — это одна треть часа, а не двадцать.</p>
+    <div class="h" data-at="0+0.2">Минуты</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:60px;margin-top:30px;flex-direction:column;gap:36px">
+    <div class="row" style="gap:50px;align-items:center">
+      <div class="card" style="" data-at="0+0.8"><div class="label">опоздал на</div><div class="m" style="font-size:90px;">20 мин</div></div>
+      <div class="m" style="font-size:100px;" data-at="1+1">→</div>
+      <div class="card glow" style="" data-at="1+1.5"><div class="label">в часах</div><div class="m" style="font-size:90px;">Δt = \frac{20}{60} = <span class="blue">\frac{1}{3}</span> ч</div></div>
+    </div>
+    <div class="card" data-at="1+4"><div class="note" style="font-size:46px;color:var(--text-primary)">единицы времени — <b>часы</b>, как и скорость в км/ч</div></div>
+  </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

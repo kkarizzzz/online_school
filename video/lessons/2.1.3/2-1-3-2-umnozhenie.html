@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Умножение на скобку</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Распределительный закон
+       КАДР:
+         a(b + c) = ab + ac. Стрелки-«радуги» от a к каждому слагаемому в скобке.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a(b + c) = ab + ac.">Если перед скобкой стоит множитель, умножаем его на каждое слагаемое в скобке. Стрелки помогают ничего не пропустить.</p>
+    <div class="h" data-at="0+0.2">Множитель <em>перед скобкой</em></div>
+    <div style="position: relative; margin-top: 140px; display: inline-block" data-at="1">
+      <svg width="560" height="120" viewBox="0 0 560 120" style="position: absolute; left: 20px; top: -110px" data-at="1:Стрелки">
+        <path d="M 30 110 Q 95 20 160 110" fill="none" stroke="var(--primary)" stroke-width="5"/>
+        <path d="M 30 110 Q 210 -40 390 110" fill="none" stroke="var(--green)" stroke-width="5"/>
+      </svg>
+      <div class="m" style="font-size: 140px">a(b + c) = <span class="blue">ab + ac</span></div>
+    </div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:каждое"><div class="m md">a · b = <span class="blue">ab</span></div></div>
+      <div class="card" style="flex: 1" data-at="1:Стрелки"><div class="m md">a · c = <span class="green">ac</span></div></div>
+      <div class="card" style="flex: 1" data-at="1:Стрелки"><div class="m md">3(x + 2) = 3x + 6</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Отрицательный множитель
+       КАДР:
+         −3(2x − 5) = −6x + 15. Знак у каждого произведения считается отдельно, минус на минус подсвечен.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="−3(2x − 5) = −6x + 15.">С отрицательным множителем аккуратно со знаками. Минус три на два икс — минус шесть икс. Минус три на минус пять — плюс пятнадцать.</p>
+    <div class="h" data-at="0+0.2">Отрицательный <em>множитель</em></div>
+    <div class="m" style="font-size: 130px; margin-top: 70px" data-at="1">−3(2x − 5) = <span data-at="1:шесть икс">−6x</span> <span data-at="1:плюс пятнадцать"><span class="hl b" data-hl="1:Минус три на минус">+ 15</span></span></div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:шесть икс"><div class="m md">(−3) · 2x = <span class="blue">−6x</span></div></div>
+      <div class="card glow" style="flex: 1" data-at="1:Минус три на минус"><div class="m md">(−3) · (−5) = <span class="blue">+15</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3. Скобка на скобку
+       КАДР:
+         (a + b)(c + d) = ac + ad + bc + bd: четыре стрелки. Пример (x + 2)(x − 3) = x² − 3x + 2x − 6 = x² − x − 6.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(a + b)(c + d) = ac + ad + bc + bd.">А если перемножаем две скобки, каждое слагаемое первой умножаем на каждое слагаемое второй.</p>
+    <p class="say" data-sub="(x + 2)(x − 3) = x² − x − 6.">Икс плюс два на икс минус три: икс в квадрате минус три икс плюс два икс минус шесть. После упрощения — икс в квадрате минус икс минус шесть.</p>
+    <div class="h" data-at="0+0.2">Скобка <em>на скобку</em></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="m" style="font-size: 90px">(a + b)(c + d) = ac + ad + bc + bd</div></div>
+    <div class="m" style="font-size: 90px; margin-top: 50px" data-at="2">(x + 2)(x − 3) = x^{2} − 3x + 2x − 6</div>
+    <div class="m" style="font-size: 90px; margin-top: 20px" data-at="2:После">= <span class="blue">x^{2} − x − 6</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

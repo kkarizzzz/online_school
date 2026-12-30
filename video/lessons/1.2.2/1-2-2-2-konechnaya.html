@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Когда дробь конечна</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .calc { background: #1d1f24; color: #fff; border-radius: 26px; padding: 30px 40px; font-family: var(--font-mono); font-size: 72px; width: 900px; overflow: hidden; white-space: nowrap; }
+  .rowx { display: flex; align-items: center; gap: 40px; }
+  .ok { color: var(--green); font-weight: 700; font-size: 44px; }
+  .no { color: var(--dark-red); font-weight: 700; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         1/3 на экране калькулятора: 0.3333333… — тройки уползают за край экрана.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="1/3 = 0,333…">А теперь разделите один на три. Тройки никогда не закончатся.</p>
+    <p class="say">Почему одни дроби переводятся в десятичные точно, а другие — нет?</p>
+    <div class="row" style="margin-top: 90px; align-items: center; justify-content: center; gap: 60px">
+      <div class="m" style="font-size: 160px" data-at="1~0.05">\frac{1}{3} <span class="op">=</span></div>
+      <div class="calc" data-at="1~0.1">0.3333333333333333…</div>
+    </div>
+    <div class="note" style="text-align: center; margin-top: 50px; font-size: 36px" data-at="2">почему одни дроби переводятся <span class="blue">точно</span>, а другие — нет?</div>
+  </section>
+
+  <!-- 2. Признак
+       КАДР:
+         Карточка: «Несократимая дробь — конечная десятичная ⇔ в знаменателе только множители 2 и 5». Формула знаменателя 2^m · 5^k.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Сократите дробь до конца и разложите знаменатель на простые множители.</p>
+    <p class="say" data-sub="Знаменатель = 2^m · 5^k → дробь конечная.">Если в нём только двойки и пятёрки, получится конечная десятичная дробь. Если есть другой множитель — бесконечная.</p>
+    <div class="h" data-at="0+0.2">Признак <em>конечной дроби</em></div>
+    <div class="card glow" style="margin-top: 50px" data-at="1">
+      <div class="label">Несократимая дробь — конечная десятичная, если знаменатель</div>
+      <div class="m" style="font-size: 120px">b <span class="op">=</span> <span class="hl b" data-hl="2:двойки">2^{m}</span> <span class="op">·</span> <span class="hl b" data-hl="2:пятёрки">5^{k}</span></div>
+    </div>
+    <div class="odz" data-at="2:Если есть">
+      <span class="chip green">только 2 и 5 → конечная</span>
+      <span class="chip red">есть другой множитель → бесконечная</span>
+    </div>
+  </section>
+
+  <!-- 3. Примеры
+       КАДР:
+         Три строки: 7/40 → 40 = 2³·5 → ✓; 5/12 → 12 = 2²·3 → ✗ (тройка подсвечена красным); 9/15 → сократить до 3/5 → ✓ (подпись «сначала сократить!»).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="7/40: 40 = 2³ · 5 — конечная.">Семь сороковых: сорок — это два в кубе на пять. Конечная.</p>
+    <p class="say" data-sub="5/12: 12 = 2² · 3 — бесконечная.">Пять двенадцатых: в двенадцати есть тройка. Бесконечная.</p>
+    <p class="say" data-sub="9/15 = 3/5 = 0,6.">Девять пятнадцатых сначала сокращаем: это три пятых, ноль целых шесть десятых. Поэтому сокращать нужно в самом начале.</p>
+    <div class="h" data-at="0+0.2">Примеры</div>
+    <div class="col" style="margin-top: 50px; gap: 22px">
+      <div class="card rowx" data-at="1"><span class="m md" style="width: 220px">\frac{7}{40}</span><span class="m md">40 = 2^{3} · 5</span><span class="ok" data-at="1:Конечная">✓ конечная</span></div>
+      <div class="card rowx" data-at="2"><span class="m md" style="width: 220px">\frac{5}{12}</span><span class="m md">12 = 2^{2} · <span class="hl" style="color: var(--dark-red)" data-hl="2:тройка">3</span></span><span class="no" data-at="2:Бесконечная">✕ бесконечная</span></div>
+      <div class="card rowx" data-at="3"><span class="m md" style="width: 220px">\frac{9}{15}</span><span class="m md" data-at="3:три пятых">= \frac{3}{5} = 0,6</span><span class="ok" data-at="3:Поэтому">✓ сначала сократить!</span></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

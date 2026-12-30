@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что не меняется</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Задача
+       КАДР:
+         На доске числа 1, 2, …, 10. Разрешено стереть два числа и записать их разность. В конце остаётся одно число. Может ли это быть 0?
+  -->
+  <section class="scene">
+    <p class="say">На доске числа от одного до десяти. За ход стираем два числа и пишем их разность. В конце остаётся одно число. Может ли оно быть нулём?</p>
+    <div class="h" data-at="0+0.2">Задача</div>
+    <div class="row" style="margin-top:70px;gap:20px;justify-content:center"><div style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 50px var(--font-mono);color:#fff;background:var(--primary)" data-at="1~0.1">1</div><div style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 50px var(--font-mono);color:#fff;background:var(--primary)" data-at="1~0.2">2</div><div style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 50px var(--font-mono);color:#fff;background:var(--primary)" data-at="1~0.3">3</div><div style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 50px var(--font-mono);color:#fff;background:var(--primary)" data-at="1~0.4">4</div><div style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 50px var(--font-mono);color:#fff;background:var(--primary)" data-at="1~0.5">5</div><div style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 50px var(--font-mono);color:#fff;background:var(--primary)" data-at="1~0.6">6</div><div style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 50px var(--font-mono);color:#fff;background:var(--primary)" data-at="1~0.7">7</div><div style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 50px var(--font-mono);color:#fff;background:var(--primary)" data-at="1~0.8">8</div><div style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 50px var(--font-mono);color:#fff;background:var(--primary)" data-at="1~0.9">9</div><div style="width:120px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 50px var(--font-mono);color:#fff;background:var(--primary)" data-at="1~0.9">10</div></div>
+    <div class="card" style="margin-top:50px" data-at="1:За ход"><div class="m" style="font-size:72px">стереть a, b → записать <span class="blue">|a − b|</span></div></div>
+    <div class="chip red" style="font-size:56px;margin-top:30px" data-at="1:Может ли">в конце 0 — возможно?</div>
+  </section>
+
+  <!-- 2. Инвариант
+       КАДР:
+         Сумма вначале 55 — нечётна. a + b и a − b одной чётности → чётность суммы не меняется. Финальное число нечётно → не 0.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Заметим: сумма а плюс бэ и разность а минус бэ одинаковой чётности. Значит, чётность суммы всех чисел не меняется. Это инвариант.</p>
+    <p class="say">Вначале сумма пятьдесят пять — нечётная. Значит, последнее число нечётное и нулём быть не может.</p>
+    <div class="h" data-at="0+0.2">Инвариант</div>
+    <div class="card" style="margin-top:20px" data-at="1:Заметим"><div class="label">сумма и разность — одной чётности</div><div class="m" style="font-size:80px">a + b ≡ a − b (mod 2)</div></div>
+    <div class="chip green" style="font-size:52px;margin-top:30px" data-at="1:Это инвариант">чётность суммы не меняется</div>
+    <div class="card glow" style="margin-top:36px" data-at="2"><div class="m" style="font-size:76px">1 + 2 + … + 10 = <span class="hl b" data-hl="2:пятьдесят пять">55</span> — нечётна</div><div class="m" style="font-size:76px;margin-top:12px" data-at="2:нулём">последнее число нечётно ⇒ <span style="color:var(--dark-red)">≠ 0</span></div></div>
+  </section>
+
+  <!-- 3. Полуинвариант
+       КАДР:
+         Величина, которая строго уменьшается каждым ходом (например, количество чисел на доске) → процесс конечен.
+  -->
+  <section class="scene">
+    <p class="say">Полуинвариант — величина, которая на каждом шаге только уменьшается или только растёт. Он доказывает, что процесс когда-нибудь закончится.</p>
+    <div class="h" data-at="0+0.2">Полуинвариант</div>
+    <div class="card" style="margin-top:30px" data-at="1"><div class="label">полуинвариант</div><div class="note" style="font-size:46px;color:var(--text-primary)">величина, которая только растёт или только убывает</div></div>
+    <div class="row" style="margin-top:50px;gap:30px;align-items:center;justify-content:center">
+      <div class="m" style="font-size:96px" data-at="1:уменьшается">10</div><div class="m" style="font-size:70px;color:var(--text-secondary)" data-at="1:уменьшается">→</div>
+      <div class="m" style="font-size:96px" data-at="1:уменьшается">9</div><div class="m" style="font-size:70px;color:var(--text-secondary)" data-at="1:уменьшается">→</div>
+      <div class="m" style="font-size:96px" data-at="1:уменьшается">…</div><div class="m" style="font-size:70px;color:var(--text-secondary)" data-at="1:уменьшается">→</div>
+      <div class="m" style="font-size:96px" data-at="1:уменьшается">1</div>
+    </div>
+    <div class="note" style="font-size:40px;margin-top:10px;text-align:center" data-at="1:уменьшается">количество чисел на доске</div>
+    <div class="chip green" style="font-size:52px;margin-top:40px" data-at="1:закончится">процесс когда-нибудь закончится</div>
+  </section>
+
+  <!-- 4. Раскраска
+       КАДР:
+         Шахматная доска 8×8 без двух противоположных углов — нельзя покрыть доминошками: каждая доминошка покрывает одну чёрную и одну белую клетку, а угловые клетки одного цвета.
+  -->
+  <section class="scene">
+    <p class="say">Ещё один инструмент — раскраска. Доску без двух противоположных углов нельзя покрыть доминошками: каждая доминошка закрывает одну белую и одну чёрную клетку, а убрали две клетки одного цвета.</p>
+    <div class="h" data-at="0+0.2">Раскраска</div>
+    <div class="row" style="margin-top:30px;gap:60px;align-items:center">
+      <div data-at="1" style="display:grid;grid-template-columns:repeat(8,84px);grid-template-rows:repeat(8,84px);border:4px solid var(--text-primary)"><div style="background:#8a8f98;outline:6px solid var(--dark-red);outline-offset:-6px"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98"></div><div style="background:#fff"></div><div style="background:#8a8f98;outline:6px solid var(--dark-red);outline-offset:-6px"></div></div>
+      <div class="col" style="gap:24px">
+        <div class="card" data-at="1:закрывает"><div class="label">доминошка</div><div class="row" style="gap:0;align-items:center"><div style="width:90px;height:90px;background:#8a8f98"></div><div style="width:90px;height:90px;background:#fff;border:2px solid #8a8f98"></div><div class="note" style="font-size:40px;margin-left:30px;color:var(--text-primary)">1 чёрная + 1 белая</div></div></div>
+        <div class="card" data-at="1:убрали"><div class="label">убрали два угла</div><div class="note" style="font-size:42px;color:var(--dark-red)">оба одного цвета: 32 клетки одного цвета и 30 другого</div></div>
+        <div class="chip red" style="font-size:44px;margin-top:0px" data-at="1:убрали">покрыть нельзя</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

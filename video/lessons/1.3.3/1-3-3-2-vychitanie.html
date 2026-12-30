@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вычитание — это сложение</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Правило
+       КАДР:
+         Крупно: a − b = a + (−b). Вычитание «переворачивается»: знак минус превращается в плюс, а b — в противоположное число.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="a − b = a + (−b).">Вычитание всегда можно заменить сложением: вычесть число — значит прибавить противоположное.</p>
+    <p class="say" data-sub="3 − 8 = 3 + (−8) = −5.">Три минус восемь — это три плюс минус восемь, то есть минус пять.</p>
+    <div class="h" data-at="0+0.2">Вычитание — <em>это сложение</em></div>
+    <div class="card glow" style="margin-top: 60px; display: inline-block" data-at="1">
+      <div class="m" style="font-size: 130px">a <span class="op">−</span> b <span class="op">=</span> a <span class="op">+</span> <span class="hl b" data-hl="1:противоположное">(−b)</span></div>
+    </div>
+    <div class="m" style="font-size: 110px; margin-top: 50px" data-at="2">3 <span class="op">−</span> 8 <span class="op">=</span> 3 <span class="op">+</span> (−8) <span class="op">=</span> <span class="blue">−5</span></div>
+  </section>
+
+  <!-- 2. Минус минус
+       КАДР:
+         4 − (−6) = 4 + 6 = 10. Два минуса сталкиваются и превращаются в плюс (анимация «щелчок»).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="4 − (−6) = 4 + 6 = 10.">А если вычитаем отрицательное число? Четыре минус минус шесть — это четыре плюс шесть, то есть десять.</p>
+    <p class="say" data-sub="a − (−b) = a + b.">Вычесть долг — то же, что получить деньги. Поэтому два минуса подряд дают плюс.</p>
+    <div class="h" data-at="0+0.2">Минус <em>минус</em></div>
+    <div class="m" style="font-size: 140px; margin-top: 70px" data-at="1">4 <span class="hl b" data-hl="1:минус минус">− (−</span>6) <span class="op">=</span> 4 <span class="op">+</span> 6 <span class="op">=</span> <span class="blue">10</span></div>
+    <div class="odz" style="margin-top: 60px" data-at="2">
+      <span class="chip green">вычесть долг — то же, что получить деньги</span>
+      <span class="note">два минуса подряд дают плюс</span>
+    </div>
+  </section>
+
+  <!-- 3. Цепочки
+       КАДР:
+         Пример −5 − 3 + 8 − (−2): переписывается в сумму −5 + (−3) + 8 + 2; затем отрицательные собираются отдельно (−8), положительные отдельно (10). Ответ 2.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">В длинных цепочках удобно собрать отдельно всё положительное и всё отрицательное.</p>
+    <p class="say" data-sub="−5 − 3 + 8 − (−2) = −8 + 10 = 2.">Минус пять минус три плюс восемь минус минус два: отрицательные дают минус восемь, положительные — десять. Ответ: два.</p>
+    <div class="h" data-at="0+0.2">Длинные <em>цепочки</em></div>
+    <div class="m" style="font-size: 100px; margin-top: 50px" data-at="2~0.05">−5 <span class="op">−</span> 3 <span class="op">+</span> 8 <span class="op">−</span> (−2)</div>
+    <div class="row" style="margin-top: 40px; gap: 24px">
+      <div class="card" style="flex: 1; border-left: 6px solid var(--dark-red)" data-at="2:отрицательные"><div class="label">Отрицательные</div><div class="m md">−5 − 3 = −8</div></div>
+      <div class="card" style="flex: 1; border-left: 6px solid var(--green)" data-at="2:положительные"><div class="label">Положительные</div><div class="m md">8 + 2 = 10</div></div>
+      <div class="card glow" style="flex: 1" data-at="2:Ответ"><div class="label">Ответ</div><div class="m md blue">−8 + 10 = 2</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Медиана и биссектриса</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 46px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Медиана
+       КАДР:
+         Треугольник ABC, медиана BM к стороне AC (AM = MC). Два получившихся треугольника закрашены разными цветами и подписаны «S₁ = S₂».
+  -->
+  <section class="scene">
+    <p class="say">Медиана соединяет вершину с серединой противоположной стороны.</p>
+    <p class="say">Медиана делит треугольник на два треугольника равной площади: у них равные основания и общая высота.</p>
+    <div class="h" data-at="0+0.2">Медиана</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="540" viewBox="0 0 900 540">
+        <polygon points="100,460 330,80 400,460" fill="var(--primary)" fill-opacity=".15" data-at="2"/>
+        <polygon points="400,460 330,80 700,460" fill="var(--green)" fill-opacity=".15" data-at="2"/>
+        <polygon points="100,460 330,80 700,460" fill="none" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="330" y1="80" x2="400" y2="460" stroke="var(--dark-red)" stroke-width="6" data-at="1"/>
+        <line x1="240" y1="445" x2="260" y2="475" stroke="var(--dark-red)" stroke-width="5" data-at="1"/><line x1="540" y1="445" x2="560" y2="475" stroke="var(--dark-red)" stroke-width="5" data-at="1"/>
+        <text x="60" y="510">A</text><text x="315" y="60">B</text><text x="710" y="510">C</text><text x="385" y="520">M</text>
+      </svg>
+      <div class="col" style="gap: 20px">
+        <div class="note" data-at="1">к середине стороны: AM = MC</div>
+        <div class="m" style="font-size: 90px" data-at="2">S<sub>1</sub> = S<sub>2</sub></div>
+        <div class="note" data-at="2:равные основания">равные основания, общая высота</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Биссектриса
+       КАДР:
+         Биссектриса BL делит угол B пополам и сторону AC на отрезки AL и LC. Подпись AL/LC = AB/BC.
+  -->
+  <section class="scene" data-poster data-tail="1.8">
+    <p class="say" data-sub="AL : LC = AB : BC.">Биссектриса делит угол пополам. А противоположную сторону она делит в отношении прилежащих сторон.</p>
+    <p class="say">Например, если стороны шесть и девять, то биссектриса делит третью сторону в отношении два к трём.</p>
+    <div class="h" data-at="0+0.2">Биссектриса</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="540" viewBox="0 0 900 540">
+        <polygon points="100,460 330,80 700,460" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="330" y1="80" x2="374" y2="460" stroke="#e9a23b" stroke-width="6" data-at="1"/>
+        <path d="M 330 80 L 299 131 A 60 60 0 0 0 337 140 Z" fill="#e9a23b" fill-opacity=".55" data-at="1"/>
+        <path d="M 330 80 L 337 140 A 60 60 0 0 0 372 123 Z" fill="#e9a23b" fill-opacity=".55" data-at="1"/>
+        <text x="60" y="510">A</text><text x="315" y="60">B</text><text x="710" y="510">C</text><text x="360" y="520">L</text>
+        <text x="190" y="260" font-style="normal" font-size="40" fill="var(--primary)" data-at="2">6</text><text x="530" y="260" font-style="normal" font-size="40" fill="var(--green)" data-at="2">9</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 84px" data-at="1:в отношении">\frac{AL}{LC} = \frac{AB}{BC}</div>
+        <div class="m" style="font-size: 70px" data-at="2">\frac{6}{9} = <span class="blue">\frac{2}{3}</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

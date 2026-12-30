@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Деление на десятичную дробь</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Идея
+       КАДР:
+         4,8 : 0,6 = ? Затем «умножим оба на 10» → 48 : 6 = 8. Справа подсказка: «частное не меняется, если делимое и делитель умножить на одно и то же число».
+  -->
+  <section class="scene">
+    <p class="say">Делить на дробь неудобно. Но частное не изменится, если делимое и делитель умножить на одно и то же число.</p>
+    <p class="say" data-sub="4,8 : 0,6 = 48 : 6 = 8.">Умножим оба на десять: четыре целых восемь десятых на ноль целых шесть десятых — то же, что сорок восемь на шесть, то есть восемь.</p>
+    <div class="h" data-at="0+0.2">Делим <em>на дробь</em></div>
+    <div class="m" style="font-size: 130px; margin-top: 60px" data-at="1~0.05">4,8 <span class="op">:</span> 0,6 <span class="op" data-at="2:то же">=</span> <span data-at="2:то же">48 <span class="op">:</span> 6</span> <span class="op" data-at="2:то есть">=</span> <span class="blue" data-at="2:то есть">8</span></div>
+    <div class="odz" data-at="1:не изменится">
+      <span class="chip green">частное не меняется</span>
+      <span class="note">если делимое и делитель умножить на одно и то же число</span>
+    </div>
+    <div class="note" style="margin-top: 30px" data-at="2:Умножим">умножаем оба на <span class="blue">10</span></div>
+  </section>
+
+  <!-- 2. Правило
+       КАДР:
+         2,07 : 0,023: в делителе 3 знака → обе запятые переносятся на 3 вправо: 2070 : 23 = 90. Стрелки-прыжки синхронно над двумя числами.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Правило: переносим запятую в делителе вправо, пока он не станет целым, и в делимом — на столько же знаков.</p>
+    <p class="say" data-sub="2,07 : 0,023 = 2070 : 23 = 90.">Две целых семь сотых на двадцать три тысячных: в делителе три знака, переносим обе запятые на три. Получаем две тысячи семьдесят на двадцать три — девяносто.</p>
+    <div class="h" data-at="0+0.2">Правило</div>
+    <div class="card glow" style="margin-top: 40px" data-at="1">
+      <div class="label">Переносим запятые</div>
+      <div class="note" style="font-size: 36px; color: var(--text-primary)">в делителе — пока он не станет целым, в делимом — на столько же знаков</div>
+    </div>
+    <div class="m" style="font-size: 110px; margin-top: 50px" data-at="2">2,07 <span class="op">:</span> 0,<span class="hl b" data-hl="2:три знака">023</span> <span class="op" data-at="2:переносим обе">=</span> <span data-at="2:переносим обе">2070 <span class="op">:</span> 23</span> <span class="op" data-at="2:девяносто">=</span> <span class="blue" data-at="2:девяносто">90</span></div>
+  </section>
+
+  <!-- 3. На ноль одну десятую
+       КАДР:
+         5,2 : 0,1 = 52; 5,2 : 0,01 = 520. Подпись «делить на 0,1 — то же, что умножить на 10».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="5,2 : 0,1 = 52; 5,2 : 0,01 = 520.">Отсюда следствие: делить на одну десятую — значит умножать на десять, на одну сотую — на сто.</p>
+    <p class="say">Делим на число меньше единицы — результат растёт. Это хорошая самопроверка.</p>
+    <div class="h" data-at="0+0.2">На 0,1 и <em>0,01</em></div>
+    <div class="row" style="margin-top: 60px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1"><div class="m md">5,2 <span class="op">:</span> 0,1 <span class="op">=</span> <span class="blue">52</span></div><div class="note">: 0,1 — то же, что · 10</div></div>
+      <div class="card" style="flex: 1" data-at="1:на одну сотую"><div class="m md">5,2 <span class="op">:</span> 0,01 <span class="op">=</span> <span class="blue">520</span></div><div class="note">: 0,01 — то же, что · 100</div></div>
+    </div>
+    <div class="odz" data-at="2">
+      <span class="chip green">делим на число меньше 1 — результат растёт</span>
+      <span class="note">хорошая самопроверка</span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

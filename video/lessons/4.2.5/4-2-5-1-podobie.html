@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Та же форма, другой размер</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 42px; }
+  .crit3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Фотография и её увеличенная копия: все размеры ×2. Два треугольника той же формы, один в 2 раза больше.
+  -->
+  <section class="scene">
+    <p class="say">Увеличьте фотографию в два раза — все размеры вырастут вдвое, а форма останется прежней. Такие фигуры называют подобными.</p>
+    <div class="h" data-at="0+0.2">Та же форма</div>
+    <svg class="geo" width="1500" height="460" viewBox="0 0 1500 460" style="margin-top: 30px">
+      <polygon points="100,400 230,220 380,400" fill="var(--primary)" fill-opacity=".15" stroke="var(--primary)" stroke-width="5" stroke-linejoin="round" data-at="1~0.05"/>
+      <polygon points="620,400 880,40 1180,400" fill="var(--green)" fill-opacity=".12" stroke="var(--green)" stroke-width="5" stroke-linejoin="round" data-at="1:в два раза"/>
+      <text x="1250" y="240" font-style="normal" font-size="56" fill="var(--text-secondary)" data-at="1:в два раза">× 2</text>
+    </svg>
+  </section>
+
+  <!-- 2. Коэффициент
+       КАДР:
+         Треугольники ABC и A₁B₁C₁: углы равны, стороны пропорциональны: A₁B₁/AB = B₁C₁/BC = A₁C₁/AC = k.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="A₁B₁/AB = B₁C₁/BC = A₁C₁/AC = k.">У подобных треугольников углы равны, а стороны пропорциональны. Их отношение — коэффициент подобия ка.</p>
+    <p class="say">Все линейные размеры — периметр, высоты, медианы — тоже отличаются в ка раз.</p>
+    <div class="h" data-at="0+0.2">Коэффициент <em>подобия</em></div>
+    <div class="m" style="font-size: 84px; margin-top: 60px" data-at="1">\frac{A_{1}B_{1}}{AB} = \frac{B_{1}C_{1}}{BC} = \frac{A_{1}C_{1}}{AC} = <span class="blue">k</span></div>
+    <div class="row" style="margin-top: 40px"><span class="chip green" style="font-size: 36px" data-at="1">углы равны</span></div>
+    <div class="note" style="margin-top: 30px" data-at="2">периметр, высоты, медианы — тоже в k раз</div>
+    <svg class="geo" width="760" height="355" viewBox="0 0 420 195" style="margin: 10px 0 0 60px; display:block"><polygon points="10,165 110,165 50,85" fill="none" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/><polygon points="200,165 400,165 280,5" fill="none" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/><path d="M 10 165 L 32 165 A 22 22 0 0 0 20 145 Z" fill="var(--primary)" fill-opacity=".5"/><path d="M 110 165 L 97 147 A 22 22 0 0 0 88 165 Z" fill="var(--green)" fill-opacity=".5"/><path d="M 50 85 L 40 105 A 22 22 0 0 0 63 103 Z" fill="#e9a23b" fill-opacity=".6"/><path d="M 200 165 L 244 165 A 44 44 0 0 0 220 126 Z" fill="var(--primary)" fill-opacity=".5"/><path d="M 400 165 L 374 130 A 44 44 0 0 0 356 165 Z" fill="var(--green)" fill-opacity=".5"/><path d="M 280 5 L 260 44 A 44 44 0 0 0 306 40 Z" fill="#e9a23b" fill-opacity=".6"/></svg>
+  </section>
+
+  <!-- 3. Площадь
+       КАДР:
+         Квадратная сетка: треугольник со стороной ×2 вмещает 4 копии маленького. Подпись S₁/S = k².
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S₁/S = k².">А площадь меняется в ка в квадрате раз. Увеличили стороны вдвое — площадь выросла в четыре раза.</p>
+    <div class="h" data-at="0+0.2">Площадь</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="760" height="460" viewBox="0 0 760 460" data-at="1">
+        <polygon points="80,420 380,40 680,420" fill="none" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="80,420 230,230 380,420" fill="var(--primary)" fill-opacity=".25"/>
+        <polygon points="230,230 380,40 530,230" fill="var(--primary)" fill-opacity=".25"/>
+        <polygon points="380,420 530,230 680,420" fill="var(--primary)" fill-opacity=".25"/>
+        <polygon points="230,230 530,230 380,420" fill="var(--green)" fill-opacity=".25"/>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 100px" data-at="1">\frac{S_{1}}{S} = <span class="blue">k^{2}</span></div>
+        <div class="note" data-at="1:вдвое">k = 2 → площадь в 4 раза больше</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Признаки
+       КАДР:
+         Три карточки: «по двум углам», «по двум сторонам и углу между ними», «по трём пропорциональным сторонам».
+  -->
+  <section class="scene">
+    <p class="say">Признаков три. Самый частый — по двум углам: если два угла одного треугольника равны двум углам другого, треугольники подобны.</p>
+    <p class="say">Ещё — по двум пропорциональным сторонам и углу между ними, и по трём пропорциональным сторонам.</p>
+    <div class="h" data-at="0+0.2">Признаки <em>подобия</em></div>
+    <div class="crit3">
+      <div class="card glow" data-at="1"><div class="label">1</div><div class="note" style="font-size: 36px; color: var(--text-primary)">по двум углам</div><svg class="geo" width="420" height="195" viewBox="0 0 420 195" style="margin-top:10px"><polygon points="10,165 110,165 50,85" fill="none" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/><polygon points="200,165 400,165 280,5" fill="none" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/><path d="M 10 165 L 32 165 A 22 22 0 0 0 20 145 Z" fill="var(--primary)" fill-opacity=".5"/><path d="M 110 165 L 97 147 A 22 22 0 0 0 88 165 Z" fill="var(--green)" fill-opacity=".5"/><path d="M 200 165 L 244 165 A 44 44 0 0 0 220 126 Z" fill="var(--primary)" fill-opacity=".5"/><path d="M 400 165 L 374 130 A 44 44 0 0 0 356 165 Z" fill="var(--green)" fill-opacity=".5"/></svg></div>
+      <div class="card" data-at="2"><div class="label">2</div><div class="note" style="font-size: 36px; color: var(--text-primary)">две пропорциональные стороны и угол между ними</div><svg class="geo" width="420" height="195" viewBox="0 0 420 195" style="margin-top:10px"><polygon points="10,165 110,165 50,85" fill="none" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/><polygon points="200,165 400,165 280,5" fill="none" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/><path d="M 10 165 L 32 165 A 22 22 0 0 0 20 145 Z" fill="var(--primary)" fill-opacity=".5"/><path d="M 200 165 L 244 165 A 44 44 0 0 0 220 126 Z" fill="var(--primary)" fill-opacity=".5"/><text x="8" y="125" font-size="26" text-anchor="middle">a</text><text x="55" y="190" font-size="26" text-anchor="middle">b</text><text x="180" y="85" font-size="26" text-anchor="middle">2a</text><text x="300" y="190" font-size="26" text-anchor="middle">2b</text></svg></div>
+      <div class="card" data-at="2:и по трём"><div class="label">3</div><div class="note" style="font-size: 36px; color: var(--text-primary)">три пропорциональные стороны</div><svg class="geo" width="420" height="195" viewBox="0 0 420 195" style="margin-top:10px"><polygon points="10,165 110,165 50,85" fill="none" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/><polygon points="200,165 400,165 280,5" fill="none" stroke="var(--text-primary)" stroke-width="4" stroke-linejoin="round"/><text x="8" y="125" font-size="26" text-anchor="middle">a</text><text x="55" y="190" font-size="26" text-anchor="middle">b</text><text x="100" y="118" font-size="26" text-anchor="middle">c</text><text x="210" y="85" font-size="26" text-anchor="middle">2a</text><text x="300" y="190" font-size="26" text-anchor="middle">2b</text><text x="378" y="92" font-size="26" text-anchor="middle">2c</text></svg></div>
+    </div>
+  </section>
+
+  <!-- 5. Классика
+       КАДР:
+         Треугольник ABC с прямой MN ∥ AC; маленький треугольник MBN подобен ABC (общий угол B и соответственные углы).
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Классическая ситуация: прямая, параллельная стороне, отсекает треугольник, подобный исходному.</p>
+    <div class="h" data-at="0+0.2">Классика</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="540" viewBox="0 0 900 540" data-at="0+0.6">
+        <polygon points="215,270 330,80 515,270" fill="var(--green)" fill-opacity=".15" data-at="1:отсекает"/>
+        <polygon points="100,460 330,80 700,460" fill="none" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="120" y1="270" x2="640" y2="270" stroke="var(--primary)" stroke-width="5" data-at="1"/>
+        <text x="60" y="510">A</text><text x="315" y="60">B</text><text x="710" y="510">C</text><text x="165" y="250">M</text><text x="530" y="250">N</text>
+      </svg>
+      <div class="m" style="font-size: 80px" data-at="1:отсекает">△MBN ∼ △ABC</div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

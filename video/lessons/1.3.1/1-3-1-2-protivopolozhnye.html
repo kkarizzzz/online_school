@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Противоположные числа</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Зеркало
+       КАДР:
+         Точки 3 и −3 на прямой; от нуля к каждой проведены дуги одинаковой длины. Ноль изображён как зеркало: одна точка отражается в другую.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3 и −3 — противоположные числа.">Числа три и минус три лежат на одинаковом расстоянии от нуля, но по разные стороны. Такие числа называют противоположными.</p>
+    <p class="say">Ноль — как зеркало между ними. Число, противоположное нулю, — сам ноль.</p>
+    <div class="h" data-at="0+0.2">Противоположные <em>числа</em></div>
+    <div style="margin-top: 200px" data-at="1~0.05">
+      <div class="fig-line" data-from="-5" data-to="5" data-labels="-5,-3,0,3,5" data-w="1600" data-jumps="0>3,0>-3" data-jumps-at="1:одинаковом"></div>
+    </div>
+    <div class="row" style="margin-top: 60px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1:противоположными"><div class="m md">3 и −3</div><div class="note">одинаковое расстояние до нуля</div></div>
+      <div class="card glow" style="flex: 1" data-at="2"><div class="label">Ноль — зеркало</div><div class="note">противоположное нулю — сам ноль</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Обозначение
+       КАДР:
+         Запись: «a и −a». Примеры: 7 → −7, −2,5 → 2,5, 0 → 0. Затем −(−5) = 5 со стрелкой «отразили дважды».
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="Противоположное к a — это −a.">Число, противоположное а, обозначают минус а.</p>
+    <p class="say" data-sub="−(−5) = 5.">А что противоположно минус пяти? Пять. Минус минус пять — это пять: отразили два раза и вернулись.</p>
+    <div class="h" data-at="0+0.2">Обозначение</div>
+    <div class="row" style="margin-top: 50px; gap: 24px">
+      <div class="card" style="flex: 1" data-at="1"><div class="m md">a <span class="note">↔</span> −a</div></div>
+      <div class="card" style="flex: 1" data-at="1+0.3"><div class="m md">7 <span class="note">↔</span> −7</div></div>
+      <div class="card" style="flex: 1" data-at="1+0.6"><div class="m md">−2,5 <span class="note">↔</span> 2,5</div></div>
+    </div>
+    <div class="card glow" style="margin-top: 40px" data-at="2">
+      <div class="label">Отразили дважды</div>
+      <div class="m" style="font-size: 120px">−(−5) <span class="op">=</span> <span class="blue">5</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Важно
+       КАДР:
+         Красная плашка: «−a не обязательно отрицательное!». Пример: a = −4 → −a = 4.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="Если a = −4, то −a = 4.">И будьте внимательны: минус а — не обязательно отрицательное число. Если а равно минус четырём, то минус а равно четырём.</p>
+    <div class="h" data-at="0+0.2">Будьте <em>внимательны</em></div>
+    <div class="card bad" style="margin-top: 60px" data-at="1~0.05">
+      <div class="label"><span class="chip red" style="padding: 6px 14px; font-size: 16px">Ловушка</span></div>
+      <div class="note" style="font-size: 44px; color: var(--text-primary)">−a — не обязательно отрицательное число</div>
+    </div>
+    <div class="m" style="font-size: 120px; margin-top: 50px" data-at="1:Если">a <span class="op">=</span> −4 <span class="op">→</span> −a <span class="op">=</span> <span class="blue">4</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

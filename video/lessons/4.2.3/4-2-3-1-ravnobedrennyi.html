@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Две равные стороны</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 46px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Треугольник ABC с AB = BC (одинаковые штрихи). Подписи: «боковые стороны», «основание AC», «вершина B».
+  -->
+  <section class="scene">
+    <p class="say">Треугольник с двумя равными сторонами — равнобедренный. Равные стороны — боковые, третья — основание.</p>
+    <div class="h" data-at="0+0.2">Равнобедренный</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="540" viewBox="0 0 900 540" data-at="1~0.05">
+        <polygon points="150,460 450,80 750,460" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="285" y1="257" x2="315" y2="283" stroke="var(--primary)" stroke-width="5"/><line x1="585" y1="283" x2="615" y2="257" stroke="var(--primary)" stroke-width="5"/>
+        <text x="110" y="510">A</text><text x="435" y="60">B</text><text x="760" y="510">C</text>
+      </svg>
+      <div class="col" style="gap: 20px">
+        <span class="chip" style="font-size: 36px; color: var(--primary)" data-at="1:боковые">AB = BC — боковые стороны</span>
+        <span class="chip" style="font-size: 36px" data-at="1:основание">AC — основание</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Углы при основании
+       КАДР:
+         Углы A и C подсвечены одинаковыми дугами. Сгиб по оси симметрии — половины совпадают.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="∠A = ∠C.">Углы при основании равнобедренного треугольника равны. Это видно, если сложить треугольник по оси симметрии.</p>
+    <div class="h" data-at="0+0.2">Углы <em>при основании</em></div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="540" viewBox="0 0 900 540">
+        <polygon points="150,460 450,80 750,460" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 150 460 L 240 460 A 90 90 0 0 0 206 389 Z" fill="var(--green)" fill-opacity=".45" data-at="1"/>
+        <path d="M 750 460 L 660 460 A 90 90 0 0 1 694 389 Z" fill="var(--green)" fill-opacity=".45" data-at="1"/>
+        <line x1="450" y1="40" x2="450" y2="500" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="14 10" data-at="1:сложить"/>
+        <text x="110" y="510">A</text><text x="435" y="60" dx="30">B</text><text x="760" y="510">C</text>
+      </svg>
+      <div class="m" style="font-size: 110px" data-at="1">∠A = ∠C</div>
+    </div>
+  </section>
+
+  <!-- 3. Высота, медиана, биссектриса
+       КАДР:
+         Из B проведён отрезок BH к основанию: прямой угол в H (высота), AH = HC (медиана), ∠ABH = ∠HBC (биссектриса). Три подписи появляются по очереди.
+  -->
+  <section class="scene">
+    <p class="say">Отрезок из вершины к основанию в равнобедренном треугольнике одновременно и высота, и медиана, и биссектриса.</p>
+    <p class="say">Он перпендикулярен основанию, делит его пополам и делит угол при вершине пополам.</p>
+    <div class="h" data-at="0+0.2">Три в одном</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="540" viewBox="0 0 900 540">
+        <polygon points="150,460 450,80 750,460" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="450" y1="80" x2="450" y2="460" stroke="var(--primary)" stroke-width="6" data-at="1"/>
+        <path d="M 450 425 L 485 425 L 485 460" fill="none" stroke="var(--primary)" stroke-width="4" data-at="2"/>
+        <line x1="290" y1="445" x2="310" y2="475" stroke="var(--green)" stroke-width="5" data-at="2:делит его"/><line x1="590" y1="445" x2="610" y2="475" stroke="var(--green)" stroke-width="5" data-at="2:делит его"/>
+        <path d="M 450 80 L 413 127 A 60 60 0 0 0 450 140 Z" fill="#e9a23b" fill-opacity=".6" data-at="2:угол при"/>
+        <path d="M 450 80 L 487 127 A 60 60 0 0 1 450 140 Z" fill="#e9a23b" fill-opacity=".6" data-at="2:угол при"/>
+        <text x="110" y="510">A</text><text x="435" y="60">B</text><text x="760" y="510">C</text><text x="435" y="520">H</text>
+      </svg>
+      <div class="col" style="gap: 20px">
+        <span class="chip" style="font-size: 36px; color: var(--primary)" data-at="2">высота: BH ⊥ AC</span>
+        <span class="chip green" style="font-size: 36px" data-at="2:делит его">медиана: AH = HC</span>
+        <span class="chip" style="font-size: 36px; color: #b9781a" data-at="2:угол при">биссектриса: ∠ABH = ∠HBC</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Пример
+       КАДР:
+         ∠B = 40° → ∠A = ∠C = (180° − 40°)/2 = 70°.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="(180° − 40°) : 2 = 70°.">Если угол при вершине сорок градусов, углы при основании — по семьдесят.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top: 20px; gap: 60px; align-items: center">
+      <svg class="geo" width="640" height="576" viewBox="0 0 600 540" data-at="0+0.4">
+        <polygon points="162,460 300,60 438,460" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 300 60 L 274 136 A 80 80 0 0 0 326 136 Z" fill="#e9a23b" fill-opacity=".55"/>
+        <path d="M 162 460 L 242 460 A 80 80 0 0 0 188 384 Z" fill="var(--green)" fill-opacity=".5" data-at="1:по семьдесят"/>
+        <path d="M 438 460 L 412 384 A 80 80 0 0 0 358 460 Z" fill="var(--green)" fill-opacity=".5" data-at="1:по семьдесят"/>
+        <text x="110" y="505">A</text><text x="285" y="42">B</text><text x="450" y="505">C</text>
+        <text x="335" y="125" font-style="normal" font-size="34">40°</text>
+        <text x="170" y="505" font-style="normal" font-size="30" data-at="1:по семьдесят">70°</text>
+        <text x="330" y="505" font-style="normal" font-size="30" data-at="1:по семьдесят">70°</text>
+      </svg>
+      <div class="col" style="gap: 40px; align-items: flex-start">
+        <div class="m" style="font-size: 90px" data-at="0+0.6">∠B = 40°</div>
+        <div class="m" style="font-size: 76px" data-at="1:по семьдесят">∠A = ∠C = \frac{180° − 40°}{2} = <span class="blue">70°</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

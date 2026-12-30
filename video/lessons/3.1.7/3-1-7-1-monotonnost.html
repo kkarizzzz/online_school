@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Растёт или убывает</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Горная тропа-график. Человечек идёт слева направо: на подъёме подпись «возрастает», на спуске «убывает». Вершины и впадины подсвечены.
+  -->
+  <section class="scene">
+    <p class="say">Идите по графику слева направо, как по тропинке. Где тропинка поднимается, функция возрастает, где спускается — убывает.</p>
+    <div class="h" data-at="0+0.2">Тропинка</div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-5,6" data-y="-4,5" data-w="900" data-h="600" data-fns="x<-1.36 ? 0.12*(x+3)*(x-1)*(x-4)+1 : NaN|green; x>=-1.36&&x<=2.69 ? 0.12*(x+3)*(x-1)*(x-4)+1 : NaN|red; x>2.69 ? 0.12*(x+3)*(x-1)*(x-4)+1 : NaN|green" data-fns-at="1; 1:спускается; 1:спускается+0.8"></div>
+      <div class="col" style="gap: 24px">
+        <span class="chip green" style="font-size: 38px" data-at="1:поднимается">подъём — возрастает ↗</span>
+        <span class="chip red" style="font-size: 38px" data-at="1:спускается">спуск — убывает ↘</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Определения
+       КАДР:
+         Две карточки: «возрастает: x₁ < x₂ ⇒ f(x₁) < f(x₂)»; «убывает: x₁ < x₂ ⇒ f(x₁) > f(x₂)». Стрелки ↗ и ↘.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x₁ &lt; x₂ ⇒ f(x₁) &lt; f(x₂).">Строго: функция возрастает на промежутке, если большему икс соответствует большее значение. И убывает, если большему икс соответствует меньшее.</p>
+    <div class="h" data-at="0+0.2">Определения</div>
+    <div class="row" style="margin-top: 70px; gap: 30px">
+      <div class="card glow" style="flex: 1" data-at="1"><div class="label">возрастает ↗</div><div class="m md">x_{1} &lt; x_{2} ⇒ f(x_{1}) &lt; f(x_{2})</div>
+        <div class="fig-plot" data-x="-3,3" data-y="-3,3" data-w="460" data-h="340" style="margin-top: 50px" data-fns="x" data-pts="-2,-2,; 2,2,"></div></div>
+      <div class="card" style="flex: 1" data-at="1:И убывает"><div class="label">убывает ↘</div><div class="m md">x_{1} &lt; x_{2} ⇒ f(x_{1}) &gt; f(x_{2})</div>
+        <div class="fig-plot" data-x="-3,3" data-y="-3,3" data-w="460" data-h="340" style="margin-top: 50px" data-fns="-x|red" data-pts="-2,2,; 2,-2,"></div></div>
+    </div>
+  </section>
+
+  <!-- 3. По графику
+       КАДР:
+         Парабола y = x² − 4x: вершина при x = 2. Убывает на (−∞; 2], возрастает на [2; +∞).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="убывает на (−∞; 2], возрастает на [2; +∞).">У параболы икс в квадрате минус четыре икс поворот в точке два. Левее она убывает, правее — возрастает.</p>
+    <p class="say">Промежутки монотонности — это значения икс, а не игрек. Частая ошибка — смотреть на высоту графика.</p>
+    <div class="h" data-at="0+0.2">Парабола</div>
+    <div class="row" style="margin-top: 60px; gap: 80px; align-items: center">
+      <div class="fig-plot" data-x="-2,6" data-y="-5,5" data-w="700" data-h="600" data-fns="x<=2 ? x*x-4*x : NaN|red; x>=2 ? x*x-4*x : NaN|green" data-fns-at="1; 1:правее" data-vlines="2"></div>
+      <div class="col" style="gap: 24px">
+        <div class="m md" data-at="1:Левее">убывает на <span class="blue">(−∞; 2]</span></div>
+        <div class="m md" data-at="1:правее">возрастает на <span class="blue">[2; +∞)</span></div>
+        <div class="note" data-at="2">промежутки — это значения x, а не y</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Известные функции
+       КАДР:
+         Мини-графики: y = kx + b (k > 0 ↗, k < 0 ↘), y = √x ↗, y = 1/x ↘ на каждом из промежутков.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Линейная функция возрастает при положительном угловом коэффициенте и убывает при отрицательном. Корень из икс всегда возрастает.</p>
+    <div class="h" data-at="0+0.2">Известные <em>функции</em></div>
+    <div class="mini">
+      <div class="card" data-at="1"><div class="fig-plot" data-x="-3,3" data-y="-3,3" data-w="280" data-h="250" data-fns="x+0.5"></div><div class="note">k &gt; 0 ↗</div></div>
+      <div class="card" data-at="1:убывает при"><div class="fig-plot" data-x="-3,3" data-y="-3,3" data-w="280" data-h="250" data-fns="-x+0.5|red"></div><div class="note">k &lt; 0 ↘</div></div>
+      <div class="card" data-at="1:Корень"><div class="fig-plot" data-x="-1,5" data-y="-1,3" data-w="280" data-h="250" data-fns="sqrt(x)|green"></div><div class="note">√x ↗</div></div>
+      <div class="card" data-at="1:Корень+1"><div class="fig-plot" data-x="-3,3" data-y="-3,3" data-w="280" data-h="250" data-fns="1/x|red"></div><div class="note">1/x ↘ на каждом участке</div></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пирамида</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+<script>
+  // правильная четырёхугольная пирамида SABCD, O — центр основания, K — середина AB
+  function regPyr(f, op) {
+    f.pyramid('ABCD', 'S', [[0, 0, 0], [6, 0, 0], [6, 6, 0], [0, 6, 0]], [3, 3, 5.5], Object.assign({lpos: {S: 'n', A: 'sw', B: 'se', C: 'ne', D: 'nw'}}, op));
+    f.pt('O', [3, 3, 0]); f.pt('K', [3, 0, 0]);
+  }
+</script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Объём
+       КАДР:
+         Куб разрезается на три равные пирамиды с общей вершиной. Формула V = ⅓ S_осн · h.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="V = ⅓ · S_осн · h.">Объём пирамиды — треть произведения площади основания на высоту. Куб можно разрезать на три одинаковые пирамиды — отсюда треть.</p>
+    <div class="h" data-at="0+0.2">Объём</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q1"></div>
+      <script>Fig3D('#q1', {w: 760, h: 660}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '1:Куб', labels: false});
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .28, w: 0, under: true, at: '1:три'});
+        f.plane(['A', 'B', 'B₁', 'A₁'], {color: 'blue', fillOpacity: .2, w: 0, under: true, at: '1:одинаковые'});
+        f.plane(['B', 'C', 'C₁', 'B₁'], {color: 'orange', fillOpacity: .26, w: 0, under: true, at: '1:одинаковые+0.5'});
+        f.seg('D₁', 'B', {color: 'red', w: 5, dash: '14 9', at: '1:разрезать'});
+        f.seg('D₁', 'A', {color: 'red', w: 4, dash: '14 9', at: '1:разрезать'});
+        f.seg('D₁', 'C', {color: 'red', w: 4, dash: '14 9', at: '1:разрезать'});
+        f.point('D₁', {r: 11, color: 'red', lpos: 'nw', at: '1:разрезать'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:Куб"><div class="note" style="font-size:34px;color:var(--text-primary)">Общая вершина <span style="color:#ef2c2c">D₁</span>, основания — <span style="color:var(--green)">низ</span>, <span class="blue">перед</span> и <span style="color:#e8890c">правая грань</span> куба</div></div>
+        <div class="card" data-at="1:одинаковые+0.5"><div class="m" style="font-size:48px">a³ = 3 · V<sub>пир</sub> ⇒ V<sub>пир</sub> = ⅓ · a² · a</div></div>
+        <div class="card glow" data-at="1:отсюда"><div class="label">Любая пирамида</div><div class="m" style="font-size:62px;margin-top:6px">V = <span class="hl" data-hl="1:отсюда+0.3">⅓</span> · S<sub>осн</sub> · h</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Правильная пирамида
+       КАДР:
+         Правильная четырёхугольная пирамида: основание — квадрат, высота падает в центр O. Апофема SK — высота боковой грани.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">В правильной пирамиде основание — правильный многоугольник, а высота падает в его центр. Высоту боковой грани называют апофемой.</p>
+    <div class="h" data-at="0+0.2">Правильная пирамида</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q2"></div>
+      <script>Fig3D('#q2', {w: 780, h: 660, view: 'ortho', az: 25, el: 18}, f => {
+        regPyr(f, {at: '0+0.3'});
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .18, w: 0, under: true, at: '1:многоугольник'});
+        f.seg('A', 'C', {color: 'muted', w: 3, dash: '10 8', at: '1:центр'});
+        f.seg('B', 'D', {color: 'muted', w: 3, dash: '10 8', at: '1:центр'});
+        f.seg('S', 'O', {color: 'orange', w: 6, dash: '14 9', label: 'h', lpos: 'w', at: '1:высота'});
+        f.plane(['S', 'A', 'B'], {color: 'blue', fillOpacity: .14, w: 0, under: true, at: '1:боковой'});
+        f.seg('S', 'K', {color: 'blue', w: 8, at: '1:называют'});
+        f.right('K', 'S', 'B', {size: 24, color: 'blue', at: '1:называют+0.4'});
+        f.point('O', {r: 9, lpos: [26, 14], at: '1:центр'});
+        f.point('K', {r: 9, lpos: 's', color: 'blue', at: '1:называют'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:многоугольник"><div class="note" style="font-size:36px;color:var(--text-primary)">Основание — <span style="color:var(--green)">правильный многоугольник</span> (здесь квадрат)</div></div>
+        <div class="card" data-at="1:центр"><div class="note" style="font-size:36px;color:var(--text-primary)">Высота <span style="color:#e8890c">SO</span> падает в центр <b>O</b></div></div>
+        <div class="card glow" data-at="1:апофемой"><div class="m" style="font-size:52px"><span class="blue">SK</span> — апофема</div><div class="note" style="font-size:30px;color:var(--text-primary)">высота боковой грани, SK ⊥ AB</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Треугольники внутри
+       КАДР:
+         Прямоугольные треугольники SOK (высота, r, апофема) и SOA (высота, R, боковое ребро).
+  -->
+  <section class="scene">
+    <p class="say">Почти все задачи решаются через два прямоугольных треугольника: высота, отрезок до середины стороны и апофема; и высота, отрезок до вершины и боковое ребро.</p>
+    <div class="h" data-at="0+0.2">Треугольники внутри</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q3"></div>
+      <script>Fig3D('#q3', {w: 780, h: 660, view: 'ortho', az: 25, el: 18}, f => {
+        regPyr(f, {at: '0+0.3'});
+        f.plane(['S', 'O', 'K'], {color: 'green', fillOpacity: .25, w: 0, at: '1:середины'});
+        f.plane(['S', 'O', 'A'], {color: 'orange', fillOpacity: .25, w: 0, at: '1:вершины'});
+        f.seg('S', 'O', {color: 'ink', w: 5, dash: '14 9', label: 'h', lpos: 'e', lt: 0.4, at: '1:высота'});
+        f.seg('O', 'K', {color: 'green', w: 6, dash: '14 9', label: 'r', lpos: [16, 26], at: '1:середины'});
+        f.seg('S', 'K', {color: 'green', w: 8, at: '1:апофема'});
+        f.right('O', 'S', 'K', {size: 22, at: '1:середины+0.3'});
+        f.seg('O', 'A', {color: 'orange', w: 6, dash: '14 9', label: 'R', lpos: [-4, -30], at: '1:вершины'});
+        f.seg('S', 'A', {color: 'orange', w: 8, at: '1:ребро'});
+        f.point('O', {r: 9, lpos: [30, -8], at: '0+0.3'});
+        f.point('K', {r: 9, lpos: 's', at: '0+0.3'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:апофема"><div class="label">△SOK</div><div class="m" style="font-size:50px;margin-top:6px">h² + <span style="color:var(--green)">r²</span> = <span style="color:var(--green)">SK²</span></div><div class="note" style="font-size:28px;color:var(--text-primary)">r = OK — до середины стороны</div></div>
+        <div class="card glow" data-at="1:ребро"><div class="label">△SOA</div><div class="m" style="font-size:50px;margin-top:6px">h² + <span style="color:#e8890c">R²</span> = <span style="color:#e8890c">SA²</span></div><div class="note" style="font-size:28px;color:var(--text-primary)">R = OA — до вершины основания</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Тетраэдр
+       КАДР:
+         Правильный тетраэдр — все 4 грани — равносторонние треугольники.
+  -->
+  <section class="scene">
+    <p class="say">Правильный тетраэдр — пирамида, у которой все четыре грани — одинаковые равносторонние треугольники.</p>
+    <div class="h" data-at="0+0.2">Тетраэдр</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="q4"></div>
+      <script>Fig3D('#q4', {w: 760, h: 640, view: 'ortho', az: 38, el: 22}, f => {
+        f.pyramid('ABC', 'S', [[0, 0, 0], [6, 0, 0], [3, 5.196, 0]], [3, 1.732, 4.899], {at: '0+0.3', lpos: {S: 'n'}});
+        f.plane(['S', 'A', 'B'], {color: 'blue', fillOpacity: .16, w: 0, under: true, at: '1:четыре'});
+        f.plane(['S', 'B', 'C'], {color: 'green', fillOpacity: .18, w: 0, under: true, at: '1:четыре+0.3'});
+        f.plane(['A', 'B', 'C'], {color: 'orange', fillOpacity: .18, w: 0, under: true, at: '1:четыре+0.6'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:равносторонние">
+          <div class="label">Развёртка: 4 равных треугольника</div>
+          <svg width="460" height="380" viewBox="0 0 520 430" style="margin-top:10px">
+            <polygon points="140,216 380,216 260,424" fill="#e8890c" fill-opacity=".2" stroke="#171819" stroke-width="4"/>
+            <polygon points="20,424 140,216 260,424" fill="#1219F3" fill-opacity=".16" stroke="#171819" stroke-width="4"/>
+            <polygon points="260,424 380,216 500,424" fill="#007c49" fill-opacity=".18" stroke="#171819" stroke-width="4"/>
+            <polygon points="140,216 380,216 260,8" fill="#ef2c2c" fill-opacity=".14" stroke="#171819" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="card glow" data-at="1:треугольники"><div class="note" style="font-size:36px;color:var(--text-primary)">все <b>6 рёбер</b> равны, все грани — <b>равносторонние △</b></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

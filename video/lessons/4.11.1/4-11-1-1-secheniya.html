@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как построить сечение</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<script src="../../engine/figs3d.js"></script>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Простое правило
+       КАДР:
+         Куб, три точки на рёбрах. Две точки в одной грани соединяются отрезком — первая сторона сечения.
+  -->
+  <section class="scene" data-tail="2">
+    <p class="say">Сечение — многоугольник, по которому плоскость режет многогранник. Первое правило: если две точки сечения лежат в одной грани, соединяем их.</p>
+    <div class="h" data-at="0+0.2">Простое правило</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="s1"></div>
+      <script>Fig3D('#s1', {w: 800, h: 640}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3', lpos: {B: 'se', 'B₁': 'sw'}});
+        f.pt('K', [2, 0, 4]); f.pt('L', [4, 2, 4]); f.pt('M', [4, 0, 1.5]);
+        f.plane(['A₁', 'B₁', 'C₁', 'D₁'], {color: 'green', fillOpacity: .16, w: 0.01, at: '1:грани', under: true});
+        f.plane(['K', 'L', 'M'], {color: 'blue', fillOpacity: .22, w: 0.01, at: '1:соединяем+0.7'});
+        f.seg('K', 'L', {color: 'blue', w: 9, at: '1:сечения'});
+        f.seg('K', 'M', {color: 'blue', w: 7, at: '1:соединяем'});
+        f.seg('L', 'M', {color: 'blue', w: 7, at: '1:соединяем+0.3'});
+        f.point('K', {r: 10, lpos: 'n', at: '1:точки'});
+        f.point('L', {r: 10, lpos: 'e', at: '1:точки+0.2'});
+        f.point('M', {r: 10, lpos: 'e', at: '1:точки+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:многоугольник"><div class="label">Сечение</div><div class="note" style="font-size:34px;color:var(--text-primary)">многоугольник, по которому секущая плоскость режет многогранник</div></div>
+        <div class="card glow" data-at="1:грани"><div class="m" style="font-size:46px;margin-top:6px">K, L ∈ (A₁B₁C₁) ⇒ <span class="blue">KL</span></div><div class="note" style="font-size:30px;margin-top:6px">— сторона сечения</div></div>
+        <div class="card" data-at="1:соединяем+0.3"><div class="note" style="font-size:32px;color:var(--text-primary)">так же <span class="blue">KM</span> — в грани ABB₁A₁, <span class="blue">LM</span> — в грани BCC₁B₁: сечение — треугольник KLM</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Параллельные грани
+       КАДР:
+         Отрезок в верхней грани куба, в нижней проводится параллельный ему отрезок.
+  -->
+  <section class="scene" data-poster data-tail="1.5">
+    <p class="say">Второе правило: противоположные грани параллельны, поэтому в них сечение оставляет параллельные отрезки.</p>
+    <div class="h" data-at="0+0.2">Параллельные грани</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="s2"></div>
+      <script>Fig3D('#s2', {w: 800, h: 640}, f => {
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3', lpos: {'B₁': 'sw'}});
+        f.pt('K', [2, 0, 4]); f.pt('L', [4, 2, 4]);
+        f.plane(['A₁', 'B₁', 'C₁', 'D₁'], {color: 'green', fillOpacity: .16, w: 0.01, at: '1:противоположные', under: true});
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .16, w: 0.01, at: '1:противоположные+0.3', under: true});
+        f.plane(['A', 'K', 'L', 'C'], {color: 'blue', fillOpacity: .2, w: 0.01, at: '1:отрезки+0.8'});
+        f.seg('K', 'L', {color: 'blue', w: 9, at: '1:поэтому'});
+        f.seg('A', 'C', {color: 'blue', w: 7, dash: '16 10', at: '1:оставляет'});
+        f.seg('A', 'K', {color: 'blue', w: 7, at: '1:отрезки'});
+        f.seg('C', 'L', {color: 'blue', w: 7, at: '1:отрезки+0.3'});
+        f.point('K', {r: 10, lpos: 'n', at: '1:поэтому'});
+        f.point('L', {r: 10, lpos: 'e', at: '1:поэтому'});
+      });</script>
+      <div class="col" style="flex:1;gap:26px;">
+        <div class="card" data-at="1:противоположные"><div class="m" style="font-size:48px;margin-top:6px">(ABC) ∥ (A₁B₁C₁)</div></div>
+        <div class="card glow" data-at="1:оставляет"><div class="m" style="font-size:54px;margin-top:6px"><span class="blue">KL ∥ AC</span></div><div class="note" style="font-size:30px;margin-top:6px">K, L — середины A₁B₁ и B₁C₁</div></div>
+        <div class="card" data-at="1:отрезки+0.6"><div class="note" style="font-size:32px;color:var(--text-primary)">KL = ½ AC, поэтому сечение <span class="blue">AKLC</span> — трапеция</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Метод следов
+       КАДР:
+         Прямая сечения в боковой грани продлевается до пересечения с прямой ребра основания — точка следа. Через две точки следа — след на плоскости основания.
+  -->
+  <section class="scene">
+    <p class="say">Если точек в одной грани не хватает, используют метод следов. Продлеваем отрезки сечения до пересечения с плоскостью основания и строим след — прямую пересечения секущей плоскости с основанием.</p>
+    <p class="say">По следу находим новые точки на рёбрах основания.</p>
+    <div class="h" data-at="0+0.2">Метод следов</div>
+    <div class="row" style="margin-top:20px;gap:50px;align-items:center">
+      <div id="s3"></div>
+      <script>Fig3D('#s3', {w: 860, h: 680, view: 'ortho', az: 30, el: 38}, f => {
+        f.para([-0.5, -0.5, 0], [8.5, 0, 0], [0, 8.5, 0], {color: 'green', fillOpacity: .08, w: 1.5, at: '1:плоскостью', under: true});
+        f.cube('ABCDA₁B₁C₁D₁', 4, {at: '0+0.3', lpos: {B: 'nw', D: 'w', C: 'ne'}});
+        f.pt('M', [0, 0, 3.5]); f.pt('N', [4, 0, 1.5]); f.pt('P', [0, 4, 1.5]);
+        f.pt('X', [7, 0, 0]); f.pt('Y', [0, 7, 0]); f.pt('E', [4, 3, 0]); f.pt('F', [3, 4, 0]);
+        f.plane(['M', 'N', 'E', 'F', 'P'], {color: 'blue', fillOpacity: .22, w: 0.01, at: '2:основания'});
+        f.seg('M', 'N', {color: 'blue', w: 7, at: '1:хватает'});
+        f.seg('M', 'P', {color: 'blue', w: 6, dash: '14 9', at: '1:хватает+0.4'});
+        f.seg('N', 'X', {color: 'orange', w: 4, dash: '10 8', at: '1:Продлеваем'});
+        f.seg('P', 'Y', {color: 'orange', w: 4, dash: '10 8', at: '1:Продлеваем+0.4'});
+        f.seg('B', 'X', {color: 'muted', w: 3, at: '1:пересечения'});
+        f.seg('D', 'Y', {color: 'muted', w: 3, dash: '8 8', at: '1:пересечения'});
+        f.seg('X', 'Y', {color: 'red', w: 6, ext: [0.15, 0.15], at: '1:след', label: 'след', lpos: 'ne', lt: 0.15});
+        f.seg('N', 'E', {color: 'blue', w: 7, at: '2:рёбрах'});
+        f.seg('E', 'F', {color: 'blue', w: 6, dash: '14 9', at: '2:рёбрах+0.3'});
+        f.seg('F', 'P', {color: 'blue', w: 6, dash: '14 9', at: '2:рёбрах+0.6'});
+        f.point('M', {r: 10, lpos: 'w', at: '1:точек'});
+        f.point('N', {r: 10, lpos: 'se', at: '1:точек+0.2'});
+        f.point('P', {r: 10, lpos: 'w', at: '1:точек+0.4'});
+        f.point('X', {r: 10, color: 'red', lpos: 's', at: '1:пересечения'});
+        f.point('Y', {r: 10, color: 'red', lpos: 'nw', at: '1:пересечения+0.3'});
+        f.point('E', {r: 10, color: 'red', lpos: 'e', at: '2:новые'});
+        f.point('F', {r: 10, color: 'red', lpos: 'n', at: '2:новые+0.3'});
+      });</script>
+      <div class="col" style="flex:1;gap:22px;">
+        <div class="card" data-at="1:Продлеваем"><div class="m" style="font-size:40px;margin-top:6px">MN ∩ AB = <span style="color:#ef2c2c">X</span></div><div class="m" style="font-size:40px;margin-top:6px">MP ∩ AD = <span style="color:#ef2c2c">Y</span></div></div>
+        <div class="card glow" data-at="1:след"><div class="m" style="font-size:44px;margin-top:6px"><span style="color:#ef2c2c">XY</span> — след на (ABC)</div><div class="note" style="font-size:28px;margin-top:6px">прямая пересечения секущей плоскости с основанием</div></div>
+        <div class="card" data-at="2:новые"><div class="m" style="font-size:38px;margin-top:6px">XY ∩ BC = E,  XY ∩ CD = F</div><div class="note" style="font-size:30px;margin-top:8px;color:var(--text-primary)">сечение — пятиугольник <span class="blue">MNEFP</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Внутреннее проектирование
+       КАДР:
+         Точки проецируются на основание, ищется пересечение проекций — вспомогательная точка внутри тела.
+  -->
+  <section class="scene" data-tail="1.5">
+    <p class="say">Третий способ — внутреннее проектирование: проецируем точки на основание и находим вспомогательные точки внутри многогранника.</p>
+    <div class="h" data-at="0+0.2">Внутреннее проектирование</div>
+    <div class="row" style="margin-top:24px;gap:60px;align-items:center">
+      <div id="s4"></div>
+      <script>Fig3D('#s4', {w: 800, h: 660}, f => {
+        f.pyramid('ABCD', 'S', [[0, 0, 0], [6, 0, 0], [6, 8, 0], [0, 8, 0]], [3, 4, 7], {at: '0+0.3', lpos: {S: 'n', A: 'sw', B: 'se', C: 'ne', D: 'nw'}});
+        f.pt('M', [1.5, 2, 3.5]); f.pt('K', [4.8, 1.6, 2.8]); f.pt('N', [5.25, 7, 1.75]);
+        f.pt('O', [3, 4, 0]); f.pt('T', [3, 4, 2.8]); f.pt('L', [1.2, 6.4, 2.8]);
+        f.plane(['A', 'B', 'C', 'D'], {color: 'green', fillOpacity: .14, w: 0.01, at: '1:основание', under: true});
+        f.plane(['M', 'K', 'N', 'L'], {color: 'blue', fillOpacity: .22, w: 0.01, at: '1:многогранника+0.3'});
+        f.seg('A', 'C', {color: 'green', w: 4, dash: '10 8', at: '1:основание+0.3'});
+        f.seg('B', 'D', {color: 'green', w: 4, dash: '10 8', at: '1:основание+0.6'});
+        f.seg('S', 'O', {color: 'orange', w: 4, dash: '10 8', at: '1:находим'});
+        f.seg('M', 'N', {color: 'orange', w: 5, dash: '12 8', at: '1:находим+0.4'});
+        f.seg('K', 'L', {color: 'red', w: 5, dash: '12 8', at: '1:внутри'});
+        f.seg('M', 'K', {color: 'blue', w: 7, at: '1:многогранника'});
+        f.seg('K', 'N', {color: 'blue', w: 7, at: '1:многогранника'});
+        f.seg('N', 'L', {color: 'blue', w: 6, dash: '14 9', at: '1:многогранника'});
+        f.seg('L', 'M', {color: 'blue', w: 6, dash: '14 9', at: '1:многогранника'});
+        f.point('M', {r: 10, lpos: 'w', at: '1:способ'});
+        f.point('K', {r: 10, lpos: 'e', at: '1:способ+0.2'});
+        f.point('N', {r: 10, lpos: 'e', at: '1:способ+0.4'});
+        f.point('O', {r: 9, color: 'green', lpos: 's', at: '1:основание+0.6'});
+        f.point('T', {r: 10, color: 'red', lpos: 'e', at: '1:вспомогательные'});
+        f.point('L', {r: 10, color: 'red', lpos: 'w', at: '1:внутри+0.4'});
+      });</script>
+      <div class="col" style="flex:1;gap:22px;">
+        <div class="card" data-at="1:проецируем"><div class="label">Проекции из S</div><div class="m" style="font-size:40px;margin-top:6px">M → A,  K → B,  N → C</div></div>
+        <div class="card" data-at="1:находим"><div class="m" style="font-size:40px;margin-top:6px">AC ∩ BD = O</div><div class="m" style="font-size:40px;margin-top:6px">SO ∩ MN = <span style="color:#ef2c2c">T</span></div></div>
+        <div class="card glow" data-at="1:внутри"><div class="m" style="font-size:44px;margin-top:6px">KT ∩ SD = <span style="color:#ef2c2c">L</span></div><div class="note" style="font-size:30px;margin-top:6px;color:var(--text-primary)">сечение — <span class="blue">MKNL</span></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Логическое «или»</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .sys { display: inline-flex; align-items: center; gap: 16px; font-family: var(--font-serif); }
+  .sys .br { font-size: 2.4em; line-height: 1; font-weight: 300; }
+  .sys .rows { display: flex; flex-direction: column; gap: 4px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Смысл
+       КАДР:
+         Квадратная скобка [ x < −1; x ≥ 3 ]. Подпись «[ — хотя бы одно условие, ИЛИ».
+  -->
+  <section class="scene">
+    <p class="say">Квадратная скобка означает совокупность — «или». Подходит икс, удовлетворяющий хотя бы одному из неравенств.</p>
+    <div class="h" data-at="0+0.2">Совокупность — <em>«или»</em></div>
+    <div class="sys m" style="font-size: 90px; margin-top: 60px" data-at="1"><span class="br">[</span><span class="rows"><span>x &lt; −1</span><span>x ≥ 3</span></span></div>
+    <div class="note" style="margin-top: 40px; font-size: 40px" data-at="1:хотя бы">хотя бы <b>одно</b> условие</div>
+    <div class="row" style="margin-top: 50px; gap: 30px" data-at="1:одно">
+      <div class="chip green"><span class="m">x = 4: 4 ≥ 3, подходит</span></div>
+      <div class="chip green"><span class="m">x = −5: −5 &lt; −1, подходит</span></div>
+      <div class="chip red"><span class="m">x = 0: ни одно не верно</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Объединение
+       КАДР:
+         Прямая: штриховка влево от −1 и вправо от 3. Ответ — обе части вместе: (−∞; −1) ∪ [3; +∞). Знак ∪ подсвечен.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="x ∈ (−∞; −1) ∪ [3; +∞).">Решаем каждое неравенство и берём всё, что заштриховано хотя бы раз. Значок объединения похож на букву у.</p>
+    <div class="h" data-at="0+0.2">Объединение</div>
+    <div style="margin-top: 200px" data-at="1">
+      <div class="fig-line" data-from="-4" data-to="6" data-labels="-1,0,3" data-w="1600" data-spans="-inf,-1,o,o;3,inf,c,o" data-spans-at="1+0.4"></div>
+    </div>
+    <div class="m" style="font-size: 90px; margin-top: 60px" data-at="1:Значок">x ∈ (−∞; −1) <span class="hl b" data-hl="1:Значок">∪</span> [3; +∞)</div>
+  </section>
+
+  <!-- 3. Сравним
+       КАДР:
+         Слева система { x > 1; x < 5 } → (1; 5). Справа совокупность [ x > 1; x < 5 ] → вся прямая.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="{ x &gt; 1; x &lt; 5 } ⇒ (1; 5).">Сравните: система икс больше одного и икс меньше пяти даёт промежуток от одного до пяти.</p>
+    <p class="say" data-sub="[ x &gt; 1; x &lt; 5 ] ⇒ (−∞; +∞).">А совокупность из тех же неравенств — вся прямая: любое число либо больше одного, либо меньше пяти.</p>
+    <div class="h" data-at="0+0.2">Сравним</div>
+    <div class="row" style="margin-top: 40px; gap: 40px">
+      <div class="card" style="flex: 1" data-at="1">
+        <div class="sys m" style="font-size: 60px"><span class="br">{</span><span class="rows"><span>x &gt; 1</span><span>x &lt; 5</span></span></div>
+        <div style="margin-top: 20px"><div class="fig-line" data-from="-3" data-to="8" data-labels="1,5" data-w="700" data-spans="1,5,o,o" data-spans-at="1+0.5"></div></div>
+        <div class="m md" style="margin-top: 10px">⇒ (1; 5)</div>
+      </div>
+      <div class="card" style="flex: 1" data-at="2">
+        <div class="sys m" style="font-size: 60px"><span class="br">[</span><span class="rows"><span>x &gt; 1</span><span>x &lt; 5</span></span></div>
+        <div style="margin-top: 20px"><div class="fig-line" data-from="-3" data-to="8" data-labels="1,5" data-w="700" data-spans="-inf,5,o,o;1,inf,o,o" data-spans-at="2+0.5"></div></div>
+        <div class="m md" style="margin-top: 10px">⇒ (−∞; +∞)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Где встречается
+       КАДР:
+         Пример |x| > 2 ⇔ [ x > 2; x < −2 ]; (x − 1)(x − 4) > 0 — подсказка «в следующей теме — метод интервалов».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="|x| &gt; 2 ⇔ x &gt; 2 или x &lt; −2.">Совокупности появляются в неравенствах с модулем и произведениями. Модуль икса больше двух — это икс больше двух или икс меньше минус двух.</p>
+    <div class="h" data-at="0+0.2">Где <em>встречается</em></div>
+    <div class="row" style="margin-top: 70px; gap: 50px; align-items: center" data-at="1">
+      <div class="m" style="font-size: 100px">|x| &gt; 2</div>
+      <div class="m" style="font-size: 80px">⇔</div>
+      <div class="sys m" style="font-size: 80px"><span class="br">[</span><span class="rows"><span>x &gt; 2</span><span>x &lt; −2</span></span></div>
+    </div>
+    <div style="margin-top: 70px" data-at="1:больше двух">
+      <div class="fig-line" data-from="-5" data-to="6" data-labels="-2,0,2" data-w="1600" data-spans="-inf,-2,o,o;2,inf,o,o" data-spans-at="1:меньше"></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

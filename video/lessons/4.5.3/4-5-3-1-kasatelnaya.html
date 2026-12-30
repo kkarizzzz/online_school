@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Касательная</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Определение
+       КАДР:
+         Окружность и прямая с одной общей точкой K. Радиус OK, прямой угол в K.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="OK ⊥ касательной.">Касательная — прямая, имеющая с окружностью ровно одну общую точку. Касательная перпендикулярна радиусу, проведённому в точку касания.</p>
+    <div class="h" data-at="0+0.2">Касательная</div>
+    <div class="row" style="margin-top: 0; gap: 60px; align-items: center">
+      <svg class="geo" width="800" height="600" viewBox="0 0 800 600" data-at="1">
+        <circle cx="350" cy="260" r="200" fill="none" stroke="var(--text-primary)" stroke-width="5"/>
+        <line x1="40" y1="460" x2="760" y2="460" stroke="var(--primary)" stroke-width="6"/>
+        <line x1="350" y1="260" x2="350" y2="460" stroke="var(--dark-red)" stroke-width="5" data-at="1:перпендикулярна"/>
+        <path d="M 350 430 L 380 430 L 380 460" fill="none" stroke="var(--dark-red)" stroke-width="4" data-at="1:перпендикулярна"/>
+        <circle cx="350" cy="260" r="8" fill="var(--text-primary)"/><circle cx="350" cy="460" r="10" fill="var(--primary)"/>
+        <text x="310" y="250">O</text><text x="355" y="520">K</text>
+      </svg>
+      <div class="m" style="font-size: 90px" data-at="1:перпендикулярна">OK ⊥ касательной</div>
+    </div>
+  </section>
+
+  <!-- 2. Две касательные из точки
+       КАДР:
+         Из точки P две касательные PA и PB, равные отрезки отмечены штрихами; PO — биссектриса угла APB.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="PA = PB.">Из одной точки можно провести две касательные. Их отрезки до точек касания равны, а центр лежит на биссектрисе угла между ними.</p>
+    <div class="h" data-at="0+0.2">Две касательные <em>из точки</em></div>
+    <svg class="geo" width="1300" height="600" viewBox="0 0 1300 600" style="margin-top: 0" data-at="1">
+      <!-- O(400,300) R=200, P(1000,300); касание: x = 400+200²/600=466.7, y = 300 ± 200·√(1−1/9)=300±188.6 -->
+      <circle cx="400" cy="300" r="200" fill="none" stroke="var(--text-primary)" stroke-width="5"/>
+      <line x1="1000" y1="300" x2="467" y2="111" stroke="var(--primary)" stroke-width="6"/>
+      <line x1="1000" y1="300" x2="467" y2="489" stroke="var(--primary)" stroke-width="6"/>
+      <line x1="1000" y1="300" x2="400" y2="300" stroke="var(--dark-red)" stroke-width="4" stroke-dasharray="12 10" data-at="1:биссектрисе"/>
+      <g stroke="var(--primary)" stroke-width="5" data-at="1:равны"><line x1="725" y1="190" x2="740" y2="220"/><line x1="725" y1="410" x2="740" y2="380"/></g>
+      <circle cx="400" cy="300" r="8" fill="var(--text-primary)"/>
+      <text x="360" y="290">O</text><text x="1015" y="315">P</text><text x="440" y="90">A</text><text x="440" y="545">B</text>
+    </svg>
+    <div class="m" style="font-size: 80px" data-at="1:равны">PA = PB</div>
+  </section>
+
+  <!-- 3. Пример
+       КАДР:
+         OP = 10, R = 6 → PA = √(100 − 36) = 8.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="PA = √(10² − 6²) = 8.">Расстояние до центра десять, радиус шесть. Треугольник с прямым углом при точке касания: касательная — восемь.</p>
+    <div class="h" data-at="0+0.2">Пример</div>
+    <div class="row" style="margin-top: 0; gap: 60px; align-items: center">
+      <svg class="geo" width="900" height="580" viewBox="0 0 900 580" data-at="0+0.6">
+        <!-- O(285,290) R=270 (6), P(735,290) (10); A=(447,74), PA=360 (8) -->
+        <circle cx="285" cy="290" r="270" fill="none" stroke="var(--text-primary)" stroke-width="4"/>
+        <polygon points="285,290 447,74 735,290" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M 430 96 L 452 113 L 469 91" fill="none" stroke="var(--dark-red)" stroke-width="4"/>
+        <text x="330" y="200" font-style="normal" fill="var(--green)">6</text><text x="600" y="335" font-style="normal">10</text><text x="610" y="160" font-style="normal" fill="var(--primary)">?</text>
+        <text x="240" y="300">O</text><text x="750" y="305">P</text><text x="425" y="55">A</text>
+      </svg>
+      <div class="m" style="font-size: 80px" data-at="1:касательная">PA = \sqrt{10^{2} − 6^{2}} = <span class="blue">8</span></div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

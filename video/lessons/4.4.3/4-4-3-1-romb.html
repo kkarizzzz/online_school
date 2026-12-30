@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ромб и квадрат</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .geo text { font-family: serif; font-style: italic; font-size: 44px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Ромб
+       КАДР:
+         Ромб ABCD: все стороны равны (по одному штриху). Подпись «параллелограмм с равными сторонами».
+  -->
+  <section class="scene">
+    <p class="say">Ромб — параллелограмм, у которого все стороны равны. Значит, у него есть все свойства параллелограмма плюс свои.</p>
+    <div class="h" data-at="0+0.2">Ромб</div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="800" height="560" viewBox="0 0 800 560" data-at="1">
+        <!-- центр (400,280), полудиагонали 300 и 200 -->
+        <polygon points="100,280 400,80 700,280 400,480" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <g stroke="var(--primary)" stroke-width="5"><line x1="240" y1="170" x2="260" y2="190"/><line x1="540" y1="170" x2="560" y2="190"/><line x1="240" y1="390" x2="260" y2="370"/><line x1="540" y1="390" x2="560" y2="370"/></g>
+        <text x="55" y="295">A</text><text x="385" y="60">B</text><text x="715" y="295">C</text><text x="385" y="530">D</text>
+      </svg>
+      <div class="note" style="font-size: 40px" data-at="1:все стороны">параллелограмм, у которого все стороны равны</div>
+    </div>
+  </section>
+
+  <!-- 2. Диагонали ромба
+       КАДР:
+         Диагонали пересекаются под прямым углом (квадратик), каждая делит углы пополам (одинаковые дуги).
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Диагонали ромба перпендикулярны и являются биссектрисами его углов.</p>
+    <p class="say">Они делят ромб на четыре равных прямоугольных треугольника.</p>
+    <div class="h" data-at="0+0.2">Диагонали <em>ромба</em></div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="800" height="560" viewBox="0 0 800 560">
+        <polygon points="100,280 400,80 700,280 400,480" fill="var(--primary)" fill-opacity=".06" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <polygon points="100,280 400,80 400,280" fill="var(--green)" fill-opacity=".15" data-at="2"/>
+        <polygon points="700,280 400,480 400,280" fill="var(--green)" fill-opacity=".15" data-at="2"/>
+        <line x1="100" y1="280" x2="700" y2="280" stroke="var(--primary)" stroke-width="6" data-at="1"/>
+        <line x1="400" y1="80" x2="400" y2="480" stroke="var(--primary)" stroke-width="6" data-at="1"/>
+        <path d="M 400 250 L 430 250 L 430 280" fill="none" stroke="var(--dark-red)" stroke-width="4" data-at="1"/>
+        <path d="M 100 280 L 170 280 A 70 70 0 0 0 158 241 Z" fill="#e9a23b" fill-opacity=".6" data-at="1:биссектрисами"/>
+        <path d="M 100 280 L 158 241 A 70 70 0 0 0 158 241 Z" fill="none"/>
+        <path d="M 100 280 L 158 319 A 70 70 0 0 0 170 280 Z" fill="#e9a23b" fill-opacity=".6" data-at="1:биссектрисами"/>
+      </svg>
+      <div class="col" style="gap: 20px">
+        <span class="chip" style="font-size: 36px" data-at="1">AC ⊥ BD</span>
+        <span class="chip" style="font-size: 36px; color: #b9781a" data-at="1:биссектрисами">диагонали — биссектрисы углов</span>
+        <span class="chip green" style="font-size: 36px" data-at="2">4 равных прямоугольных треугольника</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Площадь
+       КАДР:
+         S = ½ d₁ d₂. Ромб вписан в прямоугольник d₁ × d₂ — ромб занимает ровно половину.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="S = ½ d₁ d₂.">Площадь ромба — половина произведения диагоналей: ромб занимает ровно половину описанного прямоугольника.</p>
+    <p class="say">Ещё работают формулы параллелограмма: сторона на высоту и квадрат стороны на синус угла.</p>
+    <div class="h" data-at="0+0.2">Площадь <em>ромба</em></div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="800" height="560" viewBox="0 0 800 560" data-at="1">
+        <rect x="100" y="80" width="600" height="400" fill="none" stroke="var(--text-secondary)" stroke-width="4" stroke-dasharray="12 10"/>
+        <polygon points="100,280 400,80 700,280 400,480" fill="var(--primary)" fill-opacity=".2" stroke="var(--text-primary)" stroke-width="5" stroke-linejoin="round"/>
+        <text x="380" y="520" fill="var(--primary)">d₁</text><text x="720" y="290" fill="var(--primary)">d₂</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 100px" data-at="1">S = \frac{1}{2}d_{1}d_{2}</div>
+        <div class="note" data-at="2">а также S = a · h = a² sin α</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Квадрат
+       КАДР:
+         Квадрат: и прямоугольник, и ромб. Диагональ d = a√2.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="d = a√2.">Квадрат — одновременно ромб и прямоугольник. Его диагонали равны, перпендикулярны и делят углы пополам. Диагональ равна стороне, умноженной на корень из двух.</p>
+    <div class="h" data-at="0+0.2">Квадрат</div>
+    <div class="row" style="margin-top: 10px; gap: 60px; align-items: center">
+      <svg class="geo" width="600" height="560" viewBox="0 0 600 560" data-at="1">
+        <rect x="100" y="80" width="400" height="400" fill="var(--primary)" fill-opacity=".08" stroke="var(--text-primary)" stroke-width="5"/>
+        <line x1="100" y1="480" x2="500" y2="80" stroke="var(--dark-red)" stroke-width="6" data-at="1:Диагональ"/>
+        <line x1="100" y1="80" x2="500" y2="480" stroke="var(--dark-red)" stroke-width="3" stroke-dasharray="10 8" data-at="1:равны"/>
+        <text x="285" y="530">a</text><text x="400" y="250" fill="var(--dark-red)">d</text>
+      </svg>
+      <div class="col" style="gap: 24px">
+        <span class="chip" style="font-size: 36px" data-at="1">ромб + прямоугольник</span>
+        <div class="m" style="font-size: 100px" data-at="1:Диагональ">d = a\sqrt{2}</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

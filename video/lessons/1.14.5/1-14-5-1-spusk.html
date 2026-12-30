@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Бесконечный спуск</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Уравнение
+       КАДР:
+         x² = 2y². Предположение: есть натуральное решение, возьмём наименьшее.
+  -->
+  <section class="scene">
+    <p class="say">Докажем, что уравнение икс квадрат равно два игрек квадрат не имеет натуральных решений. Предположим противное и возьмём решение с наименьшим икс.</p>
+    <div class="h" data-at="0+0.2">От <em>противного</em></div>
+    <div class="col" style="margin-top: 30px; align-items: center; gap: 36px">
+      <div class="m" style="font-size: 130px" data-at="1">x^{2} = 2y^{2}</div>
+      <div class="card" data-at="1:Предположим"><div class="label">допустим</div><div class="note" style="font-size: 46px; color: var(--text-primary)">есть решение в натуральных числах</div></div>
+      <div class="card glow" data-at="1:наименьшим"><div class="label">берём</div><div class="m" style="font-size: 64px">(x; y) с наименьшим <span class="blue">x</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Спуск
+       КАДР:
+         x² чётно → x = 2x₁ → 4x₁² = 2y² → y² = 2x₁² → (y; x₁) — тоже решение, но меньше.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Икс квадрат чётный, значит, икс чётный: икс равно два икс один. Подставим — получим игрек квадрат равно два икс один квадрат.</p>
+    <p class="say">Но это то же уравнение с меньшими числами! Противоречие с выбором наименьшего решения.</p>
+    <div class="h" data-at="0+0.2">Спуск</div>
+    <div class="row" style="justify-content: center; gap: 70px; margin-top: 20px">
+    <div class="col" style="gap: 18px">
+      <div class="m" style="font-size: 70px" data-at="1">x^{2} = 2y^{2}</div>
+      <div class="m" style="font-size: 70px" data-at="1:чётный">x^{2} чётно ⇒ x чётно</div>
+      <div class="m" style="font-size: 70px" data-at="1:икс равно два икс один">x = 2x₁</div>
+      <div class="m" style="font-size: 70px" data-at="1:Подставим">4x₁^{2} = 2y^{2}</div>
+      <div class="m" style="font-size: 70px" data-at="1:получим"><span class="blue">y^{2} = 2x₁^{2}</span></div>
+    </div>
+    <div class="col" style="gap: 24px; justify-content: center">
+      <div class="card glow" data-at="2"><div class="label">то же уравнение</div><div class="m" style="font-size: 64px">(y; x₁) — решение</div></div>
+      <div class="card" data-at="2:меньшими"><div class="m" style="font-size: 64px">x₁ &lt; x</div></div>
+      <div class="chip red" style="font-size: 44px" data-at="2:Противоречие">противоречие!</div>
+    </div></div>
+  </section>
+
+  <!-- 3. Вывод
+       КАДР:
+         Лестница «x > y > x₁ > …» обрывается — натуральных решений нет; единственное целое решение (0; 0). Следствие: √2 иррационален.
+  -->
+  <section class="scene">
+    <p class="say">Значит, натуральных решений нет, а единственное целое решение — ноль и ноль. Заодно мы доказали, что корень из двух иррационален.</p>
+    <div class="h" data-at="0+0.2">Вывод</div>
+    <div class="col" style="margin-top: 20px; align-items: center; gap: 26px">
+      <div class="row" style="align-items: flex-end; gap: 26px" data-at="1">
+        <div style="width:150px;height:300px;background:var(--primary);border-radius:12px;color:#fff;font-size:48px;display:flex;align-items:flex-start;justify-content:center;padding-top:12px">x</div>
+        <div style="width:150px;height:230px;background:var(--primary);opacity:.85;border-radius:12px;color:#fff;font-size:48px;display:flex;align-items:flex-start;justify-content:center;padding-top:12px">y</div>
+        <div style="width:150px;height:170px;background:var(--primary);opacity:.7;border-radius:12px;color:#fff;font-size:48px;display:flex;align-items:flex-start;justify-content:center;padding-top:12px">x₁</div>
+        <div style="width:150px;height:120px;background:var(--primary);opacity:.55;border-radius:12px;color:#fff;font-size:48px;display:flex;align-items:flex-start;justify-content:center;padding-top:12px">y₁</div>
+        <div style="width:150px;height:70px;background:var(--primary);opacity:.4;border-radius:12px;color:#fff;font-size:48px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px">…</div>
+      </div>
+      <div class="chip red" style="font-size:40px" data-at="1:Значит">натуральные числа не убывают бесконечно</div>
+      <div class="row" style="gap: 30px; align-items: center">
+        <div class="chip" style="font-size: 44px" data-at="1:Значит">натуральных решений нет</div>
+        <div class="answer" data-at="1:единственное"><div class="m">(0; 0)</div></div>
+        <div class="card glow" data-at="1:корень"><div class="m" style="font-size: 56px">√2 — иррационально</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

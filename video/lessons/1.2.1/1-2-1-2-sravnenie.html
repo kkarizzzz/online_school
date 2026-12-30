@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сравнение десятичных дробей</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .stack { font-family: var(--font-serif); font-size: 130px; line-height: 1.15; display: inline-block; text-align: left; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Ловушка
+       КАДР:
+         Два числа: 0,8 и 0,75. Над 0,75 мигает подсказка «75 > 8?» и тут же зачёркивается.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="0,8 или 0,75?">Что больше: ноль целых восемь десятых или ноль целых семьдесят пять сотых?</p>
+    <p class="say">Многие отвечают «семьдесят пять сотых», потому что семьдесят пять больше восьми. Но это неверно.</p>
+    <div class="h" data-at="0+0.2">Что <em>больше?</em></div>
+    <div class="m" style="font-size: 180px; margin-top: 70px; text-align: center" data-at="1~0.05" data-fx="blur">0,8 <span class="op blue">?</span> 0,75</div>
+    <div class="row" style="justify-content: center; margin-top: 40px; gap: 30px" data-at="2:Многие">
+      <span class="chip red"><span class="strike" data-hl="2:неверно">«75 больше 8»</span></span>
+    </div>
+  </section>
+
+  <!-- 2. Уравниваем знаки
+       КАДР:
+         0,8 дописывается до 0,80. Теперь 0,80 и 0,75 стоят друг под другом, запятая под запятой; разряды сравниваются слева направо: 8 > 7.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="0,8 = 0,80 &gt; 0,75.">Допишем нуль: ноль целых восемь десятых — это восемьдесят сотых. Восемьдесят больше семидесяти пяти.</p>
+    <p class="say">Правило: сначала сравниваем целые части, затем по разрядам слева направо: десятые, сотые и так далее.</p>
+    <div class="h" data-at="0+0.2">Уравниваем <em>число знаков</em></div>
+    <div class="row" style="margin-top: 50px; align-items: center; gap: 120px">
+      <div class="card glow" data-at="1~0.05">
+        <div class="stack">
+          <div>0,<span class="hl b" data-hl="1:Восемьдесят больше">8</span><span class="blue" data-at="1:Допишем">0</span></div>
+          <div>0,<span class="hl" data-hl="1:Восемьдесят больше">7</span>5</div>
+        </div>
+      </div>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 110px" data-at="1:Восемьдесят больше">0,8 <span class="op blue">&gt;</span> 0,75</div>
+        <div class="card" data-at="2"><div class="label">Правило</div><div class="note">сначала целые части, потом разряды слева направо</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Ещё пример
+       КАДР:
+         3,1415 и 3,15: целые равны, десятые равны (1 и 1), сотые 4 < 5 — победило 3,15. Решающие цифры обведены.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="3,1415 и 3,15.">Три целых тысяча четыреста пятнадцать десятитысячных и три целых пятнадцать сотых. Целые равны, десятые равны.</p>
+    <p class="say" data-sub="3,1415 &lt; 3,15.">В разряде сотых четыре меньше пяти. Значит, три целых пятнадцать сотых больше, хотя цифр у него меньше.</p>
+    <div class="h" data-at="0+0.2">Ещё <em>пример</em></div>
+    <div class="row" style="margin-top: 50px; align-items: center; gap: 120px">
+      <div class="card" data-at="1~0.05">
+        <div class="stack">
+          <div><span class="hl" data-hl="1:Целые равны">3</span>,<span class="hl" data-hl="1:десятые равны">1</span><span class="hl b" data-hl="2:четыре меньше">4</span>15</div>
+          <div><span class="hl" data-hl="1:Целые равны">3</span>,<span class="hl" data-hl="1:десятые равны">1</span><span class="hl b" data-hl="2:четыре меньше">5</span></div>
+        </div>
+      </div>
+      <div class="col" style="gap: 24px">
+        <div class="m" style="font-size: 110px" data-at="2:Значит">3,1415 <span class="op blue">&lt;</span> 3,15</div>
+        <div class="note" data-at="2:хотя">больше — даже с меньшим числом цифр</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

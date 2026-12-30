@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Серия испытаний</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .dt { display: grid; gap: 14px; justify-content: center; }
+  .dt .c { min-width: 170px; padding: 16px 10px; border: 3px solid #cfd3da; border-radius: 16px; text-align: center; background: #fff; }
+  .dt .c.hd { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .dt .c.hd .m { color: #fff; }
+  .sp { display: flex; justify-content: center; align-items: center; gap: 70px; margin-top: 30px; }
+  .tag { font-size: 40px; font-weight: 700; text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Баскетболист бросает мяч десять раз, после каждого броска загорается зелёная или серая лампочка.
+  -->
+  <section class="scene">
+    <p class="say">Баскетболист бросает мяч десять раз. Сколько попаданий ждать в среднем?</p>
+    <div class="h" data-at="0+0.2">Серия <em>бросков</em></div>
+    <div class="col" style="align-items:center;margin-top:50px;gap:40px"><div class="row" style="gap:26px"><svg width="130" height="130" data-at="0+0.00"><circle cx="65" cy="65" r="58" fill="var(--green)"/><text x="65" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#fff">1</text></svg><svg width="130" height="130" data-at="0+0.15"><circle cx="65" cy="65" r="58" fill="var(--green)"/><text x="65" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#fff">2</text></svg><svg width="130" height="130" data-at="0+0.30"><circle cx="65" cy="65" r="58" fill="var(--green)"/><text x="65" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#fff">3</text></svg><svg width="130" height="130" data-at="0+0.45"><circle cx="65" cy="65" r="58" fill="#cfd3da"/><text x="65" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#fff">4</text></svg><svg width="130" height="130" data-at="0+0.60"><circle cx="65" cy="65" r="58" fill="var(--green)"/><text x="65" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#fff">5</text></svg><svg width="130" height="130" data-at="0+0.75"><circle cx="65" cy="65" r="58" fill="var(--green)"/><text x="65" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#fff">6</text></svg><svg width="130" height="130" data-at="0+0.90"><circle cx="65" cy="65" r="58" fill="var(--green)"/><text x="65" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#fff">7</text></svg><svg width="130" height="130" data-at="0+1.05"><circle cx="65" cy="65" r="58" fill="#cfd3da"/><text x="65" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#fff">8</text></svg><svg width="130" height="130" data-at="0+1.20"><circle cx="65" cy="65" r="58" fill="var(--green)"/><text x="65" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#fff">9</text></svg><svg width="130" height="130" data-at="0+1.35"><circle cx="65" cy="65" r="58" fill="var(--green)"/><text x="65" y="82" font-size="44" font-weight="800" text-anchor="middle" fill="#fff">10</text></svg></div><div class="note" style="font-size:40px" data-at="1~0.3">зелёная — попадание, серая — промах</div><div class="card glow" style="width:1650px;text-align:center" data-at="1:Сколько"><div class="m" style="font-size:80px;">ждём в среднем <i>X</i> = ? попаданий</div></div></div>
+  </section>
+
+  <!-- 2. Схема Бернулли
+       КАДР:
+         Подписи «n независимых испытаний», «в каждом успех с вероятностью p», X — число успехов.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="n независимых испытаний, успех с вероятностью p.">Если опыт повторяется эн раз независимо, и в каждом успех наступает с одной и той же вероятностью пэ, число успехов имеет биномиальное распределение.</p>
+    <p class="say" data-sub="P(X = k) = Cₙᵏ pᵏ (1 − p)ⁿ⁻ᵏ.">Вероятность ровно ка успехов даёт формула Бернулли.</p>
+    <div class="h" data-at="0+0.2">Биномиальное <em>распределение</em></div>
+    <div class="sp" style="margin-top:30px;gap:36px;align-items:stretch"><div class="card" data-at="1" style="text-align:center"><div class="label">испытаний</div><div class="m" style="font-size:100px;color:var(--primary)"><i>n</i></div><div class="note">независимых</div></div><div class="card" data-at="1:успех" style="text-align:center"><div class="label">успех</div><div class="m" style="font-size:100px;color:var(--green)"><i>p</i></div><div class="note">в каждом одинаково</div></div><div class="card" data-at="1:число" style="text-align:center"><div class="label">величина</div><div class="m" style="font-size:100px;"><i>X</i></div><div class="note">число успехов</div></div></div><div class="card glow" style="margin:50px auto 0;width:1500px;text-align:center" data-at="2"><div class="label">формула Бернулли</div><div class="m" style="font-size:88px;"><i>P</i>(<i>X</i> = <i>k</i>) = <i>C</i>_{n}^{k} <i>p</i>^{k}(1 − <i>p</i>)^{n−k}</div></div>
+  </section>
+
+  <!-- 3. Ожидание и дисперсия
+       КАДР:
+         E = np и D = np(1 − p) крупно; пример: n = 10, p = 0,8 → E = 8, D = 1,6.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="E(X) = np.">Для биномиального распределения математическое ожидание равно эн умножить на пэ.</p>
+    <p class="say" data-sub="D(X) = np(1 − p).">А дисперсия равна эн пэ, умноженному на один минус пэ.</p>
+    <p class="say" data-sub="n = 10, p = 0,8: E = 8, D = 1,6.">Для десяти бросков с вероятностью попадания ноль целых восемь десятых ждём восемь попаданий в среднем.</p>
+    <div class="h" data-at="0+0.2">Ожидание и <em>дисперсия</em></div>
+    <div class="sp" style="margin-top:20px;gap:40px;align-items:stretch"><div class="card glow" data-at="1" style="text-align:center"><div class="label">ожидание</div><div class="m" style="font-size:84px;"><i>E</i>(<i>X</i>) = <i>np</i></div></div><div class="card glow" data-at="2" style="text-align:center"><div class="label">дисперсия</div><div class="m" style="font-size:84px;"><i>D</i>(<i>X</i>) = <i>np</i>(1 − <i>p</i>)</div></div></div><div class="sp" style="margin-top:36px;gap:60px"><div class="col" data-at="3" style="gap:10px;align-items:flex-start"><div class="m" style="font-size:64px;"><i>n</i> = 10,  <i>p</i> = 0,8</div><div class="m" style="font-size:64px;"><i>E</i> = 10·0,8 = <span class="blue">8</span></div><div class="m" style="font-size:64px;"><i>D</i> = 10·0,8·0,2 = <span class="blue">1,6</span></div></div><svg width="760" height="320" viewBox="0 0 760 320" style="overflow:visible" data-at="3"><line x1="0" y1="260" x2="760" y2="260" stroke="#6c7077" stroke-width="3"/><rect x="0.0" y="259.4" width="81.0" height="0.6" rx="6" fill="var(--primary)"/><text x="40.5" y="302" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">3</text><rect x="97.0" y="255.8" width="81.0" height="4.2" rx="6" fill="var(--primary)"/><text x="137.5" y="302" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">4</text><rect x="194.0" y="239.9" width="81.0" height="20.1" rx="6" fill="var(--primary)"/><text x="234.5" y="302" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">5</text><rect x="291.0" y="192.9" width="81.0" height="67.1" rx="6" fill="var(--primary)"/><text x="331.5" y="302" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">6</text><rect x="388.0" y="106.7" width="81.0" height="153.3" rx="6" fill="var(--primary)"/><text x="428.5" y="302" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">7</text><rect x="485.0" y="30.0" width="81.0" height="230.0" rx="6" fill="var(--green)"/><text x="525.5" y="302" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">8</text><rect x="582.0" y="55.6" width="81.0" height="204.4" rx="6" fill="var(--primary)"/><text x="622.5" y="302" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">9</text><rect x="679.0" y="178.2" width="81.0" height="81.8" rx="6" fill="var(--primary)"/><text x="719.5" y="302" font-size="28" text-anchor="middle" fill="#6c7077" font-weight="700">10</text></svg></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

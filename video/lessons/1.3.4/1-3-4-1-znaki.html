@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Правило знаков</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .signs { display: grid; grid-template-columns: 120px 180px 180px; grid-auto-rows: 120px; font-family: var(--font-serif); font-size: 80px; text-align: center; border-radius: 24px; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-primary); }
+  .signs > div { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); }
+  .signs .hd { background: var(--bg-secondary); color: var(--text-secondary); }
+  .signs .p { color: var(--green); font-weight: 600; }
+  .signs .n { color: var(--dark-red); font-weight: 600; }
+  .ladder .m { font-size: 64px; line-height: 1.35; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Таблица 2×2 со знаками: строки «+», «−», столбцы «+», «−». Клетки пока пустые и заполняются по мере объяснения.
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say">Минус на минус — плюс. Эту фразу знают все. Давайте поймём, откуда она берётся и как ей пользоваться.</p>
+    <div class="row" style="margin-top: 200px; align-items: center; gap: 100px">
+      <div class="signs" data-at="1~0.05">
+        <div class="hd">·</div><div class="hd">+</div><div class="hd">−</div>
+        <div class="hd">+</div><div></div><div></div>
+        <div class="hd">−</div><div></div><div></div>
+      </div>
+      <div class="col" style="gap: 20px">
+        <div class="h" style="font-size: 90px" data-at="1~0.1">Минус на минус — <em>плюс</em></div>
+        <div class="note" data-at="1:откуда">откуда это берётся?</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Плюс на минус
+       КАДР:
+         3 · (−2) = (−2) + (−2) + (−2) = −6. Три стрелки по 2 влево на прямой. Клетка «+ · −» заполняется минусом.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="3 · (−2) = −6.">Три умножить на минус два — это три раза по минус два, то есть минус шесть. Плюс на минус даёт минус.</p>
+    <div class="h" data-at="0+0.2">Плюс <em>на минус</em></div>
+    <div style="margin-top: 180px" data-at="1~0.05">
+      <div class="fig-line" data-from="-7" data-to="1" data-labels="-6,-4,-2,0" data-w="1600" data-jumps="0>-2,-2>-4,-4>-6" data-jumps-at="1:три раза"></div>
+    </div>
+    <div class="m" style="font-size: 100px; margin-top: 60px" data-at="1:то есть">3 · (−2) <span class="op">=</span> (−2) + (−2) + (−2) <span class="op">=</span> <span class="blue">−6</span></div>
+  </section>
+
+  <!-- 3. Минус на минус
+       КАДР:
+         Ряд: (−2)·3 = −6, (−2)·2 = −4, (−2)·1 = −2, (−2)·0 = 0, (−2)·(−1) = ?, ответы растут на 2 с каждым шагом → 2, 4. Клетка «− · −» становится плюсом.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="−6, −4, −2, 0, …">А минус на минус? Посмотрите на ряд: минус два на три, на два, на один, на ноль. Каждый раз результат растёт на два.</p>
+    <p class="say" data-sub="(−2) · (−1) = 2.">Продолжаем закономерность: минус два на минус один — это два. Минус на минус даёт плюс.</p>
+    <div class="h" data-at="0+0.2">Минус <em>на минус</em></div>
+    <div class="row" style="margin-top: 40px; align-items: center; gap: 120px">
+      <div class="card ladder">
+        <div class="m" data-at="1:на три">(−2) · 3 = −6</div>
+        <div class="m" data-at="1:на два">(−2) · 2 = −4</div>
+        <div class="m" data-at="1:на один">(−2) · 1 = −2</div>
+        <div class="m" data-at="1:на ноль">(−2) · 0 = 0</div>
+        <div class="m blue" data-at="2"><span class="hl b" data-hl="2:это два">(−2) · (−1) = 2</span></div>
+      </div>
+      <div class="col" style="gap: 24px">
+        <div class="chip green" style="font-size: 34px" data-at="1:растёт">каждый шаг +2</div>
+        <div class="m" style="font-size: 110px" data-at="2:Минус на минус">− · − = <span style="color: var(--green)">+</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Правило
+       КАДР:
+         Готовая таблица: + · + = +, + · − = −, − · + = −, − · − = +. Подпись «знаки одинаковые → плюс, разные → минус. С делением так же».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Итак: одинаковые знаки дают плюс, разные — минус. Модули при этом просто перемножаем.</p>
+    <p class="say" data-sub="(−20) : (−4) = 5.">Для деления правило то же самое. Минус двадцать разделить на минус четыре — пять.</p>
+    <div class="h" data-at="0+0.2">Правило <em>знаков</em></div>
+    <div class="row" style="margin-top: 40px; align-items: center; gap: 100px">
+      <div class="signs" data-at="1~0.05">
+        <div class="hd">·</div><div class="hd">+</div><div class="hd">−</div>
+        <div class="hd">+</div><div class="p">+</div><div class="n">−</div>
+        <div class="hd">−</div><div class="n">−</div><div class="p">+</div>
+      </div>
+      <div class="col" style="gap: 24px">
+        <div class="card" data-at="1"><div class="note">одинаковые знаки — <b style="color: var(--green)">плюс</b>, разные — <b style="color: var(--dark-red)">минус</b></div></div>
+        <div class="card" data-at="2"><div class="label">Деление так же</div><div class="m md">(−20) : (−4) = <span class="blue">5</span></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

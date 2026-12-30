@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Деление на натуральное число</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .steps2 .note { font-size: 48px; }
+  .jump { display: flex; align-items: center; gap: 40px; font-family: var(--font-serif); font-size: 78px; padding: 22px 40px !important; }
+  .jump .k { font-family: var(--font-mono); color: var(--primary); font-size: 34px; width: 160px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         9,6 литра сока разливают в 4 одинаковые бутылки. Под картинкой 9,6 : 4 = ?
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say" data-sub="9,6 : 4 = ?">Девять целых шесть десятых литра сока разлили поровну в четыре бутылки. Сколько в каждой?</p>
+    <div class="row" style="margin-top: 150px; align-items: center; justify-content: center; gap: 100px">
+      <div class="fig-icons" data-n="4" data-icon="bottle" data-size="230" data-at="1:четыре бутылки"></div>
+      <div class="m" style="font-size: 190px" data-at="1~0.05">9,6 <span class="op">:</span> 4 <span class="op">=</span> <span class="blue">?</span></div>
+    </div>
+    <div class="note" style="text-align: center; margin-top: 80px; font-size: 52px" data-at="1:поровну">9,6 л сока поровну в 4 бутылки</div>
+  </section>
+
+  <!-- 2. Уголком
+       КАДР:
+         Деление уголком 9,6 : 4: 9 : 4 = 2 (ост. 1); сносим 6 — в этот момент в частном загорается запятая; 16 : 4 = 4. Ответ 2,4.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Делим уголком, как обычные числа. Девять на четыре — два, остаток один.</p>
+    <p class="say" data-sub="9,6 : 4 = 2,4.">Как только сносим первую цифру после запятой, ставим запятую и в частном. Шестнадцать на четыре — четыре.</p>
+    <div class="h" data-at="0+0.2">Делим <em>уголком</em></div>
+    <div class="col" style="margin-top: 50px; align-items: flex-start; gap: 50px">
+      <div class="card glow steps2" data-at="1">
+        <div class="note" data-at="1:Девять на четыре">9 : 4 = 2, остаток 1</div>
+        <div class="note" data-at="2:сносим">сносим 6 → <span class="blue">ставим запятую</span></div>
+        <div class="note" data-at="2:Шестнадцать">16 : 4 = 4</div>
+      </div>
+      <div class="m" style="font-size: 200px" data-at="2:Шестнадцать+0.6">9,6 <span class="op">:</span> 4 <span class="op">=</span> <span class="blue">2<span class="hl b" data-hl="2:ставим запятую">,</span>4</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Дописываем нули
+       КАДР:
+         3 : 8 уголком: 3 < 8 → в частном «0,»; дописываем нули: 30 → 3 (ост. 6), 60 → 7 (ост. 4), 40 → 5. Ответ 0,375.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="3 : 8 = 0,375.">Если делимое меньше делителя, в частном пишем ноль целых и запятую, а к делимому дописываем нули, пока деление не закончится.</p>
+    <div class="h" data-at="0+0.2">Дописываем <em>нули</em></div>
+    <div class="col" style="margin-top: 50px; align-items: flex-start; gap: 50px">
+      <div class="card glow steps2" data-at="1">
+        <div class="note">3 &lt; 8 → в частном «0,»</div>
+        <div class="note" data-at="1:дописываем">30 : 8 = 3, остаток 6</div>
+        <div class="note" data-at="1:дописываем+0.6">60 : 8 = 7, остаток 4</div>
+        <div class="note" data-at="1:пока">40 : 8 = 5</div>
+      </div>
+      <div class="m" style="font-size: 200px" data-at="1:закончится">3 <span class="op">:</span> 8 <span class="op">=</span> <span class="blue">0,375</span></div>
+    </div>
+  </section>
+
+  <!-- 4. Деление на десять, сто
+       КАДР:
+         52,6 : 10 → 5,26; : 100 → 0,526; : 1000 → 0,0526 (запятая прыгает влево). Подпись «зеркально умножению».
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="52,6 : 100 = 0,526.">Делить на десять, сто, тысячу — значит переносить запятую влево на столько знаков, сколько нулей.</p>
+    <div class="h" data-at="0+0.2">На 10, 100, <em>1000</em></div>
+    <div class="col" style="margin-top: 40px; gap: 18px">
+      <div class="card jump" data-at="1~0.1"><span class="k">: 10</span><span>52,6 → 5,26</span></div>
+      <div class="card jump" data-at="1:тысячу"><span class="k">: 100</span><span>52,6 → 0,526</span></div>
+      <div class="card jump" data-at="1:влево"><span class="k">: 1000</span><span>52,6 → 0,0526</span></div>
+    </div>
+    <div class="odz" data-at="1:нулей">
+      <span class="chip blue">запятая влево на столько знаков, сколько нулей</span>
+    </div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

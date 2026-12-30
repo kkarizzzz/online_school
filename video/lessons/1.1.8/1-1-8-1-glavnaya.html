@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Главная черта</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .main-bar > .fr:first-child > span:first-child { border-bottom-color: var(--primary); border-bottom-width: .07em; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Составная дробь: 2 над 3 над 4, записанная неоднозначно, без выравнивания. Знак вопроса: «2/3 : 4 или 2 : 3/4?».
+  -->
+  <section class="scene" data-tail="0.6">
+    <p class="say">Вот дробь в три этажа: два, три и четыре. Что это — две трети, делённые на четыре, или два, делённое на три четвёртых?</p>
+    <p class="say" data-sub="1/6 или 8/3 — решает главная черта.">Ответы разные: одна шестая и восемь третьих. Всё решает главная черта.</p>
+    <div class="h" data-at="0+0.2">Дробь в <em>три этажа</em></div>
+    <div class="row" style="margin-top: 60px; align-items: center; justify-content: center; gap: 160px">
+      <div class="col" style="align-items: center; font-family: var(--font-serif); font-size: 190px; line-height: 1.05" data-at="1~0.05" data-fx="blur">
+        <span>2</span><span style="border-top: 8px solid var(--text-primary); width: 190px; text-align: center">3</span><span style="border-top: 8px solid var(--text-primary); width: 190px; text-align: center">4</span>
+      </div>
+      <div class="col" style="gap: 30px">
+        <div class="card" data-at="1:две трети"><div class="m md">\frac{2}{3} <span class="op">:</span> 4 <span class="op" data-at="2:Ответы">=</span> <span class="blue" data-at="2:одна шестая">\frac{1}{6}</span></div></div>
+        <div class="card" data-at="1:или два"><div class="m md">2 <span class="op">:</span> \frac{3}{4} <span class="op" data-at="2:Ответы">=</span> <span class="blue" data-at="2:восемь третьих">\frac{8}{3}</span></div></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top: 40px; font-size: 36px" data-at="2:главная черта">всё решает <span class="blue">главная черта</span></div>
+  </section>
+
+  <!-- 2. Как найти главную черту
+       КАДР:
+         Две аккуратно набранные версии. Слева длинная черта на уровне знака «=», над ней 2/3, под ней 4. Справа длинная черта, над ней 2, под ней 3/4. Главная черта подсвечена, знак «=» соединён с ней пунктиром.
+  -->
+  <section class="scene" data-poster>
+    <p class="say">Главная черта стоит на уровне знака равенства и обычно длиннее остальных.</p>
+    <p class="say">Всё, что над ней, — это делимое. Всё, что под ней, — делитель.</p>
+    <div class="h" data-at="0+0.2">Где <em>главная черта</em></div>
+    <div class="row" style="margin-top: 60px; gap: 40px">
+      <div class="card" style="flex: 1; display: flex; justify-content: center" data-at="1"><div class="m main-bar" style="font-size: 130px">\frac{\frac{2}{3}}{4} <span class="op">=</span> \frac{1}{6}</div></div>
+      <div class="card" style="flex: 1; display: flex; justify-content: center" data-at="1+0.3"><div class="m main-bar" style="font-size: 130px">\frac{2}{\frac{3}{4}} <span class="op">=</span> \frac{8}{3}</div></div>
+    </div>
+    <div class="odz" data-at="1:длиннее">
+      <span class="chip blue">главная черта — на уровне «=» и длиннее остальных</span>
+      <span class="note" data-at="2">над ней — делимое, под ней — делитель</span>
+    </div>
+  </section>
+
+  <!-- 3. Перепишем через деление
+       КАДР:
+         Под каждой версией: (2/3) : 4 и 2 : (3/4). Скобки появляются отдельно.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say">Многоэтажную дробь удобно переписать в строчку через знак деления, со скобками.</p>
+    <p class="say" data-sub="(a/b) : c или a : (b/c).">А дальше это обычное деление дробей.</p>
+    <div class="h" data-at="0+0.2">В строчку <em>через деление</em></div>
+    <div class="row" style="margin-top: 70px; gap: 40px">
+      <div class="card glow" style="flex: 1" data-at="1">
+        <div class="m" style="font-size: 110px">\frac{\frac{2}{3}}{4} <span class="op">=</span> <span class="hl b" data-hl="1:со скобками">(\frac{2}{3})</span> <span class="op">:</span> 4</div>
+      </div>
+      <div class="card glow" style="flex: 1" data-at="1+0.3">
+        <div class="m" style="font-size: 110px">\frac{2}{\frac{3}{4}} <span class="op">=</span> 2 <span class="op">:</span> <span class="hl b" data-hl="1:со скобками">(\frac{3}{4})</span></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top: 40px" data-at="2">дальше — обычное деление дробей</div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

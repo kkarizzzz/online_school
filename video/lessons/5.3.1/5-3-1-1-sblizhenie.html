@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Скорость сближения</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Навстречу
+       КАДР:
+         Два автомобиля едут навстречу: 60 км/ч и 40 км/ч, между ними 300 км. Каждый час промежуток сокращается на 100 км (полоска укорачивается).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="60 + 40 = 100 км/ч.">Две машины едут навстречу друг другу со скоростями шестьдесят и сорок километров в час. За час расстояние между ними сокращается на сто километров.</p>
+    <p class="say" data-sub="300 : 100 = 3 ч.">Это скорость сближения. При движении навстречу скорости складываются. Триста километров они проедут за три часа.</p>
+    <div class="h" data-at="0+0.2">Навстречу</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <div style="display:flex;gap:40px;align-items:center;justify-content:center"><div class="chip" style="background:var(--primary);color:#fff;font-size:40px;padding:14px 30px" data-at="1">60 км/ч</div><div class="note" style="font-size:44px;color:var(--text-primary)" data-at="1">300 км</div><div class="chip" style="background:var(--dark-red);color:#fff;font-size:40px;padding:14px 30px" data-at="1:сорок">40 км/ч</div></div>
+      <div style="display:flex;align-items:center;gap:24px" data-at="1~0.5"><span class="note" style="width:260px;font-size:34px">сейчас</span><div style="height:44px;width:1300px;background:var(--text-secondary);border-radius:22px"></div></div>
+      <div style="display:flex;align-items:center;gap:24px" data-at="1:за час"><span class="note" style="width:260px;font-size:34px">через 1 ч</span><div style="height:44px;width:900px;background:var(--text-secondary);border-radius:22px"></div></div>
+      <div class="m" style="font-size:80px" data-at="1:сто"><span class="hl" data-hl="1:сто">60 + 40 = 100</span> км/ч</div>
+      <div class="card glow" style="" data-at="2:Триста"><div class="label">скорость сближения</div><div class="m" style="font-size:90px">300 : <span class="blue">100</span> = <span class="blue">3</span> ч</div></div>
+    </div>
+  </section>
+
+  <!-- 2. Вдогонку
+       КАДР:
+         Велосипедист (15 км/ч) догоняет пешехода (5 км/ч), фора 20 км. Промежуток сокращается на 10 км каждый час.
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="15 − 5 = 10 км/ч.">Если один догоняет другого, расстояние сокращается на разность скоростей. Велосипедист пятнадцать, пешеход пять — сближение десять километров в час.</p>
+    <p class="say" data-sub="20 : 10 = 2 ч.">Фору в двадцать километров он отыграет за два часа.</p>
+    <div class="h" data-at="0+0.2">Вдогонку</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <div style="display:flex;gap:40px;align-items:center;justify-content:center"><div class="chip" style="background:var(--primary);color:#fff;font-size:40px;padding:14px 30px" data-at="1">15 км/ч</div><div class="chip" style="background:var(--dark-red);color:#fff;font-size:40px;padding:14px 30px" data-at="1:пять">5 км/ч</div><div class="note" style="font-size:44px;color:var(--text-primary)" data-at="1:догоняет">фора 20 км</div></div>
+      <div style="display:flex;align-items:center;gap:24px" data-at="1~0.5"><span class="note" style="width:260px;font-size:34px">сейчас</span><div style="height:44px;width:1000px;background:var(--text-secondary);border-radius:22px"></div></div>
+      <div style="display:flex;align-items:center;gap:24px" data-at="1:десять"><span class="note" style="width:260px;font-size:34px">через 1 ч</span><div style="height:44px;width:500px;background:var(--text-secondary);border-radius:22px"></div></div>
+      <div class="m" style="font-size:80px" data-at="1:сближение"><span class="hl" data-hl="1:разность">15 − 5 = 10</span> км/ч</div>
+      <div class="card glow" style="" data-at="2"><div class="label">время</div><div class="m" style="font-size:90px">20 : <span class="blue">10</span> = <span class="blue">2</span> ч</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Удаление
+       КАДР:
+         Две машины разъезжаются в противоположные стороны — скорость удаления v₁ + v₂.
+  -->
+  <section class="scene">
+    <p class="say">Если разъезжаются в разные стороны, скорости тоже складываются — это скорость удаления.</p>
+    <div class="h" data-at="0+0.2">Удаление</div>
+    <div class="col" style="margin-top:50px;gap:34px">
+      <div style="display:flex;gap:40px;align-items:center;justify-content:center"><div class="chip" style="background:var(--dark-red);color:#fff;font-size:40px;padding:14px 30px" data-at="1">◀ v₁</div><div class="note" style="font-size:44px;color:var(--text-primary)" data-at="1">расстояние растёт</div><div class="chip" style="background:var(--primary);color:#fff;font-size:40px;padding:14px 30px" data-at="1~0.3">v₂ ▶</div></div>
+      <div class="m" style="font-size:120px" data-at="1:складываются"><span class="blue">v₁ + v₂</span></div>
+      <div class="chip" style="font-size:44px" data-at="1:скорость удаления">скорость удаления</div>
+    </div>
+  </section>
+
+  <!-- 4. Шпаргалка
+       КАДР:
+         Таблица: навстречу / в разные стороны → v₁ + v₂; вдогонку / в одну сторону → v₁ − v₂. Формула t = S / v_сбл.
+  -->
+  <section class="scene">
+    <p class="say">Правило простое: движутся в разные стороны — скорости складываем, в одну сторону — вычитаем. Время — расстояние, делённое на эту скорость.</p>
+    <div class="h" data-at="0+0.2">Шпаргалка</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px">
+      <div class="card glow" style="" data-at="1:разные стороны"><div class="label">в разные стороны · навстречу</div><div class="m" style="font-size:110px">v₁ <span class="blue">+</span> v₂</div></div>
+      <div class="card glow" style="" data-at="1:в одну"><div class="label">в одну сторону · вдогонку</div><div class="m" style="font-size:110px">v₁ <span class="blue">−</span> v₂</div></div>
+    </div>
+    <div class="card glow" style="margin-top:40px" data-at="1:Время"><div class="label">время</div><div class="m" style="font-size:90px">t = \frac{S}{v_{сбл}}</div></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>

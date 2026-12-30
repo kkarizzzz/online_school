@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Увеличение и уменьшение на p%</title>
+<link rel="stylesheet" href="../../engine/stage.css">
+<style>
+  .bar { display: flex; height: 110px; width: 1500px; border-radius: 16px; overflow: hidden; font-family: var(--font-mono); font-size: 34px; color: #fff; }
+  .bar span { display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Крючок
+       КАДР:
+         Ценник 500 р. зачёркивается, рядом «+20%». Два способа: долгий (500 · 0,2 = 100; 500 + 100 = 600) и короткий (500 · 1,2 = 600).
+  -->
+  <section class="scene">
+    <p class="say" data-sub="500 + 500 · 0,2 = 600.">Цену в пятьсот рублей подняли на двадцать процентов. Можно найти двадцать процентов — это сто рублей — и прибавить. Получим шестьсот.</p>
+    <p class="say" data-sub="500 · 1,2 = 600.">А можно сразу умножить пятьсот на одну целую две десятых. Ответ тот же, а действие одно.</p>
+    <div class="h" data-at="0+0.2">Цена <em>+20%</em></div>
+    <div class="row" style="margin-top: 50px; gap: 40px; align-items: center" data-at="1~0.05">
+      <span class="m" style="font-size: 110px"><span class="strike" data-hl="1:подняли">500 р.</span></span>
+      <span class="chip green" style="font-size: 50px">+20%</span>
+    </div>
+    <div class="row" style="margin-top: 50px; gap: 30px">
+      <div class="card" style="flex: 1" data-at="1:Можно"><div class="label">долго</div><div class="m md">500 · 0,2 = 100</div><div class="m md" data-at="1:прибавить">500 + 100 = 600</div></div>
+      <div class="card glow" style="flex: 1" data-at="2"><div class="label">одним действием</div><div class="m md">500 · 1,2 = <span class="blue">600</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2. Увеличение
+       КАДР:
+         Полоска 100% + отросток 20% = 120%. Формула: увеличить на p% → умножить на (1 + p/100).
+  -->
+  <section class="scene" data-poster>
+    <p class="say" data-sub="100% + 20% = 120% = 1,2.">Почему так? Было сто процентов, добавили двадцать — стало сто двадцать процентов, то есть одна целая две десятых от исходного.</p>
+    <p class="say" data-sub="× (1 + p/100).">Правило: увеличить на пэ процентов — значит умножить на один плюс пэ сотых.</p>
+    <div class="h" data-at="0+0.2">Увеличение</div>
+    <div class="bar" style="margin-top: 60px" data-at="1"><span style="width: 1250px; background: var(--primary)">100%</span><span style="width: 250px; background: var(--green)" data-at="1:добавили">+20%</span></div>
+    <div class="m md" style="margin-top: 30px" data-at="1:одна целая">100% + 20% = 120% = 1,2</div>
+    <div class="card glow" style="margin-top: 40px" data-at="2"><div class="label">увеличить на p%</div><div class="m" style="font-size: 90px">× (1 + \frac{p}{100})</div></div>
+  </section>
+
+  <!-- 3. Уменьшение
+       КАДР:
+         Полоска 100% с отрезанным куском 15% → 85%. Формула: уменьшить на p% → умножить на (1 − p/100). Пример 2400 · 0,85 = 2040.
+  -->
+  <section class="scene">
+    <p class="say" data-sub="× (1 − p/100); −15% → × 0,85.">Уменьшить на пэ процентов — умножить на один минус пэ сотых. Скидка пятнадцать процентов — это умножение на ноль восемьдесят пять.</p>
+    <p class="say" data-sub="2400 · 0,85 = 2040.">Две тысячи четыреста со скидкой пятнадцать процентов — две тысячи сорок.</p>
+    <div class="h" data-at="0+0.2">Уменьшение</div>
+    <div class="bar" style="margin-top: 60px" data-at="1"><span style="width: 1275px; background: var(--primary)">85%</span><span style="width: 225px; background: var(--dark-red); opacity: .55" data-at="1:Скидка">−15%</span></div>
+    <div class="card glow" style="margin-top: 40px" data-at="1"><div class="label">уменьшить на p%</div><div class="m" style="font-size: 90px">× (1 − \frac{p}{100}) &nbsp;<span class="note">−15% → × 0,85</span></div></div>
+    <div class="m md" style="margin-top: 30px" data-at="2">2400 · 0,85 = <span class="blue">2040</span></div>
+  </section>
+
+  <!-- 4. Обратная задача
+       КАДР:
+         «После скидки 25% цена 1800 р. Какой была цена?». 1800 : 0,75 = 2400.
+  -->
+  <section class="scene" data-tail="1.8">
+    <p class="say" data-sub="1800 : 0,75 = 2400.">Множитель помогает и в обратную сторону. После скидки двадцать пять процентов цена стала тысяча восемьсот. Делим на ноль семьдесят пять — было две тысячи четыреста.</p>
+    <div class="h" data-at="0+0.2">Обратная <em>задача</em></div>
+    <div class="card" style="margin-top: 50px" data-at="1"><div class="note" style="font-size: 52px; color: var(--text-primary)">после скидки 25% цена 1800 р. Какой была цена?</div></div>
+    <div class="m" style="font-size: 170px; margin-top: 70px" data-at="1:Делим">1800 : 0,75 = <span class="blue">2400</span></div>
+  </section>
+
+</div>
+<script src="../../engine/figs.js"></script>
+<script src="../../engine/stage.js"></script>
+</body>
+</html>
