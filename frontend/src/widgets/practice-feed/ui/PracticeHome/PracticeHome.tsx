@@ -61,7 +61,7 @@ export const PracticeHome = ({ numbers, storage, onStart }: PracticeHomeProps): 
                         <span className={styles.cardIcon}><Tornado size={24} /></span>
                         <ArrowUpRight size={22} className={styles.cardArrow} />
                     </span>
-                    <span className={styles.cardEyebrow}>Номера 1–12 · {tasksWord(tornado.total)}</span>
+                    <span className={styles.cardEyebrow}>Номера 1–13 · {tasksWord(tornado.total)}</span>
                     <span className={styles.cardTitle}>Торнадо</span>
                     <span className={styles.cardDesc}>
                         Задачи из всех номеров первой части вперемешку — как на экзамене, где не знаешь, что попадётся следующим.

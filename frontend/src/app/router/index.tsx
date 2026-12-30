@@ -1,7 +1,7 @@
 import { createBrowserRouter, Outlet } from "react-router";
 import { RequireAuth } from "../../features/auth";
 import {
-    AuthPage, ErrorPage, GraduatesPage, HomePage,
+    AuthPage, DrillPage, ErrorPage, GraduatesPage, HomePage,
     HomeworkPage, HomeworkSolvePage,
     LearningHomePage, LessonPage, NotFoundPage, ParentsPage,
     PracticePage, PracticePersonalPage,
@@ -52,6 +52,7 @@ export const router = createBrowserRouter(
                         { index: true, element: <LearningHomePage /> }, 
                         { path: 'theory', element: <TheoryPage /> }, 
                         { path: 'theory/lesson/:lessonId', element: <LessonPage /> },
+                        { path: 'theory/drill/:number', element: <DrillPage /> },
                         { path: 'homework', element: <HomeworkPage /> }, 
                         { path: 'homework/:homeworkId', element: <HomeworkSolvePage /> },
                         { path: 'task-bank', element: <TaskBankPage /> },

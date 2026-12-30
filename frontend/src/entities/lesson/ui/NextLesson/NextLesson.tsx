@@ -20,7 +20,7 @@ export const NextLesson = ({ lesson, className, ...props }: NextLessonProps): JS
             <div className={styles.content}>
                 <span className={styles.badge}>
                     <span className={styles.dot} />
-                    Модуль {lesson.moduleNumber} &middot; {lesson.moduleTopic}
+                    Тема {lesson.moduleNumber} &middot; {lesson.moduleTopic}
                 </span>
                 
                 <h2 className={styles.title}>

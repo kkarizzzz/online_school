@@ -36,7 +36,7 @@ export interface BankTopicSummary {
 export interface BankNumber {
     n: ExamTaskNumber;
     title: string;
-    /** 1 — краткий ответ (1–12), 2 — развёрнутый (13–19) */
+    /** 1 — краткий ответ (1–13), 2 — развёрнутый (14–20) */
     part: 1 | 2;
     taskCount: number;
     solvedCount: number;

@@ -1,11 +1,12 @@
 import { API, apiClient } from '../../../shared/api';
 import { Curriculum } from '../model/Curriculum';
-import type { CurriculumDto, LessonSummaryData } from '../model/types';
+import type { CurriculumDto, ExamTaskDto, LessonSummaryData } from '../model/types';
 import type { CurriculumRepository, CurriculumWithProgress } from './CurriculumRepository';
 
 interface CurriculumResponse {
     curriculum: CurriculumDto;
     completed_lesson_ids: string[];
+    exam_tasks: ExamTaskDto[];
 }
 
 interface LessonResponse {
@@ -15,7 +16,7 @@ interface LessonResponse {
 export class HttpCurriculumRepository implements CurriculumRepository {
     async getCurriculum(): Promise<CurriculumWithProgress> {
         const { data } = await apiClient.get<CurriculumResponse>(API.curriculum);
-        return { curriculum: new Curriculum(data.curriculum), completedLessonIds: data.completed_lesson_ids };
+        return { curriculum: new Curriculum(data.curriculum, data.exam_tasks), completedLessonIds: data.completed_lesson_ids };
     }
 
     async getSummary(lessonId: string): Promise<LessonSummaryData | null> {

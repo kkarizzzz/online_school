@@ -1,4 +1,4 @@
-// Данные программы курса в том виде, в каком их отдаёт источник (сейчас — curriculum.data.ts, позже — API)
+// Данные программы курса в том виде, в каком их отдаёт API (GET /curriculum)
 
 export interface OutlineNodeDto {
     t: string;
@@ -14,17 +14,24 @@ export interface LessonDto {
 
 export interface TopicDto {
     id: string;          // x.y
-    b: number;           // индекс ветки
-    l: number;           // уровень 0–3
+    b: number;           // индекс ветки (на странице не показывается)
+    l: number;           // уровень 0–3 (для банка повторения; на странице не показывается)
     name: string;
     tasks: number[];     // номера заданий ЕГЭ
     lessons: LessonDto[];
 }
 
+/** Номер задания ЕГЭ */
+export interface ExamTaskDto {
+    number: number;
+    part: number;
+    title: string;
+}
+
 export interface LevelDto {
     name: string;
     desc: string;
-    order: number[];     // порядок веток на уровне
+    order: number[];
 }
 
 export interface CurriculumDto {

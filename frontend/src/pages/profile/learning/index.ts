@@ -1,3 +1,4 @@
+export * from './DrillPage/DrillPage';
 export * from './HomeworkPage/HomeworkPage';
 export * from './HomeworkSolvePage/HomeworkSolvePage';
 export * from './LearningHomePage/LearningHomePage';

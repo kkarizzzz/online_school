@@ -12,9 +12,9 @@ export const LessonHeader = ({ lesson, session, title, goal, isDemo, className, 
     return (
         <div className={cn(styles.header, className)} {...props}>
             <p className={styles.crumb}>
-                <Link to="/profile/learning/theory">Теория</Link> &middot; Уровень {topic.level} &middot; {topic.title}
+                <Link to="/profile/learning/theory">Теория</Link> &middot; Тема {topic.order} &middot; {topic.name}
             </p>
-            <h1 className={styles.title}>{lesson.id}. {isDemo ? lesson.name : title}</h1>
+            <h1 className={styles.title}>{lesson.label}. {isDemo ? lesson.name : title}</h1>
             <p className={styles.goal}>{goal}</p>
 
             <p className={styles.meta}>

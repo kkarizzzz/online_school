@@ -6,7 +6,7 @@ export const toLessonModel = (lesson: Lesson): LessonModel => ({
     id: lesson.id,
     title: lesson.name,
     moduleNumber: lesson.topic.order,
-    moduleTopic: lesson.topic.title,
+    moduleTopic: lesson.topic.name,
     lessonNumber: lesson.index,
     lessonTotal: lesson.topic.lessons.length,
     duration: lesson.minutes,

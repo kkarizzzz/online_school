@@ -4,7 +4,7 @@ import type { LessonDto, OutlineNodeDto } from './types';
 const countLeaves = (nodes: OutlineNodeDto[]): number =>
     nodes.reduce((sum, n) => sum + (n.c ? countLeaves(n.c) : 1), 0);
 
-/** Урок программы (подтема x.y.z) */
+/** Урок программы (подтема x.y.z, ученику показываем label) */
 export class Lesson {
     readonly id: string;
     readonly name: string;
@@ -27,6 +27,11 @@ export class Lesson {
         this.index = index;
         this.seq = seq;
         this.minutes = 12 + 3 * Math.min(countLeaves(dto.outline), 8);
+    }
+
+    /** Номер на дороге: «тема.урок» */
+    get label(): string {
+        return `${this.topic.order}.${this.index}`;
     }
 
     matches(query: string): boolean {

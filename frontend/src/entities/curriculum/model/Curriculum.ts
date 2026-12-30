@@ -1,24 +1,21 @@
 import type { Lesson } from './Lesson';
 import { Topic } from './Topic';
-import type { CurriculumDto, LevelDto } from './types';
+import type { CurriculumDto, ExamTaskDto } from './types';
 
 /**
- * Программа курса: ветки × уровни → темы → уроки.
- * Порядок тем уже задан источником (уровень → ветка → номер темы).
+ * Программа курса: единая дорога тем → уроки.
+ * Порядок тем задан источником — это и есть рекомендуемый путь подготовки.
  */
 export class Curriculum {
-    readonly branches: string[];
-    readonly levels: LevelDto[];
     readonly topics: Topic[];
     readonly lessons: Lesson[];
+    readonly examTasks: ExamTaskDto[];
 
     private readonly lessonIndex: Map<string, Lesson>;
     private readonly topicIndex: Map<string, Topic>;
+    private readonly unlocks: Map<Topic, ExamTaskDto[]>;
 
-    constructor(dto: CurriculumDto) {
-        this.branches = dto.branches;
-        this.levels = dto.levels;
-
+    constructor(dto: CurriculumDto, examTasks: ExamTaskDto[] = []) {
         let seq = 0;
         this.topics = dto.topics.map((t, i) => {
             const topic = new Topic(t, i + 1, seq);
@@ -29,6 +26,19 @@ export class Curriculum {
 
         this.lessonIndex = new Map(this.lessons.map((l) => [l.id, l]));
         this.topicIndex = new Map(this.topics.map((t) => [t.id, t]));
+
+        // Задание ЕГЭ «открывается» после последней на дороге темы, которая к нему готовит
+        this.examTasks = examTasks;
+        this.unlocks = new Map();
+        for (const task of examTasks) {
+            const last = this.topics.findLast((t) => t.examTasks.includes(task.number));
+            if (last) this.unlocks.set(last, [...(this.unlocks.get(last) ?? []), task]);
+        }
+    }
+
+    /** Задания ЕГЭ, которые открываются после этой темы */
+    unlockedAfter(topic: Topic): ExamTaskDto[] {
+        return this.unlocks.get(topic) ?? [];
     }
 
     lesson(id: string): Lesson | undefined {
@@ -42,17 +52,5 @@ export class Curriculum {
     /** Следующий урок по программе (или null, если этот последний) */
     lessonAfter(lesson: Lesson): Lesson | null {
         return this.lessons[lesson.seq + 1] ?? null;
-    }
-
-    topicsOf(level: number, branch?: number): Topic[] {
-        return this.topics.filter((t) => t.level === level && (branch === undefined || t.branch === branch));
-    }
-
-    lessonsOfLevel(level: number): Lesson[] {
-        return this.lessons.filter((l) => l.topic.level === level);
-    }
-
-    lessonsOfBranch(branch: number): Lesson[] {
-        return this.lessons.filter((l) => l.topic.branch === branch);
     }
 }

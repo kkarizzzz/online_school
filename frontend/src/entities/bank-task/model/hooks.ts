@@ -8,7 +8,7 @@ export const bankKeys = {
     number: (n: number) => ['bank', 'number', n] as const,
 };
 
-/** Номера 1–19 с темами и прогрессом */
+/** Номера 1–20 с темами и прогрессом */
 export const useBankNumbers = () =>
     useQuery({
         queryKey: bankKeys.numbers,

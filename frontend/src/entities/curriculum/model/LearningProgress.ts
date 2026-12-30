@@ -1,5 +1,6 @@
 import type { Curriculum } from './Curriculum';
 import type { Lesson } from './Lesson';
+import { Rank } from './Rank';
 import type { Topic } from './Topic';
 import type { ProgressCount, TopicStatus } from './types';
 
@@ -31,9 +32,9 @@ export class LearningProgress {
         return this.nextLesson === null;
     }
 
-    /** Уровень, на котором ученик сейчас находится */
-    get currentLevel(): number {
-        return (this.nextLesson ?? this.curriculum.lessons.at(-1))?.topic.level ?? 0;
+    /** Звание по пройденной части дороги */
+    get rank(): Rank {
+        return new Rank(this);
     }
 
     isDone(lesson: Lesson): boolean {

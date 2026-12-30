@@ -1,0 +1,50 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lesson {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: inherit;
+    transition: background-color .2s;
+}
+
+.lesson:hover { background: var(--bg-secondary); }
+
+.icon { color: var(--text-secondary); }
+.done .icon { color: var(--done); }
+.next .icon { color: var(--primary-text); }
+
+.name {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.done .name { color: var(--text-secondary); }
+
+.num {
+    margin-right: 6px;
+    font: 12px var(--font-mono);
+    color: var(--text-secondary);
+}
+
+.side {
+    font: 12px var(--font-mono);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.next .side {
+    color: var(--primary-text);
+    font-weight: 600;
+}

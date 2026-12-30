@@ -1,0 +1,17 @@
+.page {
+  gap: 1.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.crumb {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.crumb a { color: var(--primary-text); }
+
+.message {
+  padding: 2rem 0;
+  color: var(--text-secondary);
+  text-align: center;
+}
