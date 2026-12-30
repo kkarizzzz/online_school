@@ -5,9 +5,9 @@ from sqlalchemy import BigInteger, DateTime, Float, ForeignKey, Index, String, T
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.columns import created_at_column, optional_datetime_column, str_enum
+from app.db.columns import created_at_column, optional_datetime_column, str_enum, updated_at_column
 from app.db.database import Model
-from app.db.enums import LessonStatus, ReviewQuestionKind, Subject
+from app.db.enums import LessonStatus, PrototypeStatus, ReviewQuestionKind, Subject
 
 
 class CurriculumModel(Model):
@@ -49,6 +49,22 @@ class LessonProgressModel(Model):
     completed_at: Mapped[datetime | None] = optional_datetime_column()
 
 
+class PrototypeProgressModel(Model):
+    """Отработка прототипа второй части (тема банка № 14–20). Нет строки — прототип не начат"""
+    __tablename__ = 'prototype_progress'
+
+    student_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), primary_key=True)
+    topic_id: Mapped[int] = mapped_column(ForeignKey('topics.id', ondelete='CASCADE'), primary_key=True)
+    status: Mapped[PrototypeStatus] = mapped_column(str_enum(PrototypeStatus), default=PrototypeStatus.learning)
+    attempts: Mapped[int] = mapped_column(default=0)
+    solved: Mapped[int] = mapped_column(default=0)
+    streak: Mapped[int] = mapped_column(default=0)      # верных подряд
+    fails: Mapped[int] = mapped_column(default=0)       # «не решил» подряд
+    seen: Mapped[list] = mapped_column(JSONB, default_factory=list, server_default=text("'[]'::jsonb"))  # показанные задания
+    review_at: Mapped[datetime | None] = optional_datetime_column()   # когда вернуть освоенный прототип
+    updated_at: Mapped[datetime | None] = updated_at_column()
+
+
 class ReviewQuestionModel(Model):
     """Вопрос быстрого повторения: options[0] — правильный ответ"""
     __tablename__ = 'review_questions'
@@ -68,7 +84,7 @@ class ReviewQuestionModel(Model):
     source_key: Mapped[str | None] = mapped_column(String(64), unique=True, default=None)
     # лёгкий вопрос-разминка: решается в уме и освежает старую тему
     easy: Mapped[bool] = mapped_column(default=False, server_default=text('false'))
-    # чертёж к вопросу: путь к SVG в статике фронтенда (/media/review/...)
+    # чертёж к вопросу: ссылка на SVG в хранилище (storage://review/<файл>?v=<хэш>), как картинки банка заданий
     figure: Mapped[str | None] = mapped_column(String(200), default=None)
 
 

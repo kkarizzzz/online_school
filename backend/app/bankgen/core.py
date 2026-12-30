@@ -19,6 +19,9 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Any, Callable
 
+from app.services.exam_structure import FROM_2026, part_of
+
+
 Params = dict[str, Any]
 
 
@@ -30,13 +33,24 @@ class Rendered:
 
 
 class Template:
-    number: int = 0
+    number: int = 0          # номер в открытом банке ФИПИ (нумерация КИМ 2026)
+    exam_2027: int = 0       # номер в КИМ 2027 для прототипов, которых нет в КИМ 2026 (№ 6, № 17)
     topic: str = ''          # название темы в банке
     code: str = ''           # уникальный код прототипа: '6.log.simple'
     difficulty: int = 1      # 1 базовый, 2 средний, 3 сложный, 4 «гроб»
     detailed: bool = False   # вторая часть: ответ не проверяется автоматически
     patterns: list[str] = []  # регулярки по условию ФИПИ
     variants: bool = True     # умеет ли шаблон делать аналоги с новыми числами
+
+    @property
+    def exam(self) -> int:
+        """Номер задания в нашем банке — по КИМ 2027"""
+        return self.exam_2027 or FROM_2026[self.number]
+
+    @property
+    def is_detailed(self) -> bool:
+        """Развёрнутый ответ — только во второй части 2027: финансовая задача (бывший № 16) теперь с кратким ответом"""
+        return self.detailed and part_of(self.exam) == 2
 
     def match(self, task: dict) -> Params | None:
         text = compact(task['condition'])

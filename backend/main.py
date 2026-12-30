@@ -9,6 +9,7 @@ from app.api.admin import router as admin_router
 from app.api.attempts import router as attempts_router
 from app.api.auth import router as auth_router
 from app.api.bank import router as bank_router
+from app.api.drill import router as drill_router
 from app.api.homework import router as homework_router
 from app.api.learning import router as learning_router
 from app.api.notifications import router as notifications_router
@@ -45,6 +46,7 @@ app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(practice_router)
+app.include_router(drill_router)
 app.include_router(bank_router)
 app.include_router(homework_router)
 app.include_router(variants_router)

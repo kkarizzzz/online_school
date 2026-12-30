@@ -18,6 +18,7 @@ from app.scripts import import_content
 from app.scripts.demo_figures import FIGURES
 from app.services import storage
 from app.services.assignments import assign_set
+from app.services.exam_structure import FROM_2026, part_of
 from app.services.task_sets import create_task_set
 
 
@@ -245,7 +246,8 @@ async def seed() -> None:
         roots: dict[tuple, TopicModel] = {}
         for number, name, _ in (s['topic'] for s in specs):
             if (number, name) not in roots:
-                roots[(number, name)] = TopicModel(subject=Subject.math, task_number=number, name=name)
+                # тексты демо-заданий — в нумерации 2026, в базе номера КИМ 2027
+                roots[(number, name)] = TopicModel(subject=Subject.math, task_number=FROM_2026[number], name=name)
                 session.add(roots[(number, name)])
         await session.flush()
 
@@ -253,7 +255,7 @@ async def seed() -> None:
         for key in (s['topic'] for s in specs):
             if key not in subs:
                 siblings = sum(1 for k in subs if k[:2] == key[:2])
-                subs[key] = TopicModel(subject=Subject.math, task_number=key[0], name=key[2],
+                subs[key] = TopicModel(subject=Subject.math, task_number=FROM_2026[key[0]], name=key[2],
                                        parent_id=roots[key[:2]].id, position=siblings)
                 session.add(subs[key])
         sources = {name: SourceModel(name=name) for name in dict.fromkeys(s['source'] for s in specs)}
@@ -264,7 +266,7 @@ async def seed() -> None:
         for spec in specs:
             image = spec['image']
             tasks[spec['external_id']] = TaskModel(
-                subject=Subject.math, task_number=spec['task_number'], part=spec['part'],
+                subject=Subject.math, task_number=FROM_2026[spec['task_number']], part=part_of(FROM_2026[spec['task_number']]),
                 difficulty=spec['difficulty'], topic_id=subs[spec['topic']].id, condition=spec['condition'],
                 answer_type=spec['answer_type'], answer=spec['answer'], max_score=spec['max_score'],
                 solution=spec['solution'], grade_criteria=spec.get('grade_criteria'),

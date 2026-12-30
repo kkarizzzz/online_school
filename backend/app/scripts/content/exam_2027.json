@@ -1,0 +1,27 @@
+{
+ "source": "ФИПИ, проект демоверсии и спецификации КИМ ЕГЭ 2027 по математике (профильный уровень), doc.fipi.ru/ege/demoversii-specifikacii-kodifikatory/2027/ma_11_2027.zip от 22.09.2026",
+ "status": "проект: обсуждение до 30.09.2026, итоговая версия ожидается в ноябре",
+ "max_primary_score": 33,
+ "numbers": [
+  {"number": 1, "part": 1, "level": "Б", "max_score": 1, "from_2026": 1, "title": "Планиметрия"},
+  {"number": 2, "part": 1, "level": "Б", "max_score": 1, "from_2026": 2, "title": "Векторы"},
+  {"number": 3, "part": 1, "level": "Б", "max_score": 1, "from_2026": 3, "title": "Стереометрия"},
+  {"number": 4, "part": 1, "level": "Б", "max_score": 1, "from_2026": 4, "title": "Простая теория вероятностей"},
+  {"number": 5, "part": 1, "level": "П", "max_score": 1, "from_2026": 5, "title": "Сложная теория вероятностей"},
+  {"number": 6, "part": 1, "level": "П", "max_score": 1, "from_2026": null, "title": "Случайные величины и распределения", "new": true},
+  {"number": 7, "part": 1, "level": "Б", "max_score": 1, "from_2026": 6, "title": "Простейшие уравнения"},
+  {"number": 8, "part": 1, "level": "Б", "max_score": 1, "from_2026": 7, "title": "Вычисления и преобразования"},
+  {"number": 9, "part": 1, "level": "Б", "max_score": 1, "from_2026": 8, "also_from_2026": [12], "title": "Производная, первообразная, исследование функций"},
+  {"number": 10, "part": 1, "level": "П", "max_score": 1, "from_2026": 9, "title": "Задачи с прикладным содержанием"},
+  {"number": 11, "part": 1, "level": "П", "max_score": 1, "from_2026": 10, "title": "Текстовые задачи"},
+  {"number": 12, "part": 1, "level": "П", "max_score": 1, "from_2026": 11, "title": "Графики функций"},
+  {"number": 13, "part": 1, "level": "П", "max_score": 1, "from_2026": 16, "title": "Финансовая математика", "answer": "short"},
+  {"number": 14, "part": 2, "level": "П", "max_score": 2, "from_2026": 13, "title": "Уравнения"},
+  {"number": 15, "part": 2, "level": "П", "max_score": 3, "from_2026": 14, "title": "Стереометрия"},
+  {"number": 16, "part": 2, "level": "П", "max_score": 2, "from_2026": 15, "title": "Неравенства"},
+  {"number": 17, "part": 2, "level": "П", "max_score": 2, "from_2026": null, "title": "Математическое моделирование", "new": true},
+  {"number": 18, "part": 2, "level": "П", "max_score": 3, "from_2026": 17, "title": "Планиметрия"},
+  {"number": 19, "part": 2, "level": "В", "max_score": 4, "from_2026": 18, "title": "Задачи с параметром"},
+  {"number": 20, "part": 2, "level": "В", "max_score": 4, "from_2026": 19, "title": "Числа и их свойства"}
+ ]
+}

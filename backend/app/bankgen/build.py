@@ -26,6 +26,7 @@ from app.bankgen.core import Template, answer_json
 from app.bankgen.registry import TEMPLATES, extra_templates
 from app.scripts.fipi.classify import exam_number
 from app.scripts.fipi.fetch import DATA as FIPI
+from app.services.exam_structure import FROM_2026, NUMBERS, PART_1_LAST
 
 OUT = FIPI.parent / 'bank'
 
@@ -99,9 +100,9 @@ def _formulas(text: str) -> str:
 def entry(t: Template, *, source: str, external_id: str, condition: str, solution: str, answer,
           figures: list[str], fipi_images: list[str] = (), origin: str | None = None, topic: str | None = None) -> dict:
     return {
-        'number': t.number, 'topic': topic or t.topic, 'template': t.code, 'difficulty': t.difficulty,
+        'number': t.exam, 'topic': topic or t.topic, 'template': t.code, 'difficulty': t.difficulty,
         'source': source, 'external_id': external_id, 'origin': origin,
-        'answer_type': 'detailed' if t.detailed else 'short',
+        'answer_type': 'detailed' if t.is_detailed else 'short',
         'condition': condition, 'solution': solution,
         'answer': answer_json(answer) if not isinstance(answer, dict) else answer,
         'figures': figures, 'fipi_images': list(fipi_images),
@@ -111,7 +112,7 @@ def entry(t: Template, *, source: str, external_id: str, condition: str, solutio
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--offline', action='store_true')
-    parser.add_argument('--only', type=int, nargs='*')
+    parser.add_argument('--only', type=int, nargs='*', help='номера КИМ 2027')
     parser.add_argument('--variants', type=int, default=2)
     args = parser.parse_args()
 
@@ -139,15 +140,19 @@ def main() -> None:
             p, a = t.generate(random.Random(seed))
             r = t.render(p)
         except Exception as e:  # noqa: BLE001
-            report['ошибка генерации'].append((t.number, vid, f'{t.code}: {e!r}'))
+            report['ошибка генерации'].append((t.exam, vid, f'{t.code}: {e!r}'))
             return False
         cond, sol, figs = _figures(r, f'gen-{vid}', figures_dir)
         result.append(entry(t, source='gen', external_id=vid, condition=cond, solution=sol, answer=a, figures=figs, origin=origin))
         return True
     try:
         for task in tasks:
-            number = exam_number(task)
-            if number is None or (args.only and number not in args.only):
+            # классификатор и шаблоны — в нумерации открытого банка ФИПИ (2026), отчёт и фильтр — в номерах 2027
+            fipi_number = exam_number(task)
+            if fipi_number is None:
+                continue
+            number = FROM_2026[fipi_number]
+            if args.only and number not in args.only:
                 continue
             stats[f'{number}:всего'] += 1
             found = None
@@ -158,7 +163,7 @@ def main() -> None:
                 if t is not None:
                     found = (t, _tuples(m['params']))
             # сначала шаблоны своего номера, потом остальные: классификатор по КЭС иногда путает 4 и 5, 9 и 10
-            candidates = TEMPLATES.get(number, []) + [t for n, ts in TEMPLATES.items() if n != number for t in ts]
+            candidates = TEMPLATES.get(fipi_number, []) + [t for n, ts in TEMPLATES.items() if n != fipi_number for t in ts]
             for t in candidates if not found else []:
                 if t.detailed != (not task['short']):
                     continue
@@ -209,7 +214,7 @@ def main() -> None:
 
         # Прототипы, которых нет в открытом банке ФИПИ (по разбору других банков) — только аналоги
         for t, count in extra_templates():
-            if args.only and t.number not in args.only:
+            if args.only and t.exam not in args.only:
                 continue
             for k in range(count):
                 if variant(t, _seed(t.code, k), f'{t.code}-{k + 1}', None):
@@ -224,14 +229,52 @@ def main() -> None:
         # задание может попасть в другой номер, чем у ФИПИ (карточки из № 18 — в № 19): убираем и его старую копию
         fresh = {(e['source'], e['external_id']) for e in result}
         result = [e for e in old if e['number'] not in args.only and (e['source'], e['external_id']) not in fresh] + result
+    result = [e for e in result if _answer_fits(e)]
+    refine_topics(result)
     _levels(result)
     (OUT / 'bank.json').write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
     _write_report(report, stats, per_template, len(result))
 
 
-# Сложность по объёму решения среди заданий того же номера: в части 1 — уровни 1–3, в № 13–17 — 1–4
-# (границы — доли заданий номера). У № 18 и 19 уровни расставлены вручную по семействам (n18.py, n19.py)
-LEVEL_SHARES = {**{n: (0.4, 0.8) for n in range(1, 13)}, **{n: (0.2, 0.55, 0.88) for n in range(13, 18)}}
+# Сложность по объёму решения среди заданий того же номера (КИМ 2027): в части 1 — уровни 1–3, в № 14–18 — 1–4
+# (границы — доли заданий номера). У № 19 и 20 уровни расставлены вручную по семействам (n18.py, n19.py)
+LEVEL_SHARES = {**{n: (0.4, 0.8) for n in range(1, PART_1_LAST + 1)},
+                **{n: (0.2, 0.55, 0.88) for n in range(PART_1_LAST + 1, 19)}}
+
+SHORT_ANSWER = re.compile(r'-?\d+(?:[.,]\d+)?')
+
+# № 14 и № 16 собраны одним шаблоном («13.equation», «15.inequality») — для банка и отработки прототипов
+# делим их по виду условия: тригонометрия, логарифмы, показательная функция
+_TRIG = re.compile(r'\\(?:sin|cos|tg|ctg|tan|cot)(?![a-z])|\\operatorname\{(?:tg|ctg)\}')
+_LOG = re.compile(r'\\(?:log|lg|ln)(?![a-z])')
+_EXP = re.compile(r'\^\{[^}]*x[^}]*\}|\^x')      # x в показателе степени: 2^{x+1}, 3^x
+PROTOTYPES = {
+    14: {'trig': 'Тригонометрические уравнения', 'log': 'Логарифмические уравнения', 'exp': 'Показательные уравнения',
+         'mixed': 'Комбинированные уравнения', 'other': 'Рациональные и иррациональные уравнения'},
+    16: {'trig': 'Неравенства с тригонометрией', 'log': 'Логарифмические неравенства', 'exp': 'Показательные неравенства',
+         'mixed': 'Комбинированные неравенства', 'other': 'Рациональные и иррациональные неравенства'},
+}
+
+
+def condition_kind(condition: str) -> str:
+    kinds = [k for k, rx in (('trig', _TRIG), ('log', _LOG), ('exp', _EXP)) if rx.search(condition)]
+    return kinds[0] if len(kinds) == 1 else 'mixed' if kinds else 'other'
+
+
+def refine_topics(entries: list[dict]) -> None:
+    """Темы-прототипы для № 14 и № 16 по виду условия"""
+    for e in entries:
+        names = PROTOTYPES.get(e['number'])
+        if names:
+            e['topic'] = names[condition_kind(e['condition'])]
+
+
+def _answer_fits(e: dict) -> bool:
+    """В части 1 ответ — число: экономические задачи с ответом-промежутком в № 13 не берём"""
+    if e['answer_type'] == 'detailed':
+        return True
+    accepted = e['answer'].get('accepted') or []
+    return bool(accepted) and all(SHORT_ANSWER.fullmatch(a.strip()) for a in accepted)
 
 
 def _levels(entries: list[dict]) -> None:
@@ -273,7 +316,7 @@ def _cached() -> dict:
 
 def _write_report(report, stats, per_template, total) -> None:
     lines = [f'# Сборка банка: {total} заданий', '', '| № | ФИПИ | в банке |', '|---|---|---|']
-    for n in range(1, 20):
+    for n in NUMBERS:
         lines.append(f'| {n} | {stats[f"{n}:всего"]} | {stats[f"{n}:в банке"]} |')
     for title, rows in report.items():
         lines += ['', f'## {title} ({len(rows)})', '']

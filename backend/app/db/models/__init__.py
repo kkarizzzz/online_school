@@ -7,8 +7,8 @@ from app.db.models.bank import (
     task_sources,
 )
 from app.db.models.progress import (
-    AchievementModel, CurriculumModel, LessonModel, LessonProgressModel, ReviewCardModel, ReviewQuestionModel,
-    ReviewSessionModel, StudentAchievementModel,
+    AchievementModel, CurriculumModel, LessonModel, LessonProgressModel, PrototypeProgressModel, ReviewCardModel,
+    ReviewQuestionModel, ReviewSessionModel, StudentAchievementModel,
 )
 from app.db.models.work import (
     AnswerFileModel, AnswerModel, AssignmentModel, AttemptModel, StudentAssignmentModel, TaskSetItemModel,

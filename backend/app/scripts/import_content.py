@@ -8,6 +8,7 @@
 Каждая часть импортируется один раз: если её данные уже есть, она пропускается.
 """
 import asyncio
+import hashlib
 import json
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
@@ -23,9 +24,12 @@ from app.db.models import (
     TopicModel, UserModel,
 )
 from app.services.assignments import assign_set
+from app.services.exam_structure import FROM_2026, NUMBERS, part_of
+from app.services.storage import save
 from app.services.task_sets import create_task_set, replace_items
 
 CONTENT = Path(__file__).parent / 'content'
+REVIEW_FIGURES = Path(__file__).resolve().parents[2] / 'data' / 'review' / 'figures'
 BANK_SOURCE = 'frontend_bank'
 LEVELS = {'base': 1, 'medium': 2, 'hard': 3, 'coffin': 4}
 EXAM_SECONDS = (3 * 60 + 55) * 60
@@ -52,13 +56,15 @@ async def import_bank(session: AsyncSession) -> None:
     count = 0
     for number in load('bank.json'):
         for position, topic_data in enumerate(number['topics']):
-            topic = TopicModel(subject=Subject.math, task_number=number['number'], name=topic_data['name'],
+            # демо-банк из заглушки — в нумерации 2026, в базе номера КИМ 2027
+            exam = FROM_2026[number['number']]
+            topic = TopicModel(subject=Subject.math, task_number=exam, name=topic_data['name'],
                                position=100 + position)  # после тем из демо-нарешки
             session.add(topic)
             await session.flush()
             for t in topic_data['tasks']:
                 task = TaskModel(
-                    subject=Subject.math, task_number=number['number'], part=1 if number['number'] <= 12 else 2,
+                    subject=Subject.math, task_number=exam, part=part_of(exam),
                     difficulty=LEVELS[t['level']], topic_id=topic.id, condition=to_markdown(t['condition']),
                     answer_type=AnswerType.short, answer={'accepted': [str(t['answer'])], 'display': t['display']},
                     solution=to_markdown(t['solution']), external_source=BANK_SOURCE, external_id=t['code'],
@@ -110,16 +116,28 @@ async def import_review(session: AsyncSession) -> None:
     print(f'повторение: {len(questions)} вопросов')
 
 
+def save_review_figures(names: set[str]) -> dict[str, str]:
+    """Чертежи вопросов (data/review/figures) → хранилище review/<файл>, как картинки банка заданий.
+    Ссылка с версией по содержимому: перерисованный чертёж получает новый адрес, и браузер не берёт старый из кэша"""
+    links = {}
+    for name in names:
+        data = (REVIEW_FIGURES / name).read_bytes()
+        save(f'review/{name}', data)
+        links[name] = f'storage://review/{name}?v={hashlib.md5(data).hexdigest()[:8]}'
+    return links
+
+
 async def import_review_bank(session: AsyncSession) -> None:
     """Вопросы повторения из сценариев уроков (review_bank.json, собирает video/engine/scripts.py review).
     Обновляется при каждом запуске: вопросы сопоставляются по ключу, пропавшие из файла выключаются,
     поэтому прогресс интервального повторения учеников не теряется."""
     bank = load('review_bank.json')
     keys = [q['key'] for q in bank]
+    figures = save_review_figures({q['figure'] for q in bank if q.get('figure')})
     rows = [dict(
         source_key=q['key'], subject=Subject.math, kind=ReviewQuestionKind(q['kind']), question=q['q'],
         options=q['options'], explanation=q['explain'], topic_label=q['topic'][:100], level=q['level'],
-        lesson_id=q['lesson'], easy=q.get('easy', False), figure=q.get('figure'), is_active=True,
+        lesson_id=q['lesson'], easy=q.get('easy', False), figure=figures.get(q.get('figure')), is_active=True,
     ) for q in bank]
     for start in range(0, len(rows), 1000):  # пачками: вопросов больше десяти тысяч
         stmt = pg_insert(ReviewQuestionModel).values(rows[start:start + 1000])
@@ -132,14 +150,15 @@ async def import_review_bank(session: AsyncSession) -> None:
         .where(ReviewQuestionModel.source_key.is_not(None), ReviewQuestionModel.source_key.not_in(keys))
         .values(is_active=False)
     )
-    print(f'повторение из уроков: {len(bank)} вопросов')
+    print(f'повторение из уроков: {len(bank)} вопросов, с чертежами {len(figures)}')
 
 
 async def _bank_tasks(session: AsyncSession) -> dict[int, list[int]]:
-    """Номер ЕГЭ → id заданий банка по порядку"""
+    """Номер ЕГЭ → id заданий банка по порядку: сначала демо-банк, затем остальные активные задания"""
     rows = (await session.execute(
         select(TaskModel.task_number, TaskModel.id)
-        .where(TaskModel.external_source == BANK_SOURCE, TaskModel.is_active)
+        .where(TaskModel.subject == Subject.math, TaskModel.is_active | (TaskModel.external_source == BANK_SOURCE))
+        .order_by(TaskModel.external_source != BANK_SOURCE)
         .order_by(TaskModel.task_number, TaskModel.id)
     )).all()
     result: dict[int, list[int]] = {}
@@ -169,7 +188,7 @@ async def import_sets(session: AsyncSession) -> None:
     # Сроки как в заглушке: несколько текущих и одно просроченное
     offsets = [12, 5, 7, 10, 1, -3]
     for hw, days in zip(load('homework.json'), offsets):
-        numbers = hw['numbers']
+        numbers = [FROM_2026[n] for n in hw['numbers']]
         task_ids = sorted({take(numbers[i % len(numbers)]) for i in range(hw['tasks'])})
         task_set = await create_task_set(
             session, TaskSetKind.homework, Subject.math, hw['title'], task_ids, description=hw['topic'],
@@ -186,19 +205,20 @@ async def import_sets(session: AsyncSession) -> None:
         ('Тренировочный вариант №09', 'Авторский', 2, 20),
         ('Досрочный ЕГЭ 2024', 'ФИПИ', 3, 160),
     ]:
-        task_ids = [take(n) for n in range(1, 20)]
+        numbers = [n for n in NUMBERS if n in bank]   # № 6 и 17 появятся после сборки банка 2027
+        task_ids = [take(n) for n in numbers]
         task_set = await create_task_set(
             session, TaskSetKind.variant, Subject.math, title, task_ids,
-            description='Полный вариант: 19 заданий, как на ЕГЭ', publisher=publisher, difficulty=difficulty,
+            description=f'Полный вариант: {len(numbers)} заданий по структуре ЕГЭ 2027', publisher=publisher, difficulty=difficulty,
             time_limit_sec=EXAM_SECONDS, is_public=True, is_standard=True, published_at=now - timedelta(days=age),
         )
-        # Баллы — как на экзамене: №13 — 2, №18 — 4 и т.д.
-        await replace_items(session, task_set.id, [(t, scores[n]) for n, t in zip(range(1, 20), task_ids)])
+        # Баллы — как на экзамене: № 14 — 2, № 19 — 4 и т.д.
+        await replace_items(session, task_set.id, [(t, scores[n]) for n, t in zip(numbers, task_ids)])
 
     for title, numbers, count, difficulty in [
-        ('Вариант по стереометрии', [3, 14], 8, 3),
-        ('Отработка: производная и графики', [7, 8, 11], 9, 2),
-        ('Отработка: текстовые задачи', [9, 10], 8, 1),
+        ('Вариант по стереометрии', [3, 15], 8, 3),
+        ('Отработка: производная и графики', [8, 9, 12], 9, 2),
+        ('Отработка: текстовые задачи', [10, 11], 8, 1),
     ]:
         await create_task_set(
             session, TaskSetKind.drill, Subject.math, title,

@@ -5,9 +5,16 @@ from pydantic import BaseModel, Field
 from app.db.enums import ReviewQuestionKind
 
 
+class ExamTaskOut(BaseModel):
+    number: int
+    part: int
+    title: str
+
+
 class CurriculumOut(BaseModel):
-    curriculum: dict                # ветки, уровни, темы и уроки — как в CurriculumDto фронтенда
+    curriculum: dict                # темы дороги и их уроки — как в CurriculumDto фронтенда
     completed_lesson_ids: list[str]
+    exam_tasks: list[ExamTaskOut]   # номера ЕГЭ: вехи на дороге открываются после их последней темы
 
 
 class LessonOut(BaseModel):
@@ -34,7 +41,7 @@ class ReviewQuestionOut(BaseModel):
     level: int | None = Field(default=None, description='Уровень программы: 0 — База … 3 — Профиль; None — общий вопрос')
     lesson: str | None = Field(default=None, description='Урок, из сценария которого взят вопрос')
     easy: bool = Field(default=False, description='Лёгкий вопрос для режима «Разминка»')
-    figure: str | None = Field(default=None, description='Чертёж: путь к SVG')
+    figure: str | None = Field(default=None, description='Чертёж: URL SVG в хранилище')
 
 
 class ReviewSessionIn(BaseModel):

@@ -22,6 +22,7 @@ from sqlalchemy import delete, select, update
 from app.db.database import new_session
 from app.db.enums import AnswerType, FileKind, Subject
 from app.db.models import ExamNumberModel, SourceModel, TaskFileModel, TaskModel, TopicModel
+from app.services.exam_structure import part_of
 from app.services.storage import save
 
 DATA = Path(__file__).resolve().parents[2] / 'data'
@@ -131,7 +132,7 @@ async def run(keep_demo: bool) -> None:
                 await session.flush()
                 topics[key] = topic
             fields = dict(
-                subject=Subject.math, task_number=e['number'], part=1 if e['number'] <= 12 else 2,
+                subject=Subject.math, task_number=e['number'], part=part_of(e['number']),
                 difficulty=e['difficulty'], topic_id=topics[key].id, condition=_links(e['condition']),
                 answer_type=AnswerType(e['answer_type']), answer=e['answer'], max_score=scores.get(e['number'], 1),
                 solution=_solution(e['solution']), raw={'template': e['template'], 'origin': e.get('origin')}, is_active=True,

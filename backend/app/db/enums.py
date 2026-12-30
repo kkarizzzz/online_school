@@ -52,6 +52,19 @@ class LessonStatus(str, Enum):
     done = 'done'
 
 
+class PrototypeStatus(str, Enum):
+    """Отработка прототипа второй части"""
+    learning = 'learning'      # решал, но пока не освоил
+    mastered = 'mastered'      # решён уверенно; через неделю — на повторение
+
+
+class DrillResult(str, Enum):
+    """Самооценка после сверки с решением и критериями"""
+    solved = 'solved'          # решил верно
+    partial = 'partial'        # ход верный, но ошибка или неполное обоснование
+    failed = 'failed'          # не решил
+
+
 class ReviewQuestionKind(str, Enum):
     theory = 'theory'
     calc = 'calc'

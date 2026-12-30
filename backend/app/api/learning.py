@@ -9,13 +9,14 @@ from app.core.dependencies import StudentDep
 from app.db.database import SessionDep
 from app.db.enums import LessonStatus, Subject
 from app.db.models import (
-    CurriculumModel, LessonModel, LessonProgressModel, ReviewQuestionModel, ReviewSessionModel,
+    CurriculumModel, ExamNumberModel, LessonModel, LessonProgressModel, ReviewQuestionModel, ReviewSessionModel,
 )
 from app.schemas.learning_schemas import (
-    CurriculumOut, LessonCompleteRequest, LessonOut, ReviewQuestionOut, ReviewSessionIn, ReviewSessionOut,
+    CurriculumOut, ExamTaskOut, LessonCompleteRequest, LessonOut, ReviewQuestionOut, ReviewSessionIn, ReviewSessionOut,
 )
 from app.services.errors import NotFoundError, ServiceError
 from app.services.lessons import save_lesson_progress
+from app.services.storage import resolve_links
 
 router = APIRouter(tags=['Теория и повторение'])
 
@@ -35,7 +36,13 @@ async def get_curriculum(session: SessionDep, student: StudentDep, subject: Subj
         .where(LessonProgressModel.student_id == student.id, LessonProgressModel.status == LessonStatus.done,
                LessonModel.subject == subject)
     )).scalars().all()
-    return CurriculumOut(curriculum=curriculum.data, completed_lesson_ids=list(done))
+    exam = (await session.execute(
+        select(ExamNumberModel).where(ExamNumberModel.subject == subject).order_by(ExamNumberModel.number)
+    )).scalars().all()
+    return CurriculumOut(
+        curriculum=curriculum.data, completed_lesson_ids=list(done),
+        exam_tasks=[ExamTaskOut(number=n.number, part=n.part, title=n.title or f'Задание {n.number}') for n in exam],
+    )
 
 
 @router.get('/lessons/{lesson_id}', response_model=LessonOut, summary='Конспект, содержимое и прогресс урока')
@@ -73,7 +80,7 @@ async def review_questions(session: SessionDep, student: StudentDep, subject: Su
 def _question_out(q: ReviewQuestionModel) -> ReviewQuestionOut:
     return ReviewQuestionOut(id=q.id, topic=q.topic_label or '', kind=q.kind, q=q.question, options=q.options,
                              explain=q.explanation or '', level=q.level, lesson=q.lesson_id, easy=q.easy,
-                             figure=q.figure)
+                             figure=resolve_links(q.figure))
 
 
 @router.get('/review/warmup', response_model=list[ReviewQuestionOut], summary='Случайные лёгкие вопросы для разминки на главной')
